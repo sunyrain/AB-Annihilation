@@ -82,6 +82,8 @@ python verify.py --full
 
 [复现细节及 PDF 编译](docs/reproduction.md) · [手动运行的 GitHub Actions](.github/workflows/verify.yml) · [插图源码](docs/figures.py) · [中文导读源码](source/AB_Review_CN_v7.tex)
 
-## 引用
+## 引用与许可
 
 Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, version 7, 15 December 2026. 引用某次计算或形式化证明时，请一并注明提交号。[引用元数据](CITATION.cff)
+
+© 2026 邱江杰。论文及本仓库的原创内容（包括程序、插图和 Lean 证明）采用 [CC BY 4.0 国际许可](https://creativecommons.org/licenses/by/4.0/)。详见[许可全文](LICENSE)。文献元数据、外部依赖等第三方材料保留各自的许可条件。

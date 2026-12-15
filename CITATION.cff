@@ -8,6 +8,8 @@ authors:
     affiliation: "Department of Chemical Engineering, Tsinghua University"
 version: "v7"
 date-released: "2026-12-15"
+repository-code: "https://github.com/sunyrain/AB-Annihilation"
+license: CC-BY-4.0
 keywords:
   - annihilating random walks
   - reaction-diffusion
@@ -23,4 +25,5 @@ preferred-citation:
       affiliation: "Department of Chemical Engineering, Tsinghua University"
   year: 2026
   version: "v7"
+  url: "https://github.com/sunyrain/AB-Annihilation/blob/v7/AB_Density_Amplitude.pdf"
   notes: "Research manuscript, 15 December 2026."
