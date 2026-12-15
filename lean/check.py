@@ -1,4 +1,4 @@
-"""Recheck every v7 proof file and its public theorem dependencies."""
+"""Recheck every proof file and its public theorem dependencies."""
 import argparse
 import os
 from pathlib import Path
@@ -47,7 +47,7 @@ def main():
     cmd = [exe, "env", "lean"] if mode == "lake" else [exe]
     version = (ROOT / "lean-toolchain").read_text().strip().split(":v")[-1]
     if {p.stem for p in ROOT.glob("*.lean")} != set(MODULES):
-        raise SystemExit("The v7 proof file list differs from the audit list.")
+        raise SystemExit("The proof file list differs from the audit list.")
     sources = {m: (ROOT / f"{m}.lean").read_text(encoding="utf-8") for m in MODULES}
     if args.fetch:
         imports = sorted(set(re.findall(r"^import (Mathlib\.[.\w]+)$",
@@ -72,7 +72,7 @@ def main():
         result = run("-DwarningAsError=true", f"{module}.lean")
         total += audit(module, source, result)
     if total != 46:
-        raise SystemExit(f"Expected 46 public theorems in v7, found {total}.")
+        raise SystemExit(f"Expected 46 public theorems, found {total}.")
     print(f"Checked {total} public theorems in {len(sources)} files.")
 
 

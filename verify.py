@@ -1,4 +1,4 @@
-"""Verify the v7 archive, or check the coefficient bounds in Appendices A-C."""
+"""Verify the archive, or check the coefficient bounds in Appendices A-C."""
 import argparse
 import csv
 import hashlib

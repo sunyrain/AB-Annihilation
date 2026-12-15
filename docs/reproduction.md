@@ -1,4 +1,4 @@
-# Reproducing the v7 calculations
+# Reproducing the calculations
 
 [English overview](../README.md) · [中文说明](../README.zh-CN.md) · [Paper](../AB_Density_Amplitude.pdf) · [Lean](../lean/README.md)
 
@@ -52,8 +52,8 @@ Use pdfLaTeX with Latin Modern, AMS, microtype, titlesec, booktabs and fancyhdr 
 python -c "from pathlib import Path; Path('build').mkdir(exist_ok=True)"
 pdflatex -halt-on-error -output-directory=build source/AB_Density_Amplitude.tex
 pdflatex -halt-on-error -output-directory=build source/AB_Density_Amplitude.tex
-xelatex -halt-on-error -output-directory=build source/AB_Review_CN_v7.tex
-xelatex -halt-on-error -output-directory=build source/AB_Review_CN_v7.tex
+xelatex -halt-on-error -output-directory=build source/AB_Review_CN.tex
+xelatex -halt-on-error -output-directory=build source/AB_Review_CN.tex
 ```
 
-The [paper](../AB_Density_Amplitude.pdf) has 24 pages and the [guide](../AB_Review_CN_v7.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the four README illustrations with the Python standard library.
+The [paper](../AB_Density_Amplitude.pdf) has 24 pages and the [guide](../AB_Review_CN.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the four README illustrations with the Python standard library.

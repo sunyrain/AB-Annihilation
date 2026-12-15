@@ -1,9 +1,9 @@
 # 异速双组分湮灭的密度与振幅
 
 **邱江杰** · 清华大学化学工程系<br>
-研究稿 · 第七版 · 2026 年 12 月 15 日 · 尚未经独立同行评议
+研究稿 · 2026 年 12 月 15 日 · 尚未经独立同行评议
 
-[English](README.md) · [英文论文（24 页）](AB_Density_Amplitude.pdf) · [中文导读（3 页）](AB_Review_CN_v7.pdf) · [论文源码](source/AB_Density_Amplitude.tex) · [复现计算](#复现计算) · [Lean 证明](lean/README.md) · [引用信息](CITATION.cff)
+[English](README.md) · [英文论文（24 页）](AB_Density_Amplitude.pdf) · [中文导读（3 页）](AB_Review_CN.pdf) · [论文源码](source/AB_Density_Amplitude.tex) · [复现计算](#复现计算) · [Lean 证明](lean/README.md) · [引用信息](CITATION.cff)
 
 **每次湮灭都少了两个粒子。过很长时间后，还能剩下多少？**
 
@@ -80,10 +80,14 @@ python verify.py --full
 | `bash verify_all.sh` | Linux 下改用原 C++17 与 OpenMP 程序完成求积。[参考记录](verification.txt) |
 | `python lean/check.py --fetch` | 使用 Lean 4.22.0 和 Lake 获取 Mathlib 依赖，复核 [8 个文件的 46 个公开定理](lean_verification.txt) |
 
-[复现细节及 PDF 编译](docs/reproduction.md) · [手动运行的 GitHub Actions](.github/workflows/verify.yml) · [插图源码](docs/figures.py) · [中文导读源码](source/AB_Review_CN_v7.tex)
+[复现细节及 PDF 编译](docs/reproduction.md) · [手动运行的 GitHub Actions](.github/workflows/verify.yml) · [插图源码](docs/figures.py) · [中文导读源码](source/AB_Review_CN.tex)
+
+## 大语言模型（LLM）使用说明
+
+OpenAI Codex 协助排版、撰写双语说明、绘图、实现 Python 求积程序、扩充 Lean 公理检查、复算及整理存档元数据。[复现说明](docs/reproduction.md) 列出了检查范围。
 
 ## 引用与许可
 
-Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, version 7, 15 December 2026. 引用某次计算或形式化证明时，请一并注明提交号。[引用元数据](CITATION.cff)
+Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, 15 December 2026. 引用某次计算或形式化证明时，请一并注明提交号。[引用元数据](CITATION.cff)
 
 © 2026 邱江杰。论文及本仓库的原创内容（包括程序、插图和 Lean 证明）采用 [CC BY 4.0 国际许可](https://creativecommons.org/licenses/by/4.0/)。详见[许可全文](LICENSE)。文献元数据、外部依赖等第三方材料保留各自的许可条件。

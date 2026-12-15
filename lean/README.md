@@ -1,6 +1,6 @@
 # Lean verification of selected steps
 
-[Paper](../AB_Density_Amplitude.pdf) · [中文导读](../AB_Review_CN_v7.pdf) · [Axiom reports](../lean_verification.txt) · [Numerical checks](../docs/reproduction.md)
+[Paper](../AB_Density_Amplitude.pdf) · [中文导读](../AB_Review_CN.pdf) · [Axiom reports](../lean_verification.txt) · [Numerical checks](../docs/reproduction.md)
 
 Eight independent files contain 46 public theorems. The proofs cover selected implications in the manuscript. For example, [`AB.Bounds.separation`](Bounds.lean#L138-L158) takes the projection inequality, quadrature error, moment bounds and other explicit hypotheses as inputs. It concludes that $\kappa>0.1595>5/32$. Lean does not run FLINT.
 

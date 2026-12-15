@@ -1,9 +1,9 @@
 # Density asymptotics for two-species annihilation with unequal diffusivities
 
 **Jiangjie Qiu** · Department of Chemical Engineering, Tsinghua University<br>
-Research manuscript · v7 · 15 December 2026 · No independent peer review claimed
+Research manuscript · 15 December 2026 · No independent peer review claimed
 
-[Paper · 24 pages](AB_Density_Amplitude.pdf) · [简体中文](README.zh-CN.md) · [中文导读 · 3 页](AB_Review_CN_v7.pdf) · [LaTeX](source/AB_Density_Amplitude.tex) · [Reproduce](#reproduce-the-bounds) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff)
+[Paper · 24 pages](AB_Density_Amplitude.pdf) · [简体中文](README.zh-CN.md) · [中文导读 · 3 页](AB_Review_CN.pdf) · [LaTeX](source/AB_Density_Amplitude.tex) · [Reproduce](#reproduce-the-bounds) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff)
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -82,8 +82,12 @@ python verify.py --full
 
 [Verification details and PDF builds](docs/reproduction.md) · [Manual GitHub Actions workflow](.github/workflows/verify.yml) · [Figure source](docs/figures.py)
 
+## Use of large language models (LLMs)
+
+OpenAI Codex assisted with typesetting, bilingual documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
+
 ## Citation and license
 
-Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, version 7, 15 December 2026. Please include the commit when citing a particular calculation or proof. [Citation metadata](CITATION.cff)
+Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, 15 December 2026. Please include the commit when citing a particular calculation or proof. [Citation metadata](CITATION.cff)
 
 © 2026 Jiangjie Qiu. The manuscript and all original material in this repository, including the code, figures and Lean proofs, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Full license](LICENSE). Third-party material, including bibliographic records and external dependencies, retains its own terms.

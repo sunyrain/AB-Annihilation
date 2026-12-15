@@ -1,8 +1,8 @@
-\documentclass[a4paper,12pt]{article}
+\documentclass[a4paper,11pt]{article}
 \usepackage{amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref,fontspec,xeCJK}
-\geometry{left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=16pt,headsep=13pt,footskip=29pt}
+\geometry{margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt}
 \IfFontExistsTF{SimSun}
-  {\setCJKmainfont{SimSun}}
+  {\setCJKmainfont{SimSun}[AutoFakeBold=2]}
   {\IfFontExistsTF{Noto Serif CJK SC}
     {\setCJKmainfont{Noto Serif CJK SC}}
     {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}
@@ -13,15 +13,18 @@
     {\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
 \definecolor{ink}{HTML}{153246}
 \definecolor{green}{HTML}{09675F}
-\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={异速双组分湮灭的密度与振幅},pdfauthor={邱江杰},pdfsubject={第七版中文导读，CC BY 4.0}}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={异速双组分湮灭的密度与振幅},pdfauthor={邱江杰},pdfsubject={中文导读，CC BY 4.0}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{green}双组分湮灭\quad /\quad 证明复核}
-\fancyhead[R]{\small\sffamily\color{ink}2026 年 12 月 15 日}
-\fancyfoot[L]{\small\sffamily\color{ink}对应英文稿第七版\qquad 研究稿复核记录\qquad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
-\fancyfoot[R]{\small\sffamily\thepage\ / 3}
-\renewcommand{\headrulewidth}{0.35pt}
-\newcommand{\sect}[2]{\pdfbookmark[1]{#1\space #2}{sec#1}\par\noindent{\Large\sffamily\bfseries\color{ink}#1\enspace #2}\par\vspace{4pt}}
-\newcommand{\mini}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{green}#1}\quad}
+\fancyhead[L]{\small 异速双组分湮灭的密度与振幅}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\newcommand{\sect}[2]{\pdfbookmark[1]{#1\space #2}{sec#1}\par\noindent{\large\bfseries#1\enspace #2}\par\vspace{4pt}}
+\newcommand{\mini}[1]{\par\smallskip\noindent{\bfseries#1}\quad}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\PP}{\mathbb P}
@@ -29,11 +32,7 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\F}{\mathcal F}
 \newcommand{\la}{\lambda_*}
-\setlength\parindent{0pt}
-\setlength\parskip{5.3pt}
-\renewcommand{\baselinestretch}{1.19}
-\setlength\emergencystretch{1.5em}
-\raggedbottom
+\linespread{1.14}
 \usepackage{booktabs}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\Ph}{\mathcal P}
@@ -44,9 +43,14 @@
 \newcommand{\TS}{\mathcal S}
 \newcommand{\var}{\operatorname{Var}}
 \begin{document}
-{\fontsize{21}{27}\selectfont\sffamily\bfseries\color{ink}异速双组分湮灭的密度与振幅\par}
-{\sffamily\color{green}邱江杰\qquad 清华大学化学工程系\par}
-\vspace{6pt}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 异速双组分湮灭的密度与振幅\par}
+\vspace{7pt}
+{\large 邱江杰\par}
+{\small 清华大学化学工程系\par}
+{\small 2026 年 12 月 15 日\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
 \sect{1}{原问题解决到哪一步}
 在下述平衡初态下，初始净数的涨落与两类粒子的扩散系数共同决定三维整数格上的长期密度。英文稿定理 1 给出的结论比同阶上下界更强，
 \[
@@ -142,5 +146,8 @@
 附录给出计算机辅助下界 $\kappa>0.1595>5/32$。其中 $5/32$ 来自 Lee 与 Cardy 的振幅公式。稿件给出的 $0<|r|\le10^{-18}$ 只是足以保证严格分离的区间。任意速差的比较仍未确定。原问题的三维密度首项适用于任意固定正扩散系数。
 
 \mini{核验边界}
-区间证书已重算。有限求积的 Python 和 C++ 实现均使用 FLINT，所得区间相交。Lean 4.22.0 检查了 8 个文件中 46 个公开定理的公理依赖。随机过程极限、偏微分方程比较、解析积分与程序的一致性仍需人工复核。稿件尚未经独立同行评议。随附的公开文献筛查记录不能证明首创性。
+区间证书已重算。有限求积的 Python 和 C++ 实现均使用 FLINT，所得区间相交。Lean 检查了 8 个文件中 46 个公开定理的公理依赖。随机过程极限、偏微分方程比较、解析积分与程序的一致性仍需人工复核。稿件尚未经独立同行评议。随附的公开文献筛查记录不能证明首创性。
+
+\mini{大语言模型（LLM）使用说明}
+OpenAI Codex 协助排版、撰写双语说明、绘图、实现 Python 求积程序、扩充 Lean 公理检查、复算数值和整理存档元数据。
 \end{document}

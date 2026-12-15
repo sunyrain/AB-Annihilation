@@ -1,5 +1,4 @@
 name = "ABAmplitude"
-version = "7.0.0"
 defaultTargets = ["ABAmplitude"]
 
 [[lean_lib]]
