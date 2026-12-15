@@ -1,0 +1,136 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{link}{HTML}{164658}
+\hypersetup{colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+ pdftitle={A guide to two-species annihilation with unequal diffusivities},
+ pdfauthor={Jiangjie Qiu},
+ pdfsubject={Reading guide, 15 December 2026, CC BY 4.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two-species annihilation with unequal diffusivities}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\newcommand{\mini}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A guide to two-species\\[3pt]annihilation with unequal diffusivities\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 15 December 2026\quad$\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\section{What determines the density in three dimensions?}
+For balanced initial data on the cubic lattice, Theorem~1 identifies the leading coefficient as well as the decay rate. The initial fluctuations and the two diffusivities enter separately,
+\[
+ \boxed{\ \lim_{t\to\infty} t^{3/4}\rho(t)=\sqrt v\,c_3(D_A,D_B)\in(0,\infty).\ }
+\]
+Here $\rho(t)$ is the expected number of particles of either species at the origin. For the combined density, multiply the right side by two. Equation~(22) gives a probabilistic formula for $c_3$. At equal rates, $c_3(D,D)=(8\pi D)^{-3/4}/\sqrt{2\pi}$.
+
+\mini{Assumptions.}
+The initial pairs $(A_0,B_0)$ are independent and identically distributed across sites. Counts at the same site may be dependent. Write $\xi_0=A_0-B_0$ and assume $\E\xi_0=0$ and $v=\E\xi_0^2>0$. Each particle jumps to each nearest neighbour at rate $D_A>0$ or $D_B>0$ according to its species. Particles of the same species may share a site. There is no input.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item For instantaneous annihilation, cancel all opposite pairs at time zero. It suffices that $v<\infty$.
+\item For reactions at a fixed rate $\lambda>0$ per opposite pair at a site, assume $\E(A_0+B_0)^2<\infty$. Both rules then give the same leading term.
+\end{itemize}
+
+\mini{Why is the decay slower than the classical rate equation predicts?}
+A box of side $\sqrt t$ contains about $t^{3/2}$ independent initial sites. The typical excess of one species over the other is of order $t^{3/4}$. Each reaction removes one particle of each type and leaves the excess unchanged. Dividing by the volume suggests $t^{-3/4}$. The proof must also control transport across the boundary and coexistence inside the box. The next page explains both estimates.
+
+\mini{Where to look in the paper.}
+\begin{center}\small
+\begin{tabular}{@{}p{3.5cm}p{7.8cm}p{3.1cm}@{}}
+\toprule
+Question & Result & Location\\ \midrule
+Decay in 3D & $c\,t^{-3/4}\le\rho(t)\le C\,t^{-3/4}$ & Sections 2.1--2.3\\[4pt]
+Existence of a limit & Limiting field and density amplitude in dimensions one to three & Sections 3--4\\[4pt]
+Small initial bias & Total occupation time of the minority species & Section 5\\[4pt]
+Nearly equal rates & Quadratic expansion and a strict discrepancy with the field-theory prediction & Sections 6--7 and the appendix\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three results have analytic proofs. Readers interested in three dimensions can skip the higher-dimensional lower bound in Section~2.4.
+
+\newpage
+\section{Matching bounds in three dimensions}
+Consider the balanced initial law on page~1 with instantaneous annihilation. Write $\xi_t=A_t-B_t$ and $J_t=D_AA_t-D_BB_t$. Let $\Delta$ denote the unnormalized lattice Laplacian.
+
+\mini{The effect of one particle.}
+Fix the initial counts, free walks and pairing priorities at each starting site. Systems differing by one initial particle always differ by one surviving label. When that label reacts, the discrepancy passes to another label at the same site. Its jump rate is bounded, so the probabilities of reaching a fixed window in finite time are summable over distant origins (Lemma~2).
+
+Empty site $x$ initially and restore its $K_x=|\xi_0(x)|$ labels one at a time. The $j$th discrepancy is at $x+Y_{xj}$ at time $t$. For $g=\xi_t$ take $b=1$, and for $g=J_t$ take $b=\max(D_A,D_B)$. The variance inequality for independent origins, Cauchy--Schwarz and translation invariance give
+\[
+ \V\langle g,f\rangle\le b^2\sum_x\E\!\left[K_x\sum_{j=1}^{K_x} f(x+Y_{xj})^2\right]
+ =b^2\E K_0^2\,\|f\|_2^2=b^2v\|f\|_2^2 .
+\]
+\mini{Lower bound.}
+Test against $f(x)=\phi(x/L)$ with $\phi$ smooth, compactly supported and nonzero. Then
+\[
+ \langle\xi_t,f\rangle=\langle\xi_0,f\rangle+
+ \int_0^t\langle J_s,\Delta f\rangle\dd s+M_t .
+\]
+Multiply by $\operatorname{sgn}\langle\xi_0,f\rangle$ and take expectations. The martingale drops out. The drift before multiplication has mean zero, so its standard deviation bounds its contribution. The central limit theorem and the second moment bound give
+\[
+ 2\rho(t)\|f\|_1\ge \E|\langle\xi_0,f\rangle|-b\sqrt v\,t\|\Delta f\|_2
+ \ge cL^{3/2}-CtL^{-1/2}.
+\]
+Take $L$ to be a sufficiently large multiple of $\sqrt t$ and use $\|f\|_1\asymp L^3$.
+
+\mini{Upper bound without counting deaths twice.}
+Condition on the history up to $t$. A cube of side $L$ holds $m$ and $n$ particles of the two species. Continue each free path after death. Weight each opposite pair by its contact time between $t+L^2$ and $t+2L^2$. Write $\E_t$ for conditional expectation, $W$ for total weight and $d_i$ for the weight incident to label $i$. Each positive edge has at least one endpoint dead by the deadline. If $D$ counts deaths by then among the original labels, $W^2\le D\sum_i d_i^2$.
+
+Heat kernel estimates give $\E_t W\ge cmn/L$ and an $O(L^{-1})$ second moment per edge. Two distinct edges sharing a label have expected product $O(L^{-2})$ by independence given the common path. Hence
+\[
+ \E_t D\ge\frac{(\E_tW)^2}{\E_t\sum_i d_i^2}
+ \ge c\,\frac{mn}{m+n+L}\qquad(mn>0).
+\]
+Now $\E D=2L^3[\rho(t)-\rho(t+2L^2)]$. Using $2mn/(m+n+L)\ge m-(m-n+L)_+$ and $\V(m-n)\le vL^3$ gives $\rho(t+2L^2)\le q\rho(t)+CL^{-3/2}$ for some $0<q<1$. Choose $a>1$ with $qa^{3/4}<1$ and set $L=\lfloor\sqrt{(a-1)t/2}\rfloor$. Monotonicity and iteration at geometric times yield the bound.
+
+\newpage
+\section{Three points for independent review}
+The first two steps determine the leading density in three dimensions. The third concerns the comparison of amplitudes near equal rates.
+
+\mini{From space-time averages to each positive time.}
+In (12) the two species lose equal numbers to reactions. After subtraction the integrated drifts converge uniformly, and the motion martingale vanishes by (13). For a nonnegative spatial test function, the identity
+\[
+ 2\min(a,b)=a+b-|a-b|
+\]
+passes the integrated minority estimate to the limit. This gives phase separation almost everywhere. Section~3.3 uses time averages to prove $\partial_tu\in L^2_{\rm loc}$. After subtracting drift, each species count is nearly monotone. The left and right time averages then squeeze it to the same continuous limit, yielding path convergence away from time zero.
+
+\mini{Does the white-noise initial condition fix the amplitude?}
+The limiting charge satisfies $\partial_t u=\Delta F(u)$ with $F(z)=D_Az_+-D_Bz_-$. Section~4.1 truncates only the observable and removes the cutoff after taking the particle limit. This requires only a second moment for the initial total. In three dimensions the singularity $t^{-15/16}$ in (18) is integrable at zero. Take $\Delta H=\mathcal W$ and define
+\[
+ P(t)=\sqrt v\,H+\int_0^tF(u(s))\dd s .
+\]
+At balance, $\Delta P=u$. Section~4.3 iterates the pointwise maximum or minimum of two heat operators. Two comparisons determine $P$ and rule out different amplitudes along different subsequences.
+
+\mini{What does the small-contrast expansion show?}
+Set $r=(D_A-D_B)/(D_A+D_B)$. For the normalized amplitude $R$, Section~7 combines a heat-flow energy estimate with the contribution from sign changes near zero to obtain
+\[
+ R(r)=1+\kappa r^2+O(|r|^{5/2}).
+\]
+Only the first response $Y$ of the field is needed. The sign changes contribute $\frac12\E[Y^2\mid X=0]$, where $X$ is the standardized local charge at equal rates. Pointwise linearization of the absolute value would miss this term.
+
+The appendix gives a computer-assisted bound $\kappa>0.1595>5/32$. The Lee--Cardy formula predicts $5/32$. The interval $0<|r|\le10^{-18}$ suffices for a strict discrepancy. The comparison at arbitrary contrast remains open. The leading density result holds for every fixed pair of positive diffusivities.
+
+\mini{Scope of verification.}
+The Python and C++ quadratures both use FLINT and give overlapping intervals. The Lean audit checks axiom dependencies for 46 public theorems in eight files. The stochastic limit, PDE comparison and correspondence between integrals and code still require review. The paper awaits independent peer review. The literature search cannot establish priority.
+
+\mini{Use of large language models (LLMs).}
+OpenAI Codex translated this guide into English and assisted with typesetting, documentation, figures, Python quadrature, Lean checks, numerical verification and deposit metadata.
+\end{document}

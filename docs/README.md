@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-[Paper](../AB-Annihilation.pdf) · [Overview](../README.md) · [简体中文](../README.zh-CN.md) · [Citation](../CITATION.cff)
+[Paper](../AB-Annihilation.pdf) · [Overview](../README.md) · [Citation](../CITATION.cff)
 
 The interval calculation bounds the three-dimensional small-contrast coefficient. Lean checks selected implications, including the comparison of coefficients from the stated inputs. The probabilistic limit and PDE arguments require separate review.
 
@@ -37,7 +37,7 @@ Run `python source/build.py` with pdfLaTeX available. It builds [the manuscript]
 | [checks](../checks/) | Reproduction records and packaging tools |
 | [lean](../lean/) | Proofs, dependency pins and axiom audit |
 | [docs](./) | Reading material and [illustrations](figures/) |
-| [supplement](../supplement/) | Chinese reading guide |
+| [supplement](../supplement/) | Reading guide |
 
 [SHA256SUMS.txt](../SHA256SUMS.txt) covers the public files except the manifest itself. Maintainers can refresh it with `python checks/package.py --manifest-only` after reviewing and staging the intended files. Run `python checks/package.py` to create a local repository ZIP from that inventory.
 

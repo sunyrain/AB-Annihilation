@@ -1,6 +1,6 @@
 # Lean verification of selected steps
 
-[Paper](../AB-Annihilation.pdf) · [中文导读](../supplement/AB-Annihilation-Guide-CN.pdf) · [Axiom reports](checks.txt) · [Numerical checks](../docs/reproduction.md)
+[Paper](../AB-Annihilation.pdf) · [Reading guide](../supplement/AB-Annihilation-Guide.pdf) · [Axiom reports](checks.txt) · [Numerical checks](../docs/reproduction.md)
 
 Eight independent files contain 46 public theorems. The proofs cover selected implications in the manuscript. For example, [`AB.Bounds.separation`](Bounds.lean#L138-L158) takes the projection inequality, quadrature error, moment bounds and other explicit hypotheses as inputs. It concludes that $\kappa>0.1595>5/32$. Lean does not run FLINT.
 

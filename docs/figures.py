@@ -25,23 +25,21 @@ def arrow(x, y, length, color):
             path(f"M{x+length-11} {y-9}l11 9-11 9", color, 3)]
 
 
-def save(name, chinese, title, height, body):
-    lang = "zh-CN" if chinese else "en"
-    filename = name + ("-zh" if chinese else "") + ".svg"
+def save(name, title, height, body):
+    filename = name + ".svg"
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{height}" '
-        f'viewBox="0 0 1080 {height}" role="img" aria-labelledby="title" xml:lang="{lang}">',
+        f'viewBox="0 0 1080 {height}" role="img" aria-labelledby="title" xml:lang="en">',
         f'<title id="title">{escape(title)}</title>',
         f'<rect width="1080" height="{height}" fill="{PAPER}"/>',
-        '<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">',
+        '<g font-family="Arial, sans-serif">',
         *body, "</g>", "</svg>"
     ]
     (ROOT / filename).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def counts(zh):
-    headings = (["盒内初态", "两对粒子湮灭", "一个 A 离开盒子"] if zh else
-                ["Inside the box", "Two pairs annihilate", "One A leaves"])
+def counts():
+    headings = (["Inside the box", "Two pairs annihilate", "One A leaves"])
     # These are inventories, not coordinates. A hollow circle marks the exit.
     panels = [(184, 6, 4), (532, 4, 2), (880, 3, 2)]
     parts = []
@@ -63,12 +61,11 @@ def counts(zh):
                  'stroke-width="2" stroke-dasharray="4 3"/>')
     parts.extend(arrow(934, 118, 92, TEAL))
     parts.append(dot(1048, 118, 12))
-    title = ("湮灭保持盒内净数不变，跨界跳跃可以改变净数" if zh else
-             "Annihilation preserves the difference in the box. A boundary crossing changes it.")
-    save("counts", zh, title, 296, parts)
+    title = ("Annihilation preserves the difference in the box. A boundary crossing changes it.")
+    save("counts", title, 296, parts)
 
 
-def coefficient(zh):
+def coefficient():
     # Map [0.155, 0.161] to a uniform horizontal axis.
     def pos(value):
         return round(90 + 900*(value - 0.155)/0.006, 1)
@@ -83,7 +80,7 @@ def coefficient(zh):
         label(p, 43, "Lee–Cardy", 24, RED, 600),
         label(p, 79, "5/32 = 0.15625", 26, INK, 600),
         path(f"M{p} 92V130", RED), dot(p, 130, 9, RED),
-        label(bound, 43, "严格下界" if zh else "Strict lower bound", 24, TEAL, 600),
+        label(bound, 43, "Strict lower bound", 24, TEAL, 600),
         label(bound, 79, "κ > 0.1595", 26, INK, 600),
         path(f"M{bound} 92V120", TEAL),
         *arrow(bound, 130, 1010-bound, TEAL),
@@ -91,12 +88,11 @@ def coefficient(zh):
         path(f"M{p} 186v11H{bound}v-11", GRAY),
         label((bound+p)/2, 233, "0.1595 − 5/32 = 0.00325", 24, INK, 600)
     ])
-    save("coefficient", zh, "三维二次项系数" if zh else "Quadratic coefficient in dimension three",
+    save("coefficient", "Quadratic coefficient in dimension three",
          262, parts)
 
 
 if __name__ == "__main__":
     ROOT.mkdir(exist_ok=True)
-    for chinese in (False, True):
-        counts(chinese)
-        coefficient(chinese)
+    counts()
+    coefficient()

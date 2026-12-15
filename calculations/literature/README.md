@@ -1,55 +1,57 @@
-# 三维双型扩散湮灭的公开文献筛查记录
+# Literature search for two-species annihilation in three dimensions
 
-核对日为 2026 年 12 月 15 日。目标模型为三维整数格上的两型连续时间随机游走，两类速率严格为正且不等，同型相遇不反应，异型相遇一对一消失，无持续输入。主问题是初态独立、两型平衡时密度的同阶界，另查亚临界少数型的总占据时间。
+The search on 15 December 2026 concerned continuous-time random walks on the cubic lattice. Both jump rates are positive and unequal. Like particles coexist, opposite particles annihilate in pairs and there is no input. We looked for matching density bounds for independent, balanced initial data and for results on total minority occupation time in the subcritical regime.
 
-## 两组输入分别统计
+## Coverage
 
-| 输入 | 可核实的范围 | 按分类计的记录 | 独立 arXiv ID | 关键词命中的独立 ID |
-| --- | --- | --- | --- | --- |
-| arXiv 月目录题名 | 2026 年 11 月全月及 12 月可见部分 | 3,781 | 3,443 | 13 |
-| arXiv RSS 归档题名与摘要 | 2026 年 11 月 16 日至 12 月 14 日有存档的工作日，含版本更新 | 3,520 | 3,033 | 71 |
+| Source | Available dates | Category entries | Distinct arXiv IDs | Distinct matching IDs |
+| --- | --- | ---: | ---: | ---: |
+| Monthly listings, titles | November and the available part of December 2026 | 3,781 | 3,443 | 13 |
+| Archived RSS feeds, titles and abstracts | Available weekdays from 16 November to 14 December 2026, including updates | 3,520 | 3,033 | 71 |
 
-两组存在重复，日期和版本也会不同。分别报告，不能把两行相加，任一行都不能当作近一个月独立新增稿件数。三类为 math.PR、cond-mat.stat-mech、math-ph。核对时三类官方 new 页面最新均显示 12 月 14 日。12 月 15 日当日、尚未公告及尚未收录的稿件没有完整覆盖。
+The two sources overlap, sometimes with different dates or revisions. Adding the rows would double-count papers. Neither row measures the number of new submissions in a month. We searched math.PR, cond-mat.stat-mech and math-ph. The latest announcements visible in all three categories were dated 14 December. Coverage of 15 December and of unannounced or unindexed papers is incomplete.
 
-### 月目录
+### Monthly listings
 
-六个 arXiv 月目录地址见 catalog_sources.tsv。每页分段提取目录序号、arXiv ID 与题名，分段重叠处核对同一序号数据是否一致，然后按页内序号拼接。catalog_titles.tsv 保存全部题名元数据。每页序号均由 1 连续到该页标注的总数，每页内部 ID 唯一。11 月三类分别有 982、623、1,089 条，12 月分别有 386、265、436 条。动态页面今后可能显示新版本、改名或更多条目。脚本从已保存的题名表逐条重跑正则筛查，不依赖网页查找结果的条数。catalog_hits.tsv 为去重命中表。
+[catalog_sources.tsv](catalog_sources.tsv) lists the six pages. We extracted the index, arXiv ID and title in batches, checked overlapping entries for consistency and reassembled each page by index. In [catalog_titles.tsv](catalog_titles.tsv), the index runs from one to the advertised total on each page and IDs are unique within each page. The three categories above contributed 982, 623 and 1,089 entries in November and 386, 265 and 436 in December. The live pages can change. The script searches each saved title and writes deduplicated matches to [catalog_hits.tsv](catalog_hits.tsv).
 
-### RSS 存档
+### RSS feeds
 
-[ehijano/rss_fetch 固定版本](https://github.com/ehijano/rss_fetch/tree/b91d438c515f0449529375d61d4dbf97dd44387f/rss_data) 对应 2026-12-14 的归档。rss_sources.tsv 给出每个工作日、每类的原始路径、可用性、条数与文件校验值。日期来自频道 pubDate，按其原始日历日期统计。三分类均能读取 11 月 16、23、24、25、26、27、30 日和 12 月 1、2、3、4、7、8、9、10、11、14 日。11 月 27 日三份均为空。11 月 17 至 20 日及 12 月 15 日未取得快照，不能解释为没有论文。周末未计入工作日清单。
+The [archived feeds](https://github.com/ehijano/rss_fetch/tree/b91d438c515f0449529375d61d4dbf97dd44387f/rss_data) are from the 14 December snapshot. [rss_sources.tsv](rss_sources.tsv) gives paths, availability, counts and checksums by weekday and category. Dates use the calendar day in each channel’s `pubDate`. All three feeds were accessible on 16, 23–27 and 30 November and on 1–4, 7–11 and 14 December. The three feeds on 27 November were empty. Snapshots were unavailable for 17–20 November and 15 December. Those gaps say nothing about publication activity. Weekends are excluded.
 
-已处理 51 个 XML，其中 48 个有条目。三类分别为 1,252、854、1,414 条。按公告类型分别为 904 条 new、1,261 条 cross、545 条 replace 和 810 条 replace-cross。共 3,232 个 ID 与版本号组合，忽略版本号后为 3,033 个 ID。rss_records.tsv 保留日期、分类、条目序号、ID、版本和命中规则。筛查在去重之前逐条执行，题名和摘要分别匹配，命中条件取并集。rss_hits.tsv 按 ID 合并所有命中的版本和规则，题名取命中版本中最新者。文件中没有保存摘要或论文正文。
+Of 51 XML files, 48 contained entries. The categories contributed 1,252, 854 and 1,414 entries. The announcement counts were 904 new, 1,261 cross, 545 replace and 810 replace-cross. The 3,232 distinct ID and revision pairs correspond to 3,033 arXiv IDs.
 
-## 重跑
+[rss_records.tsv](rss_records.tsv) records each date, category, index, ID, revision and matching rule. Each title and abstract was screened separately before deduplication. A match in either field counted. [rss_hits.tsv](rss_hits.tsv) groups all matching revisions and rules by ID and gives the latest matching title. The files contain neither abstracts nor full papers.
 
-使用 Python 3.9 以上版本及标准库，保留断言并在本目录运行。仅使用本地清单即可重查目录序号、逐条重筛题名，并核对 RSS 来源条数、条目序号、版本数和命中 ID。重新筛查摘要需要下文的原始 XML。
+## Reproduction
+
+Use Python 3.9 or later with assertions enabled. The standard library suffices. From this directory, check the listing indices, screen the saved titles and verify RSS counts, indices, revisions and matching IDs.
 
 ```sh
 python3 audit.py --out recheck
 ```
 
-如需重做 RSS 题名与摘要筛查，可下载固定 Git 版本的 51 个 XML。程序会校验 SHA-256、频道发布日期和 ID。已下载的 XML 可以单独复用，省略 --download 即可。
+To rescreen RSS titles and abstracts, fetch the 51 XML files. The script checks SHA-256 digests, channel dates and IDs. Omit `--download` to reuse previously downloaded XML.
 
 ```sh
 python3 audit.py --out recheck --xml-dir rss_cache --download
 ```
 
-比较 recheck 中重新生成的 catalog_sources.tsv、catalog_hits.tsv、rss_sources.tsv、rss_records.tsv、rss_hits.tsv 与本目录同名清单。精确正则表达式见 audit.py 的 RULES，包含 annihilat、Bramson 与 Lebowitz、parking、速率或扩散差异、two-type、two-species、reaction-diffusion、A+B 等词组。采用宽松匹配，保留无关命中供复查。
+Compare the regenerated `catalog_sources.tsv`, `catalog_hits.tsv`, `rss_sources.tsv`, `rss_records.tsv` and `rss_hits.tsv` with the corresponding files here. See `RULES` in [audit.py](audit.py) for the exact regular expressions. The search includes annihilat, Bramson and Lebowitz, parking, rate or diffusivity differences, two-type, two-species, reaction-diffusion and A+B. The broad filters retain unrelated hits for review.
 
-## 重点命中的判别
+## Selected matches
 
-| arXiv | 主要区别 |
+| arXiv | Main distinction |
 | --- | --- |
-| [2611.17570](https://arxiv.org/abs/2611.17570) | 穿孔二维环面上仅一对相反拓扑电荷，存在锚定机制。 |
-| [2611.20426](https://arxiv.org/abs/2611.20426) | Wigner 分支随机游走模拟中的数值消除调度。 |
-| [2611.21186](https://arxiv.org/abs/2611.21186) | 一维环上的单型湮灭与合并。 |
-| [2611.30382](https://arxiv.org/abs/2611.30382) | 二维两型 Richardson 生长竞争，差异来自感染率。 |
-| [2611.35879](https://arxiv.org/abs/2611.35879) | 量子线路中的临界行为与一维分支湮灭随机游走有关。 |
-| [2611.36307](https://arxiv.org/abs/2611.36307) | 单个决策者观测停车位的最优停止问题。 |
-| [2611.41824](https://arxiv.org/abs/2611.41824) | 一维两型 PushASEP 的次序保持。 |
-| [2612.02593](https://arxiv.org/abs/2612.02593) | 一维量子格气体的双体损耗。 |
-| [2612.13045](https://arxiv.org/abs/2612.13045) | 两型等扩散、有持续注入，讨论稳态与关联。 |
-| [2612.13284](https://arxiv.org/abs/2612.13284) | 两型分支布朗运动，含移民和局部竞争。 |
+| [2611.17570](https://arxiv.org/abs/2611.17570) | A single pair of opposite topological charges on a punctured two-dimensional torus with anchoring. |
+| [2611.20426](https://arxiv.org/abs/2611.20426) | Scheduling numerical cancellation in a Wigner branching random walk simulation. |
+| [2611.21186](https://arxiv.org/abs/2611.21186) | Single-species annihilation and coalescence on a one-dimensional ring. |
+| [2611.30382](https://arxiv.org/abs/2611.30382) | Two-type Richardson growth in two dimensions with unequal infection rates. |
+| [2611.35879](https://arxiv.org/abs/2611.35879) | Critical behaviour in quantum circuits related to one-dimensional branching annihilating walks. |
+| [2611.36307](https://arxiv.org/abs/2611.36307) | Optimal stopping for one decision maker observing parking spaces. |
+| [2611.41824](https://arxiv.org/abs/2611.41824) | Order preservation in one-dimensional two-type PushASEP. |
+| [2612.02593](https://arxiv.org/abs/2612.02593) | Two-body losses in a one-dimensional quantum lattice gas. |
+| [2612.13045](https://arxiv.org/abs/2612.13045) | Two species with equal diffusivities and continuous injection, focusing on steady states and correlations. |
+| [2612.13284](https://arxiv.org/abs/2612.13284) | Two-type branching Brownian motion with immigration and local competition. |
 
-在上述范围内未辨识出目标定理的直接重复。题名或摘要缺少关键词、仅正文中出现推论、只列入其他分类的论文、未公开稿件均可能漏检。此记录不能证明首创性，也不构成对任何新证明正确性的认证。
+Within this scope we found no direct duplicate of the target theorem. The search can miss results confined to a paper’s body, works without the selected keywords, papers in other categories and unpublished material. It cannot establish priority or certify a proof.

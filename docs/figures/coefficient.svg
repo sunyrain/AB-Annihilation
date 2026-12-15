@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="262" viewBox="0 0 1080 262" role="img" aria-labelledby="title" xml:lang="en">
 <title id="title">Quadratic coefficient in dimension three</title>
 <rect width="1080" height="262" fill="#f6f9fb"/>
-<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <path d="M70 130H1010" stroke="#b4c8d2" stroke-width="3" fill="none"/>
 <path d="M90.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
 <text x="90.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.155</text>

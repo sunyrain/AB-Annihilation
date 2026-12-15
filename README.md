@@ -3,7 +3,7 @@
 **Jiangjie Qiu**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Awaiting independent peer review
 
-[Paper · 24 pages](AB-Annihilation.pdf) · [简体中文](README.zh-CN.md) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Chinese reading guide](supplement/AB-Annihilation-Guide-CN.pdf)
+[Paper · 24 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf)
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -86,7 +86,7 @@ python verify.py --full
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex assisted with typesetting, bilingual documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
+OpenAI Codex assisted with typesetting, translation of the reading guide, documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
 
 ## Citation and license
 

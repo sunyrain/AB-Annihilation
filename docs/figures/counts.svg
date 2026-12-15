@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="296" viewBox="0 0 1080 296" role="img" aria-labelledby="title" xml:lang="en">
 <title id="title">Annihilation preserves the difference in the box. A boundary crossing changes it.</title>
 <rect width="1080" height="296" fill="#f6f9fb"/>
-<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <text x="184" y="48" font-size="27" font-weight="600" text-anchor="middle" fill="#13344b">Inside the box</text>
 <rect x="52" y="77" width="264" height="134" fill="white" stroke="#b4c8d2" stroke-width="2" stroke-dasharray="8 5"/>
 <text x="79" y="126" font-size="24" font-weight="700" text-anchor="middle" fill="#00766f">A</text>

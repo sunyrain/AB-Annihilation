@@ -1,6 +1,6 @@
 # Reproducing the calculations
 
-[English overview](../README.md) · [中文说明](../README.zh-CN.md) · [Paper](../AB-Annihilation.pdf) · [Lean](../lean/README.md)
+[Overview](../README.md) · [Paper](../AB-Annihilation.pdf) · [Lean](../lean/README.md)
 
 Run commands from the repository root. The archive check needs only Python 3.10 or newer. The numerical checks use [python-flint 0.9.0](../requirements.txt). Keep assertions enabled and unset `PYTHONOPTIMIZE`.
 
@@ -46,14 +46,14 @@ On Linux x86-64 LP64 with Bash, GNU C++17 and OpenMP, run `bash checks/verify_al
 
 ## Build the PDFs
 
-Use pdfLaTeX with Latin Modern, AMS, microtype, titlesec, booktabs and fancyhdr for the paper. The Chinese guide uses XeLaTeX, fontspec and xeCJK. It selects SimSun and Microsoft YaHei when available, then Noto CJK SC or Fandol. Both sources include all their references. Run each engine twice.
+Use pdfLaTeX with Latin Modern, AMS, microtype, titlesec, booktabs and fancyhdr for the paper and guide. Both sources include their references. Run pdfLaTeX twice on each source.
 
 ```sh
 python -c "from pathlib import Path; Path('build').mkdir(exist_ok=True)"
 pdflatex -halt-on-error -output-directory=build source/main.tex
 pdflatex -halt-on-error -output-directory=build source/main.tex
-xelatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide-CN.tex
-xelatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide-CN.tex
+pdflatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide.tex
+pdflatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide.tex
 ```
 
-The [paper](../AB-Annihilation.pdf) has 24 pages and the [guide](../supplement/AB-Annihilation-Guide-CN.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the four README illustrations with the Python standard library.
+The [paper](../AB-Annihilation.pdf) has 24 pages and the [guide](../supplement/AB-Annihilation-Guide.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the two README illustrations with the Python standard library.
