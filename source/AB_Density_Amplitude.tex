@@ -1,0 +1,1003 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{link}{HTML}{164658}
+\hypersetup{colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+ pdftitle={Density asymptotics for two-species annihilation with unequal diffusivities},
+ pdfauthor={Jiangjie Qiu},
+ pdfsubject={Research manuscript, version 7, 15 December 2026}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two-species annihilation with unequal diffusivities}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\mini}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\den}{\rho_\Sigma}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\LC}{R_{\mathrm{LC}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\Delta}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Density asymptotics for two-species\\[3pt]annihilation with unequal diffusivities\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 15 December 2026\quad$\cdot$\quad Version 7\par}
+\end{center}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
+We study the reaction $A+B\to\varnothing$ on $\Z^d$ when both species move at positive, possibly different rates. For balanced i.i.d.\ initial data of finite second moment and $d<4$, the density of either species satisfies $\rho(t)\sim\sqrt v\,c_d(D_A,D_B)t^{-d/4}$, where $v$ is the initial charge variance. The same amplitude holds for instantaneous annihilation and for every fixed positive reaction rate per pair. Deleting one starting site controls the nonlinear flux, and the second moment of free contact times controls the number of distinct deaths. On the diffusion scale the two densities converge to the positive and negative parts of a two-phase diffusion with white-noise initial data. In three dimensions we derive a second-order expansion about equal rates. A computer-assisted bound on its quadratic coefficient gives a strict discrepancy with the Lee--Cardy amplitude at small nonzero contrast.
+\par\endgroup
+
+\section{The density and its amplitude}
+A box of side $\sqrt t$ contains of order $t^{d/2}$ independent initial charges. Their net excess is typically of order $t^{d/4}$. If opposite particles have largely annihilated inside the box, the density should therefore be of order $t^{-d/4}$. Two questions remain. How much of the initial excess survives transport across the boundary? How many particles of opposite signs can still coexist inside? When the diffusivities differ, even the mean charge equation involves both densities.
+
+\mini{Model.}
+At each site of $\Z^d$ start with a pair of nonnegative integer counts $(A_0,B_0)$. These pairs are i.i.d.\ over sites. Dependence within a pair is allowed. After any instantaneous cancellation at time zero, write $\xi=A-B$, $K=A_0+B_0$ and suppose
+\[
+ \E\xi_0=0,\qquad v=\E\xi_0^2>0,\qquad m_2=\E K^2<\infty .
+\]
+Each type-$i$ particle jumps independently to each nearest neighbour at rate $D_i>0$. There is no input. For a fixed $0<\lambda<\infty$, every opposite pair at a site disappears at rate $\lambda$, so counts $j,k$ give total reaction rate $\lambda jk$. For $\lambda=\infty$ cancel all opposite pairs immediately, including at time zero. Then $K=|\xi_0|$. Write $z_\pm=\max(\pm z,0)$.
+
+\begin{theorem}[Density]
+Let $\rho(t)=\E A_t(0)=\E B_t(0)$ and $\alpha=\min(d/4,1)$. For both reaction rules in every dimension,
+\[
+ c(1+t)^{-\alpha}\le \rho(t)\le C(1+t)^{-\alpha}. \tag{1}\label{eq:1}
+\]
+For $d=1,2,3$ and either reaction rule,
+\[
+ \boxed{\displaystyle\lim_{t\to\infty}t^{d/4}\rho(t)=\sqrt v\,c_d(D_A,D_B).} \tag{2}\label{eq:2}
+\]
+The function $c_d$ is positive, finite, symmetric and continuous on $(0,\infty)^2$. It satisfies $c_d(D,D)=(8\pi D)^{-d/4}/\sqrt{2\pi}$.
+\end{theorem}
+
+Fair signs give $v=1$, and independent Poisson counts of mean $n_0$ give $v=2n_0$. For finite $\lambda$ the mean loss rate is $\lambda\E[A_t(0)B_t(0)]$. Mass action replaces this by $\lambda\rho(t)^2$. In three dimensions, for either rule, \eqref{eq:2} gives the fitted rate over $[t,bt]$ for $b>1$ and $C_*=\sqrt v\,c_3$,
+\[
+ \frac{\rho(bt)^{-1}-\rho(t)^{-1}}{(b-1)t}
+ \sim \frac{b^{3/4}-1}{(b-1)C_*}\,t^{-1/4}.
+\]
+
+The fitted rate tends to zero despite fixed microscopic rates.
+
+\newpage
+\mini{Prior work.}
+Bramson and Lebowitz proved equal-rate density estimates~\cite{r1} and identified the low-dimensional limit for equal-rate Poisson data~\cite{r2}. For unequal rates, Cabezas, Rolla and Sidoravicius~\cite{r4} proved a general $c/t$ lower bound. For fair signs in $d\le3$, Johnson, Junge, Lyu and Sivakoff~\cite[Theorem 1.1]{r5} obtained a lower bound of order $(t\log t)^{-d/4}$. Their Theorem 1.3 also gives a near-critical lower bound with a logarithmic loss. We use the common particle instructions of~\cite{r4,r5}. The use of potential meetings is related to the free-path graph on finite expanders in~\cite{r6}.
+
+In discrete-time parking one species is immobile. Bou-Rabee and Panagiotis~\cite{r7} prove sharp orders and a low-dimensional asymptotic for the critical occupation count. A companion paper~\cite{r11} uses white-noise potentials and Brownian stopping. Here both species move. The constant in the contact estimate can deteriorate as either diffusivity tends to zero.
+
+\mini{Proof outline.}
+Section 2 proves \eqref{eq:1} independently of the continuum analysis. Sections 3 and 4 identify the limiting process and prove \eqref{eq:2}. The two-phase equation also occurs in hydrodynamic limits~\cite{r8,r9}. In the present fluctuation limit the initial charge is spatial white noise. A continuous potential and an iteration of two heat operators determine its evolution. Section 5 gives the near-critical occupation asymptotic.
+
+Sections 6 and 7 compare the three-dimensional amplitude with the prediction in~\cite{r3}. For $r=(D_A-D_B)/(D_A+D_B)$ the normalized amplitude has quadratic coefficient $\kappa>0.1595$, whereas the prediction gives $5/32$. Only the strict bound on $\kappa$ uses interval calculations. Appendices A--C give the full error estimates.
+
+\section{Two estimates for the particle system}
+Here we allow $\E\xi_0=-\delta\le0$. Write $\rho(t)=\E A_t(0)$ and $\den(t)=\E[A_t(0)+B_t(0)]$. Pairings on the lattice denote sums. Constants may depend on the initial law and the rates. All bounds used for scaling are uniform for diffusivities in compact subsets of $(0,\infty)^2$ with the reaction rule fixed.
+
+\subsection{Deleting a starting site}
+\begin{lemma}[Variance]
+For any function $g$ of the two counts whose change per unit coordinate is at most $b$, and any finitely supported real $f$,
+\[
+ \V\pair{g(A_t,B_t)}{f}\le m_2 b^2\sum_x f(x)^2 . \tag{3}\label{eq:3}
+\]
+In particular, this controls either count, the charge, and the flux $D_A A_t-D_B B_t$.
+\end{lemma}
+\begin{proof}
+Give each starting site an independent input consisting of its counts and free random walks for all potential labels, ordered within each type. For immediate reactions use independent continuous priorities to select the highest-priority opposite resident when there is a tie. For finite reactions give each possible opposite pair an independent rate-$\lambda$ Poisson clock. Store that clock at the starting site of its $A$ label, even if this label is unused. A ring acts only when both labels are alive and co-located. The history reveals paths and clocks only up to the current time.
+
+\mini{One discrepancy.}
+First use finitely many labels. Insert a label with all other instructions fixed, into an empty site or a stack of the same type for instantaneous reaction. The two living lists always differ by one label, called the carrier. When it jumps and kills a resident, that resident takes over in the other copy. When a common jumper kills the carrier, the jumper either survives in the other copy or kills a different resident there. That jumper or resident takes over. For finite rates a ring in just one copy transfers the discrepancy to the other label of the pair. In all cases the charge difference is one unit of the inserted sign. Adding an $A$ or removing a $B$ increases $A$ and decreases $B$ in the weak sense, site by site.
+
+Only a jump of the carrier moves the discrepancy. Its direction is uniform and its rate at most $\Lambda=2d\max_i D_i$. Thus, in any deterministic increasing exhaustion, the probability that adding starting site $y$ changes a living list in a finite set $Q$ by time $T$ is at most
+\[
+ \E K_y\,\PP\{\mathrm{Pois}(\Lambda T)\ge {\rm dist}_1(y,Q)\}.
+\]
+This is summable over $y$. Successive insertions and Borel--Cantelli give local stabilization. Comparing finite prefixes on their symmetric difference gives agreement of any two fixed exhaustions, hence translation covariance. Almost surely only finitely many free paths of initially present labels visit the window, so only finitely many pair clocks matter there. The same jump tail prevents escape of a single discrepancy at any fixed time. Order passes to the limit by successive insertions and deletions.
+
+\mini{Independent inputs.}
+For a square-integrable observable $H$ choose $H^{-x}$ square integrable and measurable with respect to all inputs except that at $x$. Then
+\[
+ \V H\le\sum_x\E(H-H^{-x})^2.
+\]
+Indeed the martingale difference for revealing site $x$ kills $H^{-x}$ and is an $L^2$ contraction. For our observables we obtain $H^{-x}$ by clearing site $x$ at time zero. The clocks stored there then involve only unused labels. For the observable in \eqref{eq:3}, square integrability follows by domination by free particles. Their independent contributions $C_x$ to a finite set $Q$ satisfy $\sum_x\E C_x=|Q|\E K_0$ and $\sum_x\E C_x^2\le\sum_x\E K_x C_x=m_2|Q|$ by translation.
+
+Reinsert the $K_x$ labels in order. Let $x+Y_{xj}$ be the position of the $j$th discrepancy at time $t$. Taking $b=1$ by scaling, we obtain
+\[
+ \V H\le\sum_x\E K_x\sum_{j\le K_x} f(x+Y_{xj})^2
+ =\E\!\left[K_0\sum_{j\le K_0}\sum_x f(x+Y_{0j})^2\right]=m_2\|f\|_2^2 .
+\]
+The equality translates one starting site's joint law at a time.
+\end{proof}
+
+\subsection{From contact time to distinct deaths}
+Let $Q_L$ be a cube of $V=L^d$ sites and let $m,n$ be its numbers of $A,B$ labels at time $t$. Write $\E_t$ for conditional expectation given the history up to $t$. Let $D$ count how many of these labels die by $t+2L^2$, including deaths outside the cube or with other partners. Translation invariance gives
+\[
+ \E D=V[\den(t)-\den(t+2L^2)]=2V[\rho(t)-\rho(t+2L^2)]. \tag{4}\label{eq:4}
+\]
+Indeed send each label alive at $t$ to its endpoint if it survives, and to its reaction site otherwise. Expected mass sent and received per site agree. Reactions take one of each type. This proves $\den(t)=2\rho(t)+\delta$ and monotonicity. For finite $\lambda$, the expected reaction count per site on an interval is the integral of $\lambda\E[A_s(0)B_s(0)]$, by the pair clocks.
+
+\begin{lemma}[Contact estimate]
+Put $h=L^{2-d}$, $G=\int_0^{L^2}(1+s)^{-d/2}\dd s$ and $H_L=G/h$. Then
+\[
+ \E_tD\ge c\,\frac{mn}{m+n+H_L}. \tag{5}\label{eq:5}
+\]
+\end{lemma}
+\begin{proof}
+Continue the independent free paths $X_i$ and the candidate clocks beyond death. For each opposite pair in the cube let
+\[
+ T_{ij}=\int_{L^2}^{2L^2}\one_{\{X_i(t+s)=X_j(t+s)\}}\dd s .
+\]
+For immediate reaction set $w_{ij}=T_{ij}$. For finite reaction rate let $w_{ij}$ be the number of candidate rings during these contacts, divided by $\lambda$. Conditional on the paths this count is Poisson with mean $\lambda T_{ij}$. Every positive weight has a dead endpoint by the horizon.
+
+For the difference walk the probability of meeting at time $t+s$ is comparable to $L^{-d}$ on this interval, by the local central limit theorem at distances at most $\sqrt dL$. Its return probability after a further time $u$ is bounded by $C(1+u)^{-d/2}$. Integrating first over the earlier contact and then over the lag gives
+\[
+ \E_t w_{ij}\asymp h,\qquad
+ \E_t w_{ij}^2=\E_t T_{ij}^2+\lambda^{-1}\E_t T_{ij}\le C h G ,
+\]
+where $\infty^{-1}=0$, and $G$ is bounded below. Given one endpoint's entire free path, distinct incident weights are independent and their means are at most $Ch$ by the other walk's heat kernel bound. This is where both rates must be positive.
+
+Let $W=\sum w_{ij}$ and let $d_v$ be the total weight incident to label $v$. The diagonal terms and the pairs sharing one label give
+\[
+ \E_t\sum_v d_v^2\le Cmn h\,[G+(m+n)h].
+\]
+Since $W\le\sum_{v\ {\rm dead}}d_v$, Cauchy--Schwarz over labels and probability gives
+\[
+ (c mn h)^2\le(\E_t W)^2\le \E_t D\,\E_t\sum_v d_v^2.
+\]
+Division proves \eqref{eq:5} for $mn>0$. The other case is immediate.
+\end{proof}
+
+\subsection{Proof of the density bounds}
+\mini{Lower bound by a smooth average.}
+Let $\delta=0$, write $J_s^*=D_A A_s-D_B B_s$, and use the unnormalised lattice Laplacian $\D_{\rm lat} f(x)=\sum_{y\sim x}(f(y)-f(x))$. Each jump transports one signed unit, including jumps that cause a reaction. Thus
+\[
+ \pair{\xi_t}{f}=\pair{\xi_0}{f}
+       +\int_0^t\pair{J_s^*}{\D_{\rm lat} f}\dd s+M_t(f), \tag{6}\label{eq:6}
+\]
+where $M$ is a mean-zero martingale. Let $\sigma=\operatorname{sgn}\pair{\xi_0}{f}$ and $J_s=\pair{J_s^*}{\D_{\rm lat} f}$. Before multiplying by $\sigma$, the drift satisfies $\E J_s=0$ by translation and $\sum\D_{\rm lat} f=0$. Consequently
+\[
+ \E[\sigma M_t(f)]=0,\qquad
+ |\E[\sigma J_s]|\le\sqrt{\V J_s}\le \sqrt{m_2}\,\max_iD_i\,\|\D_{\rm lat}f\|_2
+\]
+by the martingale property and \eqref{eq:3}, respectively. Multiply \eqref{eq:6} by $\sigma$ and take expectations to obtain
+\[
+ \den(t)\|f\|_1\ge\E|\pair{\xi_0}{f}|
+          -t\sqrt{m_2}\,\max_i D_i\,\|\D_{\rm lat} f\|_2. \tag{7}\label{eq:7}
+\]
+Take $f(x)=\phi(x/L)$ with a fixed nonzero smooth compactly supported $\phi$. The first term is asymptotic to $\sqrt{2v/\pi}\,\|\phi\|_{L^2}L^{d/2}$ by the weighted central limit theorem and uniform integrability. The error is $O(tL^{d/2-2})$. Choose $L$ a sufficiently large multiple of $\sqrt{1+t}$. This proves the lower bound for $d\le4$.
+
+\mini{Upper bound by one recursion.}
+Write $Z=m-n$. For any $H>0$,
+\[
+ \frac{2mn}{m+n+H}\ge\min\{m,n-H\}=m-(Z+H)_+ .
+\]
+If $m\le n-H$ this follows from $m+n+H\le2n$. Otherwise the numerator after subtracting $(n-H)(m+n+H)$ is $(n+H)(m-n+H)$. By \eqref{eq:4}--\eqref{eq:5}, for a fixed $q\in(0,1)$ independent of the initial law,
+\[
+ \rho(t+2L^2)\le q\rho(t)+(1-q)V^{-1}\E(Z+H_L)_+. \tag{8}\label{eq:8}
+\]
+For $\delta=0$, $\E Z_+=\E|Z|/2$, so the last expectation divided by $V$ is at most
+\[
+ \frac{\sqrt{m_2}}{2L^{d/2}}+\frac{G}{L^2}\le C L^{-2\alpha}
+\]
+by \eqref{eq:3}, since $G$ has order $L,\log(2L),1$ for $d=1,2,\ge3$, respectively. Fix $b>1$ with $qb^\alpha<1$ and take $L=\lfloor\sqrt{(b-1)t/2}\rfloor$. Monotonicity gives $\rho(bt)\le q\rho(t)+Ct^{-\alpha}$ for large $t$. Multiply by $(bt)^\alpha$ and sum a geometric series along $b^jt$, starting with $t$ in a fixed interval $[t_0,bt_0]$. This proves the upper bound in \eqref{eq:1} in every dimension.
+
+\mini{The estimate we will reuse.}
+Since $mn/(m+n+H)\ge(\min(m,n)-H)/2$, \eqref{eq:4}--\eqref{eq:5} also give
+\[
+ \frac{\E\min(m,n)}{V}\le C[\den(t)-\den(t+2L^2)]+\frac{G}{L^2}. \tag{9}\label{eq:9}
+\]
+This bounds the local minority directly by a drop in density. In three dimensions the error is of order $L^{-2}$. When $L$ is a small fixed fraction of $\sqrt t$, the error is smaller than the density. The first term can be controlled by integrating over an interval of length comparable to $t$. This is the link to the scaling limit.
+
+\subsection{The lower bound above dimension four}
+For $d>4$ we adapt the tracer argument of~\cite{r4} to finite rates and dependent counts at a site. Work first on a finite torus at finite reaction rate. Choose two states of positive probability whose charges differ by $b>0$, with count vectors at $\ell^1$ distance $k$. Couple two copies with common instructions. Independently at each site take the two distinct states in either order with probability $\epsilon/2$ each. Put the remaining mass on the diagonal to preserve both initial laws. Call the sites of disagreement sources.
+
+Each source starts $k$ discrepancies, labels alive in just one copy, with net signed charge difference of magnitude $b$. A ring acting in one copy either transfers one discrepancy, with its sign and source, to a common label at the same site or cancels two of opposite sign. A source without a cancellation with another source therefore retains at least $b$ discrepancies.
+
+Until two discrepancies from different sources meet or either disappears, their separation jumps uniformly to neighbours at total rate at most $2\Lambda$. Let $h_t(z)$ be the probability that a rate-$2\Lambda$ walk from $z$ hits zero by time $t$. The meeting probability is at most $h_t(z)$ even conditional on both initial configurations. Indeed $h_{t-s}$ evaluated at the separation is a supermartingale up to that stopping time, by the backward equation off zero and $\partial_t h_t\ge0$. The sum of $h_t(z)$ over $z$ is the expected number of distinct sites visited, at most $1+2\Lambda t$. A union bound gives probability at most $k^2\epsilon(1+2\Lambda t)$ of an external cancellation for a given source. Take $\epsilon=c_0/(1+t)$ with $c_0$ small to make this at most $1/2$ and the coupling feasible. Thus $4\rho(t)$ on the torus dominates the expected number of discrepancies per site, at least $b\epsilon/2$.
+
+The bound is uniform in the pair rate. For instantaneous reaction start from post-cancellation counts and send the rate to infinity on the torus. Conditional on the finite free paths up to $t$, with probability tending to one all opposite pairs clear between consecutive jumps and after the last jump before $t$. At each new contact the first pair to ring chooses a uniform opposite resident. This implements the same instantaneous count law as the priority rule, by independence of future motion from the tie choice. Domination by the initial total gives convergence of expectations. For either rule, pass to the lattice at fixed $t$ by first deleting particles started far away. The summable jump bound in Section 2.1 controls the expected error uniformly in torus size, using nearest representatives. The finitely many remaining walks agree with lattice walks before wraparound with probability tending to one, with counts dominated by their integrable initial total.
+
+\section{The two phases on the diffusion scale}
+Assume $d<4$, write $\alpha=d/4$ and let $N\to\infty$. Use either the balanced initial law of Theorem 1, or i.i.d.\ signs with mean $-\delta_N\le0$ such that $N^{d/2}\delta_N\to\theta$. In the balanced case set $\theta=0$, and for signs set $v=1$. We allow $D_{i,N}\to D_i>0$. Define
+\[
+ X_N^i(s)=N^{-d/2}\sum_{x\in\Z^d} i_{N^2s}(x)\,\delta_{x/N},
+ \qquad i=A,B,\qquad U_N=X_N^A-X_N^B . \tag{10}\label{eq:10}
+\]
+Here $\delta_y$ is a point mass. Put $F(z)=D_Az_+-D_Bz_-$. Write $\wh$ for unit spatial white noise and $W=\sqrt v\,\wh-\theta$.
+
+\begin{theorem}[Process limit]
+The pairs $(X_N^A,X_N^B)$ converge in law on each interval $[s,T]\subset(0,\infty)$ to $(u_+(t)\dd x,u_-(t)\dd x)$, in the Skorokhod topology for locally finite measures with the vague spatial topology. The limiting paths are continuous. The field $u$ solves
+\[
+ \partial_t u=\D F(u),\qquad u(0)=W
+\]
+in distributions and $\partial_t u\in L^2_{\rm loc}$ at positive times. It is unique among locally bounded positive-time solutions satisfying the growth and integrability conditions after \eqref{eq:18}. The space-time measures converge jointly up to time zero. The mean densities $N^{d/2}\E i_{N^2t}(0)$ converge locally uniformly at positive times to the corresponding expected limiting mass per unit volume.
+\end{theorem}
+
+\subsection{Compactness and the charge equation}
+For signs let $\rho_p$ denote the $A$ density at initial $A$ probability $p$. Couple the biased and fair initial types by common uniforms. Turning a $B$ into an $A$ is an ordered deletion followed by an insertion. This increases $A$ and decreases $B$, so each difference in absolute value is bounded by the charge gap. Mean conservation therefore gives
+\[
+ 0\le\rho_{1/2}(t)-\rho_p(t)\le 1-2p,\qquad p=\PP(\xi_0=1)\le1/2. \tag{11}\label{eq:11}
+\]
+Thus in both regimes $N^{d/2}\den(N^2s)\le C(s^{-\alpha}+1)$ for $s>0$. This bound is integrable at zero. In particular the positive space-time measures $X_N^i(s)\dd s$ are tight for vague convergence on $[0,\infty)\times\R^d$, and no limit charges time zero. Indeed the expected mass on $[0,h]$ in a fixed compact set is $O(h^{1-\alpha}+h)$.
+
+\mini{The same removal term for both species.}
+Let $R_N$ put mass $N^{-d/2}$ at the rescaled time and destination of each reaction. Count each jump before any immediate removal. For finite rates the two removals take place at a pair ring. For smooth compactly supported $f$ and $s<t$,
+\[
+ X_N^i(t)f-X_N^i(s)f
+ =D_{i,N}\int_s^t X_N^i(u)\D_N f\dd u
+    +M_N^i(t,f)-M_N^i(s,f)-R_N((s,t],f). \tag{12}\label{eq:12}
+\]
+Here $\D_N f(y)=N^2\sum_{|e|=1}[f(y+e/N)-f(y)]$ and $Xf=\int f\dd X$. The last notation integrates $f$ in space over the indicated time interval. Only the jumps before removal enter the movement martingale. Their squares are at most $C_fN^{-d-2}$ on a fixed enlarged support. Summing intensities and applying Doob's inequality gives
+\[
+ \E\sup_{t\le T}|M_N^i(t,f)|^2\le
+ C_f\int_0^T \den(N^2s)\dd s=O_{f,T}(N^{-d/2}). \tag{13}\label{eq:13}
+\]
+Extract a joint subsequential limit of the positive space-time measures, initial charge tests and martingale suprema on integer time horizons. Use countably many smooth compactly supported spatial tests, dense on compact supports, including nonnegative cutoffs, the tests below and an orthonormal basis of $L^2$ obtained by Gram--Schmidt. The initial charge tests converge jointly to $W$ by the central limit theorem. The centered basis coordinates divided by $\sqrt v$ give independent standard normals. Their isonormal extension realizes $\wh$ with its distributional version on the same space.
+
+Use the Skorokhod representation on this countable product to obtain almost sure convergence. The projected particle paths are recovered from the space-time measures by right averages, since they are right continuous. Thus all path inequalities involving the recorded suprema hold on this representation, first at rational times and then at every time. Write $a,b$ for the two limiting measures.
+
+Test \eqref{eq:12} in time and discard the common nonnegative loss for nonnegative tests away from zero. Subtract the two identities before testing up to zero. As $\D_N f\to\D f$ uniformly on a common compact support, this gives
+\[
+ \partial_t a\le D_A\D a,\quad \partial_t b\le D_B\D b\quad(t>0),
+ \]
+\[
+ \int\partial_t\psi\dd(a-b)+\int\D\psi\dd(D_Aa-D_Bb)+W(\psi(0,\cdot))=0 .
+ \tag{14}\label{eq:14}
+\]
+The last identity holds for every smooth compactly supported $\psi$ on $[0,\infty)\times\R^d$. For a product test $g(t)f(x)$ the martingale error is at most $\|g'\|_1\sup |M_N^i(\cdot,f)|$. Use countably many time tests and density. For the inequalities approximate nonnegative tests by positive sums of nonnegative products using a product mollifier and Riemann sums.
+
+\mini{Local boundedness.}
+For a positive distributional subsolution $a$ of the heat equation above, $Q$ of side $\sqrt\tau$ and $3Q$ its concentric enlargement,
+\[
+ \|a\|_{L^\infty([\tau,2\tau]\times Q)}
+ \le C\tau^{-1-d/2}\,a([\tau/2,3\tau]\times 3Q). \tag{15}\label{eq:15}
+\]
+Smooth inside the outer cylinder. At unit scale use a nonnegative cutoff equal to one near the inner cylinder. Apply the heat kernel formula from zero past data. Drop the nonpositive source and integrate by parts in the term containing the gradient of the function. Only derivatives of the cutoff remain, where the backward kernel and its gradient are uniformly bounded. Using a cutoff strictly inside the outer cylinder, rescale and pass to the limit. This proves absolute continuity and \eqref{eq:15} for the original measure, and likewise for $b$.
+\subsection{Segregation by cancellation of the common loss}
+For a fixed test $f$, all primitives $\int_0^t X_N^i(q)\D_N f\dd q$ converge uniformly on bounded intervals. Indeed, replace $\D_N f$ by $\D f$ using the bounded local mass. For the positive and negative parts separately the cumulative integrals are monotone and the limiting measures have no time atoms by \eqref{eq:15} and the bound at zero. Subtracting \eqref{eq:12} therefore gives uniform convergence of $U_N(t)f$ to a continuous function, equal to $(a_t-b_t)f$ almost everywhere.
+
+This single convergence suffices. For $f\ge0$,
+\[
+ 2\int_s^T\min(X_N^A(t)f,X_N^B(t)f)\dd t
+ =\int_s^T(X_N^A(t)+X_N^B(t))f\dd t-\int_s^T |U_N(t)f|\dd t .
+\]
+The right side converges to the same expression for $a,b$. In particular no separate compactness estimate on the reaction measure is needed.
+
+Tile a compact spatial region by cubes $Q$ of dyadic side $\varepsilon$. Choose $0\le f_Q\le1$ equal to one on $Q$ and supported in $3Q$. On $[s,T]$ the integral of $\E\min(X_N^A f_Q,X_N^B f_Q)$ is bounded using \eqref{eq:9} with $L=\lceil 4N\varepsilon\rceil$. After division by $\varepsilon^d$ the bound is
+\[
+ C_{s,T}\big[(L/N)^2+N^{d/2}G/L^2\big]. \tag{16}\label{eq:16}
+\]
+Indeed the integrated density drop telescopes over a shift $2(L/N)^2$. The second term vanishes at fixed $\varepsilon$ for $d<4$. Use the preceding convergence and Fatou, then sum over the cubes. Since each minimum dominates the integral of $\min(a,b)$ on its cube, this latter integral has expectation $O(\varepsilon^2)$. Thus $ab=0$ almost everywhere.
+\subsection{Time continuity and convergence of both species}
+Set $u=a-b$. We have just proved $a=u_+$ and $b=u_-$ almost everywhere. We show that $u$ has a continuous $L^2_{\rm loc}$ representative in time. On a compact positive-time cylinder and for small $h>0$ put
+\[
+ z=z_h=h^{-1}\int_t^{t+h}F(u(q))\dd q,\qquad
+ \D z=\frac{u(t+h)-u(t)}{h},\qquad z_t=k_h\D z .
+\]
+Here $k_h$ is a secant slope of $F$, between the two positive diffusivities, with either value allowed when the arguments agree. For fixed $h$ the three displayed quantities are locally bounded. Interior elliptic regularity gives $\nabla z\in L^2_{\rm loc}$.
+
+Take compactly supported smooth cutoffs $0\le\eta(t),\chi(x)\le1$ inside this cylinder. Integration by parts in space and time gives
+\[
+ \int\eta^2\chi^4 z_t\D z
+ =\int\eta\eta'\chi^4|\nabla z|^2
+ -4\int\eta^2\chi^3z_t\nabla\chi\cdot\nabla z.
+\]
+This identity follows by mollification in $L^2$ before substituting $z_t=k_h\D z$. Young's inequality gives $I\le C J$ for
+$I=\int\eta^2\chi^4|\D z|^2$ and $J=\int\eta\chi^2|\nabla z|^2$.
+Integrating $J$ by parts in space and absorbing $J/2$ gives
+$J\le\epsilon I+C_\epsilon\int_{\mathrm{supp}(\eta\chi)}z^2$.
+Since $z$ is bounded independently of $h$, the time difference quotients of $u$ are locally bounded in $L^2$. Thus $\partial_t u\in L^2_{\rm loc}$, and both phases are locally $1/2$-H\"older in time with values in spatial $L^2$ on compact sets.
+
+For $0<s_0<s<T<T_0$ and $f\ge0$ smooth, set
+\[
+ B_N(t)=X_N^i(t)f-D_{i,N}\int_{s_0}^t X_N^i(q)\D_N f\dd q.
+\]
+For $s_0\le q<t\le T_0$, \eqref{eq:12} gives $B_N(t)\le B_N(q)+2\sup|M_N^i|$. The primitives of $B_N$ converge uniformly to the primitive of a continuous function. Squeeze $B_N(t)$ between its right and left averages, up to the vanishing martingale error, then shrink the averaging interval. This proves uniform convergence on $[s,T]$. Adding back the convergent drift gives the assertion for each species. Countable determining tests and cutoffs controlling local masses give uniform convergence in a metric for the vague topology.
+
+Finally, $\sup_{[s,T]} X_N^i(t)f$ is bounded by
+\[
+ X_N^i(s)f+D_{i,N}\int_s^T X_N^i(q)|\D_N f|\dd q+2\sup_{[0,T]}|M_N^i|.
+\]
+This has uniformly bounded second moment by \eqref{eq:3}, \eqref{eq:13} and the density bound. Hence the expectations converge uniformly along this subsequence. Choose $f$ with $\int f=1$ and use translation invariance and the lattice Riemann sum to obtain the mean-density assertion once uniqueness is proved.
+\section{Initial trace, uniqueness and the density limit}
+We next justify the time integral of the flux uniformly on compact sets down to time zero. This step matters in dimension three. An estimate in mean at each fixed location alone would not give the required spatial uniformity.
+
+\subsection{A local moment bound from finite initial variance}
+For every finite $p\ge2$, every cube $Q$ of side $\sqrt\tau$, and $0<\tau\le1$, we claim
+\[
+ \left\|\mathop{\rm ess\,sup}_{[\tau,2\tau]\times Q}|u|\right\|_{L^p(\PP)}
+ \le C_p\tau^{-d/4}. \tag{17}\label{eq:17}
+\]
+Only a second moment of $K$ is needed. We truncate the observable in the variance inequality.
+
+\mini{A normalized count.}
+Let $Y$ be a count of either species or the signed count in a cube $Q_L$ of $V=L^d$ sites, divided by $\sqrt V$. We can subtract any deterministic center and average over any time interval in $[0,C_0 L^2]$, including a single time. Keep the center fixed upon deletion. Suppose $\E Y^2\le C_1$. For any fixed integer $j\ge2$ we show
+\[
+ \limsup_{V\to\infty}\E(|Y|\wedge M)^{2j}\le C_j
+ \qquad\text{for every fixed }M,
+\]
+with $C_j$ independent of $M$. Here the law of $K$ is fixed, including in the biased sign family where $K=1$.
+
+Write $Y_x=Y^{-x}$, $J_x=|Y-Y_x|$ and $k=K_x$. For $p=2,2j$,
+\[
+ J_x\le k/\sqrt V,\qquad
+ \E[J_x^p\mid k]\le C_p(k/\sqrt V)^p w_x,\qquad
+ w_x=e^{-c\,{\rm dist}_\infty(x,Q_L)/L}.
+\]
+Indeed, conditional on the initial counts, a signed coordinate displacement of a carrier has exponential moment at $1/L$ at most
+$\exp\{\Lambda t(\cosh(1/L)-1)/d\}\le C$ by its jump intensities. Apply this bound to each carrier and Jensen's inequality to the average over carriers and times. No independence between carriers is used.
+
+Set $T=|Y|\wedge M$, $T_x=|Y_x|\wedge M$ and $B=\|T\|_{2j}$. Then $\|T_x\|_{2j}\le B+(M^{2j-2}m_2/V)^{1/(2j)}=B+o(1)$ uniformly in $x$. Deleting a starting site in $T^j$ gives
+\[
+ B^{2j}\le C_1 B^{2j-2}
+ +C_j\sum_x\E\left[T_x^{2j-2}J_x^2+|T-T_x|^{2j}\right].
+\]
+Here $(\E T^j)^2\le \E T^2\,\E T^{2j-2}$. Since $Y_x$ is independent of $k$, conditional H\"older bounds the first summand given $k$ by $C_j(B+o(1))^{2j-2}(k^2/V)w_x^{1/j}$. The second is at most $J_x^2\min(M,k/\sqrt V)^{2j-2}$ before expectation. As $\sum_x w_x^{1/j}\le C_jV$, the sum of the second terms is bounded by
+\[
+ C_j\E[K^2\min(M,K/\sqrt V)^{2j-2}]=o(1).
+\]
+Take the limsup with $M$ fixed to obtain the claim. For signs one can take $M=\infty$ from the start, using $\|T_x\|_{2j}\le B+1$ and $k=1$. All finite-volume counts at fixed times then have all moments by domination by free paths. This gives $\E |Y|^{2j}\le C_j$ uniformly in $L$ for signs.
+
+\mini{Passage to the continuum.}
+Use the time average over $N^2[\tau/2,3\tau]$ and a cube of side $L=\lceil 4N\sqrt\tau\rceil$ covering the rescaled outer cylinder of \eqref{eq:15}. For fixed $\tau$ and large $N$, the density bound and \eqref{eq:3} give $\E Y^2\le C$ with $C$ independent of $\tau$. The mass of that cylinder is at most $C\tau N^{-d/2}\sqrt V\,Y\le C'\tau^{1+d/4}Y$ for each species. Its boundary has zero limiting mass by \eqref{eq:15}. Pass to the limit with the normalized mass clipped at a fixed level, then send this level to infinity. This bounds the limiting mass in $L^{2j}$ by $C_j\tau^{1+d/4}$. Equation \eqref{eq:15} proves \eqref{eq:17}. By the local $L^2$ continuity in Section 3.3, the same random bound controls the spatial essential supremum at every time in the strip.
+
+For $w(x)=1+|x|^4$ let $\|g\|_w=\sup_x |g(x)|/w(x)$, using essential suprema when needed. A unit cube requires $O(\tau^{-d/2})$ boxes of side $\sqrt\tau$. Bound the eighth power of a maximum by a sum and sum the weights over unit cubes. By \eqref{eq:17},
+\[
+ \left\|\mathop{\rm ess\,sup}_{\tau\le s\le2\tau}
+             \|u(s)\|_w\right\|_{L^8(\PP)}
+       \le C\tau^{-d/4-d/16}. \tag{18}\label{eq:18}
+\]
+Since $5d/16<1$, the dyadic sum with an extra factor $\tau$ converges. Thus $\int_0^T\|u(s)\|_w\dd s<\infty$ almost surely, and $u$ is bounded in this norm away from zero on finite time intervals. The same proof covers any fixed time horizon, with constants depending on it.
+\subsection{A continuous potential}
+For all three dimensions define $H(x)=\wh(k_x)$ by the unitary Fourier transform in the noise variable,
+\[
+ \widehat k_x(\zeta)=-
+ \frac{e^{-i x\cdot\zeta}-1+i x\cdot\zeta\,\one_{\{|\zeta|\le1\}}}
+ {(2\pi)^{d/2}|\zeta|^2}. \tag{19}\label{eq:19}
+\]
+The numerator vanishes to second order at zero. At high frequency the squared kernel is integrable precisely for $d<4$. Thus $k_x$ is real and square integrable, $H(0)=0$ and $\D H=\wh$ by testing and stochastic Fubini. For $h=|x-z|\le1$, the high-frequency squared increment is bounded by
+$C\int_1^\infty\min(1,h^2s^2)s^{d-5}\dd s\le Ch$.
+The low frequencies contribute at most $C(1+|x|)^2h^2$. Consequently $H$ has a continuous version with $H=o(w)$ at infinity. Indeed $\|H(x)\|_2\le C(1+|x|^2)$, and Gaussian moments and the Kolmogorov continuity estimate bound the $L^p$ norm of the supremum on each unit cube centered at $x$ by $C_p(1+|x|^2)$ for large $p$. Sum the tail probabilities over integer centers. This version is measurable in the noise by approximation at rational points.
+
+\mini{The change of unknown.}
+Set $H_0=\sqrt v H-\theta|x|^2/(2d)$ and
+\[
+ P(t)=H_0+\int_0^t F(u(s))\dd s .
+\]
+By Fubini the integral exists for a.e.\ $x$ for all $t$, with $\|P(t)-P(s)\|_w\le\max_iD_i\int_s^t\|u(r)\|_w\dd r$. Testing \eqref{eq:14} against products gives $(u(t),f)=(H_0,\D f)+\int_0^t(F(u(s)),\D f)\dd s$ for every spatial test $f$ and $t>0$, by time continuity. Thus $\D P(t)=u(t)$ and local Poisson regularity gives a continuous spatial representative at each positive time. The norm bound makes $P$ jointly continuous with polynomial growth. Almost everywhere,
+\[
+ P_t=F(\D P),\qquad F(z)=\max\{D_Az,D_Bz\}\quad\text{if }D_A\ge D_B. \tag{20}\label{eq:20}
+\]
+When $D_A<D_B$ replace the maximum by a minimum, or work with $-P$.
+
+\subsection{Comparison by two heat operators}
+Suppose $D_A\ge D_B$. Let $T_i(h)=e^{h D_i\D}$ and $S_h f=\max\{T_A(h)f,T_B(h)f\}$ pointwise. We prove that for every $t>0$
+\[
+ \boxed{\displaystyle P(t)=\lim_{n\to\infty} (S_{t/2^n})^{2^n}H_0.} \tag{21}\label{eq:21}
+\]
+The power denotes composition. This is a semigroup envelope construction~\cite{r10}. We include the comparison argument because the initial charge is a distribution.
+
+\mini{Existence of the right side.}
+On the interval $[0,t]$ iterate with step $h=t/2^n$ and interpolate linearly. Since $S_{h/2}^2\ge S_h$ and $S_h$ preserves order, values increase on nested grid points. The scheme is equicontinuous locally. Indeed, for smooth compactly supported $f$ the iterates preserve its spatial Lipschitz bound by translation and sup norm contraction. Successive values differ by at most $h\max D_i\|\D f\|_\infty$. Approximate $H_0=o(w)$ by such $f$ in $\|\cdot\|_w$. Errors grow by at most $e^{Ch}$ per step since $T_i(h)w\le e^{Ch}w$ by $\D w\le Cw$. Thus the interpolants converge locally uniformly to a continuous $Q$ of polynomial growth with $Q(0)=H_0$.
+
+\mini{The two comparisons.}
+Holding the same operator at every step gives $Q(s)\ge T_i(s-r)Q(r)$ on grid times $s>r$, then on all times by continuity and the growth bound. Hence $Q_t\ge D_i\D Q$ in distributions for both $i$, by testing and taking difference quotients. Conversely, \eqref{eq:20} gives both distributional inequalities for $P$. Smoothing on positive time strips, applying the heat kernel formula and passing to the limit gives $P(s)\ge T_i(s-r)P(r)$, including $r=0$ by continuity. Iteration gives $P\ge Q$.
+
+For the reverse inequality choose $\kappa(t,x)\in\{D_A,D_B\}$ measurably so $P_t=\kappa\D P$. Smooth $Q$ by a nonnegative space-time mollifier on positive strips. Then $(Q_\epsilon)_t\ge \kappa\D Q_\epsilon$. Subtract from $P-Q_\epsilon$ the barrier $\eta e^{Ct}(1+|x|^6)$ with $C$ large. Work up to $t'<t$. For fixed $\eta>0$ choose a large ball using $|P|+|Q|\le C_t w$, then a small positive starting time, then $\epsilon$ small. The difference is negative on the lateral and initial boundaries by polynomial growth and continuity. The maximum principle below applies in the cylinder. Send $\epsilon$ to zero, then $\eta$ to zero, and finally $t'\uparrow t$. This gives $P\le Q$.
+
+\mini{Maximum principle used here.}
+For a continuous $z$ with $z_t,\D z\in L^{d+1}_{\rm loc}$ and $z_t-\kappa\D z\le0$, $0<\min D_i\le\kappa\le\max D_i$, smooth $z$ on a slightly larger positive cylinder. Keep the coefficient fixed. Writing $f$ for the smoothing, the residual satisfies
+\[
+ \|(f_t-\kappa\D f)_+\|_{d+1}\le
+ \|f_t-z_t\|_{d+1}+\|\kappa\|_\infty\|\D f-\D z\|_{d+1}\longrightarrow0
+\]
+on the closed cylinder. A smooth approximation $f$ negative on its parabolic boundary cannot have maximum $M>0$ bounded away from zero. Indeed, for every $|p|<M/(8R)$ in a ball of radius $R$ centered at zero, take the first time $\max_x(f-p\cdot x)=b$ for $M/4<b<M/2$. At contact, $f_t\ge0$, $\nabla f=p$, $D^2 f\le0$. The map $(x,t)\mapsto(\nabla f,f-x\cdot\nabla f)$ on $\{f_t\ge0,\ D^2 f\preceq0\}$ covers this set of $(p,b)$. Its absolute Jacobian there is $f_t\det(-D^2f)\le C[(f_t-\kappa\D f)_+]^{d+1}$. The area formula gives $c M^{d+1}/R^d\le C\int[(f_t-\kappa\D f)_+]^{d+1}$, a contradiction.
+
+For two candidate fields satisfying the bounds after \eqref{eq:18}, use the same initial potential. Formula \eqref{eq:21} gives identical potentials, so their Laplacians agree. In particular the potential construction is a measurable function of the initial noise and fixes the joint law of every subsequential limit. This completes the proof of Theorem 4.
+
+\subsection{Recovering the amplitude}
+Return to $\theta=0$. Spatial translations preserve the law, and so does
+$u(t,x)\mapsto \ell^{d/2}u(\ell^2t,\ell x)$ for every $\ell>0$. Indeed $F$ is positively homogeneous, the transformed white noise has the same law, and the preceding uniqueness applies. Multiplying the initial noise by $\sqrt v$ multiplies the solution by $\sqrt v$. If $c_d$ is the expected positive mass per unit volume at time one for $v=1$, the corresponding value at every time $s>0$ is $\sqrt v\,c_d s^{-d/4}$.
+Theorem 4 now gives \eqref{eq:2} by taking the mean at $s=1$ and \eqref{eq:1} gives strict positivity and finiteness. Swapping signs gives symmetry, and a time change gives $c_d(\lambda D_A,\lambda D_B)=\lambda^{-d/4}c_d(D_A,D_B)$. To check continuity, fix fair signs and rates $D^{(j)}\to D$ in the positive quadrant. Choose $N_j\ge j$ so that $N_j^{d/2}\rho_{D^{(j)}}(N_j^2)$ differs from $c_d(D^{(j)})$ by at most $1/j$. Theorem 4 applies along these varying rates, so the same sequence tends to $c_d(D)$.
+\mini{An expectation formula.}
+Take $v=1$ and, by symmetry, $D_A>D_B$. By Fubini the expected increment of $P$ per unit volume by time one is $(D_A-D_B)c_d/(1-d/4)$. This also holds at the origin by continuity and \eqref{eq:18}. Since $H(0)=0$, we have
+\[
+ \boxed{\displaystyle
+ c_d(D_A,D_B)=\frac{1-d/4}{D_A-D_B}
+ \lim_{n\to\infty}\E\Big[\big((S_{2^{-n}})^{2^n}H\big)(0)\Big].} \tag{22}\label{eq:22}
+\]
+Take the expectation after all iterations. Monotone convergence applies after subtracting the integrable first iterate. When both diffusivities equal $D$, $u$ is the heat convolution of white noise, with variance $(8\pi Dt)^{-d/2}$ at unit initial variance. Its expected positive part gives the equal-rate formula in Theorem 1.
+
+\mini{Segregation at a fixed time.}
+For balanced data in $d<4$ the minority is negligible at every scale $L=o(\sqrt t)$,
+\[
+ \frac{\E\min(m,n)}{V\den(t)}\longrightarrow0 .
+\]
+Choose $\max(1/4,d/8)<\gamma<1/2$. Put $L'=L\lceil t^\gamma/L\rceil$, so $t^\gamma\le L'\le t^\gamma+L=o(\sqrt t)$. Tile the larger cube by the original cubes. The sum of their minorities is at most the minority of the totals. By translation it suffices to bound the expected minority per volume at $L'$. Both terms on the right of \eqref{eq:9} there are $o(\den(t))$, by \eqref{eq:2} and the orders of $G$ in Section 2.
+
+\section{Occupation time near balance}
+For either reaction rule in any dimension, suppose that each site starts independently with one $A$ with probability $p<1/2$ and one $B$ otherwise. Write $\delta=1-2p$ and $I_p=\int_0^\infty\rho_p(t)\dd t$. This counts mean occupation time with multiplicity. It is finite for each $p<1/2$.
+
+\begin{theorem}[Occupation time]
+As $\delta\downarrow0$,
+\[
+ I_p\sim K_d(D_A,D_B)\,\delta^{\,1-4/d}\quad(d<4),\qquad
+ I_p\asymp\log(1/\delta)\quad(d\ge4). \tag{23}\label{eq:23}
+\]
+For $d<4$, $K_d$ is strictly positive and finite. If $u^{(1)}$ denotes the limiting charge from $\wh-1$ and $f\ge0$ is a smooth compactly supported function with $\int f=1$, then
+\[
+ K_d=\E\int_0^\infty\int_{\R^d} f(x)\,(u^{(1)}(s,x))_+\dd x\dd s .
+\]
+
+\end{theorem}
+\begin{proof}
+Put $\alpha=\min(d/4,1)$ and $T=\delta^{-1/\alpha}$. By \eqref{eq:1} and \eqref{eq:11} the integral up to $C_0T$ is bounded by the indicated order for each fixed $C_0$. Up to $c_0T$ the density is at least half the balanced density if $c_0,\delta$ are small. This gives the lower bounds.
+
+For a uniform tail, choose $b>1$ with $qb^{8\alpha}<1$ and take $L$ as in Section 2. For $t\ge C_0T$ with $C_0$ large, $H_L/V\le C_b t^{-\alpha}\le\delta/2$. Put $U=Z+\delta V$. The centered sign estimate of Section 4.1 gives $\E |U|^{2j}\le C_{b,j}V^j$ in every dimension for integers $j\ge2$. With $j=4$,
+\[
+ \frac{\E(Z+H_L)_+}{V}\le\frac{2^7\E|U|^8}{\delta^7 V^8}
+ \le C_b\delta^{-7}t^{-2d}\le C_b\delta(t/T)^{-8\alpha}.
+\]
+Starting with $\rho_p(C_0T)\le C\delta$, iteration of \eqref{eq:8} gives $\rho_p(t)\le C\delta(t/T)^{-8\alpha}$ for $t\ge C_0T$. This is integrable in rescaled time since $8\alpha>1$. Using $qb^{2j\alpha}<1$ gives any fixed upper tail power $2j\alpha$ in the same way.
+
+For $d<4$ take $N=\delta^{-2/d}$, so $N^2=T$. Theorem 4 with $\theta=1$ gives convergence of $\delta^{-1}\rho_p(Ts)$ locally uniformly for $s>0$. Near zero use the bound $Cs^{-\alpha}$ from \eqref{eq:11}, and at infinity the preceding tail. Thus $I_p/(\delta T)\to K_d$.
+\end{proof}
+
+\mini{Equal-rate check.}
+For $D_A=D_B=D$, the one-point law is $(8\pi Ds)^{-d/4}G_*-1$, where $G_*$ is standard normal. Integrating its positive part first in $s$ gives
+\[
+ K_d(D,D)=\frac{d}{4-d}\,\frac{\E[(G_*)_+^{4/d}]}{8\pi D}\qquad(d<4).
+\]
+\section{The amplitude at unequal diffusivities}
+For comparison with Lee and Cardy~\cite{r3}, take $d=3$, independent Poisson counts of mean $n_0$ for each species and a fixed positive pair rate. This is the lattice model in~\cite[Eqs.\ (2.1)--(2.2)]{r3} at unit spacing. The initial charge variance is $2n_0$. Theorem 1 gives the same amplitude after normalization by $\sqrt{2n_0}$ for every fixed $n_0>0$. One can therefore take $n_0$ to zero after the long-time limit. No interchange of limits is needed.
+
+Write $a=D_A$, $b=D_B$, $\bar D=(a+b)/2$, $r=(a-b)/(a+b)$ and $R(r)=c_3(a,b)/c_3(\bar D,\bar D)$. In this notation the prediction in~\cite[Eqs.\ (1.7)--(1.8), (4.22)--(4.24) and Sec.\ 4.2, preprint IV.B]{r3}, with the initial parameter $\Delta=n_0$ from the erratum, is
+\[
+ \LC(r)=\left[\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}\right]^{1/2}
+       =1+\frac5{32}r^2+O(r^4). \tag{24}\label{eq:24}
+\]
+Both ratios have value one at zero and are even. The time scaling of $c_3$ makes $R$ independent of $\bar D$.
+
+\mini{One heat step and the full iteration.}
+Take $a>b$ and set
+\[
+ M_n=\E\left[\big((S_{2^{-n}})^{2^n}H\big)(0)\right],\qquad n\ge0 .
+\]
+The two inputs to the maximum for $M_0$ are centered Gaussian variables. Their difference is $Y=\int_b^a(e^{s\D}\wh)(0)\dd s$ since $\D H=\wh$. Thus $M_0=\E|Y|/2$. Convolution of two heat kernels gives
+\[
+ \begin{aligned}
+ \V Y
+ &=\int_b^a\!\int_b^a (4\pi(s+t))^{-3/2}\dd s\dd t\\
+ &=\frac{4}{(4\pi)^{3/2}}\left(2\sqrt{a+b}-\sqrt{2a}-\sqrt{2b}\right).
+ \end{aligned}
+\]
+Write $c_3^{\rm LC}=c_3(\bar D,\bar D)\LC(r)$. Substituting $M_0=\sqrt{\V Y/(2\pi)}$ and comparing with \eqref{eq:22} gives
+\[
+ \boxed{\quad c_3^{\rm LC}=\frac{M_0}{a-b},\qquad
+ c_3=\frac{\lim_{n\to\infty}M_n}{4(a-b)} .\quad} \tag{25}\label{eq:25}
+\]
+The factor four comes from $\int_0^1s^{-3/4}\dd s$. Repeated maxima remain inside the expectation. Equality of the two coefficients is equivalent to $\lim_n M_n=4M_0$.
+\begin{theorem}[Amplitude comparison]
+There is a coefficient $\kappa$ such that
+\[
+ |R(r)-1-\kappa r^2|\le10^6|r|^{5/2}\quad (|r|\le1/16),
+ \qquad \kappa>0.1595>\frac5{32}. \tag{26}\label{eq:26}
+\]
+Consequently $R(r)-\LC(r)>r^2/500$ whenever $0<|r|\le10^{-18}$. In particular $\lim_nM_n>4M_0$ for these positive contrasts. The interval is a sufficient bound, with no claim about the sign for arbitrary contrast.
+\end{theorem}
+The expansion and its error estimate are analytic. The numerical separation of the coefficients is computer-assisted. We first derive a formula for $\kappa$ that requires only the first response of the field. The appendices estimate its two terms.
+
+\section{A direct expansion of the mean absolute charge}
+Set $\bar D=1$ by a time change. Let $P_t$ be convolution with the heat kernel $p_t$ of $\D$ on $\R^3$. This notation is local to the amplitude calculation. Put
+\[
+ G_t=(8\pi)^{3/4}P_t\wh,\qquad R_t=t^{3/4}G_t,\qquad
+ X=G_1(0),\quad S=\sgn X,\quad \mu=\E|X|=\sqrt{2/\pi}.
+\]
+Each $R_t(x)$ is standard normal. Use the same noise to construct the charge $u_r$ from $(8\pi)^{3/4}\wh$. Since $F(z)=z+r|z|$ and the mean charge is zero, the mild equation and the amplitude ratio are
+\[
+ u_r=G+rT|u_r|,\qquad
+ (Tf)_t=\int_0^t\D P_{t-s}f_s\dd s,\qquad
+ R(r)=\frac{\E|u_r(1,0)|}{\mu}. \tag{27}\label{eq:27}
+\]
+
+\subsection{The heat integral in mean square}
+We justify the singular integral in \eqref{eq:27}. The inputs to $T$ are jointly stationary in space with the underlying noise and scale jointly as $f_t(\sqrt t\,\cdot)\overset{\rm law}=t^{-3/4}f_1$. For $u_r$ this follows from uniqueness and Theorem 4. At fixed time the value at the origin denotes the mean-square limit of spatial mollifications. Indeed the squared distance of two mollifications in expectation is constant in space. Averaging it on a unit cube gives the Cauchy property by local $L^2$ convergence and \eqref{eq:17}. Equivalently take expectations per unit volume. Write $\|f\|=\|f_1(0)\|_2$ for a scaling field.
+
+\mini{Energy estimate.}
+For a stationary spatial field $g$ set
+\[
+ \cE_g(q)=\|\nabla P_{q/2}g\|_2^2
+ =-\frac{d}{dq}\|P_{q/2}g\|_2^2.
+\]
+Here $\|\cdot\|_2$ denotes the mean-square norm at one point. Heat symmetry and integration by parts follow from stationarity by convolution. Thus $\cE_g$ decreases by heat contraction and $\int_0^\infty\cE_g\le\|g\|_2^2$. For a scaling field $f$,
+$\cE_{f_s}(h)=s^{-5/2}\cE_{f_1}(h/s)$.
+
+For a union $I$ of intervals compactly contained in $(0,1)$ let $g=\int_I\D P_{1-s}f_s\dd s$. Pair $g$ with itself, move half the heat kernel to each side and integrate by parts once. Weighted Cauchy--Schwarz gives
+\[
+ \|g\|_2^4\le
+ \left(\int_0^1 s^{-1/2}\cE_g(1-s)\dd s\right)
+ \left(\int_I s^{1/2}\cE_{f_s}(1-s)\dd s\right).
+\]
+The first factor is $2\int_0^1\cE_g(1-v^2)\dd v\le 2\int_0^1\cE_g(1-v)\dd v\le2\|g\|_2^2$. With $q(s)=s^{-1}-1$ the second equals $\int_{q(I)}\cE_{f_1}(q)\dd q$. This proves convergence at both endpoints and
+\[
+                     \|Tf\|\le\sqrt2\,\|f\|.
+\]
+Rescaling gives convergence uniformly in mean square on compact positive output intervals, also for an absolute cutoff $t-s>\epsilon$. The limit retains joint stationarity and scaling under a common parabolic rescaling of all times and locations.
+
+For a smooth compactly supported space-time test $\psi$ put $B(s)=\int_s^\infty P_{t-s}\psi(t)\dd t$. Test \eqref{eq:14} against spatial cutoffs of $B$ and subtract the heat solution. The bounds after \eqref{eq:18} give
+$\pair{u_r-G}{\psi}=r\int\pair{|u_r(s)|}{\D B(s)}\dd s$.
+Restricting to $t-s>\epsilon$ in $B$ gives convergence of its Laplacian in spatial Schwartz seminorms uniformly on bounded time intervals. The preceding energy estimate identifies \eqref{eq:27} on positive strips, hence at unit time by joint scaling.
+
+\subsection{The first variation and the coefficient formula}
+Write $Y=T|G|$. In scalar expectations we suppress the arguments $(1,0)$. Set $d_r=u_r-G$, $e_r=d_r-rY$ and $H_r=|u_r|-|G|$. For $0<r\le1/16$,
+\[
+ \|d_r\|\le \sqrt2\,r(1+\|d_r\|)\quad\Longrightarrow\quad
+ \|d_r\|\le2r,\qquad \|e_r\|=\|rTH_r\|\le3r^2.
+\]
+For $\ell(x,b)=|x+b|-|x|-\sgn(x)b$, symmetry of the noise gives $\E SY=0$ and therefore the exact identity
+\[
+ \mu(R(r)-1)= r\,\E[S\,T H_r]+\E \ell(X,d_r).
+\]
+We will replace $H_r$ by $r(\sgn G)Y$ in the first term and $d_r$ by $rY$ in the second. This gives
+\[
+ \boxed{\quad \kappa=A+B,\qquad A=\tfrac12\E[Y^2\mid X=0],
+ \qquad B=\mu^{-1}\E\{S\,T[(\sgn G)Y]\}.\quad} \tag{28}\label{eq:28}
+\]
+The conditional contribution comes from the change of sign near zero. It persists even though $\PP(X=0)=0$.
+
+\subsection{The contribution from a sign change}
+Realize $G_s(y)=V_s(y)+\beta_s(y)X$ where $V$ is independent of $X$ and $\beta_s(y)=p_{1+s}(y)/p_2(0)$. Replacing $X$ by $g$ in the integral for $Y$ defines $Y(g)$ on the same probability space for all $g$. The heat kernel satisfies
+\[
+ \|\D p_h\|_{L^1}\le\sqrt{3/2}/h,\qquad
+ \int |y|\,|\D p_h(y)|\dd y\le 3/\sqrt h.
+\]
+Indeed $h\D p_h/p_h=|y|^2/(4h)-3/2$ has variance $3/2$ under $p_h$ and the mean of $|y|^2$ is $6h$.
+
+Put $G_s^g(y)=V_s(y)+\beta_s(y)g$, and $u=|g|$. For any centered Gaussian linear functional of the noise, regression on $X=g$ bounds its conditional $L^6$ norm by $(2+u)$ times its original standard deviation, since $15^{1/6}<2$. For $G_s(y)$ this deviation is $s^{-3/4}$. For $G_s(y)-G_s(0)$ it is at most $s^{-3/4}|y|/(2\sqrt s)$ by the covariance $s^{-3/2}\exp(-|y|^2/(8s))$. We claim, with $K=32$,
+\[
+  \|Y(g)\|_6\le K(1+u),\qquad
+  \|Y(g)-Y(0)\|_6\le K\sqrt u(1+u).
+\]
+For $s<1/2$ use the first heat bound on $|G_s^g|$. Later subtract $|G_s^g(0)|$ and use the second bound. The resulting integral is at most
+\[
+ (2+u)\big[4\sqrt6\,2^{-1/4}+3\cdot2^{1/4}\sqrt2\big]\le 14(2+u).
+\]
+For the difference, $|\beta_s|\le2^{3/2}$ gives an integrand bounded in $L^6$ by $4u/(1-s)$. On the later half it is also bounded by $3\cdot2^{1/4}(4+u)/\sqrt{1-s}$ by adding the spatial increment bounds. Use the geometric mean there. The integral is at most
+\[
+ 4u\log 2+4\cdot2^{-1/4}\sqrt{12\cdot2^{1/4}u(4+u)}\le32\sqrt u(1+u).
+\]
+These integrable bounds justify the regression under the integral and specify the conditional value at zero.
+
+\mini{Size of the exceptional set.}
+For any $b$, $0\le \ell(x,b)\le2|b|\one_{\{|x|\le|b|\}}$ and $\int_\R \ell(x,b)\dd x=b^2$, by integration on the interval between $0$ and $-b$. With $\phi$ the standard normal density, conditioning gives
+\[
+ r^{-2}\E \ell(X,rY)=\int_\R h(rz,z)\dd z,\qquad h(g,z)=\phi(g)\E \ell(z,Y(g)).
+\]
+Set $\psi_j(z)=\min(1,(K/|z|)^j)$ with value one at zero and $C_r=\{|X|\le r|Y|\}$. Maximization gives $\phi(g)(1+|g|)^j\le64,10$ for $j=6,4$, respectively. Conditioning on $X=rz$ and using the sixth moments above gives for every $r>0$
+\[
+ \PP(C_r)\le64r\int_\R\psi_6\le5000r,\qquad
+ \E \ell(X,rY)^2\le256 K^2r^3\int_\R\psi_4\le 5000^2r^3.
+\]
+Indeed for $j=0,2$ the truncated moment of $|Y(g)|^j$ on $|Y(g)|\ge|z|$ is bounded by $K^j(1+|g|)^6\psi_{6-j}(z)$. Also $\int\psi_j=2Kj/(j-1)$ for $j>1$.
+
+\mini{The boundary term.}
+We have
+\[
+ |h(g,z)-h(0,z)|\le32 K\sqrt{|g|}\,\psi_3(z).
+\]
+In fact $\ell(z,\cdot)$ is 2-Lipschitz and the difference vanishes unless $|Y(g)|$ or $|Y(0)|$ is at least $|z|$. The square root of the probability of this union is bounded by $\sqrt2(1+|g|)^3\psi_3(z)$. Cauchy--Schwarz, the regression estimate and the fourth-power density bound give a factor $20\sqrt2$ in place of $32$ for the change in $Y$. The change in density adds at most $2$ by $|\phi(g)-\phi(0)|\le\sqrt{|g|}$ and Cauchy--Schwarz at zero. Substitute $g=rz$ and integrate. Since $\int |z|^{1/2}\psi_3(z)\dd z=8K^{3/2}/3$,
+\[
+ \left|\E \ell(X,rY)-\phi(0)r^2\E Y(0)^2\right|\le 500000\,r^{5/2}.
+\]
+\subsection{Completion of the expansion}
+The two replacements in Section 7.2 have small errors for different reasons. First,
+\[
+ \|H_r-r(\sgn G)Y\|\le\|e_r\|+\|\ell(X,rY)\|_2\le3r^2+5000r^{3/2}.
+\]
+Thus the mean error in the first term is bounded by $\sqrt2\,r(3r^2+5000r^{3/2})\le10^4r^{5/2}$. Second, $|\ell(X,d_r)-\ell(X,rY)|$ is at most $2|e_r|$ and vanishes outside
+\[
+ \{|X|\le r|Y|+|e_r|\}\subset C_{2r}\cup\{|X|\le r\}\cup\{|e_r|\ge r/2\}.
+\]
+The union has probability at most $10000r+r+36r^2\le11000r$. Cauchy--Schwarz bounds this mean error by $2\|e_r\|\sqrt{11000r}\le1000r^{5/2}$. Combining with the boundary estimate and using $\phi(0)/\mu=1/2$ and $\mu>0.79$ proves \eqref{eq:28} and the error in \eqref{eq:26}. Evenness supplies negative $r$.
+
+\mini{A separate test of Gaussianity.}
+The third moment changes at first order. Write $I_2>0$ for the integral in Appendix B.2. For $c=\E[X R_s(y)]$, regression gives $\E[X^2|R_s(y)|]=\mu(1+c^2)$. The spatially constant part vanishes under $\D P_{1-s}$ and the second term gives $\E X^2Y=-\mu I_2$. Hence
+\[
+ \E[u_r(1,0)^3]=-3\mu I_2 r+o(r).
+\]
+Indeed \eqref{eq:17} supplies uniform eighth moments for small $r$. The quotient $d_r/r$ converges to $Y$ in $L^2$ and the quadratic factor in the difference of cubes converges in $L^2$ by interpolation. Thus the limiting local charge is non-Gaussian for small nonzero $r$. This test alone would not determine the amplitude.
+\mini{Comparison with the prediction.}
+Appendix A gives $A>0.2375$. Appendices B and C give $B>-0.0780$. Thus $\kappa>0.1595$. The binomial series in \eqref{eq:24}, with $|\binom{1/2}{j}|\le1$, gives $R_{\rm LC}^2\le1+5r^2/16+8r^4/(1-r^2)$. By concavity $R_{\rm LC}\le1+5r^2/32+5r^4$. For $0<|r|\le10^{-18}$ we obtain
+\[
+ \boxed{\quad\frac{R(r)-R_{\rm LC}(r)}{r^2}
+ >0.1595-\frac5{32}-10^6\sqrt{|r|}-5r^2>\frac1{500}.\quad}
+\]
+This proves Theorem 6 subject to the two bounds in the appendices.\hfill$\square$
+
+\mini{Guide to the coefficient bounds.}
+For $A$, a projection onto a constant and three centered quadratic tests suffices. For $B$, we move the outer heat operator to the other factor in the expectation and approximate the two random variables by Hermite polynomials. Appendix B controls the discarded terms. Only the retained mixed expectation in Appendix C requires two-dimensional quadrature.
+
+\clearpage
+\appendix
+\section{A lower bound for the conditional contribution}
+\subsection{Projection onto a quadratic test}
+Use
+$\E_0=\E[\,\cdot\mid X=0]$ and $R_s=s^{3/4}G_s$. We prove
+\[
+                    A=\tfrac12\E_0Y^2>0.2375 .
+\]
+For $j=1,2,3$ form the column $W_j$ with entries
+$2\sqrt{\lambda}\,\partial_j R_\lambda(0)$ for $\lambda=1,1/2$, in that order.
+They are independent Gaussian columns, independent of $X$, with covariance $S_0$.
+Set
+\[
+ g=(2\sqrt 2/3)^{5/2},\qquad
+ S_0=\begin{pmatrix}1&g\\g&1\end{pmatrix},\qquad
+ C=\begin{pmatrix}7&-2\\-2&-2\end{pmatrix},\qquad
+ Q_j=W_j^\top C W_j-\operatorname{tr}(CS_0).
+\]
+Let $J=\E_0Y/\mu$, $F=\E_0[Y(W_1W_1^\top-S_0)]/\mu$, $M=\operatorname{tr}(CF)$
+and $w=\operatorname{tr}((CS_0)^2)=61-40g-20g^2$. The $Q_j$ are centered with
+variance $2w$. Projecting $Y$ onto $1,Q_1,Q_2,Q_3$ gives
+\[
+                     A\ \ge\ \frac1\pi\left(J^2+\frac{3M^2}{2w}\right).
+\]
+
+\mini{Four scalar integrals.}
+The covariance between $R_s(y)$ and $R_\lambda(0)$ is
+\[
+ a_\lambda=\left(\frac{2\sqrt{s\lambda}}{s+\lambda}\right)^{3/2}
+     e^{-|y|^2/(4(s+\lambda))}.
+\]
+Differentiating gives $S_0$ and
+$c_\lambda=\E[R_s(y)W_{1,\lambda}]=\sqrt\lambda\, y_1 a_\lambda/(s+\lambda)$.
+Regression, with $h=\sqrt{1-a_1^2}$, gives
+\[
+ \E_0|R_s(y)|=\mu h,\qquad
+ \E_0\big[|R_s(y)|(W_1W_1^\top-S_0)\big]=\mu\,cc^\top/h .
+\]
+Under $p_{1-s}(y)\dd y$, $q=|y|^2/[4(1-s)]$ has law $\Gamma(3/2,1)$.
+The Laplacian multiplies the kernel by $(q-3/2)/(1-s)$.
+Use $\E[(q-3/2)f(q)]=\E[qf'(q)]$ for $f=h$, and average $y_1^2$
+over directions for the matrix term. Write
+\[
+ z=\frac{1-s}{1+s},\quad U=1-z^2,\quad H=\frac{2\sqrt2}{3-z},\quad
+ b_n=4^{-n}\binom{2n}{n},\quad P_n=(1+z)^{1/2}U^{3n/2+3/4}.
+\]
+In these variables $a_1=U^{3/4}e^{-zq}$ and
+$a_{1/2}=H^{3/2}U^{3/4}e^{-4zq/(3-z)}$.
+Expand $1/h=\sum_{n\ge0}b_n a_1^{2n}$ and integrate in $q$ using
+$\E e^{-Lq}=(1+L)^{-3/2}$. The resulting formulas are
+\[
+ \begin{aligned}
+ J&=\frac32\sum_{n\ge0}b_n\int_0^1
+       \frac{P_n}{(1+(2n+2)z)^{5/2}}\dd z,\\
+ F_k&=\sum_{n\ge0}b_n\int_0^1
+       P_n(1+z)H^{5k/2}\frac{1-3L/2}{(1+L)^{7/2}}\dd z,\\
+ L&=z\big(2n+2+k(4/(3-z)-1)\big).
+ \end{aligned}
+\]
+Here $F_k$ denotes an entry of $F$ whose two indices include $1/2$ exactly
+$k$ times, so $M=7F_0-4F_1-2F_2$. The expansions are absolutely integrable.
+Indeed, after the angular average the matrix terms admit the same majorant
+with $|q-3/2|$ inside the gamma integral. The remaining factor $1/h$ is
+at most $C(1+(zq)^{-1/2})$ since $a_1^2\le e^{-2zq}$.
+
+\subsection{The tails of the four scalar integrals}
+Use subscript $N$ for sums restricted to $0\le n<N$.
+For $j=n+1$ the $J$ summand is $b_{j-1}-b_j$ times the integral of
+$(1+z)^{1/2}(1-z^2)^{3j/2-3/4}$ on $[0,1]$ against the probability density
+$3j(1+2jz)^{-5/2}$ on $[0,\infty)$. For $j\ge2$ the integrand extended
+by zero is at least $(1-3jz^2/2)_+$. Integrating
+$3j(2jz)^{-5/2}\min(1,3jz^2/2)$ thus gives
+\[
+ J\ge J_N+b_N\left[1-\sqrt2\left(\frac{3}{2(N+1)}\right)^{3/4}\right].
+\]
+For $F_k$ write $L=z\ell_k(z)$ and set $p=3n/2+3/4$. Integrate by parts against $z(1+L)^{-5/2}$. Before multiplication by $b_n$, the $n$th integral in $F_k$ is
+\[
+ I_{kn}=\int_0^1
+ \frac{z(1+z)^{3/2} U^p H^{5k/2}}{(1+L)^{5/2}}
+ \left(\frac{2pz}{U}-\frac{3}{2(1+z)}
+       -\frac{5k}{2(3-z)}+\frac{5z\ell_k'}{2(1+L)}\right)\dd z .
+\]
+The last two terms sum to zero for $k=0$ and are nonpositive otherwise, since $\ell_k'=4k/(3-z)^2$ and $\ell_k\ge4/(3-z)$ for $k\ge1$.
+
+\mini{Bound the combination directly.}
+In $7I_{0n}-4I_{1n}-2I_{2n}$ retain only the first term for $k=1,2$. Since $L\ge(2n+2)z$, the first terms combined are bounded below by the first integrand term at $k=0$ multiplied by
+\[
+ 7-4H^{5/2}-2H^5\ge
+ \begin{cases}0,&z\le1/4,\\-14,&z>1/4,\end{cases}
+\]
+using $H\le8\sqrt2/11$ on the first interval and $H\le\sqrt2$ everywhere. On the second interval $U\le15/16$. Thus the possible loss from these terms is at most
+$14\cdot 2^{3/2}(3n+3/2)(15/16)^{p-1}\le200n(0.91)^n\le n^{-2}$
+for $n\ge384$, by checking the first index and successive ratios. The remaining negative term costs at most
+\[
+ \frac{21\sqrt2}2\int_0^\infty z(1+2nz)^{-5/2}\dd z
+ =\frac{7\sqrt2}{2n^2}<\frac5{n^2}.
+\]
+Since $b_n$ decreases, $M\ge M_N-6b_N/(N-1)$ for $N\ge384$.
+
+\mini{Reproducible interval bounds.}
+With $N=384$, the accompanying \texttt{verify\_conditional.py} uses Arb
+ball arithmetic at 80-bit precision. In the four finite integrals it
+sets $z=1-x^4$, so $U^{3/4}=x^3(1+z)^{3/4}$ on $[0,1]$.
+The analytic checks in \texttt{acb.integral} are passed to every square
+root. The returned enclosures imply
+\[
+ J_N>0.80954,\qquad M_N>0.58953,\qquad
+ J>0.8376,\qquad M>0.5876,\qquad 0<w<11.578.
+\]
+In particular $A\ge (0.8376^2+3(0.5876)^2/23.156)/\pi>0.2375$.
+\section{Truncation of the mixed contribution}
+\subsection{An adjoint identity}
+To calculate the other term in \eqref{eq:28}, put
+\[
+ L=S+\int_1^\infty s^{-1/4}\Delta P_{s-1}(\sgn R_s)(0)\dd s .
+\]
+We shall use the identity
+\[
+ \boxed{\qquad B=\mu^{-1}\E[L S Y].\qquad} \tag{29}\label{eq:29}
+\]
+Adding $S$ costs nothing since $S^2=1$ and $\E Y=0$. The shift cancels much of the tail parallel to functions of $X$, as quantified by \eqref{eq:30}.
+
+\mini{Derivation.}
+In \eqref{eq:28} first stop the outer heat integral defining $B$ at $1-\epsilon$. At time $v<1$ use spatial stationarity and the scaling of the joint field. With $z$ denoting the original displacement,
+\[
+ \E[S\,\sgn G_v(z)\,Y_v(z)]
+ =v^{-3/4}\E[\sgn R_{1/v}(-z/\sqrt v)\,S Y].
+\]
+In the space integral $z=\sqrt v\,x$ changes $\Delta p_{1-v}(z)\dd z$ into $v^{-1}\Delta p_{1/v-1}(x)\dd x$. Putting $s=1/v$ gives $s^{-1/4}\dd s$ in reverse order. The mean-square convergence in Section 7.1 removes the cutoff on the original integral.
+
+The integrals defining $L$ and $Y$ converge absolutely in $L^2$. Near time one subtract the value at the origin under $\Delta p$. Spatial increments of $|R_s|$ and $\sgn R_s$ have $L^2$ norms bounded by $C|x|$ and $C|x|^{1/2}$, respectively. The latter follows from the angle formula $\PP(\sgn U\ne\sgn V)=\arccos(\E UV)/\pi$ for a standard normal pair, by rotational symmetry. This gives integrable singularities of orders $1/2$ and $3/4$. Elsewhere use $\|\Delta p_t\|_1=C/t$. These facts prove \eqref{eq:29}.
+
+\mini{Gaussian coordinates.}
+Let $\Pi_n$ project onto homogeneous Wiener chaos $n$, and let $\mathcal P$ denote conditional expectation given $X$. In an orthonormal Gaussian basis starting with $X$, products of normalized probabilists' Hermite polynomials $h_j=\mathrm{He}_j/\sqrt{j!}$ form an orthonormal basis. This follows by finite-dimensional Gaussian polynomial density and exhaustion. Group by total degree for $\Pi_n$. The projection $\mathcal P$ keeps just the terms involving $X$ alone, so it commutes with $\Pi_n$ and multiplication by $S$.
+
+Put $F_n=\Pi_n L$ for odd $n$ and $F_n=\Pi_n Y$ for even $n\ge2$. The other parities vanish. For $h\ge0$, the coefficients of sign and absolute value at their respective positive orders are $a_{2h+1}=(-1)^h\sqrt{w_{2h+1}}$, $a_{2h+2}=(-1)^h\sqrt{w_{2h+2}}$, with
+\[
+ w_{2h+1}=\frac2\pi\frac{\binom{2h}h}{4^h(2h+1)},\qquad
+ w_{2h+2}=\frac{w_{2h+1}}{2h+2}.
+\]
+These follow by integrating $(\phi\,\mathrm{He}_j)'=-\phi\,\mathrm{He}_{j+1}$ on the two half-lines.
+\subsection{One-dimensional formulas for the squared norms}
+Let $\epsilon_n$ be one for odd $n$ and zero otherwise. For each $n\ge1$ set
+\[
+ g(v)=(1+nv)^{-3/2},\quad
+ f_n(v)=(1-v^2)^{3(n-1)/4}\sqrt{1+v},
+\]
+\[
+ I_n=\int_0^1(-g')f_n\dd v,\quad J_n=\int_0^1(-g')f_n \mathcal R_n\dd v .
+\]
+The factor $\mathcal R_n$ depends on the parity of $n$.
+\[
+\begin{array}{lll}
+ n\ \mathrm{odd} & a=(1+nv)/(1+n), & \mathcal R_n=1+(a+4a^2-8a^3)/3,\\[3pt]
+ n\ \mathrm{even} & a=(1+nv)/(n(1+v)), & \mathcal R_n=1+\frac{a(1+2\sqrt a)}{3(1+\sqrt a)^2} .
+\end{array}
+\]
+The formulas we need are
+\[
+ \boxed{\quad \mathcal P F_n=a_n(\epsilon_n-I_n)h_n(X),\qquad
+ \|(1-\mathcal P)F_n\|_2^2=w_n(J_n-I_n^2) .\quad} \tag{30}\label{eq:30}
+\]
+
+\mini{One convolution.}
+Write
+$F_n=a_n(\epsilon_n h_n(X)+V_n)$, where $V_n$ is the time-weighted convolution of $h_n(R_s)$ in $L$ or $Y$. The Hermite generating function gives
+\[
+ \E[h_n(R_s(x))h_n(R_t(y))]
+ =\left(\frac{2\sqrt{st}}{s+t}\right)^{3n/2}
+   \exp\!\left(-\frac{n|x-y|^2}{4(s+t)}\right).
+\]
+Convolution for heat duration $b$ at zero separation replaces the exponential by $g(b/(s+t))$. A Laplacian is a derivative in $b$. For the inner product with $h_n(X)$ take $t=1$, $v=|s-1|/(s+1)$. The time weight times $|\dd s|/(1+s)$ is $(1-v)^{-3/4}(1+v)^{-1/4}\dd v$ on the relevant half of the time axis for either parity. Thus $\E[V_n h_n(X)]=-I_n$. In particular $\E X^2Y=-\sqrt2\,a_2 I_2=-\mu I_2$ as used in Section 7.4.
+
+\mini{Two convolutions.}
+For the square take $b=|s+t-2|$ and two derivatives. Put $v=|s-t|/(s+t)$ and $u=|s+t-2|/(s+t)$. Combining both orders of $s,t$ gives
+\[
+ \|V_n\|_2^2=\begin{cases}
+ \displaystyle\int_0^1(1-u)^{-1/2}g''(u)\int_0^u
+             (1-v^2)^{(3n-1)/4}\dd v\dd u,&n\ \mathrm{odd},\\[6pt]
+ \displaystyle\int_0^\infty (1+u)^{1/2}g''(u)\int_0^{\min(1,u)}
+             (1-v^2)^{(3n-3)/4}\dd v\dd u,&n\ \mathrm{even}.
+ \end{cases}
+\]
+Reverse the nonnegative integrals, then substitute $z=(1+nv)/(1+nu)$. The factor remaining after $(-g'(v))f_n(v)$ is
+\[
+ \tfrac52\sqrt{1-a}\int_a^1 z^2(z-a)^{-1/2}\dd z\quad\text{or}\quad
+ \tfrac52\int_0^1 z\sqrt{a+(1-a)z}\dd z,
+\]
+respectively. Evaluation gives the displayed $\mathcal R_n$, hence $\|V_n\|_2^2=J_n$. Projecting out the scalar part gives \eqref{eq:30}. All computations can first use time cutoffs, then pass to the limit by the convergence in Appendix B.1.
+\subsection{Control of high orders}
+For $n\ge128$ put $\beta=0.596$. We use
+\[
+ 1-\beta/\sqrt n\le I_n\le\sqrt{1+2/n},\qquad
+ J_n-I_n\le c/n,\quad c=\begin{cases}1.51&n\ \mathrm{odd},\\1&n\ \mathrm{even}.\end{cases}
+\]
+For the upper bound use $f_n\le\sqrt{1+v}$ and Jensen's inequality for density $-g'$ on $[0,\infty)$ with mean $2/n$.
+For the lower bound take $k=3n/4$. Since $f_n\ge(1-v^2)^k$, integration by parts and $(1+x)^{3/2}\ge3\sqrt3 x/2$ give
+\[
+ 1-I_n\le\int_0^1g(v)2kv(1-v^2)^{k-1}\dd v
+ \le\frac{4k}{3\sqrt3\,n}\int_0^\infty e^{-(k-1)v^2}\dd v
+ =\frac{\sqrt\pi}{3\sqrt n}\sqrt{\frac{3n}{3n-4}}
+ <\frac{0.596}{\sqrt n}.
+\]
+
+For odd indices $1+a/2-\mathcal R_n=a(4a-1)^2/6\ge0$. Also $f_n\le e^{1/(12(n-1))}$ by maximizing $v/2-3(n-1)v^2/4$. Use $\int_0^\infty(-g')(1+nv)\dd v=3$ to bound $J_n-I_n$. For even indices the expression in Appendix B.2 gives $\mathcal R_n\le1+a/3$, and $f_n/(1+v)\le1$. This proves the claims. It follows that
+\[
+ (1-I_n)^2\le \beta^2/n,\qquad J_n-I_n^2\le \beta/\sqrt n+(c-\beta^2)/n,
+\]
+since $x(1-x)$ decreases for $x\ge1/2$.
+
+\mini{Summation.}
+Take $K=1024$. For $n>K$, the Wallis bound $4^{-h}\binom{2h}h\le1/\sqrt{\pi h}$ yields
+\[
+ w_n\le(2/\pi)^{3/2}
+ \begin{cases}
+ \sqrt{(K+1)/K}\ n^{-3/2},&n\ \mathrm{odd},\\
+ \frac{K+2}{K+1}\sqrt{(K+2)/K}\ n^{-5/2},&n\ \mathrm{even}.
+ \end{cases}
+\]
+For $p>1$ and $a>0$, convexity gives $\sum_{j\ge0}(a+1+2j)^{-p}\le a^{1-p}/[2(p-1)]$. Use $a=K$ for odd and $K+1$ for even indices.
+
+\mini{Finite part.}
+The script \texttt{certify\_tail.py} computes $I_n+iJ_n$ for $1\le n\le K$ using complex ball integration~\cite{r12}. Substitute $v=1-z^4$ so $f_n=[z^3(1+v)^{3/4}]^{n-1}\sqrt{1+v}$, passing the analyticity flag for each square root. Adding the preceding analytic bounds above $K$ gives the following strict upper bounds on squared norms, with $L_0=\Pi_{\le63}L$ and $Y_0=\Pi_{\le20}Y$.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Tail }U & \|\mathcal P U\|_2^2 & \|(1-\mathcal P)U\|_2^2\\ \midrule
+ L-L_0 &0.000058&0.001866\\
+ Y-Y_0 &0.001600&0.000149\\\bottomrule
+\end{array} \tag{31}\label{eq:31}
+\]
+The split is useful because the larger parts of these two tails lie in orthogonal subspaces. Here and below $Y_0$ denotes the finite projection.
+\subsection{How multiplication by the sign changes the truncation}
+For $Q=\mathcal P$ or $1-\mathcal P$ let $b_Q=\|Q(L-L_0)\|_2$, $y_Q=\|Q(Y-Y_0)\|_2$. Put
+\[
+ d_Q=\|\Pi_{>20} Q(S L_0)\|_2,\qquad
+ e_Q=\|\Pi_{>63} Q(S Y_0)\|_2 .
+\]
+Expand the difference of the two products and use the commutations of Appendix B.1. Cauchy--Schwarz in each subspace gives
+\[
+ \left|B-\mu^{-1}\E[L_0 S Y_0]\right|
+ \le\mu^{-1}\sum_Q(d_Q y_Q+e_Q b_Q+b_Qy_Q). \tag{32}\label{eq:32}
+\]
+Only the discarded projections of each finite factor can pair with the other factor's tail.
+
+\mini{Sign matrix.}
+Let $s_{ij}=\E[h_i(X)S h_j(X)]$. It vanishes for equal parities. For $i=2l+1$ and $j=2h$, write $b_j^*=\binom{2j}j/4^j$ and use
+\[
+ s_{ij}=s_{ji}=\mu\,\frac{(-1)^{l+h}\sqrt{i b_l^* b_h^*}}{i-j}.
+\]
+Indeed $h_j''-xh_j'=-j h_j$. Integrating the difference of the two eigenvalue equations against $\phi$ over the positive half-line yields the boundary term $2\phi(0)h_i'(0)h_j(0)$ after reflection. This proves the formula.
+
+\mini{Scalar and orthogonal parts.}
+For a finite list $I$ of input orders and a target cutoff $D$, let $c_i=a_i(\epsilon_i-I_i)$ and $v_i=w_i(J_i-I_i^2)$. The squared norm lost above $D$ after multiplying the scalar part by $S$ is
+\[
+ \sum_{i\in I}c_i^2-\sum_{j=0}^D\left(\sum_{i\in I}s_{ij}c_i\right)^2.
+\]
+For the orthogonal part contraction gives $d_{1-\mathcal P}^2\le\sum_{i\ {\rm odd},\,i\le63}v_i$. To bound $e_{1-\mathcal P}$, write each positive even order $i\le20$ as a sum of $h_{i-k}(X)U_{ik}$ with $U_{ik}$ of degree $k\ge1$ in the remaining Gaussian coordinates, after removing the scalar part. Then $\sum_{k=1}^i\|U_{ik}\|_2^2=v_i$. Multiplication by $S$ preserves $k$. Its projection above order 63 retains a squared fraction
+\[
+ \ell_{ik}=1-\sum_{j=0}^{63-k}s_{i-k,j}^2
+\]
+of each such term. For fixed $k$, the norm of the projected sum is at most $\sum_{i\ge k}\sqrt{\ell_{ik}}\|U_{ik}\|_2$. Apply weighted Cauchy--Schwarz, then sum the squared norms over the orthogonal $k$ components to get
+\[
+ e_{1-\mathcal P}^2\le
+ \left(\sum_i i v_i\right)\max_{1\le k\le20}\sum_{i\ge k}\frac{\ell_{ik}}i ,
+\]
+where the sums use positive even $i\le20$. Using \eqref{eq:30}, \texttt{finite/verify.py} gives
+\[
+ (d_{\mathcal P},d_{1-\mathcal P})<(0.02920,0.36200),\qquad
+ (e_{\mathcal P},e_{1-\mathcal P})<(0.13825,0.11300)
+\]
+componentwise. With \eqref{eq:31} the right side of \eqref{eq:32} is less than $0.01590$.
+
+\section{The finite mixed expectation}
+\subsection{A two-dimensional integral}
+Take $m=1,3,\ldots,63$, $n=2,4,\ldots,20$ and $0\le k\le\min(m,n)$. Write $i=m-k$, $j=n-k$, and take $(-1)!!=1$. Define
+\[
+ C_{mnk}=\frac{(-1)^{k+1}(m-2)!!(n-3)!!(m+n-2k-2)!!}{k!\,i!\,j!}.
+\]
+For $0\le x,y\le1$ put
+\[
+ \begin{aligned}
+ q&=1+xy,\qquad U=(1-x)/q,\qquad V=(1+y)/q,\\
+ K&=ij+k(iU+jV),\qquad H=k^2 UV,\\
+ D&=(1+ix)(1+jy)+k[xV(1+jy)+yU(1+ix)],\\
+ W_{mnk}&= f_m(x)f_n(y)\,q^{-3k/2}\frac34 D^{-5/2}(3K+5H/D).
+ \end{aligned}
+\]
+Here $i,j$ are integer indices. With $f_n$ as in Appendix B.2,
+\[
+ \frac{\E[L_0 S Y_0]}{\mu}
+ =\frac2\pi\sum_{m,n,k}C_{mnk}\int_0^1\!\int_0^1 W_{mnk}\dd x\dd y
+     +\frac1\mu\sum_{m,n}a_m c_n s_{mn}. \tag{33}\label{eq:33}
+\]
+The last sum accounts for the extra $S$ in $L$.
+
+\mini{Three Gaussian variables.}
+For the integral terms take times $s>1$ and $0<t<1$. At respective displacements $z,w$, set $A=R_s(z),\,C=R_t(w)$ just within this paragraph. In the expectation of $h_m(A)S h_n(C)$, expand $S$ into Hermites. The generating function $\exp(\sum_{a<b}r_{ab}u_a u_b)$ for the three normalized Gaussian exponentials pairs $k$ copies of $A$ with $C$, leaving $i,j$ to pair with $X$. Only degree $i+j$ of $S$ contributes for these indices. Here $r_{ab}$ denotes the covariance of the indicated pair. The monomial is
+\[
+ (\E AX)^i(\E CX)^j(\E AC)^k .
+\]
+The coefficient is $a_{i+j}\sqrt{m!n!(i+j)!}/(k!i!j!)$. Multiplication by $a_m a_n/\mu$ gives $(2/\pi)C_{mnk}$. Only finitely many terms enter since $h_m(A)h_n(C)$ has degree $m+n$.
+
+\mini{Two heat derivatives.}
+Set $x=(s-1)/(s+1),\,y=(1-t)/(1+t)$. The nonspatial prefactors in the monomial are $(1-x^2)^{3m/4}(1-y^2)^{3n/4}q^{-3k/2}$. For spatial integration vary the two heat durations from $s-1,1-t$ by factors $u,v$ respectively. Completing the Gaussian square in $z,w$ gives
+\[
+ [1+u x(i+kV)+v y(j+kU)+uvxyK]^{-3/2}.
+\]
+Indeed the diagonal increments are the coefficients of $u,v$ and the squared cross entry is $uvxyH$. Taking $\partial_u\partial_v$ at $(1,1)$ gives $xy(3/4)D^{-5/2}(3K+5H/D)$. Divide by $(s-1)(1-t)$ for the two Laplacians. The remaining time weights $s^{-1/4}t^{-3/4}\dd s\,|\dd t|$ yield exactly $f_m f_n$ after cancellation. Time cutoffs followed by continuity of the resulting integrands justify \eqref{eq:33}.
+\subsection{Analytic continuation and certified quadrature}
+The file \texttt{finite/sum.cpp} uses the tensor Gauss--Legendre rule with 156 nodes in each coordinate. All nodes, weights and operations are enclosed by real ball arithmetic at 120 bits~\cite{r12}. To bound the quadrature error, substitute
+\[
+ x=1-z^2(3-2z),\qquad y=1-w^4(5-4w),\qquad z,w\in[0,1],
+\]
+including the absolute Jacobian factors $6z(1-z)$ and $20w^3(1-w)$. Complexify just one new variable at a time on the Bernstein ellipse for $[0,1]$ of parameter $\rho=1.29$.
+
+\mini{Analyticity and size.}
+On the boundary use $\zeta=(2+\rho e^{i\theta}+\rho^{-1}e^{-i\theta})/4$. The interval checks in \texttt{finite/verify.py} split $0\le\theta\le\pi$ into $32768$ equal intervals and use conjugation. For either map $a=x,y$, $|\zeta|,|1-\zeta|<1.02$, $|a|<1.01$, $|1-a^2|<1.02$. They also give
+\[
+ \Re x>-.006,\quad\Re x^2>-.0045,\quad\Re(x-x^2)>-.006,\qquad
+ \Re y,\Re y^2>-.018 .
+\]
+These bounds extend inside by the maximum principle. Below, $i=m-k$ is again an integer. Factor out $z^{3(m-1)/2}$ and $w^{3(n-1)}$ from the weights. These powers are integers and the remaining factors $3-2z,5-4w,1+x,1+y$ have positive real part. This factorization gives the holomorphic extension through the endpoints.
+
+Expanding $qD=D_0+D_1y+D_2y^2$ gives
+\[
+ D_0=1+mx,\quad D_1=jD_0+x(1+ix)+k[1+ix(1-x)],\quad D_2=jx(1+ix+k).
+\]
+For complex $x$ the real parts are at least $.622,\ .622j-.290,\ -.320j$, respectively. Indeed $.006(1+k)+.0045i\le.3195$ since $i+k\le63$ and $k\le20$. Thus $\Re(qD)\ge.622-.290y+jy(.622-.320y)\ge.332$. For real $x$, $D_0-x(1+ix+k)=(1-x)(1+ix)\ge0$. Hence $0\le D_2/D_0\le j$, $0\le D_1/D_0\le j+1+k\le21$, so $\Re(qD)\ge1-.018(21+20)=.262$. Also $|q|>.982$, $|D|^{-1}<8.1$, $|U|,|V|<2.1$, $|K|<5000$, $|H|<2000$. The branch positive on the real interval exists on the ellipse. Indeed $qD$ and $q$ lie in the right half-plane, so $D$ avoids the negative real axis. Using the exponents of Appendix B.2 gives $|f_m f_n|\le 2.01\cdot1.02^{3(63+20-2)/4}<7$, $|q^{-3k/2}|<2$ and a Jacobian below $140$. Substitution in Appendix C.1 gives $|W_{mnk}|$ times the Jacobian below $10^{13}$.
+
+\mini{Error and conclusion.}
+The rule integrates polynomials through degree 311 exactly. For a function bounded by $M$ on this ellipse, the degree-$j$ Chebyshev coefficient is bounded by $2M\rho^{-j}$ by the Laurent series on the corresponding circle. Sum the tail, using positivity and unit mass of integration and quadrature, and telescope over the two coordinates. Since $\sum|C_{mnk}|<5\cdot10^{10}$ by exact rational summation, the error before $2/\pi$ is at most
+\[
+ \frac{8\cdot10^{13}\cdot5\cdot10^{10}\rho^{-312}}{1-\rho^{-1}}<10^{-8}.
+\]
+The quadrature sum before $2/\pi$ lies in $[-0.028894717,-0.028894715]$. With the error allowance the terms of \eqref{eq:33} are within $10^{-7}$ of $-0.01839495$ and $-0.04367586$. Thus \eqref{eq:33} exceeds $-0.0620711$. By \eqref{eq:32}, $B>-0.0780$. Combining with Appendix A gives
+\[
+ \boxed{\kappa=A+B>0.2375-0.0780=0.1595>5/32.}
+\]
+This completes the coefficient bound in Theorem 6.\hfill$\square$
+
+\mini{Reproducibility.}
+The accompanying code evaluates the integrals in Appendix A, constructs the moment enclosures in Appendix B and checks the sum and error bounds in Appendix C. The proofs of Theorems 1, 4 and 5 and the derivation of \eqref{eq:28} are independent of these computations.
+
+\clearpage
+\begin{thebibliography}{12}
+\small
+\bibitem{r1} M. Bramson and J. L. Lebowitz. \href{https://doi.org/10.1007/BF01020872}{Asymptotic behavior of densities for two-particle annihilating random walks}. \emph{J. Stat. Phys.} \textbf{62} (1991), 297--372.
+\bibitem{r2} M. Bramson and J. L. Lebowitz. \href{https://arxiv.org/abs/math-ph/0003022}{Spatial structure in low dimensions for diffusion limited two-particle reactions}. \emph{Ann. Appl. Probab.} \textbf{11} (2001), 121--181.
+\bibitem{r3} B. P. Lee and J. Cardy. \href{https://arxiv.org/abs/cond-mat/9412063}{Renormalization group study of the $A+B\to0$ diffusion-limited reaction}. \emph{J. Stat. Phys.} \textbf{80} (1995), 971--1007. \href{https://arxiv.org/abs/cond-mat/9612070}{Erratum}, \textbf{87} (1997), 951--954.
+\bibitem{r4} M. Cabezas, L. T. Rolla and V. Sidoravicius. \href{https://arxiv.org/abs/1309.4387}{Recurrence and density decay for diffusion-limited annihilating systems}. \emph{Probab. Theory Relat. Fields} \textbf{170} (2018), 587--615.
+\bibitem{r5} T. Johnson, M. Junge, H. Lyu and D. Sivakoff. \href{https://arxiv.org/abs/2005.06018}{Particle density in diffusion-limited annihilating systems}. \emph{Ann. Probab.} \textbf{51} (2023), 2301--2344.
+\bibitem{r6} J. Haslegrave and P. Keevash. \href{https://arxiv.org/abs/2404.04149}{Dissipative particle systems on expanders}. \emph{Probab. Theory Relat. Fields} \textbf{194} (2026), 1287--1326.
+\bibitem{r7} A. Bou-Rabee and C. Panagiotis. \href{https://arxiv.org/abs/2609.02820}{Sharpness and critical scaling of parking}. arXiv:2609.02820 (2026).
+\bibitem{r8} T. Funaki. \href{https://www.numdam.org/item/AIHPB_1999__35_5_573_0.pdf}{Free boundary problem from stochastic lattice gas model}. \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{35} (1999), 573--603.
+\bibitem{r9} A. De Masi, T. Funaki, E. Presutti and M. E. Vares. \href{https://arxiv.org/abs/1903.09172}{Fast-reaction limit for Glauber--Kawasaki dynamics with two components}. \emph{ALEA} \textbf{16} (2019), 957--976.
+\bibitem{r10} R. Denk, M. Kupper and M. Nendel. \href{https://arxiv.org/abs/1710.08130}{A semigroup approach to nonlinear L\'evy processes}. \emph{Stochastic Process. Appl.} \textbf{130} (2020), 1616--1642.
+\bibitem{r11} A. Bou-Rabee and C. Panagiotis. \href{https://arxiv.org/abs/2609.02829}{Quantitative explosion and percolation of the divisible sandpile}. arXiv:2609.02829 (2026).
+\bibitem{r12} F. Johansson. \href{https://arxiv.org/abs/1802.07942}{Numerical integration in arbitrary-precision ball arithmetic}. \emph{LNCS} \textbf{10931} (2018), 255--263. See also the \href{https://flintlib.org/doc/arb_hypgeom/index.html}{FLINT Legendre root routine} and \href{https://python-flint.readthedocs.io/en/latest/acb.html}{python-flint complex integration documentation}.
+\end{thebibliography}
+\end{document}

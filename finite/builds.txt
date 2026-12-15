@@ -1,0 +1,10 @@
+Debian x86-64, g++ 14.2.0, -O3 -std=c++17 -fopenmp, 156 x 156 nodes, 120 bits.
+Quadrature for (33) before multiplication by 2/pi, excluding the shift.
+FLINT 3.1.3-2, official headers and library
+[-0.0288947160128252722867 +/- 5.06e-23]
+Recomputed sum and verified bounds identical to sum.txt and check.txt.
+FLINT 3.6.0-3, official headers and library
+[-0.0288947160128252722867 +/- 5.06e-23]
+Recomputed sum and verified bounds identical to sum.txt and check.txt.
+python-flint 0.9.0 wheel fallback
+[-0.0288947160128252722867 +/- 5.06e-23]

@@ -1,0 +1,72 @@
+arxiv_id	matched_versions	categories	title_rules	abstract_rules	title	url
+2407.14781	4	math.PR		reaction	Bernstein-von Mises theorems for time evolution equations	https://arxiv.org/abs/2407.14781
+2508.03354	2	math.PR	reaction		Quenching time and probability estimates for a stochastic reaction-diffusion system with coupled inner singular absorption terms driven by mixed noises	https://arxiv.org/abs/2508.03354
+2509.09449	3	math-ph,math.PR	two	two	Multipole and Berezinskii-Kosterlitz-Thouless Transitions in the Two-component Plasma	https://arxiv.org/abs/2509.09449
+2510.10842	3	math.PR	reaction	reaction	Stochastic and deterministic non-autonomous reaction-diffusion equations	https://arxiv.org/abs/2510.10842
+2511.03613	2	cond-mat.stat-mech		two	Directional quantum walks of two bosons on the Hatano-Nelson lattice	https://arxiv.org/abs/2511.03613
+2511.21220	2	cond-mat.stat-mech		two	Nucleation and wetting transitions in three-component Bose-Einstein condensates in Gross-Pitaevskii theory: exact results	https://arxiv.org/abs/2511.21220
+2601.10805	2	cond-mat.stat-mech		annihil	Parent Hamiltonians for stabilizer quantum many-body scars	https://arxiv.org/abs/2601.10805
+2603.02356	2	math.PR		parking	Learning Optimal Search Strategies	https://arxiv.org/abs/2603.02356
+2604.00165	4	math-ph		reaction	Symmetric Nonlinear Cellular Automata as Algebraic References for Rule 30	https://arxiv.org/abs/2604.00165
+2605.03022	3	math-ph		two	Quantum Fisher Information and Separable Energy Minima in Spin Systems	https://arxiv.org/abs/2605.03022
+2605.16244	3	math.PR		parking	Analysis of a twisted Bose-Einstein Markov chain with applications to sampling Catalan structures	https://arxiv.org/abs/2605.16244
+2606.04054	2	math-ph		annihil	Cyclic source pairings for Penrose--Sparling non-Hausdorff twistor spaces	https://arxiv.org/abs/2606.04054
+2606.29557	3	math-ph,math.PR		two	Propagation of chaos for Belavkin equations beyond pure states	https://arxiv.org/abs/2606.29557
+2607.16677	2	math.PR		reaction	Large deviation principles for multiscale stochastic Burgers equations with reflection	https://arxiv.org/abs/2607.16677
+2608.04829	2	math-ph		annihil	Multi-frequency far-field data enrichment for electromagnetic source reconstruction	https://arxiv.org/abs/2608.04829
+2608.04850	4	cond-mat.stat-mech,math-ph		annihil	Non-Hermitian Krylov geometry and complexity from the two-dimensional Toda-Arnoldi correspondence	https://arxiv.org/abs/2608.04850
+2608.24538	3	math-ph		two	Direct linearization, Cauchy matrix and Sato Grassmannian	https://arxiv.org/abs/2608.24538
+2608.27572	2	cond-mat.stat-mech		two	Scale-free correlations in extremely persistent active matter	https://arxiv.org/abs/2608.27572
+2609.02193	3	math.PR	reaction	reaction	State-law dynamics of McKean-Vlasov stochastic reaction-diffusion equations on $\mathbb R^n$: pullback random attractors and zero-noise stability	https://arxiv.org/abs/2609.02193
+2609.39458	3	cond-mat.stat-mech		two	Optimal Scaling of Unitary Design Formation in $U(1)$-Symmetric Random Circuits: A Bottleneck Slower than Charge Transport	https://arxiv.org/abs/2609.39458
+2610.18892	3	cond-mat.stat-mech,math-ph,math.PR	two	two	Two-Species Boltzmann--Kac Kinetics with Matsumoto--Yor Nonlinear Collisions: Conserved Energy and Conic Equilibria	https://arxiv.org/abs/2610.18892
+2610.36275	2	math-ph		annihil	Quantum hydrodynamics from Nambu's unpublished fluid notes	https://arxiv.org/abs/2610.36275
+2610.37625	2	math.PR	reaction	reaction	Diffusion-limited aggregation: Boundary, vacancies and shape exclusion	https://arxiv.org/abs/2610.37625
+2611.14199	2	math-ph,math.PR		reaction	Integration by parts and DLR equations for SPDEs on the whole line	https://arxiv.org/abs/2611.14199
+2611.14718	3	math.PR		parking	Random Sequential Adsorption versus the Uniform Ensemble of Jammed Configurations: Stochastic Dominance on Graphs	https://arxiv.org/abs/2611.14718
+2611.17570	1	cond-mat.stat-mech,math-ph,math.PR	annihil	annihil	Annihilation versus anchoring of a topologically charged pair on a perforated two-dimensional surface	https://arxiv.org/abs/2611.17570
+2611.18012	1	math-ph	reaction	reaction	ADfiRe: An empirical- and CFD-informed advection-diffusion-reaction thermal model for wildfire spread	https://arxiv.org/abs/2611.18012
+2611.18483	1	math-ph,math.PR		two	Rigidity of the moving particle lemma for the interchange process	https://arxiv.org/abs/2611.18483
+2611.18540	1	math-ph,math.PR		reaction	Internal diameter bounds for DLA on random planar maps under invariance principles	https://arxiv.org/abs/2611.18540
+2611.21186	2	math-ph	annihil	annihil	Coalescing and annihilating random walks on the ring	https://arxiv.org/abs/2611.21186
+2611.21724	2	math-ph		two	Localization identities for spectral determinants: two-dimensional QCD and Ising field theory	https://arxiv.org/abs/2611.21724
+2611.26753	1	cond-mat.stat-mech		reaction	Geometric properties of Wilsonian flows of periodic potentials in two dimensions	https://arxiv.org/abs/2611.26753
+2611.26814	1	cond-mat.stat-mech		reaction	Simple Routes to Turing-Like Patterns	https://arxiv.org/abs/2611.26814
+2611.27873	2	cond-mat.stat-mech,math-ph		annihil	Quantum Dobrushin comparison and locality of fermionic equilibrium states	https://arxiv.org/abs/2611.27873
+2611.27958	1	math.PR		annihil	Differential Transmutations and First-Passage Expansions for Monomial Brownian Boundaries	https://arxiv.org/abs/2611.27958
+2611.28828	1	cond-mat.stat-mech		reaction	Metastable states are precursors of Turing patterns in Adaptive Networks	https://arxiv.org/abs/2611.28828
+2611.28962	1	math-ph		annihil	On locked states for damped driven Jaynes--Cummings equations	https://arxiv.org/abs/2611.28962
+2611.29153	1	math-ph		two	Local and Global Bifurcation for Axisymmetric Stationary Relativistic Vlasov--Maxwell Equilibria	https://arxiv.org/abs/2611.29153
+2611.29754	1	cond-mat.stat-mech		annihil	Exact many-body scars of generic spin models from singlet covers	https://arxiv.org/abs/2611.29754
+2611.30382	1	math.PR	two	two	No coexistence in the two-type Richardson model when one side is stronger than the other	https://arxiv.org/abs/2611.30382
+2611.30566	1	math-ph		two	Virasoro operators for relative Gromov--Witten theory	https://arxiv.org/abs/2611.30566
+2611.30724	1	math-ph		annihil	Bifurcation Structure and Coexisting Dynamical States in Two Inductively Coupled Josephson Junctions	https://arxiv.org/abs/2611.30724
+2611.31116	1	math-ph		two	A Quantum Model from the Riemann-Siegel Formula	https://arxiv.org/abs/2611.31116
+2611.31484	1	math.PR		annihil	Generalized Images and Multi-Index Transmutations for Brownian First Passage to Polynomial Boundaries	https://arxiv.org/abs/2611.31484
+2611.32916	1	cond-mat.stat-mech		annihil	From Fermions to Vortices: Microscopic Simulations of Phase Ordering in a d-Wave Superconductor	https://arxiv.org/abs/2611.32916
+2611.33224	1	math-ph		reaction	Bistable waves and propagation success on hexagonal lattice	https://arxiv.org/abs/2611.33224
+2611.33494	1	math.PR		parking	On the Cluster Duration Distribution of the Markovian Hawkes Process	https://arxiv.org/abs/2611.33494
+2611.34173	1	math.PR	two		Two-type thinning with alternative leader rate for random partition structures	https://arxiv.org/abs/2611.34173
+2611.34924	1	math-ph		annihil	An algebraic quantization of gravity from the null cone	https://arxiv.org/abs/2611.34924
+2611.35879	1	cond-mat.stat-mech		annihil	Steering toward $\mathbb{Z}_2$-symmetric states in monitored Clifford circuits with two-qubit feedback	https://arxiv.org/abs/2611.35879
+2611.36307	1	math.PR	parking	parking	Learning While Searching in the Continuous-Time Parking Problem	https://arxiv.org/abs/2611.36307
+2611.38604	1	math-ph		annihil	On the general Eshelby and Piola entities in material evolution	https://arxiv.org/abs/2611.38604
+2611.41824	1	cond-mat.stat-mech,math.PR	two	two	Persistence of a first-class particle in the two-species PushASEP	https://arxiv.org/abs/2611.41824
+2612.00619	1	math-ph		two	Multiple Skew Orthogonality of Mixed Type and the Multicomponent Pfaff-Toda Hierarchy	https://arxiv.org/abs/2612.00619
+2612.00849	1	math-ph		two	Glueball bound state and mass gap at weak coupling in SU(2) lattice gauge theory on $\mathbb R^2 \times T^2$ with 't Hooft flux	https://arxiv.org/abs/2612.00849
+2612.01748	1	cond-mat.stat-mech		two	Resource competition and environmental filtering in microbial communities are shaped by the geometry of growth responses	https://arxiv.org/abs/2612.01748
+2612.02593	1	cond-mat.stat-mech		reaction	Continuous Transition to Two-Velocity Kinetics in a Dissipative Quantum Lattice Gas	https://arxiv.org/abs/2612.02593
+2612.03347	1	cond-mat.stat-mech		rates	SymDCT: Symbolic diffusion-tensor computation from atomic-scale jump kinetics in anisotropic crystals	https://arxiv.org/abs/2612.03347
+2612.04032	1	math-ph		annihil	Hadrons without quarks	https://arxiv.org/abs/2612.04032
+2612.05902	1	cond-mat.stat-mech,math-ph		annihil	Edge Fluctuations in Quantum Spin Chains	https://arxiv.org/abs/2612.05902
+2612.05974	1	cond-mat.stat-mech		reaction	Coarsening of Emergent Chiral Order in a Frustrated Triangular-Lattice Magnet	https://arxiv.org/abs/2612.05974
+2612.07077	1	math.PR	reaction	reaction	Limiting Behavior of Invariant Measures for Stochastic Fractional Reaction-Diffusion Equations with Infinite Delay and Nonlinear Multiplicative Noise on Unbounded Domains	https://arxiv.org/abs/2612.07077
+2612.11130	1	math-ph		two	"p-Adic Nonlinear Schr\""odinger Equation and Exact Gausson Solutions"	https://arxiv.org/abs/2612.11130
+2612.11619	1	cond-mat.stat-mech		two	Friction changes the temperature partition in a liquid with nonreciprocal forces and reveals the memory of interspecies energy exchange	https://arxiv.org/abs/2612.11619
+2612.11998	1	cond-mat.stat-mech		annihil	Critical States with Chiral Entanglement Spectra from Local Constraints	https://arxiv.org/abs/2612.11998
+2612.12574	1	math-ph		two	Soliton Interactions and Bound States in the Quartic Lugiato Lefever Equation	https://arxiv.org/abs/2612.12574
+2612.13045	1	cond-mat.stat-mech	annihil,two	A+B,annihil,collision,reaction,two	Quasi-long-range order in a solvable two-species annihilation process with steady particle inflow	https://arxiv.org/abs/2612.13045
+2612.13284	1	math.PR	two	two	Extremes of Reducible Two-Type Branching Brownian Motion with Local Competition	https://arxiv.org/abs/2612.13284
+2612.17533	1	math-ph		annihil	Stratification Topology of Non-Hermitian Degeneracies: A Universal Degree and Its Shadows	https://arxiv.org/abs/2612.17533
+2612.17822	1	math-ph	two	two	On the two-component Camassa-Holm equation: KP reductions and integrable discretizations	https://arxiv.org/abs/2612.17822
+2612.18999	1	math-ph	two	two	Integration of a two-component system for dispersive shock waves in the Korteweg--de Vries equation	https://arxiv.org/abs/2612.18999

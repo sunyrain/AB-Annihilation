@@ -1,0 +1,60 @@
+name: Verify v7
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  calculations:
+    name: Interval bounds and saved data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AB_WORKERS: "2"
+      OMP_NUM_THREADS: "2"
+      FLINT_MODE: wheel
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Check file hashes and offline literature tables
+        run: python -S verify.py --archive
+      - name: Install Arb bindings
+        run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - name: Check the stored certificate and both quadrature implementations
+        run: |
+          python verify.py
+          python verify.py --full
+          bash verify_all.sh
+          python docs/figures.py
+          git diff --exit-code
+
+  proofs:
+    name: Lean 4.22.0 and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux toolchain
+        run: |
+          version=$(cut -d: -f2 lean/lean-toolchain)
+          test "$version" = v4.22.0
+          cd "$RUNNER_TEMP"
+          archive=lean-4.22.0-linux.tar.zst
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/$version/$archive"
+          echo "85097a4d659fe388193a5efb0c413b880e101f1290cc41d00eb60847b18f064e  $archive" | sha256sum --check
+          mkdir -p toolchain
+          tar --zstd -xf "$archive" -C toolchain --strip-components=1
+          echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Compile the eight files and inspect all public theorem reports
+        run: python3 lean/check.py --fetch
+      - name: Build the Lake library
+        working-directory: lean
+        run: lake --wfail build

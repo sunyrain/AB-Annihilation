@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.sh text eol=lf
+# Preserve the reference csv.writer output byte for byte, even in git archive.
+tail/intervals.csv -text whitespace=cr-at-eol
+*.tsv text eol=lf
+# Trailing tab characters represent missing fields in the RSS metadata.
+literature/rss_records.tsv whitespace=-blank-at-eol

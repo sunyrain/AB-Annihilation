@@ -1,0 +1,35 @@
+python-flint 0.9.0
+J_N [0.8095425 +/- 7.89e-8]
+F0 [0.1033171 +/- 7.92e-8]
+F1 [0.0404362 +/- 7.74e-8]
+F2 [-0.014032 +/- 2.31e-7]
+M_N [0.58954 +/- 2.02e-6]
+J_lower [0.8376896 +/- 8.84e-8]
+M_loss [0.000450889950734477074991 +/- 7.22e-25]
+M_lower [0.589088 +/- 9.04e-7]
+w [11.577429898034271492037 +/- 6.73e-22]
+A_lower [0.237677 +/- 3.40e-7]
+A_rounded [0.23755659895785424732580 +/- 4.79e-24]
+Finite sums through 1024; analytic remainders above 1024.
+Each pair is ordered as conditional mean variance, orthogonal variance.
+odd n > 64: checked < 0.000058, 0.001866
+  upper-bound enclosures: [5.78207343423914e-5 +/- 1.03e-20], [0.00186567775031038 +/- 3.28e-18]
+odd n > 96: checked < 0.000031, 0.001217
+  upper-bound enclosures: [3.04925315157225e-5 +/- 2.03e-20], [0.00121645711076701 +/- 3.59e-18]
+even n > 16: checked < 0.002186, 0.000231
+  upper-bound enclosures: [0.00218573609828875 +/- 3.24e-18], [0.000230657938088399 +/- 1.26e-19]
+even n > 20: checked < 0.001600, 0.000149
+  upper-bound enclosures: [0.00159941793332049 +/- 2.98e-18], [0.000148856112350428 +/- 7.42e-20]
+even n > 24: checked < 0.001237, 0.000104
+  upper-bound enclosures: [0.00123691694897235 +/- 2.88e-18], [0.000103707847470289 +/- 2.53e-19]
+Recomputing the 156 by 156 Gauss-Legendre sum...
+[-0.0288947160128252722867 +/- 8.27e-23]
+All 96 moment rows and the quadrature overlap the reference enclosures.
+Bernstein ellipse enclosures passed.
+Tensor Gauss error at most [5.575221038576933010489276214540e-10 +/- 7.86e-41]
+Unshifted, shift, sum [-0.01839495 +/- 8.84e-9] [-0.04367586212889245835278073056 +/- 2.50e-30] [-0.06207081 +/- 6.71e-9]
+Lost norms (odd and even) ([0.02919305052597072643134889287 +/- 6.31e-30], [0.361943134232126174166548644898 +/- 2.76e-31]) ([0.13824645772099146720935060746 +/- 2.15e-30], [0.1129388368527493197034405436995 +/- 3.85e-32])
+Relative tail error at most [0.015477450651066965965193225482 +/- 5.60e-31]
+Lower certificate for B [-0.07754826 +/- 6.68e-9]
+Lower certificate for A+B [0.15995174 +/- 6.68e-9]
+Inputs to the coefficient comparison checked.

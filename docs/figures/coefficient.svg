@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="262" viewBox="0 0 1080 262" role="img" aria-labelledby="title" xml:lang="en">
+<title id="title">Quadratic coefficient in dimension three</title>
+<rect width="1080" height="262" fill="#f6f9fb"/>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<path d="M70 130H1010" stroke="#b4c8d2" stroke-width="3" fill="none"/>
+<path d="M90.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="90.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.155</text>
+<path d="M240.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="240.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.156</text>
+<path d="M390.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="390.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.157</text>
+<path d="M540.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="540.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.158</text>
+<path d="M690.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="690.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.159</text>
+<path d="M840.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="840.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.160</text>
+<path d="M990.0 130v11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="990.0" y="172" font-size="20" font-weight="500" text-anchor="middle" fill="#496276">0.161</text>
+<text x="277.5" y="43" font-size="24" font-weight="600" text-anchor="middle" fill="#bd4e22">Lee–Cardy</text>
+<text x="277.5" y="79" font-size="26" font-weight="600" text-anchor="middle" fill="#13344b">5/32 = 0.15625</text>
+<path d="M277.5 92V130" stroke="#bd4e22" stroke-width="2" fill="none"/>
+<circle cx="277.5" cy="130" r="9" fill="#bd4e22"/>
+<text x="765.0" y="43" font-size="24" font-weight="600" text-anchor="middle" fill="#00766f">Strict lower bound</text>
+<text x="765.0" y="79" font-size="26" font-weight="600" text-anchor="middle" fill="#13344b">κ &gt; 0.1595</text>
+<path d="M765.0 92V120" stroke="#00766f" stroke-width="2" fill="none"/>
+<path d="M765.0 130h245.0" stroke="#00766f" stroke-width="3" fill="none"/>
+<path d="M999.0 121l11 9-11 9" stroke="#00766f" stroke-width="3" fill="none"/>
+<circle cx="765.0" cy="130" r="9" fill="#f6f9fb" stroke="#00766f" stroke-width="4"/>
+<path d="M277.5 186v11H765.0v-11" stroke="#496276" stroke-width="2" fill="none"/>
+<text x="521.25" y="233" font-size="24" font-weight="600" text-anchor="middle" fill="#13344b">0.1595 − 5/32 = 0.00325</text>
+</g>
+</svg>
