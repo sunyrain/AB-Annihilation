@@ -3,7 +3,7 @@
 **Jiangjie Qiu**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Awaiting independent peer review
 
-[Paper · 24 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf)
+[Paper · 25 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf)
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -38,7 +38,7 @@ The initial count pairs are i.i.d. across sites. The two counts at one site may 
 
 ## How much does unequal diffusion change the amplitude?
 
-In three dimensions, hold the mean diffusivity $\bar D=(D_A+D_B)/2$ fixed and write $r=(D_A-D_B)/(D_A+D_B)$. Exchanging the species leaves the density unchanged. [Theorem 6](source/main.tex#L473-L511) identifies the first correction to the equal-rate amplitude.
+In three dimensions, hold the mean diffusivity $\bar D=(D_A+D_B)/2$ fixed and write $r=(D_A-D_B)/(D_A+D_B)$. Exchanging the species leaves the density unchanged. [Theorem 6](source/main.tex#L475-L513) identifies the first correction to the equal-rate amplitude.
 
 ```math
 R(r)=\frac{c_3(D_A,D_B)}{c_3(\bar D,\bar D)}
@@ -54,10 +54,10 @@ The manuscript bounds $\kappa$ from below. The gap between coefficients exceeds 
 | Question | Paper | Main step |
 | --- | --- | --- |
 | How fast does density decay in any dimension? | [§2](source/main.tex#L96-L221), pp. 2–6 | Two-sided order $(1+t)^{-\min(d/4,1)}$ |
-| What fixes the leading constant below dimension four? | [§§3–4](source/main.tex#L222-L439), pp. 6–12 | A two-phase diffusion from spatial white noise and the expectation formula (22) |
-| How long does the minority persist near balance? | [§5](source/main.tex#L440-L472), p. 12 | For one initial particle per site with small bias $\delta$ toward B, the integrated A density grows as $K_3\delta^{-1/3}$ in three dimensions |
-| Where does the second-order correction come from? | [§§6–7](source/main.tex#L473-L642), pp. 12–16 | The first response and a contribution from changes of sign |
-| Why is the coefficient strictly larger? | [Appendices A–C](source/main.tex#L644-L985), pp. 17–23 | A conditional projection, Hermite tails and finite quadrature |
+| What fixes the leading constant below dimension four? | [§§3–4](source/main.tex#L222-L441), pp. 6–12 | A two-phase diffusion from spatial white noise and the expectation formula (22) |
+| How long does the minority persist near balance? | [§5](source/main.tex#L442-L474), pp. 12–13 | For one initial particle per site with small bias $\delta$ toward B, the integrated A density grows as $K_3\delta^{-1/3}$ in three dimensions |
+| Where does the second-order correction come from? | [§§6–7](source/main.tex#L475-L644), pp. 13–17 | The first response and a contribution from changes of sign |
+| Why is the coefficient strictly larger? | [Appendices A–C](source/main.tex#L646-L987), pp. 18–24 | A conditional projection, Hermite tails and finite quadrature |
 
 The density, process and occupation-time results use no numerical input. The interval calculations enter the strict coefficient comparison. [Eight Lean files](lean/README.md) verify selected mathematical steps under explicit hypotheses. The [literature screen](calculations/literature/README.md) records the coverage and gaps of a separate search. It cannot establish priority.
 
@@ -86,7 +86,7 @@ python verify.py --full
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex assisted with typesetting, documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
+OpenAI Codex assisted with the martingale, white-noise and comparison arguments, typesetting, documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
 
 ## Citation and license
 

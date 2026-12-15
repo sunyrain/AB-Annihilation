@@ -21,7 +21,7 @@ The quick check uses the stored [quadrature](../calculations/finite/sum.txt) and
 
 ## What to check in the output
 
-The decomposition $\kappa=A+B$ is [equation (28)](../source/main.tex#L553-L569). Here $A$ and $B$ denote contributions to the coefficient.
+The decomposition $\kappa=A+B$ is [equation (28)](../source/main.tex#L555-L571). Here $A$ and $B$ denote contributions to the coefficient.
 
 | Step | Program | Required comparison |
 | --- | --- | --- |
@@ -56,4 +56,4 @@ pdflatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide
 pdflatex -halt-on-error -output-directory=build supplement/AB-Annihilation-Guide.tex
 ```
 
-The [paper](../AB-Annihilation.pdf) has 24 pages and the [guide](../supplement/AB-Annihilation-Guide.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the two README illustrations with the Python standard library.
+The [paper](../AB-Annihilation.pdf) has 25 pages and the [guide](../supplement/AB-Annihilation-Guide.pdf) has three. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the two README illustrations with the Python standard library.
