@@ -1,6 +1,6 @@
 # Lean verification of selected steps
 
-[Paper](../AB_Density_Amplitude.pdf) · [中文导读](../AB_Review_CN.pdf) · [Axiom reports](../lean_verification.txt) · [Numerical checks](../docs/reproduction.md)
+[Paper](../AB-Annihilation.pdf) · [中文导读](../supplement/AB-Annihilation-Guide-CN.pdf) · [Axiom reports](checks.txt) · [Numerical checks](../docs/reproduction.md)
 
 Eight independent files contain 46 public theorems. The proofs cover selected implications in the manuscript. For example, [`AB.Bounds.separation`](Bounds.lean#L138-L158) takes the projection inequality, quadrature error, moment bounds and other explicit hypotheses as inputs. It concludes that $\kappa>0.1595>5/32$. Lean does not run FLINT.
 
@@ -16,7 +16,7 @@ The [toolchain file](lean-toolchain) selects Lean. The [Lake manifest](lake-mani
 
 [The checker](check.py) runs Lean on each source file with warnings as errors. It compares the reported theorem names with the public declarations in the file and fails on a missing, repeated or unexpected report. It accepts only `propext`, `Classical.choice` and `Quot.sound`. The expected last line is `Checked 46 public theorems in 8 files.` Six intermediate bounds in `Bounds.lean` now have explicit reports in addition to the original forty.
 
-To build the Lake library after fetching the dependencies, run `lake --wfail build` from this directory. Users with a matching prebuilt `LEAN_PATH` can run `AB_LEAN_ENV=path bash verify_lean.sh` from the repository root.
+To build the Lake library after fetching the dependencies, run `lake --wfail build` from this directory. Users with a matching prebuilt `LEAN_PATH` can run `AB_LEAN_ENV=path bash checks/verify_lean.sh` from the repository root.
 
 ## Where the proofs enter
 

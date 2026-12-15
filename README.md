@@ -1,9 +1,9 @@
 # Density asymptotics for two-species annihilation with unequal diffusivities
 
-**Jiangjie Qiu** · Department of Chemical Engineering, Tsinghua University<br>
-Research manuscript · 15 December 2026 · No independent peer review claimed
+**Jiangjie Qiu**<br>
+Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Awaiting independent peer review
 
-[Paper · 24 pages](AB_Density_Amplitude.pdf) · [简体中文](README.zh-CN.md) · [中文导读 · 3 页](AB_Review_CN.pdf) · [LaTeX](source/AB_Density_Amplitude.tex) · [Reproduce](#reproduce-the-bounds) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff)
+[Paper · 24 pages](AB-Annihilation.pdf) · [简体中文](README.zh-CN.md) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Chinese reading guide](supplement/AB-Annihilation-Guide-CN.pdf)
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -24,9 +24,9 @@ Consider the box a particle can explore on the diffusion scale. Its side grows l
 | Standard deviation of the initial excess | $8$ |
 | Initial excess per site, measured by its standard deviation | $1/8$ |
 
-This calculation suggests an exponent. It leaves open how much excess crosses the boundary and how many opposite particles coexist inside. [Section 2](source/AB_Density_Amplitude.tex#L96-L221) controls transport fluctuations by deleting a starting site. It then uses the duration of potential encounters to bound how many distinct particles die.
+This calculation suggests an exponent. It leaves open how much excess crosses the boundary and how many opposite particles coexist inside. [Section 2](source/main.tex#L96-L221) controls transport fluctuations by deleting a starting site. It then uses the duration of potential encounters to bound how many distinct particles die.
 
-[Theorem 1](source/AB_Density_Amplitude.tex#L55-L75) gives a limit for the mean density **of either species**, $\rho(t)=\mathbb E A_t(0)=\mathbb E B_t(0)$.
+[Theorem 1](source/main.tex#L55-L75) gives a limit for the mean density **of either species**, $\rho(t)=\mathbb E A_t(0)=\mathbb E B_t(0)$.
 
 ```math
 \lim_{t\to\infty}t^{d/4}\rho(t)=\sqrt{v}\,c_d(D_A,D_B),\qquad d=1,2,3.
@@ -38,7 +38,7 @@ The initial count pairs are i.i.d. across sites. The two counts at one site may 
 
 ## How much does unequal diffusion change the amplitude?
 
-In three dimensions, hold the mean diffusivity $\bar D=(D_A+D_B)/2$ fixed and write $r=(D_A-D_B)/(D_A+D_B)$. Exchanging the species leaves the density unchanged. [Theorem 6](source/AB_Density_Amplitude.tex#L473-L511) identifies the first correction to the equal-rate amplitude.
+In three dimensions, hold the mean diffusivity $\bar D=(D_A+D_B)/2$ fixed and write $r=(D_A-D_B)/(D_A+D_B)$. Exchanging the species leaves the density unchanged. [Theorem 6](source/main.tex#L473-L511) identifies the first correction to the equal-rate amplitude.
 
 ```math
 R(r)=\frac{c_3(D_A,D_B)}{c_3(\bar D,\bar D)}
@@ -53,32 +53,34 @@ The manuscript bounds $\kappa$ from below. The gap between coefficients exceeds 
 
 | Question | Paper | Main step |
 | --- | --- | --- |
-| How fast does density decay in any dimension? | [§2](source/AB_Density_Amplitude.tex#L96-L221), pp. 2–6 | Two-sided order $(1+t)^{-\min(d/4,1)}$ |
-| What fixes the leading constant below dimension four? | [§§3–4](source/AB_Density_Amplitude.tex#L222-L439), pp. 6–12 | A two-phase diffusion from spatial white noise and the expectation formula (22) |
-| How long does the minority persist near balance? | [§5](source/AB_Density_Amplitude.tex#L440-L472), p. 12 | For one initial particle per site with small bias $\delta$ toward B, the integrated A density grows as $K_3\delta^{-1/3}$ in three dimensions |
-| Where does the second-order correction come from? | [§§6–7](source/AB_Density_Amplitude.tex#L473-L642), pp. 12–16 | The first response and a contribution from changes of sign |
-| Why is the coefficient strictly larger? | [Appendices A–C](source/AB_Density_Amplitude.tex#L644-L985), pp. 17–23 | A conditional projection, Hermite tails and finite quadrature |
+| How fast does density decay in any dimension? | [§2](source/main.tex#L96-L221), pp. 2–6 | Two-sided order $(1+t)^{-\min(d/4,1)}$ |
+| What fixes the leading constant below dimension four? | [§§3–4](source/main.tex#L222-L439), pp. 6–12 | A two-phase diffusion from spatial white noise and the expectation formula (22) |
+| How long does the minority persist near balance? | [§5](source/main.tex#L440-L472), p. 12 | For one initial particle per site with small bias $\delta$ toward B, the integrated A density grows as $K_3\delta^{-1/3}$ in three dimensions |
+| Where does the second-order correction come from? | [§§6–7](source/main.tex#L473-L642), pp. 12–16 | The first response and a contribution from changes of sign |
+| Why is the coefficient strictly larger? | [Appendices A–C](source/main.tex#L644-L985), pp. 17–23 | A conditional projection, Hermite tails and finite quadrature |
 
-The density, process and occupation-time results use no numerical input. The interval calculations enter the strict coefficient comparison. [Eight Lean files](lean/README.md) verify selected mathematical steps under explicit hypotheses. The [literature screen](literature/README.md) records the coverage and gaps of a separate search. It cannot establish priority.
+The density, process and occupation-time results use no numerical input. The interval calculations enter the strict coefficient comparison. [Eight Lean files](lean/README.md) verify selected mathematical steps under explicit hypotheses. The [literature screen](calculations/literature/README.md) records the coverage and gaps of a separate search. It cannot establish priority.
 
 ## Reproduce the bounds
 
 Run from the repository root with Python 3.10 or newer and assertions enabled. The reference Python run used 3.12.
 
 ```sh
-python verify.py --archive
-python -m pip install -r requirements.txt
 python verify.py
+python checks/reproduce.py --archive
+python -m pip install -r requirements.txt
+python checks/reproduce.py
 python verify.py --full
 ```
 
 | Command | Scope |
 | --- | --- |
-| `python verify.py --archive` | Check [SHA-256](SHA256SUMS) and the saved literature indices offline, using only the standard library |
-| `python verify.py` | Recheck the final comparison from the stored moments and quadrature |
-| `python verify.py --full` | Recompute all three appendices in temporary storage, compare 96 moment rows and the quadrature with the [reference run](docs/verification-python.txt), then verify the new bounds |
-| `bash verify_all.sh` | Full check with the original C++17/OpenMP quadrature on Linux. See the [Linux log](verification.txt) |
-| `python lean/check.py --fetch` | With Lean 4.22.0 and Lake, fetch Mathlib dependencies and check [46 public theorems](lean_verification.txt) |
+| `python verify.py` | Check [SHA-256](SHA256SUMS.txt) with the standard library |
+| `python checks/reproduce.py --archive` | Verify the local literature indices offline |
+| `python checks/reproduce.py` | Recheck the final comparison from the stored moments and quadrature |
+| `python verify.py --full` | Recompute all three appendices in temporary storage, compare 96 moment rows and the quadrature with the [reference run](checks/verification-python.txt), then verify the new bounds |
+| `bash checks/verify_all.sh` | Full check with the original C++17/OpenMP quadrature on Linux. See the [Linux log](checks/verification.txt) |
+| `python lean/check.py --fetch` | With Lean 4.22.0 and Lake, fetch Mathlib dependencies and check [46 public theorems](lean/checks.txt) |
 
 [Verification details and PDF builds](docs/reproduction.md) · [Manual GitHub Actions workflow](.github/workflows/verify.yml) · [Figure source](docs/figures.py)
 
@@ -91,3 +93,7 @@ OpenAI Codex assisted with typesetting, bilingual documentation, figures, the po
 Jiangjie Qiu. *Density asymptotics for two-species annihilation with unequal diffusivities*. Research manuscript, 15 December 2026. Please include the commit when citing a particular calculation or proof. [Citation metadata](CITATION.cff)
 
 © 2026 Jiangjie Qiu. The manuscript and all original material in this repository, including the code, figures and Lean proofs, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Full license](LICENSE). Third-party material, including bibliographic records and external dependencies, retains its own terms.
+
+## Other papers in this project
+
+[Forward-Dissipation](https://github.com/sunyrain/Forward-Dissipation) · [Large-Z-Exchange](https://github.com/sunyrain/Large-Z-Exchange) · [Planar-LJ-Crystallization](https://github.com/sunyrain/Planar-LJ-Crystallization)

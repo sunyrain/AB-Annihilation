@@ -1,8 +1,9 @@
 * text=auto eol=lf
 *.pdf binary
+*.png binary
 *.sh text eol=lf
-# Preserve the reference csv.writer output byte for byte, even in git archive.
-tail/intervals.csv -text whitespace=cr-at-eol
+*.csv text eol=lf
+# Preserve reference bytes and empty fields in the tabular inputs.
+calculations/tail/intervals.csv -text whitespace=cr-at-eol
 *.tsv text eol=lf
-# Trailing tab characters represent missing fields in the RSS metadata.
-literature/rss_records.tsv whitespace=-blank-at-eol
+calculations/literature/rss_records.tsv whitespace=-blank-at-eol

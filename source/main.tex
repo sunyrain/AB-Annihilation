@@ -906,7 +906,7 @@ of each such term. For fixed $k$, the norm of the projected sum is at most $\sum
  e_{1-\mathcal P}^2\le
  \left(\sum_i i v_i\right)\max_{1\le k\le20}\sum_{i\ge k}\frac{\ell_{ik}}i ,
 \]
-where the sums use positive even $i\le20$. Using \eqref{eq:30}, \texttt{finite/verify.py} gives
+where the sums use positive even $i\le20$. Using \eqref{eq:30}, \texttt{calculations/finite/verify.py} gives
 \[
  (d_{\mathcal P},d_{1-\mathcal P})<(0.02920,0.36200),\qquad
  (e_{\mathcal P},e_{1-\mathcal P})<(0.13825,0.11300)
@@ -950,14 +950,14 @@ Set $x=(s-1)/(s+1),\,y=(1-t)/(1+t)$. The nonspatial prefactors in the monomial a
 \]
 Indeed the diagonal increments are the coefficients of $u,v$ and the squared cross entry is $uvxyH$. Taking $\partial_u\partial_v$ at $(1,1)$ gives $xy(3/4)D^{-5/2}(3K+5H/D)$. Divide by $(s-1)(1-t)$ for the two Laplacians. The remaining time weights $s^{-1/4}t^{-3/4}\dd s\,|\dd t|$ yield exactly $f_m f_n$ after cancellation. Time cutoffs followed by continuity of the resulting integrands justify \eqref{eq:33}.
 \subsection{Analytic continuation and certified quadrature}
-The file \texttt{finite/sum.cpp} uses the tensor Gauss--Legendre rule with 156 nodes in each coordinate. All nodes, weights and operations are enclosed by real ball arithmetic at 120 bits~\cite{r12}. To bound the quadrature error, substitute
+The file \texttt{calculations/finite/sum.cpp} uses the tensor Gauss--Legendre rule with 156 nodes in each coordinate. All nodes, weights and operations are enclosed by real ball arithmetic at 120 bits~\cite{r12}. To bound the quadrature error, substitute
 \[
  x=1-z^2(3-2z),\qquad y=1-w^4(5-4w),\qquad z,w\in[0,1],
 \]
 including the absolute Jacobian factors $6z(1-z)$ and $20w^3(1-w)$. Complexify just one new variable at a time on the Bernstein ellipse for $[0,1]$ of parameter $\rho=1.29$.
 
 \mini{Analyticity and size.}
-On the boundary use $\zeta=(2+\rho e^{i\theta}+\rho^{-1}e^{-i\theta})/4$. The interval checks in \texttt{finite/verify.py} split $0\le\theta\le\pi$ into $32768$ equal intervals and use conjugation. For either map $a=x,y$, $|\zeta|,|1-\zeta|<1.02$, $|a|<1.01$, $|1-a^2|<1.02$. They also give
+On the boundary use $\zeta=(2+\rho e^{i\theta}+\rho^{-1}e^{-i\theta})/4$. The interval checks in \texttt{calculations/finite/verify.py} split $0\le\theta\le\pi$ into $32768$ equal intervals and use conjugation. For either map $a=x,y$, $|\zeta|,|1-\zeta|<1.02$, $|a|<1.01$, $|1-a^2|<1.02$. They also give
 \[
  \Re x>-.006,\quad\Re x^2>-.0045,\quad\Re(x-x^2)>-.006,\qquad
  \Re y,\Re y^2>-.018 .
