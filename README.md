@@ -86,7 +86,7 @@ python verify.py --full
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex assisted with typesetting, translation of the reading guide, documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
+OpenAI Codex assisted with typesetting, documentation, figures, the portable Python quadrature, Lean axiom checks, verification runs and deposit metadata. The scope of the checks is described in the [reproduction guide](docs/reproduction.md).
 
 ## Citation and license
 
