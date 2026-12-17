@@ -3,7 +3,7 @@ defaultTargets = ["ABAmplitude"]
 
 [[lean_lib]]
 name = "ABAmplitude"
-roots = ["Contact", "Direct", "Order", "KernelAlgebra", "MixedHeat", "Ellipse", "Bounds", "Remainder"]
+roots = ["Contact", "Direct", "Order", "Encounters", "Response", "Locality", "Slice", "KernelAlgebra", "MixedHeat", "Ellipse", "Bounds", "Remainder", "Entrance"]
 
 [[require]]
 name = "mathlib"

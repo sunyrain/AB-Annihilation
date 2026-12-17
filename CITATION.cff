@@ -5,8 +5,9 @@ title: "Density asymptotics for two-species annihilation with unequal diffusivit
 authors:
   - family-names: Qiu
     given-names: Jiangjie
+    orcid: "https://orcid.org/0009-0002-3658-4733"
     affiliation: "Department of Chemical Engineering, Tsinghua University"
-date-released: "2026-12-15"
+version: "2026.12.17"
 repository-code: "https://github.com/sunyrain/AB-Annihilation"
 license: CC-BY-4.0
 keywords:
@@ -21,7 +22,9 @@ preferred-citation:
   authors:
     - family-names: Qiu
       given-names: Jiangjie
+      orcid: "https://orcid.org/0009-0002-3658-4733"
       affiliation: "Department of Chemical Engineering, Tsinghua University"
   year: 2026
-  url: "https://github.com/sunyrain/AB-Annihilation/blob/main/AB-Annihilation.pdf"
-  notes: "Research manuscript, 15 December 2026."
+  doi: "10.5281/zenodo.25236620"
+  url: "https://doi.org/10.5281/zenodo.25236620"
+  notes: "Concept DOI for the preprint series. Specify the version DOI when citing a particular deposit and the Git commit for this source snapshot."

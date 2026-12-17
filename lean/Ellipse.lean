@@ -36,15 +36,15 @@ theorem denominator (i j k x y : ℂ) (hq : 1 + x*y ≠ 0) :
 /-- A complex first argument and a real second argument. -/
 theorem complexFirst (i j k : ℝ) (x : ℂ) (y : ℝ)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
-    (hm : i+k ≤ 63) (hn : j+k ≤ 20) (hy : 0 ≤ y) (hy' : y ≤ 1)
-    (hx : -0.006 ≤ x.re) (hx₂ : -0.0045 ≤ (x^2).re)
-    (hd : -0.006 ≤ (x-x^2).re) :
-    0.332 ≤ (qD i j k x y).re := by
-  have h₀ : 0.622 ≤ (d₀ i k x).re := by
+    (hm : i+k ≤ 127) (hn : j+k ≤ 32) (hy : 0 ≤ y) (hy' : y ≤ 1)
+    (hx : -0.0035 ≤ x.re) (hx₂ : -0.0022 ≤ (x^2).re)
+    (hd : -0.0035 ≤ (x-x^2).re) :
+    0.272 ≤ (qD i j k x y).re := by
+  have h₀ : 0.555 ≤ (d₀ i k x).re := by
     simp only [d₀, Complex.add_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
       Complex.add_im, Complex.ofReal_im, add_zero, zero_mul, sub_zero]
     linarith only [hm, mul_le_mul_of_nonneg_left hx (add_nonneg hi hk)]
-  have h₁ : 0.622*j-0.290 ≤ (d₁ i j k x).re := by
+  have h₁ : 0.555*j-0.283 ≤ (d₁ i j k x).re := by
     have heq : d₁ i j k x =
         j*d₀ i k x + (x + i*x^2) + k*(1+i*(x-x^2)) := by unfold d₁; ring
     have hpart : 0 ≤ 1+i*(x-x^2).re := by
@@ -54,12 +54,12 @@ theorem complexFirst (i j k : ℝ) (x : ℂ) (y : ℝ)
       Complex.ofReal_im, zero_mul, sub_zero]
     linarith only [hm, hk, hx, mul_le_mul_of_nonneg_left hx₂ hi,
       mul_nonneg hk hpart, mul_le_mul_of_nonneg_left h₀ hj]
-  have h₂ : -0.320*j ≤ (d₂ i j k x).re := by
+  have h₂ : -0.325*j ≤ (d₂ i j k x).re := by
     have heq : d₂ i j k x = j*(x+i*x^2+k*x) := by unfold d₂; ring
     rw [heq]
     simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, sub_zero]
-    rw [mul_comm (-0.320)]
+    rw [mul_comm (-0.325)]
     apply mul_le_mul_of_nonneg_left _ hj
     linarith only [hm, hn, hj, hx, mul_le_mul_of_nonneg_left hx₂ hi,
       mul_le_mul_of_nonneg_left hx hk]
@@ -74,10 +74,10 @@ theorem complexFirst (i j k : ℝ) (x : ℂ) (y : ℝ)
 
 /-- A real first argument and a complex second argument. -/
 theorem complexSecond (i j k x : ℝ) (y : ℂ)
-    (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hn : j+k ≤ 20)
+    (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hn : j+k ≤ 32)
     (hx : 0 ≤ x) (hx' : x ≤ 1)
-    (hy : -0.018 ≤ y.re) (hy₂ : -0.018 ≤ (y^2).re) :
-    0.262 ≤ (qD i j k x y).re := by
+    (hy : -0.011 ≤ y.re) (hy₂ : -0.011 ≤ (y^2).re) :
+    0.285 ≤ (qD i j k x y).re := by
   let a := 1+(i+k)*x
   let b := j*a + x*(1+i*x)+k*(1+i*x*(1-x))
   let c := j*x*(1+i*x+k)
@@ -95,10 +95,10 @@ theorem complexSecond (i j k x : ℝ) (y : ℂ)
   have h₃ : x*(1+i*x+k) ≤ a := by
     unfold a
     linarith only [mul_nonneg hx0 (show 0 ≤ 1+i*x by positivity)]
-  have hb' : b ≤ 21*a := by
+  have hb' : b ≤ 33*a := by
     unfold b
     linarith only [h₁, mul_le_mul_of_nonneg_left h₂ hk, mul_le_mul_of_nonneg_right hn ha']
-  have hc' : c ≤ 20*a := by
+  have hc' : c ≤ 32*a := by
     unfold c
     rw [mul_assoc]
     exact (mul_le_mul_of_nonneg_left h₃ hj).trans

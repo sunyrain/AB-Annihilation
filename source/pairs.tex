@@ -1,0 +1,52 @@
+\subsection{Critical pair counts from the lattice to the diffusion scale}\label{sec:pairs}
+The preceding estimates also determine two-particle observables at a fixed time, even when the two sites coincide. Write $a_A=a$, $a_B=b$ and let
+\[
+ H_{ij}(z)=
+ \begin{cases}
+  1,&i=j,\\
+  H(z),&i\ne j.
+ \end{cases}
+\]
+For $i,j\in\{A,B\}$ let $C^{ij}_s(z)$ be the expected number of ordered pairs of distinct labels of types $i,j$ at $0,z$ at microscopic time $s$. Thus $C^{ii}_s(0)=\E[i_s(0)(i_s(0)-1)]$.
+
+\begin{corollary}[Critical pair profile]
+On any converging subsequence in Theorem~\ref{thm:critical}, locally uniformly for $q>0$ and uniformly in $z\in\Z^4$,
+\[
+ \begin{aligned}
+ N^4 C^{ij}_{N^2 q}(z)
+    &= H_{ij}(z)\,\E[a_i(q,0)a_j(q,z/N)]+o(1),\\
+ N^4 j(N^2 q)&=k_*\,\E[a(q,0)b(q,0)]+o(1).
+ \end{aligned}
+ \tag{P1}\label{eq:pairfour}
+\]
+Here $j(s)$ in the second line is the mean reaction intensity \eqref{eq:flux}. In the first line $C^{ij}$ can be replaced by the probability that both specified counts are positive, except that for $i=j,z=0$ the replacement is twice the probability of at least two particles of that species.
+
+In particular at balance in either uniqueness regime,
+\[
+ \lim_{s\to\infty}s^2 j(s)=c_4,\qquad
+ s^2 C^{AB}_s(z)=\tau_* c_4 H(z)+o(1)
+ \quad\text{for } |z|=o(\sqrt s).
+ \tag{P2}\label{eq:pairrate}
+\]
+\end{corollary}
+
+\begin{proof}
+Put $s=N^2 q$, $h=N^2\epsilon$, taking $q$ in a fixed compact positive interval and $\epsilon$ small enough that $h\le s/4$. Set $Y_i(x)=N^2 P_h^{D_i} i_{s-h}(x)$. For opposite species the argument of \eqref{eq:replace}, before translating a neighbour, gives
+\[
+ N^4 C^{ij}_{s}(z)=H(z)\,\E[Y_i(0)Y_j(z)]
+        +O(N^4 b_s(L)+L\epsilon)+o(1) .
+\]
+The reversal error is uniform in $z$. At the fixed intermediate time $l$ in that argument use displacements from the two respective starting sites. Dropping the survival indicator in the kernel difference leaves an integrable bound against two free displacement laws independent of $z$, and the late killing estimate is uniform.
+
+For the same species use the two free paths with distinct labels. The argument of \eqref{eq:third} applies without pair killing. A proposed contact removing the first label involves an opposite label, so the second label's free endpoint is still independent of this contact and the first free endpoint conditional on the history at $s/2$. The exceptional product bound now uses $m_i(s,0)m_i(s,z)$ in the definition of $b_s(L)$. It still satisfies \eqref{eq:ui}. In the smoothed product one must delete the diagonal of identical starting labels at $s-h$. After the factor $N^4$ its expectation is bounded by
+\[
+ N^4 \E[i_{s-h}(0)]\, p_{2h}^{D_i}(z)=O_\epsilon(N^{-2}).
+\]
+For the probability replacements, on the exceptional event bound the loss by the conditional free pair count from $s/2$. Otherwise it is bounded by free ordered triples having a repeated endpoint and species. Their conditional expectation is at most $C(L/s)^3$ by independence of distinct free labels. For a single count $m$ use $0\le m(m-1)-2\one_{\{m\ge2\}}\le m(m-1)(m-2)$.
+
+It remains to pass to the limit in the smoothed products. For fixed $\epsilon$, take any sequence $q_N\to q$ and first suppose $z_N/N\to w$ is finite. The path convergence and the local central limit theorem, with the truncation used for \eqref{eq:frozen}, give convergence of the two variables to the corresponding heat averages at time $q-\epsilon$ evaluated at $0,w$. Their squares are uniformly integrable by the proof of \eqref{eq:ui}, now with kernel time $\epsilon N^2$, constants depending on $\epsilon$ and deletion scale $K_y/N^2$. Thus the expectations of the products converge.
+
+If $|z_N|/N\to\infty$, the two smoothed counts have covariance tending to zero. Indeed their martingale differences on revealing site $y$ have norms bounded by $C_\epsilon N^{-2}e^{-c_\epsilon|x-y|/N}$ for centers $x=0,z_N$ by the same deletion estimate. Sum the products of these bounds. The limiting fields also decorrelate at large distances by Theorem~\ref{thm:excess}. Each observable in $L^2$ can be approximated by its conditional expectation on the noise of a large fixed ball, and the translated approximations are independent once disjoint. This applies at converging times by continuity in squared mean. Hence both comparisons reduce to products of means at large distances.
+
+Finally the limiting heat averages approach the two densities in $L^2$ as $\epsilon\downarrow0$, uniformly in the observation point and on the time interval, by stationarity, \eqref{eq:subheat} and the moment estimates. Taking $N\to\infty$, then $\epsilon\downarrow0$ and $L\to\infty$ proves the first line by the sequence criterion. The second follows by \eqref{eq:flux}, the probability replacement and \eqref{eq:green}. At balance with uniqueness, $\E a(q,0)=c_4/q$ by scaling, so $k_*\E[a(1,0)b(1,0)]=c_4$ by the mean equation. This gives \eqref{eq:pairrate}.
+\end{proof}

@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ("Contact", "Direct", "Order", "KernelAlgebra", "MixedHeat",
-           "Ellipse", "Bounds", "Remainder")
+MODULES = ("Contact", "Direct", "Order", "Encounters", "Response", "Locality", "Slice", "KernelAlgebra", "MixedHeat",
+           "Ellipse", "Bounds", "Remainder", "Entrance")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
 
@@ -71,8 +71,8 @@ def main():
             raise SystemExit(f"Unexpected proof shortcut or local axiom in {module}.")
         result = run("-DwarningAsError=true", f"{module}.lean")
         total += audit(module, source, result)
-    if total != 46:
-        raise SystemExit(f"Expected 46 public theorems, found {total}.")
+    if total != 106:
+        raise SystemExit(f"Expected 106 public theorems, found {total}.")
     print(f"Checked {total} public theorems in {len(sources)} files.")
 
 

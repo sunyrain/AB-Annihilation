@@ -66,29 +66,32 @@ def counts():
 
 
 def coefficient():
-    # Map [0.155, 0.161] to a uniform horizontal axis.
+    # A common axis for the prediction and both open endpoints.
     def pos(value):
-        return round(90 + 900*(value - 0.155)/0.006, 1)
+        return round(84 + 912*(value - 0.15)/0.05, 2)
 
-    p, bound = pos(5/32), pos(0.1595)
-    parts = [path("M70 130H1010", RULE, 3)]
-    for n in range(155, 162):
+    p, lo, hi = pos(5/32), pos(0.1712), pos(0.199)
+    mid = (lo + hi)/2
+    parts = [path("M64 126H1016", RULE, 3)]
+    for n in range(150, 201, 5):
         x = pos(n/1000)
-        parts.extend([path(f"M{x} 130v11", GRAY),
-                      label(x, 172, f"{n/1000:.3f}", 20, GRAY)])
+        parts.append(path(f"M{x} 126v{14 if n % 10 == 0 else 8}", GRAY))
+        if n % 10 == 0:
+            parts.append(label(x, 171, f"{n/1000:.2f}", 21, GRAY))
     parts.extend([
-        label(p, 43, "Lee–Cardy", 24, RED, 600),
-        label(p, 79, "5/32 = 0.15625", 26, INK, 600),
-        path(f"M{p} 92V130", RED), dot(p, 130, 9, RED),
-        label(bound, 43, "Strict lower bound", 24, TEAL, 600),
-        label(bound, 79, "κ > 0.1595", 26, INK, 600),
-        path(f"M{bound} 92V120", TEAL),
-        *arrow(bound, 130, 1010-bound, TEAL),
-        f'<circle cx="{bound}" cy="130" r="9" fill="{PAPER}" stroke="{TEAL}" stroke-width="4"/>',
-        path(f"M{p} 186v11H{bound}v-11", GRAY),
-        label((bound+p)/2, 233, "0.1595 − 5/32 = 0.00325", 24, INK, 600)
+        label(p, 40, "Lee–Cardy", 24, RED, 600),
+        label(p, 76, "5/32 = 0.15625", 26, INK, 600),
+        path(f"M{p} 89V126", RED), dot(p, 126, 9, RED),
+        label(mid, 40, "Certified interval", 24, TEAL, 600),
+        label(mid, 76, "0.1712 < κ < 0.199", 26, INK, 600),
+        path(f"M{lo} 126H{hi}", TEAL, 8),
+        path(f"M{lo} 104V126M{hi} 104V126", TEAL),
+        *(f'<circle cx="{x}" cy="126" r="9" fill="{PAPER}" stroke="{TEAL}" stroke-width="4"/>'
+          for x in (lo, hi)),
+        path(f"M{p} 187v12H{lo}v-12", GRAY),
+        label((lo+p)/2, 235, "Gap > 0.01495", 24, INK, 600)
     ])
-    save("coefficient", "Quadratic coefficient in dimension three",
+    save("coefficient", "Three-dimensional quadratic coefficient and its gap above 5/32",
          262, parts)
 
 

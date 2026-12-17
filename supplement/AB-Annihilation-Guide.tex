@@ -7,7 +7,7 @@
 \hypersetup{colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
  pdftitle={A guide to two-species annihilation with unequal diffusivities},
  pdfauthor={Jiangjie Qiu},
- pdfsubject={Reading guide, 15 December 2026, CC BY 4.0}}
+ pdfsubject={Reading guide, 17 December 2026, CC BY 4.0}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Two-species annihilation with unequal diffusivities}
 \fancyhead[R]{\small\thepage}
@@ -32,10 +32,10 @@
 \vspace{7pt}
 {\large Jiangjie Qiu\par}
 {\small Department of Chemical Engineering, Tsinghua University\par}
-{\small 15 December 2026\quad$\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small 17 December 2026\quad$\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 \end{center}
 \section{What determines the density in three dimensions?}
-For balanced initial data on the cubic lattice, Theorem~1 identifies the leading coefficient as well as the decay rate. The initial fluctuations and the two diffusivities enter separately,
+For balanced initial data on the cubic lattice, Theorem~1 identifies the leading coefficient as well as the decay rate. The variance of the initial charge sets the scale, while the two diffusivities determine the remaining factor.
 \[
  \boxed{\ \lim_{t\to\infty} t^{3/4}\rho(t)=\sqrt v\,c_3(D_A,D_B)\in(0,\infty).\ }
 \]
@@ -59,12 +59,14 @@ A box of side $\sqrt t$ contains about $t^{3/2}$ independent initial sites. The 
 Question & Result & Location\\ \midrule
 Decay in 3D & $c\,t^{-3/4}\le\rho(t)\le C\,t^{-3/4}$ & Sections 2.1--2.3\\[4pt]
 Existence of a limit & Limiting field and density amplitude in dimensions one to three & Sections 3--4\\[4pt]
-Small initial bias & Total occupation time of the minority species & Section 5\\[4pt]
-Nearly equal rates & Quadratic expansion and a strict discrepancy with the field-theory prediction & Sections 6--7 and the appendix\\
+Small initial bias & Total occupation time of the minority species & Sections 5, 8\\[4pt]
+Dimensions $d\ge4$ & Effective pair rate, critical system and expansion at equal diffusivities & Sections 6--7\\[4pt]
+Local motion & Poisson clouds on the scale of the particle spacing & Section 9\\[4pt]
+Nearly equal rates & Quadratic expansion and a strict discrepancy with the field-theory prediction & Sections 10--11 and Appendices A--C\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first three results have analytic proofs. Readers interested in three dimensions can skip the higher-dimensional lower bound in Section~2.4.
+The interval calculations enter the last row. Pages~4--5 explain the change at dimension four.
 
 \newpage
 \section{Matching bounds in three dimensions}
@@ -120,17 +122,91 @@ The limiting charge satisfies $\partial_t u=\Delta F(u)$ with $F(z)=D_Az_+-D_Bz_
 At balance, $\Delta P=u$. Section~4.3 iterates the pointwise maximum or minimum of two heat operators. Two comparisons determine $P$ and rule out different amplitudes along different subsequences.
 
 \mini{What does the small-contrast expansion show?}
-Set $r=(D_A-D_B)/(D_A+D_B)$. For the normalized amplitude $R$, Section~7 combines a heat-flow energy estimate with the contribution from sign changes near zero to obtain
+Set $r=(D_A-D_B)/(D_A+D_B)$. For the normalized amplitude $R$, Section~11 combines a heat-flow energy estimate with the contribution from sign changes near zero to obtain
 \[
  R(r)=1+\kappa r^2+O(|r|^{5/2}).
 \]
 Only the first response $Y$ of the field is needed. The sign changes contribute $\frac12\E[Y^2\mid X=0]$, where $X$ is the standardized local charge at equal rates. Pointwise linearization of the absolute value would miss this term.
 
-The appendix gives a computer-assisted bound $\kappa>0.1595>5/32$. The Lee--Cardy formula predicts $5/32$. The interval $0<|r|\le10^{-18}$ suffices for a strict discrepancy. The comparison at arbitrary contrast remains open. The leading density result holds for every fixed pair of positive diffusivities.
+The appendix gives $0.1712<\kappa<0.199$ using gradient and Hessian tests, Hermite projections and interval quadrature. Lee--Cardy predicts $5/32=0.15625$. A separate one-sided test in Section~11.5 gives
+\[
+ R(r)-R_{\rm LC}(r)>r^2/500,\qquad 0<|r|\le10^{-3}.
+\]
+ The comparison at arbitrary contrast remains open. The leading density result holds for every fixed pair of positive diffusivities.
 
 \mini{Scope of verification.}
-The Python and C++ quadratures both use FLINT and give overlapping intervals. The Lean audit checks axiom dependencies for 46 public theorems in eight files. The stochastic limit, PDE comparison and correspondence between integrals and code still require review. The paper awaits independent peer review. The literature search cannot establish priority.
+The Python and C++ quadratures both use FLINT and give overlapping intervals. The Lean audit checks axiom dependencies for 106 public theorems in thirteen files. The stochastic limit, PDE comparison and correspondence between integrals and code still require review. The paper awaits independent peer review. The literature search cannot establish priority.
 
 \mini{Use of large language models (LLMs).}
-OpenAI Codex assisted with preparing this guide, typesetting, documentation, figures, Python quadrature, Lean checks, numerical verification and deposit metadata.
+OpenAI Codex assisted with the mathematical arguments, this guide, typesetting, the numerical programs, Lean proofs and verification runs.
+\newpage
+\section{What changes at dimension four?}
+A diffusion box contains about $t^{d/2}$ sites. The standard deviation of its initial excess per site is of order $t^{-d/4}$. Above dimension four this is smaller than the observed density of order $1/t$. At $d=4$ the two scales coincide. Opposite particles can now coexist on the diffusion scale, so it is necessary to identify their local reaction rate.
+
+\mini{How many meetings count?}
+Run one isolated pair and let $Z$ be its relative walk. Its rate to each neighbour is $D_A+D_B$. Write
+\[
+ \mathcal G(z)=\int_0^\infty \mathbb P_z(Z_s=0)\dd s,\qquad
+ \tau_*=\lambda^{-1}+\mathcal G(0),\qquad k_*=1/\tau_* ,
+\]
+where $\lambda^{-1}=0$ for immediate cancellation. The probability that the pair starting at displacement $z$ ever reacts is $k_*\mathcal G(z)$. This follows by splitting its free occupation time at the killing time. At finite reaction rate the loss is read from co-located pairs. For immediate cancellation the incoming jumps from neighbours give the loss. A jump into a stack removes a single pair.
+
+\mini{Above four.}
+Section~6 runs a chosen pair over a shorter interval of length $t^{6/(d+2)}$ and bounds the error from a third label. At balance Theorem~6 gives
+\[
+ \rho(t)=\frac{\tau_*}{t}+O(t^{-1-\beta}),\qquad
+ \beta=\frac{d-4}{d+2}.
+\]
+The error is integrable at infinity. For one initial particle per site with bias $\delta$ toward B, this permits a finite correction to the leading logarithm in the integrated A density (Theorem~12).
+
+\mini{At four.}
+Section~7 conditions on an earlier configuration before identifying the random reaction measure. Every limiting pair has smooth densities at positive times and satisfies
+\[
+ a_t=D_A\Delta a-k_* ab,\qquad b_t=D_B\Delta b-k_* ab.
+\]
+At balance the initial trace of $a-b$ is $\sqrt v\,\mathcal W$. For $D_A=D_B=D$ heat flow determines the charge. A lower barrier $a+b\ge 2/(k_*t)$ makes two totals with the same charge contract. Theorem~7 gives
+\[
+ \tau_*<\lim_{t\to\infty}t\rho(t)\le\tau_*+\frac{k_*v}{4(8\pi D)^2}.
+\]
+For all positive diffusivities Theorem~9 proves the strict inequality $\liminf t\rho(t)>\tau_*$. This also gives a strict lower bound on the leading logarithmic coefficient of the minority occupation time.
+
+\mini{From a single site to a diffusion box.}
+In either balanced regime on page~5, Section~7.9 gives $t^2 j(t)\to c_4$ for the mean reaction intensity. For $|z|=o(\sqrt t)$,
+\[
+ t^2\E[A_t(0) B_t(z)]=\tau_*c_4\big(1-k_*\mathcal G(z)\big)+o(1).
+\]
+At $z=0$ the factor in parentheses vanishes under instantaneous annihilation. At a fixed neighbouring site it is positive.
+
+\mini{At the spacing between survivors.}
+Theorem~13 follows individual particles on this smaller scale. Conditional on the macroscopic fields, the local limit consists of independent Poisson clouds moving by Brownian motion. In dimension four outside the uniqueness regimes on the next page this holds on each converging macroscopic subsequence.
+
+\newpage
+\section{When is the four-dimensional limit unique?}
+Fix the average diffusivity $D=(D_A+D_B)/2$. The two parameters are
+\[
+ r=\frac{D_A-D_B}{D_A+D_B},\qquad
+ \sigma=\frac{k_*\sqrt v}{D}.
+\]
+The contrast $r$ measures asymmetry in transport. The parameter $\sigma$ compares the scale of the smoothed charge with the density scale set by the two-particle reaction. In either regime below the rescaled fields converge, with
+\[
+ \lim_{t\to\infty} t\rho(t)=c_4(v,D_A,D_B,\lambda)>\tau_*.
+\]
+Initial laws with the same charge variance yield the same limit. The thresholds are qualitative. The numerical contrast $10^{-3}$ on page~3 belongs to a separate three-dimensional comparison.
+
+\mini{What does a single discrepancy tell us?}
+In the macroscopic equations the effect of one extra unit of charge is carried by a diffusion that can switch species. In state A it changes to B at rate $k_*b$, and in state B it changes to A at rate $k_*a$. Section~7.6 shows that when the starting time tends to zero, its eventual effect forgets the starting species. Theorem~9 uses this fact to show that each subsequential limit is a function of the initial charge alone. Two subsequences could still give different functions. The next two arguments compare these functions on the same noise.
+
+\mini{Nearly equal diffusivities at fixed $v,D,\lambda$.}
+Theorem~10 proves uniqueness for sufficiently small $|r|$. Equation~(U8) controls how much the difference of two candidates can change when the noise outside a large ball is sampled again. The bound is proportional to the size of the difference itself. With this estimate, independent samples on separated balls control the fourth moment by the second. The difference of the charges is then small enough for the damping in the total-density equation to force both differences to vanish. Theorem~8 gives an expansion through every finite even order in $r$.
+
+\mini{Small fluctuations at any fixed contrast.}
+Fix $0<r_1<1$. For sufficiently small $\sigma$ the second argument works on $|r|\le r_1$. Theorem~11 obtains
+\[
+ k_*c_4=1+\frac{\sigma^2}{4(8\pi)^2}\Phi(r)+O_{r_1}(\sigma^4),
+ \qquad \Phi(r)=\sum_{j\ge0}\frac{2r^{2j}}{(j+1)(j+2)} .
+\]
+Here $\Phi(0)=1$ and $\Phi(r)-1\ge r^2/3$. After subtracting the equal-rate value the error is $O_{r_1}(\sigma^4 r^2)$ by (W3). Thus at fixed $D,v,\lambda$ every nonzero contrast in this range strictly raises the density constant, even as both parameters tend to zero.
+
+\mini{What remains open?}
+For arbitrary positive rates and charge variance, uniqueness of the critical limit remains open. The expansions through finite orders make no claim that the infinite series converge.
 \end{document}

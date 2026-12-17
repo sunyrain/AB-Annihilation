@@ -17,23 +17,15 @@ open OrderedRing
 
 variable {R : Type} [Field R] [LinearOrder R] [OrderedRing R]
 
-/-- The test projection of Appendix A with its three rounded enclosures. -/
-theorem conditional_bound (p J M w A : R)
+/-- Fixed quadratic test of Appendix A, with denominators cleared. -/
+theorem conditional_bound (p J M H w w₂ A : R)
     (pl : 314159 ≤ 100000 * p) (pu : 100000 * p ≤ 314160)
-    (hj : 8376 ≤ 10000 * J) (hm : 5876 ≤ 10000 * M)
-    (hw : 0 < w) (hw' : 1000 * w ≤ 11578)
-    (projection : (J^2 + 3 * M^2 / (2 * w)) / p ≤ A) :
-    2375 < 10000 * A := by
-  have jp := mul_le_mul_of_nonneg_right hj (show 0 ≤ J by grind)
-  have mp := mul_le_mul_of_nonneg_right hm (show 0 ≤ M by grind)
-  have term : 4473 < 100000 * (3 * M^2 / (2 * w)) := by
-    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
-      Field.IsOrdered.lt_mul_inv_iff_mul_lt _ _ (show 0 < 2 * w by grind)]
-    grind
-  have lower : 2375 < 10000 * ((J^2 + 3 * M^2 / (2 * w)) / p) := by
-    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
-      Field.IsOrdered.lt_mul_inv_iff_mul_lt _ _ (show 0 < p by grind)]
-    grind
+    (hj : 83768 ≤ 100000 * J) (hm : 589 ≤ 1000 * M) (hh : 1628 ≤ 10000 * H)
+    (hw : 1000 * w ≤ 11578) (hw₂ : 1000 * w₂ ≤ 9317)
+    (projection : 167520000 * J - 8376^2 + 6 * (2540000 * M - 254^2 * w)
+      + 10 * (870000 * H - 87^2 * w₂) ≤ 100000000 * p * A) :
+    2399 < 10000 * A := by
+  apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_left (show 0 < p by grind)).mp
   grind
 
 /-- For μ = √(2/π), the indicated upper bound for π suffices. -/
@@ -45,7 +37,7 @@ theorem mu_lower (p μ : R) (pu : 100000 * p ≤ 314160)
   have pcap := mul_le_mul_of_nonneg_right pu (sq_nonneg (a := μ))
   grind
 
-/-- Four norms in a single projection Q from (31) and (32). -/
+/-- Four norms in a single projection Q from (59) and (62). -/
 structure Part (R : Type) where
   b : R
   y : R
@@ -89,74 +81,108 @@ private theorem part_cap {u : Part R} {B Y D E : R} (h : u.caps B Y D E)
   unfold Part.loss
   grind
 
-/-- Steps (31)–(32), keeping the two projections separate. -/
+/-- Steps (59)–(62), keeping the two projections separate. -/
 theorem tail_bound {u v : Part R} (μ : R)
     (hμ : 79788 < 100000 * μ)
-    (hu : u.caps 58 1600 2920 13825)
-    (hv : v.caps 1866 149 36200 11300) :
-    100000 * (u.loss + v.loss) < 1590 * μ := by
-  have hu' := part_cap hu 7616 40000 (by grind) (by grind) (by grind) (by grind)
-  have hv' := part_cap hv 43198 12207 (by grind) (by grind) (by grind) (by grind)
+    (hu : u.caps 20 823 2221 12076)
+    (hv : v.caps 903 59 25200 5214) :
+    100000 * (u.loss + v.loss) < 633 * μ := by
+  have hu' := part_cap hu 4473 28688 (by grind) (by grind) (by grind) (by grind)
+  have hv' := part_cap hv 30050 7682 (by grind) (by grind) (by grind) (by grind)
   grind
 
-/-- Cleared form of the Appendix C error estimate for ρ = 129/100.
-    Only the lower side of the quadrature enclosure is needed. -/
+/-- Both directions of the Chebyshev error estimate with ρ = 5/4. -/
 def GaussError (quad raw : R) : Prop :=
-  29 * 129^312 * (quad - raw) ≤ 8 * 10^13 * (5 * 10^10) * 100^312 * 129
+  5^464 * (quad - raw) ≤ 8 * 10^34 * 5 * 4^464 ∧
+  5^464 * (raw - quad) ≤ 8 * 10^34 * 5 * 4^464
 
 theorem error_bound {quad raw : R} (h : GaussError quad raw) :
-    100000000 * (quad - raw) < 1 := by
+    1000000000 * (quad - raw) < 1 ∧ 1000000000 * (raw - quad) < 1 := by
   unfold GaussError at h
   grind
 
-/-- The right side of (33). The input for the shift is
-    −0.04367586 − 10⁻⁷. The factor 2/π applies only to the double sum. -/
-theorem finite_bound {p quad raw shift : R} (pl : 314159 ≤ 100000 * p)
-    (hq : -28894717 ≤ 1000000000 * quad)
+/-- Equation (63). The two-dimensional integral alone has the prefactor 2/π. -/
+theorem finite_bound {p quad raw shift : R}
+    (pl : 314159 ≤ 100000 * p) (pu : 100000 * p ≤ 314160)
+    (hl : -47475537 ≤ 1000000000 * quad) (hu : 1000000000 * quad ≤ -47475536)
     (err : GaussError quad raw)
-    (hs : -4367596 ≤ 100000000 * shift) :
-    -620711 < 10000000 * (2 * raw / p + shift) := by
-  have ee := error_bound err
-  have hr : -1839505 < 100000000 * (2 * raw / p) := by
+    (sl : -32076365 ≤ 1000000000 * shift) (su : 1000000000 * shift ≤ -32076364) :
+    -62301 < 1000000 * (2 * raw / p + shift) ∧
+    1000000 * (2 * raw / p + shift) < -62300 := by
+  obtain ⟨lo, hi⟩ := error_bound err
+  have lower : -3022390 < 100000000 * (2 * raw / p) := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
       Field.IsOrdered.lt_mul_inv_iff_mul_lt _ _ (show 0 < p by grind)]
     grind
+  have upper : 100000000 * (2 * raw / p) < -3022379 := by
+    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
+      Field.IsOrdered.mul_inv_lt_iff_lt_mul _ _ (show 0 < p by grind)]
+    grind
   grind
 
-/-- Use the lower side of (32), after multiplying through by μ. -/
+/-- Both sides of the sign-projection error in (62). -/
 theorem mixed_bound {μ B finite loss : R} (hμ : 0 < μ)
-    (hf : -620711 < 10000000 * finite)
-    (ht : 100000 * loss < 1590 * μ)
-    (hc : μ * (finite - B) ≤ loss) : -780 < 10000 * B := by
-  have delta : 100000 * (finite - B) < 1590 := by
+    (hf : -62301 < 1000000 * finite ∧ 1000000 * finite < -62300)
+    (ht : 100000 * loss < 633 * μ)
+    (hc : μ * (finite - B) ≤ loss ∧ μ * (B - finite) ≤ loss) :
+    -687 < 10000 * B ∧ 10000 * B < -559 := by
+  have lo : 100000 * (finite - B) < 633 := by
+    apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_left hμ).mp
+    grind
+  have hi : 100000 * (B - finite) < 633 := by
     apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_left hμ).mp
     grind
   grind
 
-/-- From the stated inputs to the coefficient gap of Theorem 6.
-    Here p represents π, u and v correspond to P and 1−P respectively. -/
-theorem separation (p μ J M w A B κ quad raw shift : R) (u v : Part R)
+/-- Appendix B.4, conditional variance after the three orthogonal deductions. -/
+theorem conditional_upper (p J trace radial grad hess A : R)
+    (pl : 314159 ≤ 100000 * p) (hj : 0 ≤ J) (hu : 10000 * J ≤ 8384)
+    (ht : 10000 * trace ≤ 2395) (hr : 16888 ≤ 100000 * radial)
+    (hg : 590 ≤ 100000 * grad) (he : 261 ≤ 100000 * hess)
+    (slice : A ≤ J^2 / p + (trace - radial - grad - hess) / 2) :
+    10000 * A < 2549 := by
+  have sq := mul_le_mul_of_nonneg_left hu hj
+  have scalar : 100000 * (J^2/p) < 22375 := by
+    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
+      Field.IsOrdered.mul_inv_lt_iff_lt_mul _ _ (show 0 < p by grind)]
+    grind
+  have rest : 100000 * ((trace - radial - grad - hess) / 2) < 3107 := by
+    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc,
+      Field.IsOrdered.mul_inv_lt_iff_lt_mul _ _ (show (0 : R) < 2 by grind)]
+    grind
+  grind
+
+/-- Combine the explicit analytic and numerical inputs for the amplitude comparison theorem. -/
+theorem separation (p μ J M H w w₂ A B κ quad raw shift trace radial grad hess : R) (u v : Part R)
     (pl : 314159 ≤ 100000 * p) (pu : 100000 * p ≤ 314160)
     (hm₀ : 0 ≤ μ) (hm₂ : p * μ^2 = 2)
-    (hj : 8376 ≤ 10000 * J) (hm : 5876 ≤ 10000 * M)
-    (hw : 0 < w) (hw' : 1000 * w ≤ 11578)
-    (projection : (J^2 + 3 * M^2 / (2 * w)) / p ≤ A)
-    (hu : u.caps 58 1600 2920 13825)
-    (hv : v.caps 1866 149 36200 11300)
-    (hq : -28894717 ≤ 1000000000 * quad)
+    (hj' : 10000 * J ≤ 8384)
+    (hj : 83768 ≤ 100000 * J) (hm : 589 ≤ 1000 * M) (hh : 1628 ≤ 10000 * H)
+    (hw : 1000 * w ≤ 11578) (hw₂ : 1000 * w₂ ≤ 9317)
+    (projection : 167520000 * J - 8376^2 + 6 * (2540000 * M - 254^2 * w)
+      + 10 * (870000 * H - 87^2 * w₂) ≤ 100000000 * p * A)
+    (htr : 10000 * trace ≤ 2395) (hrad : 16888 ≤ 100000 * radial)
+    (hg : 590 ≤ 100000 * grad) (he : 261 ≤ 100000 * hess)
+    (slice : A ≤ J^2 / p + (trace - radial - grad - hess) / 2)
+    (hu : u.caps 20 823 2221 12076)
+    (hv : v.caps 903 59 25200 5214)
+    (hl : -47475537 ≤ 1000000000 * quad) (hq : 1000000000 * quad ≤ -47475536)
     (err : GaussError quad raw)
-    (hs : -4367596 ≤ 100000000 * shift)
-    (hc : μ * (2 * raw / p + shift - B) ≤ u.loss + v.loss)
+    (sl : -32076365 ≤ 1000000000 * shift) (su : 1000000000 * shift ≤ -32076364)
+    (hc : μ * (2 * raw / p + shift - B) ≤ u.loss + v.loss ∧
+          μ * (B - (2 * raw / p + shift)) ≤ u.loss + v.loss)
     (hk : κ = A + B) :
-    2375 / 10000 < A ∧ -780 / 10000 < B ∧
-    1595 / 10000 < κ ∧ 5 / 32 < κ := by
-  have ha := conditional_bound p J M w A pl pu hj hm hw hw' projection
+    2399/10000 < A ∧ A < 2549/10000 ∧ -687/10000 < B ∧ B < -559/10000 ∧
+    1712/10000 < κ ∧ κ < 199/1000 ∧ 5/32 < κ := by
+  have ha := conditional_bound p J M H w w₂ A pl pu hj hm hh hw hw₂ projection
+  have ha' := conditional_upper p J trace radial grad hess A pl (by grind) hj' htr hrad hg he slice
   have hμ := mu_lower p μ pu hm₀ hm₂
   have ht := tail_bound μ hμ hu hv
-  have hf := finite_bound pl hq err hs
+  have hf := finite_bound pl pu hl hq err sl su
   have hb := mixed_bound (show 0 < μ by grind) hf ht hc
   grind
 
+#print axioms conditional_upper
 #print axioms conditional_bound
 #print axioms mu_lower
 #print axioms tail_bound
@@ -166,7 +192,7 @@ theorem separation (p μ J M w A B κ quad raw shift : R) (u v : Part R)
 #print axioms separation
 
 
-/-- In (24), a and b are the nonnegative square roots of 1+r and 1−r.
+/-- In (48), a and b are the nonnegative square roots of 1+r and 1−r.
     Set t=r², u=2−a−b and v=1−ab. -/
 private theorem inner_roots {r a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (ha₂ : a^2 = 1 + r) (hb₂ : b^2 = 1 - r) :
@@ -256,7 +282,7 @@ private theorem root_expansion {u v t y : R} (ht : 0 < t) (hy : 0 ≤ y)
     Field.IsOrdered.mul_inv_lt_iff_lt_mul _ _ ht]
   grind
 
-/-- An algebraic Taylor bound for (24). No differentiability or Taylor
+/-- An algebraic Taylor bound for (48). No differentiability or Taylor
     hypothesis is assumed. y is the full normalized Lee–Cardy expression. -/
 theorem lee_cardy_remainder {r a b y : R} (hr : 0 < r^2)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hy : 0 ≤ y)
@@ -270,12 +296,12 @@ theorem lee_cardy_remainder {r a b y : R} (hr : 0 < r^2)
 
 /-- Arithmetic margin for the quantitative comparison. -/
 theorem witness_margin :
-    (1595 : R)/10000 - 5/32 - 1/1000 - 1/100000 > 1/500 := by
+    (1712 : R)/10000 - 5/32 - 1/1000 - 1/100000 > 1/500 := by
   grind
 
 /-- x and y denote the two normalized amplitudes at contrast r. -/
 theorem witness {r x y κ : R} (hr : 0 < r^2)
-    (hk : 1595/10000 < κ)
+    (hk : 1712/10000 < κ)
     (hx : κ - 1/1000 ≤ (x-1)/r^2)
     (hy : (y-1)/r^2 ≤ 5/32 + 1/100000) :
     1/500 < (x-y)/r^2 ∧ r^2/500 < x-y := by
@@ -291,14 +317,14 @@ theorem witness {r x y κ : R} (hr : 0 < r^2)
   simp only [Field.div_eq_mul_inv] at lower ⊢
   grind
 
-/-- The upper remainder estimate for (24) is automatic for r² ≤ 10⁻⁵.
+/-- The upper remainder estimate for (48) is automatic for r² ≤ 10⁻⁵.
     The remainder estimate for x remains an explicit analytic input. -/
 theorem witness_from_roots {r x y κ a b : R} (hr : 0 < r^2)
     (small : 100000 * r^2 ≤ 1)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hy : 0 ≤ y)
     (ha₂ : a^2 = 1 + r) (hb₂ : b^2 = 1 - r)
     (hy₂ : r^2 * y^2 = 4 * (2-a-b))
-    (hk : 1595/10000 < κ) (hx : κ - 1/1000 ≤ (x-1)/r^2) :
+    (hk : 1712/10000 < κ) (hx : κ - 1/1000 ≤ (x-1)/r^2) :
     1/500 < (x-y)/r^2 ∧ r^2/500 < x-y := by
   have rem := lee_cardy_remainder hr ha hb hy ha₂ hb₂ hy₂
   exact witness hr hk hx (by grind)
@@ -308,8 +334,8 @@ theorem witness_from_roots {r x y κ a b : R} (hr : 0 < r^2)
 #print axioms witness_from_roots
 
 /-- The lower half of a little-o estimate for x and the defining equations
-    for (24) imply a strict comparison on a right neighborhood of zero. -/
-theorem eventual_witness {x y : R → R} {κ : R} (hk : 1595/10000 < κ)
+    for (48) imply a strict comparison on a right neighborhood of zero. -/
+theorem eventual_witness {x y : R → R} {κ : R} (hk : 1712/10000 < κ)
     (hx : ∀ ε : R, 0 < ε → ∃ δ : R, 0 < δ ∧
       ∀ r : R, 0 < r → r < δ → κ - ε ≤ (x r - 1)/r^2)
     (hy : ∀ r : R, 0 < r → r < 1 → ∃ a b : R,
@@ -333,7 +359,7 @@ theorem eventual_witness {x y : R → R} {κ : R} (hk : 1595/10000 < κ)
   exact (witness_from_roots (sq_pos (Preorder.ne_of_gt hr)) rs' ha hb hpos
     ha₂ hb₂ heq hk (h r hr rδ)).2
 
-/-- Translate the gap using (25), where z = (D_A−D_B)c₃(D̄,D̄). -/
+/-- Translate the gap using (49), where z = (D_A−D_B)c₃(D̄,D̄). -/
 theorem heat_step_gap {r x y z m m₀ : R}
     (hz : 0 < z) (hm : m = 4*z*x) (hm₀ : m₀ = z*y)
     (gap : r^2/500 < x-y) (hr : 0 < r^2) :

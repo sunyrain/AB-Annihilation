@@ -1,12 +1,6 @@
 Finite sums through 1024; analytic remainders above 1024.
 Each pair is ordered as conditional mean variance, orthogonal variance.
-odd n > 64: checked < 0.000058, 0.001866
-  upper-bound enclosures: [5.78207343423914e-5 +/- 1.03e-20], [0.00186567775031038 +/- 3.28e-18]
-odd n > 96: checked < 0.000031, 0.001217
-  upper-bound enclosures: [3.04925315157225e-5 +/- 2.03e-20], [0.00121645711076701 +/- 3.59e-18]
-even n > 16: checked < 0.002186, 0.000231
-  upper-bound enclosures: [0.00218573609828875 +/- 3.24e-18], [0.000230657938088399 +/- 1.26e-19]
-even n > 20: checked < 0.001600, 0.000149
-  upper-bound enclosures: [0.00159941793332049 +/- 2.98e-18], [0.000148856112350428 +/- 7.42e-20]
-even n > 24: checked < 0.001237, 0.000104
-  upper-bound enclosures: [0.00123691694897235 +/- 2.88e-18], [0.000103707847470289 +/- 2.53e-19]
+odd n > 128: checked < 0.000020, 0.000903
+  upper-bound enclosures: [1.94206328096968e-5 +/- 8.52e-21], [0.000902594889771950 +/- 1.55e-19]
+even n > 32: checked < 0.000823, 0.000059
+  upper-bound enclosures: [0.000822094926748994 +/- 1.16e-19], [5.82987142800812e-5 +/- 7.04e-21]

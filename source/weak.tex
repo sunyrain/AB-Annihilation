@@ -1,0 +1,151 @@
+\subsection{Small charge fluctuations at arbitrary fixed contrast}\label{sec:weak}
+There is another uniqueness regime. This time the diffusivities can be far apart. The dimensionless parameter and the function that enter the first correction are
+\[
+ \sigma=\frac{k_*\sqrt v}{D},\qquad
+ \Phi(r)=\sum_{j=0}^\infty\frac{2r^{2j}}{(j+1)(j+2)} .
+ \tag{W1}\label{eq:Phi}
+\]
+
+\begin{theorem}[Small fluctuations]\label{thm:weak}
+For every $0<r_1<1$ there is $\sigma_0(r_1)>0$ such that for $|r|\le r_1$ and $0<\sigma<\sigma_0(r_1)$ the uniqueness and convergence assertions of Theorem~\ref{thm:unique} hold. At balance $k_*c_4(v,D_A,D_B,\lambda)$ has an expansion to every finite order in even powers of $\sigma$, with coefficients depending only on $r$. Uniformly on $|r|\le r_1$,
+\[
+ k_* c_4(v,D_A,D_B,\lambda)
+       =1+\frac{\sigma^2}{4(8\pi)^2}\Phi(r)+O_{r_1}(\sigma^4).
+ \tag{W2}\label{eq:weak}
+\]
+In fact, writing $m_\sigma(r)=k_*c_4(v,D(1+r),D(1-r),\lambda)$,
+\[
+ m_\sigma(r)-m_\sigma(0)=
+ \frac{\sigma^2}{4(8\pi)^2}\big(\Phi(r)-1\big)+O_{r_1}(\sigma^4 r^2).
+ \tag{W3}\label{eq:joint}
+\]
+After decreasing $\sigma_0(r_1)$ if necessary, the constant strictly exceeds its equal-rate value at the same $D,v,\lambda$ throughout $0<|r|\le r_1$.
+\end{theorem}
+
+\begin{proof}
+Change spatial coordinates by $x=\sqrt D\,z$ and multiply both densities by $k=k_*$. Use $a,b$ for the new fields. The diffusivities are now $1\pm r$, the reaction coefficient is one, and the initial charge has law $\sigma\wh-\Theta$ with $\Theta=k\theta$. We work with $0<\sigma\le1$ and $|r|\le r_1$. Estimates \eqref{eq:kernel}--\eqref{eq:uniformsup} and \eqref{eq:fixedmass}--\eqref{eq:fourtwo} hold uniformly in these units with $\sqrt v$ replaced by $\sigma$ and $\theta$ by $\Theta$. Indeed the proof of \eqref{eq:kernel} uses only upper and positive lower bounds on the diffusivities. In \eqref{eq:relative} the resampling factor for the environment is now at most one times the fixed constant. The preliminary bound there need only hold separately for each pair. The oscillation argument proving \eqref{eq:weakder} needs no uniform rate of convergence.
+
+\mini{Fluctuations about the constant solution.}
+Put $h=(a-1/t,b-1/t)$. On cylinders $Q=[t,2t]\times B(x,\sqrt t)$ and for $\Theta t\le 2$ we have for each finite $p\ge2$
+\[
+ \left\|\sup_Q t |h|\right\|_p\le C_p(\sigma+\Theta t),\qquad
+ \left\|\sup_Q t |h-h'|\right\|_p\le C_p\sigma e^{-c_p R}
+ \tag{W4}\label{eq:hweak}
+\]
+when resampling beyond radius $R\sqrt t$ about $x$, $R\ge4$. First we need a mean estimate sharper than the one in \eqref{eq:uniformsup}. For $\Theta t\le 2$ we have
+\[
+ 1/t-\Theta\le\E a(t,0)\le 1/t+C\sigma^2/t .
+\]
+For the lower bound use \eqref{eq:strictfour} and $\Theta/(1-e^{-\Theta t})\ge1/t$ when $\Theta>0$. For $m=\E a$ and $w=m-1/t$ the mean equation gives
+\[
+ w'+(m+1/t)w\le(\V a+\V b)/2.
+\]
+The homogeneous propagator from $s$ to $t$ is bounded by $e^{\Theta(t-s)}(s/t)^2$ by the lower bound. Thus a boundary term at zero vanishes by \eqref{eq:uniformsup}. On each dyadic interval $[q/2,q]$ the variance integral is at most $C\sigma^2/q$ by the centered estimate before \eqref{eq:uniformsup}. Summing with the propagator gives the upper bound.
+
+At unit scale, \eqref{eq:resample} gives the asserted bounds first in $L^2$ of an enlarged cylinder, using also the centered estimate there. To upgrade to suprema take differences of the equations, either between a solution and $(1/t,1/t)$ or between the two copies. On this enlarged cylinder a difference $Z$ has source bounded by $C H |Z|$ with $H$ equal to one plus the suprema of the fields there. On a strictly smaller cylinder the cutoff heat formula as in \eqref{eq:15} bounds each component by $C\|Z\|_{L^1}$ plus the heat convolution of $C H |Z|$ on the larger cylinder. The heat kernel truncated at a fixed positive horizon belongs to space-time $L^{4/3}$ in dimension four. Two applications of Young's inequality on nested cylinders take $L^2$ to $L^4$ and then to the supremum, at cost $C(1+H)^2$. Apply H\"older and \eqref{eq:uniformsup}, and rescale. For bounded $R$ one can use the estimate for arbitrary retained noise in \eqref{eq:resample}.
+
+\mini{A time-dependent linear system.}
+Let $J=\operatorname{diag}(1,-1)$. In the signed variables $Jh$ the equations have the linear part given by diffusion with switching at rate $1/q$ from either state at time $q$. The remaining source is $-(1,-1)^\top h_A h_B$. Denote the two columns of the translation invariant transition kernel by $K_A(t,s),K_B(t,s)$, and set
+\[
+ C(t,s)=(K_A+K_B)/2,\qquad L(t,s)=K_A-K_B.
+\]
+For $0<s\le1/2$, the following bounds at $t=1$ hold, also after any fixed number of spatial derivatives in the first two,
+\[
+ |C(1,s,z)|\le C_0 e^{-c|z|^2},\qquad
+ |L(1,s,z)|\le C_0 s e^{-c|z|^2},\qquad
+ \int L(1,s,z)\dd z=s^2(1,-1)^\top .
+ \tag{W5}\label{eq:column}
+\]
+Indeed refresh the state with a fair coin at rate $2/q$. Couple the columns with the same refreshes. The probability of no refresh by $q$ is $(s/q)^2$, and the expected time spent before agreement up to time one is at most $s$. Given the state path, displacement has heat kernel with time parameter $\int_s^1 (1\pm r)\dd q$, between $(1-r_1)/2$ and $1+r_1$. The difference of these parameters is bounded by twice the time to agreement truncated at the horizon. The Gaussian kernel and its parameter derivative have the indicated decay. The event of no agreement accounts for the last formula. For $s>1/2$ we just use the bounded $L^1$ norms of both columns.
+
+There is a common kernel at zero $C(t,0)$ obtained by taking the last refresh before each $q>0$ in a Poisson process on $(0,t]$ with intensity $2\dd q/q$ and independent fair marks. This gives the limit with all spatial derivatives on positive strips by the Gaussian mixture. With $G_\ell$ the heat kernel of $\D$ at time $\ell$, it is
+\[
+ C(t,0)=\frac14\int_{-1}^1
+       \binom{1+w}{1-w}G_{(1+rw)t}\dd w .
+ \tag{W6}\label{eq:averageheat}
+\]
+For verification the Fourier multipliers of the sum and the difference of the two entries on the right are the averages of $1,w$ against $e^{-(1+rw)t|\zeta|^2}\dd w/2$. They solve $P'=-|\zeta|^2(P+rQ)$, $Q'=-|\zeta|^2(Q+rP)-2Q/t$, by integration by parts using $1-w^2$. The initial values $(1,0)$ agree with the refresh construction. Uniqueness follows by differentiating the squared Euclidean norm of a difference, which is nonincreasing.
+
+\mini{The quadratic integral.}
+For a scalar source $F$ define
+\[
+ \mathcal B F(t)=-J\int_0^t L(t,s)*F(s)\dd s .
+\]
+All convolutions here are spatial. We spell out the cancellation needed at zero. For a stationary field depending on $\wh$ write $F\in\mathcal A_b(H)$ when, for every $p\ge2$ finite,
+\[
+ t^b\|F(t,x)\|_p\le C_p H,\qquad
+ t^b\|F(t,x)-F'(t,x)\|_p\le C_p H e^{-c_p R}
+\]
+for resampling outside $B(x,R\sqrt t)$, $R\ge4$. These estimates may be restricted to a fixed range $0<t\le T$. Constants are uniform in $\sigma,r$ above and may change at each use. Products multiply the sizes $H$ and add the weights $b$ by H\"older. We claim that
+\[
+ F\in\mathcal A_2(H)\quad\Longrightarrow\quad
+ \mathcal B F\in\mathcal A_1(H) .
+ \tag{W7}\label{eq:map}
+\]
+Rescale the final time to one, multiplying $F$ by the square of the time scale. The late half of the integral follows from the $L^1$ bound. For $s<1/2$ the mean part costs at most $CH$ per unit time by the mass in \eqref{eq:column}. Partition space about the observation point into cubes of side $\sqrt s$ indexed by $i\in\Z^4$. On each cube the integral of $F(s)$ against any test bounded by one has norm at most $C_p H$. Its replacement by conditional expectation on the ball of radius $J_0\sqrt s$ about the center costs $C_p H e^{-c_p' J_0}$ in $L^p$, by resampling and integration. The estimate also holds if the retained ball is enlarged, up to a factor two by comparison with an independent exterior as in \eqref{eq:relative}.
+
+By \eqref{eq:column} the weights of these tests for the centered convolution are bounded by $Cs e^{-c|i|^2s}$. Their squared sum is bounded and their absolute sum is at most $C/s$. Use $J_0=C_p'(1+|\log s|)$ large enough that the total replacement error is at most $C_p H$ in $L^p$. Split the centered replacements into $O(J_0^4)$ independent classes as before. Within each class the norm of the weighted sum is at most $C_p H$ by the squared sum bound. For even $p$ expand the moment, discard singletons and bound each sum of powers of weights of degree at least two by its $\ell^2$ norm raised to that power. Increase to an even integer for other $p$. This gives the integrable estimate $C_p H(1+|\log s|)^4$ for the norm of the integrand.
+
+For an exterior resampling at radius $R$ split the spatial convolution at distance $R/2$. Inside use the resampling estimate with radius at least $R/(2\sqrt s)$ in the units of $F(s)$, and outside use the Gaussian tail. This gives $C_p H e^{-c_p R}/s$ on the early interval and $C_p H e^{-c_p R}$ on the late one, where the Gaussian mixtures over times at most two have uniform tails. For bounded rescaled radii use the ordinary moment bound. On the early interval take the geometric mean with twice the preceding integrable bound, retaining exponential decay and gaining integrability at zero. This proves \eqref{eq:map}.
+
+\mini{Initial values in the integral formula.}
+We have
+\[
+ h(t)=J C(t,0)*(\sigma\wh-\Theta)+\mathcal B(h_A h_B)(t)
+ \qquad (\Theta t\le 2).
+ \tag{W8}\label{eq:mildweak}
+\]
+Start at $\epsilon>0$ and consider the two initial terms. The first is $J C(t,\epsilon)*(a-b)(\epsilon)$. The trace estimate \eqref{eq:trace}, the derivative bounds of \eqref{eq:column} after scaling and convergence of the kernels in $L^1$ and $L^2$ give its stated limit. The second is $J L(t,\epsilon)*(h_A+h_B)(\epsilon)/2$. At final time one the mean costs $O(\epsilon)$ by the column mass. The centered part tends to zero by the cube argument for \eqref{eq:map}, with one extra factor $\epsilon$ since the input has weight one. Finally \eqref{eq:hweak} and \eqref{eq:map} give convergence of the integral. These arguments at unit scale apply at every indicated final time.
+
+\mini{Uniqueness.}
+Take $T>0$ with $\Theta T\le\sigma$. Use the difference notation $Z,X,M_p$ of Section~\ref{sec:unique} in the new units, and set $F=h_A^1 h_B^1-h_A^2 h_B^2$. The noise terms in \eqref{eq:mildweak} agree. We show
+\[
+ M_2(Z_i)\le C_{r_1}\sigma M_2,\qquad i=1,2 .
+ \tag{W9}\label{eq:absorbweak}
+\]
+For each scale $t\le T$ in $M_2$ rescale by $t$ and $\sqrt t$, multiplying densities by $t$. It suffices to estimate the output at $1\le q\le2$ in these units. On $1/2\le s\le2$ the integral of $\E F(s,0)^2$ is bounded by $C\sigma^2 M_4^2$, by averaging on each dyadic slab in space, using $|F|\le C(|h^1|+|h^2|)X$, \eqref{eq:hweak} and H\"older. By stationarity the bounded kernel $L^1$ norms suffice for this part.
+
+For $s<1/2$ the integral of $F$ over a cube of side $\sqrt s$ against a test bounded by one has $L^2(\PP)$ norm at most $C\sigma M_4$, by \eqref{eq:hweak} and \eqref{eq:fixedmass}. Replacing by the conditional mean on a ball of radius $R\sqrt s$ about the center costs at most $C\sigma M_4 e^{-c R}$. Indeed write $F=Z_1 h_B^1+h_A^2 Z_2$. For the change in $Z$ use the relative integral bound \eqref{eq:relative} in $L^4$ times the supremum bound for $h$ in $L^4$. For the change in $h$ use the second bound of \eqref{eq:hweak} times \eqref{eq:fixedmass}. The early centered estimate in \eqref{eq:map} thus holds with $p=2$ and size $\sigma M_4$. For the mean part, stationarity and the cube estimate give $|\E F(s,0)|\le C\sigma M_4/s^2$, so the column mass again suffices. We have proved \eqref{eq:absorbweak} using \eqref{eq:fourtwo}. Since $M_2\le M_2(Z_1)+M_2(Z_2)$, taking $\sigma$ sufficiently small forces $Z=0$ as in Section~\ref{sec:unique}. The argument on positive strips gives all later times, also for $\Theta>0$.
+
+\mini{Expansion and first correction.}
+At balance define
+\[
+ h_1(t)=J C(t,0)*\wh,\qquad
+ h_j=\mathcal B\left(\sum_{i=1}^{j-1}h_{i,A}h_{j-i,B}\right)
+      \quad(j\ge2).
+\]
+Here $h_1\in\mathcal A_1(1)$ by the Gaussian kernels and their tails. By \eqref{eq:map} each $h_j\in\mathcal A_1(1)$ and for every $l\ge1$
+\[
+ h-\sum_{j=1}^l\sigma^j h_j\in\mathcal A_1(\sigma^{l+1}).
+\]
+Indeed $h\in\mathcal A_1(\sigma)$ by \eqref{eq:hweak}. Inserting an expansion through $l-1$ into the product in \eqref{eq:mildweak} gains one order on the remainder, proving the assertion inductively. Under $\wh\mapsto-\wh$ the $j$th field has parity $(-1)^j$. Taking expectations at time one leaves only even powers.
+
+At time one write $m=\E a(1,0)=k c_4$. By scaling and the equation, $m=\E[a(1,0)b(1,0)]$, so $m^2-m=-\operatorname{Cov}(a(1,0),b(1,0))$. The coefficient of $\sigma^2$ in $m-1$ is $-\E[h_{1,A}(1,0)h_{1,B}(1,0)]$. From \eqref{eq:averageheat} and $\int G_s G_t=(4\pi(s+t))^{-2}$ this is
+\[
+ \frac{1}{4(8\pi)^2}\int_0^1\!\int_0^1
+               \frac{4xy}{(1+r(x-y))^2}\dd x\dd y .
+\]
+Here the two parameters in \eqref{eq:averageheat} are $2x-1$ and $1-2y$. Expand the denominator. Odd terms vanish and
+\[
+ (2j+1)\int_0^1\!\int_0^1 4xy(x-y)^{2j}\dd x\dd y
+ =\frac{8}{(2j+2)(2j+4)}
+ =\frac{2}{(j+1)(j+2)}
+\]
+by splitting at $x=y$. The series converges uniformly for $|r|\le r_1$. This proves \eqref{eq:weak}.
+
+\mini{Uniform comparison as both parameters vanish.}
+We justify the extra $r^2$ in \eqref{eq:joint}. Write the expansion just proved as
+\[
+ m_\sigma(r)=1+\sum_{j=1}^l b_j(r)\sigma^{2j}+O_{l,r_1}(\sigma^{2l+2}),
+ \qquad b_1(r)=\Phi(r)/[4(8\pi)^2] .
+\]
+Each $b_j$ is even by symmetry and uniqueness of the expansion coefficients. Each has two bounded derivatives on $[-r_1,r_1]$. To see this, vary $r$ in a slightly larger compact interval inside $(-1,1)$. All bounds in \eqref{eq:column} hold for the first three $r$ derivatives of the kernels, with the last integral then zero. Indeed, conditional on the state path the heat parameter is $1-s+rI$, $I$ the integrated sign of the state. Differentiation $l$ times gives the $l$th heat parameter derivative multiplied by $I^l$. For $s\le1/2$ these expressions are Lipschitz in $I$ with Gaussian bounds, so the same coupling applies. For $s>1/2$, $|I|\le 1-s$ cancels the loss per derivative, preserving uniform $L^1$ and tail bounds. The argument for \eqref{eq:map} therefore works for each differentiated integral. Taylor's formula with integral remainder gives the same estimates for differences after subtraction of the Taylor terms, with the appropriate power of the step. This proves twice differentiability in $L^p$ with the stated bounds, starting from \eqref{eq:averageheat} and applying the product rule inductively to $h_j$.
+
+We also need just one finite-order estimate in the other direction. For some finite $B\ge0$, uniformly for small $\sigma>0$ and $|r|\le\min(r_1,1/2)$,
+\[
+ m_\sigma(r)-m_\sigma(0)=d_\sigma r^2+O(\sigma^{-B}r^4).
+\]
+Here are details on the dependence of the constants in Theorem~\ref{thm:response}. In the present units \eqref{eq:uniformsup} gives all the uniform positive-strip bounds used there, also for derivatives by the mild equation. The centered test bound for \eqref{eq:early} follows directly from \eqref{eq:weakder}. A test bounded by one in a cube of side $\sqrt t$ at time $s\le t$ has gradient norm at most $C\sigma t$ deterministically by the displacement tail, so the Gaussian rotation argument for \eqref{eq:resample} bounds all centered moments. In \eqref{eq:inverse} the equal-rate field $G$ is $\sigma$ times the unit-noise heat flow. In the lower bound on $w$ the integral of $G^2$ thus has a factor $\sigma^2$, and the supremum in the exponential has uniformly bounded exponential moments. Hence $\E w(1,0)^{-p}\le C_p\sigma^{-2p}$. The survival estimate with $b=2$ loses at most $C\sigma^{-4}$, by bounding the exponential of a negative argument by an inverse power. The remaining induction through order four uses finite sums and products of these bounds, with integrals independent of $\sigma$. Since $|r|(1+|\log|r||)^4$ is bounded, taking expectations in \eqref{eq:induction} gives the asserted estimate, including the order-four coefficient in the error.
+
+Choose an integer $M$ with $2M>B+4$, then $l\ge M+1$. For $|r|\ge\sigma^M$ the small-$\sigma$ expansion gives \eqref{eq:joint} immediately. Indeed $b_j(r)-b_j(0)=O_j(r^2)$ and the remainder is $O(\sigma^4r^2)$. At $r=\sigma^M$ compare the two estimates divided by $r^2$. Since $b_1(r)-b_1(0)=b_1''(0)r^2/2+O(r^4)$, this gives $d_\sigma=\sigma^2 b_1''(0)/2+O(\sigma^4)$. Inserting this into the second estimate for $|r|\le\sigma^M$ proves \eqref{eq:joint} everywhere. Finally $\Phi(r)-1\ge r^2/3$ by \eqref{eq:Phi}, proving strictness.
+\end{proof}

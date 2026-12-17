@@ -1,0 +1,127 @@
+\subsection{Unequal diffusivities close to equality}\label{sec:response}
+The signed trace suffices to determine all the coefficients of an expansion at equal diffusivities, even without uniqueness off the diagonal. Keep $D=(D_A+D_B)/2$ fixed, set $D_A=D(1+r)$, $D_B=D(1-r)$, and take balanced data. Both $k=k_*$ and $\tau_*$ are independent of $r$. Write $\rho_r$ for the density and $\mathcal C(r)$ for the set of limit points of $t\rho_r(t)$ as $t\to\infty$.
+
+\begin{theorem}[Critical expansion]\label{thm:response}
+In dimension four there are numbers $c_{4,2j}$ depending only on $v,D,\lambda$, with $c_{4,0}=c_4(v,D,\lambda)$, such that for each integer $J\ge0$,
+\[
+ \sup_{c\in\mathcal C(r)}
+ \left|c-\sum_{j=0}^J c_{4,2j}r^{2j}\right|
+       =O_J(|r|^{2J+2})\qquad(r\to0).
+ \tag{R1}\label{eq:jet}
+\]
+In particular $\liminf_{t\to\infty}t\rho_r(t)>\tau_*$ for all sufficiently small $|r|$. The proof is independent of the uniqueness result below. Convergence of the series is left open.
+\end{theorem}
+
+\begin{proof}
+We construct the coefficients as random fields. The main difficulty is at time zero. In a heat integral for the charge, the elementary bound for the total density would require integrating $1/s$. We first obtain a bound uniform in $r$ on the heat averages that occur here. We then recover sufficient cancellation for each coefficient by taking finite differences in $r$.
+
+\mini{Uniform estimates.}
+Take any limit in Theorem~\ref{thm:critical} for $|r|\le1/2$. Denote its charge and total density by $u_r,n_r$ and couple it to the equal-rate solution using its own $W$. Thus $G=u_0=T_t W$ and $N_0=n_0$ are fixed functions of $W$, with $T_t=e^{tD\D}$. For a field $F$ use the seminorms
+\[
+ \|F\|_{p,m;b}=\sup_{t>0,\,x\in\R^4}
+     t^{b+m/2}\|\nabla^m F(t,x)\|_{L^p(\PP)},\qquad
+ 1\le p<\infty,\quad m=0,1,\ldots
+\]
+Write $F=O_b(h)$ when each seminorm is bounded by a constant times $h$, uniformly over the limits in question. Constants may depend on $p,m$, the expansion order and the fixed particle law.
+
+We have $u_r,n_r=O_1(1)$. For $m=0$ use \eqref{eq:17} as in the proof of Theorem~\ref{thm:critical}. The constants work for all $t>0$ since on the strip of scale $t$ the particle box has side comparable to $N\sqrt t$ and the estimates use bounded ratios of time to squared side. All walk estimates are uniform on this compact interval of diffusivities. For derivatives use the mild equations for $a,b$ on $[t/2,t]$. In a derivative of order $m>0$, put one derivative on the kernel in the time integral and $m-1$ on the product. The kernel costs $C(t-s)^{-1/2}$ in $L^1$, and induction with H\"older gives the assertion.
+
+We will use a second estimate, for $0<s\le t/2$,
+\[
+ \|\nabla^m\D T_{t-s}n_r(s,x)\|_p\le C_{p,m}t^{-2-m/2}.
+ \tag{R2}\label{eq:early}
+\]
+Here and below the unsubscripted probability space in a norm is the underlying joint law. To prove this, a centered test of either species at time $s$, supported on a cube of side $\sqrt t$ with test bounded by one, has $L^p$ norm at most $C_pt$. Indeed the normalized count proof of Section~4.1 applies to such a weighted count: the same deletion bounds hold and \eqref{eq:3} bounds the centered second moment uniformly. Pass to the limit first with a clipped power. The particle normalization is $N^{-2}$ and $\sqrt V$ for the box is of order $N^2t$. One can use smooth tests and a smooth partition on cubes of comparable size. The kernel in \eqref{eq:early} has integral zero and on successive cubes has supremum bounded by $C_m t^{-3-m/2}$ times summable Gaussian weights. Center separately on each cube and sum.
+
+Put
+\[
+ (\mathcal L F)(t)=D\int_0^t\D T_{t-s}F(s)\dd s.
+\]
+By \eqref{eq:early} on the first half and the derivative bounds on the second, $\mathcal L n_r=O_1(1)$. The charge equation and \eqref{eq:trace} give
+\[
+ u_r=G+r\mathcal L n_r,\qquad
+ (\partial_t-D\D)n_r=rD\D u_r-\tfrac{k}{2}(n_r^2-u_r^2).
+ \tag{R3}\label{eq:perturb}
+\]
+For the first identity start at $\epsilon>0$ and use the trace against the heat kernel at $t-\epsilon$ before sending $\epsilon$ to zero. Thus $u_r-G=O_1(|r|)$.
+
+\mini{Extra damping at equal rates.}
+Let $w=N_0-2/(kt)$. We claim
+\[
+ \E[w(1,0)^{-q}]<\infty\qquad(0<q<\infty).
+ \tag{R4}\label{eq:inverse}
+\]
+On $[1/2,1]\times B_1$ the supremum of $N_0$ is bounded by $C+M$, where $B_R$ is the ball of radius $R$ about zero and $M=\sup_{[1/4,1]\times B_2}|G|$. Indeed
+\[
+ M+C_0\big[(t-1/4)^{-1}+(4-|x|^2)^{-2}\big]
+\]
+is a supersolution of \eqref{eq:scalar} for sufficiently large $C_0$. The square of the bracket controls both its time derivative and its Laplacian in absolute value. Compare on smaller cylinders and use divergence on the parabolic boundary. Also $\E e^{qM}<\infty$ for all $q>0$. For instance bound $M$ by a fixed Sobolev norm on a slightly larger positive strip. Each of its finitely many Gaussian derivatives has uniformly bounded pointwise variance there, so Jensen applied to the integrated squares gives an exponential moment of a sufficiently small multiple of the squared norm.
+
+The field $w$ solves a heat equation with source $kG^2/2$ and killing $2/t+kw/2$. Use the Dirichlet kernel of $B_1$ from time $1/2$ and retain only the source on $Q=[1/2,3/4]\times B_{1/2}$. Positivity and continuity of this kernel on the relevant compact set give
+\[
+ w(1,0)\ \ge\ c e^{-C(1+M)}\int_Q G(s,x)^2\dd x\dd s .
+\]
+The integral has negative moments of every order. Project in $L^2(Q)$ onto any number $l$ of orthonormal spatial functions with the same normalized constant time factor. Their Gaussian coordinates have positive definite covariance since the Fourier multiplier $\int_{1/2}^{3/4}e^{-Ds|\zeta|^2}\dd s$ is strictly positive. The resulting sum of squares dominates a positive constant times a chi-squared variable with $l$ degrees of freedom. Take $l$ arbitrarily large and use Cauchy--Schwarz to prove \eqref{eq:inverse}.
+
+\mini{The initial comparison.}
+Set $z=n_r-N_0$. Its linear equation has source
+$rD\D u_r+k(u_r+G)(u_r-G)/2=O_2(|r|)$ and killing
+\[
+ k(n_r+N_0)/2\ge 1/t+kw/2.
+\]
+The factor $1/t$ alone would be borderline. For a Brownian motion $B$ of generator $D\D$ starting at $x$, independent of the fields, write $L=\log(t/s)>0$. The additional survival weight satisfies, for all finite $p\ge1$ and $b>0$,
+\[
+ \left\|\exp\left\{-\tfrac k2\int_s^t w(q,B_{t-q})\dd q\right\}
+          \right\|_{L^p(\PP\times\PP_B)}
+ \le C_{p,b}(1+L)^{-b}.
+\]
+In fact apply Jensen to the exponential with probability measure $\dd q/(Lq)$ and argument $-pkLq w(q,B_{t-q})/2$. By stationarity and scaling, $q w(q,B_{t-q})$ has the law of $w(1,0)$, so \eqref{eq:inverse} gives the bound. This argument needs no independence across scales.
+
+Apply the heat representation with killing from $\epsilon$ to $t$, and H\"older on the joint space of fields and path, taking $b=2$. The boundary term in $\|z(t,x)\|_p$ is bounded by $Ct^{-1}(1+\log(t/\epsilon))^{-2}$, using the factor $\epsilon/t$ from the first part of the killing. The source costs at most
+\[
+ \frac{C|r|}{t}\int_0^t (1+\log(t/s))^{-2}\,\frac{\dd s}{s}
+   =\frac{C|r|}{t}.
+\]
+These representations follow by stopping in large balls on positive strips and removing the boundary by the growth bound. Thus $z=O_1(|r|)$ for $m=0$, and for all $m$ by differentiating the ordinary mild equation on $[t/2,t]$ as above.
+
+\mini{Recursion and cancellation at zero.}
+Let $\mathcal J F$ be the heat integral with generator $D\D$, killing $kN_0$ and source $F$, starting at zero with zero boundary term. It takes $O_2(h)$ to $O_1(h)$. Indeed the propagator from $s$ to $t$ is dominated by $(s/t)^2 T_{t-s}$ by \eqref{eq:barrier}, and derivatives again follow on $[t/2,t]$. For $O_1(1)$ solutions of this linear equation an initial term at $\epsilon$ vanishes in every $L^p$. All fields below can equivalently be defined by limits of integrals cut off at positive times. The bounds for spatial derivatives give locally smooth spatial versions by Sobolev embedding and the equations on strips give the time derivatives.
+
+Starting with $U_0=G,N_0=n_0$, define recursively for $j\ge1$
+\[
+ \begin{aligned}
+ U_j&=\mathcal L N_{j-1},\\
+ N_j&=\mathcal J\left(D\D U_{j-1}+k G U_j+
+              \tfrac k2\sum_{i=1}^{j-1}(U_i U_{j-i}-N_i N_{j-i})\right).
+ \end{aligned}
+ \tag{R5}\label{eq:sequence}
+\]
+We verify both that these definitions make sense at zero and that for all $j\ge0$, with $L_r=1+|\log|r||$,
+\[
+ (u_r,n_r)-\sum_{i=0}^j r^i(U_i,N_i)
+             =O_1(|r|^{j+1}L_r^j),\qquad 0<|r|\le1/2 .
+ \tag{R6}\label{eq:induction}
+\]
+We proved the case $j=0$. Suppose the assertion holds through $j-1$, with all coefficients $O_1(1)$. For $0\le i<j$ and $y=s/t\le1/2$ we have
+\[
+ \|\nabla^m\D T_{t-s}N_i(s,x)\|_p
+ \le C_{i,p,m}t^{-2-m/2} y^{-1+1/(i+1)}(1+|\log y|)^i .
+ \tag{R7}\label{eq:cancel}
+\]
+For $i=0$ this is \eqref{eq:early}. Otherwise take the $i$th forward difference of the fields $n_{lh}$ at $l=0,\ldots,i$, divided by $i!h^i$, where $h=y^{1/(i+1)}/(2i)$. For each finite list of contrasts couple arbitrary limits conditionally on the same $W$. By \eqref{eq:induction} at order $i$ the divided difference equals $N_i+O_1(hL_h^i)$, since the lower powers cancel. After applying the heat derivative, \eqref{eq:early} bounds the difference by $Ct^{-2-m/2}h^{-i}$. For its error use the $L^1$ kernel bound $Ct^{-1-m/2}$ times $ChL_h^i/s$. These give \eqref{eq:cancel}. Only the law of $N_i$ enters the conclusion.
+
+In particular \eqref{eq:cancel} is integrable in $y$, so $U_j$ is defined and $O_1(1)$. To estimate the remainder put $E=n_r-\sum_{i<j}r^i N_i$. On $s/t\le\eta=|r|^{(j+1)^2}$ use \eqref{eq:early} for $n_r$ and \eqref{eq:cancel} for the coefficients. In the seminorms of weight one the contribution to $\mathcal L E$ is bounded by
+\[
+ C_j\left(\eta+\sum_{i<j}|r|^i \eta^{1/(i+1)}
+                  (1+|\log\eta|)^i\right)
+ \le C'_j |r|^j L_r^j .
+\]
+For $\eta\le s/t\le1/2$ the kernel bound and induction give $C_j |r|^j L_r^{j-1}\log(1/\eta)$, and on the last half use the derivatives of $E$. This proves the $u_r$ assertion at order $j$ by \eqref{eq:perturb}. Now
+\[
+ z=\mathcal J\left(rD\D u_r+kG(u_r-G)
+                       +\tfrac k2\big((u_r-G)^2-z^2\big)\right).
+\]
+In $z^2$ the error at order $j-1$ is multiplied by $O_1(|r|)$. Thus inserting the expansions gives exactly \eqref{eq:sequence} with error $O_1(|r|^{j+1}L_r^j)$, proving the induction.
+
+Under $W\mapsto-W$, $N_0$ is unchanged by uniqueness and $G$ changes sign. By \eqref{eq:sequence} the parities of $N_j,U_j$ are $(-1)^j,(-1)^{j+1}$ respectively. Every $c\in\mathcal C(r)$ is $\E n_r(1,0)/2$ for some limit, by Theorem~\ref{thm:critical} applied with $N=\sqrt t$. Take expectations in \eqref{eq:induction} at order $2J+2$ to obtain \eqref{eq:jet} with $c_{4,2i}=\E N_{2i}(1,0)/2$. The strict bound follows from \eqref{eq:four}.
+\end{proof}

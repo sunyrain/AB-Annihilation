@@ -1,0 +1,102 @@
+\section{Near balance at and above the critical dimension}
+\label{sec:crossover}
+
+For signs write $\rho_0^{\rm bal}=\rho_{1/2}$ for the fair density. The following sharpens the logarithmic part of Theorem~5.
+
+\begin{theorem}[Crossover and occupation time]\label{thm:crossover}
+If $d>4$, uniformly for $t\ge1$, $0<\delta t\le M$,
+\[
+ \rho_p(t)=\frac{\delta}{\exp(k_*\delta t)-1}+O_M(t^{-1-\beta}),
+ \qquad
+ I_p=\tau_*\log(\tau_*/\delta)+C_{\rm bal}+o(1)\quad(\delta\downarrow0),
+ \tag{45}\label{eq:cross}
+\]
+where $\beta$ is as in Theorem~\ref{thm:high} and
+\[
+ C_{\rm bal}=\int_0^1\rho_0^{\rm bal}(t)\dd t+
+ \int_1^\infty(\rho_0^{\rm bal}(t)-\tau_*/t)\dd t .
+\]
+For $d=4$ and any fixed positive diffusivities,
+\[
+ \liminf_{\delta\downarrow0}\frac{I_p}{\log(1/\delta)}>\tau_* .
+\]
+When $d=4$ and either Theorem~\ref{thm:unique} or Theorem~\ref{thm:weak} applies at $v=1$, write $c=c_4(1,D_A,D_B,\lambda)$ and $f(s)=\E a(s,0)$ for the solution of \eqref{eq:crit} with $v=\theta=1$. Then
+\[
+ \begin{aligned}
+ I_p&\sim c\log(1/\delta),\\
+ I_p-\int_0^{1/\delta}\rho_0^{\rm bal}(t)\dd t
+ &\longrightarrow\int_0^1(f(s)-c/s)\dd s+\int_1^\infty f(s)\dd s .
+ \end{aligned}
+ \tag{46}\label{eq:crossfour}
+\]
+\end{theorem}
+\begin{proof}
+For $d>4$ put $z(t)=\delta/(\exp(k_*\delta t)-1)$. Since $z'=-k_*z(z+\delta)$, the difference $w=\rho_p-z$ satisfies
+\[
+ w'+k_*(\rho_p+z+\delta)w=O_M(t^{-2-\beta}).
+\]
+By \eqref{eq:11} and \eqref{eq:high}, $\rho_p+\delta\ge\rho_0^{\rm bal}=\tau_*/t+O(t^{-1-\beta})$. Also $z+\delta=\delta/(1-e^{-k_*\delta t})\ge\tau_*/t$. Thus from $r$ to $t$, $1\le r\le t\le M/\delta$, the homogeneous propagator is at most $C_M(r/t)^2$. Variation of constants from $1$ proves the first assertion in \eqref{eq:cross} and convergence of the integral defining $C_{\rm bal}$.
+
+In dimension four \eqref{eq:11} bounds $I_p$ below by $\int_0^{1/\delta}\rho_0^{\rm bal}(t)\dd t-1$. The strict liminf follows from Theorem~\ref{thm:excess}.
+
+For the two regimes with a unique limit put $c=\tau_*$ and $f(s)=1/(\exp(k_*s)-1)$ when $d>4$, keeping the definitions in the statement for $d=4$. Then $\delta^{-1}\rho_p(s/\delta)\to f(s)$ at every $s>0$ by the estimate just proved or the critical uniqueness results. Subtract the rescaled fair density on $(0,1]$. By \eqref{eq:11} the difference there lies in $[-1,0]$. On $[1,\infty)$ use the uniform integrable bound from the proof of Theorem~5. Dominated convergence proves the limit in \eqref{eq:crossfour} in both cases. Integrating $\rho_0^{\rm bal}(t)\sim c/t$ gives the logarithmic equivalent. For $d>4$ the fair integral is $\tau_*\log(1/\delta)+C_{\rm bal}+o(1)$, and the limit of the difference is $\tau_*\log\tau_*$ by the primitive $\tau_*\log(1-e^{-s/\tau_*})$. This proves \eqref{eq:cross}.
+\end{proof}
+
+\section{The particle spacing and local motion}
+\label{sec:poisson}
+
+The diffusion scale describes the density seen in large boxes. On the smaller scale of the spacing between particles one can retain individual particles. In the equal-rate Poisson setting below dimension four this one-time limit is Theorem~2 of~\cite{r2}.
+
+\begin{theorem}[Local Poisson processes]\label{thm:poisson}
+Let $\alpha=\min(d/4,1)$ and $\ell=N^{2\alpha/d}$. Take balanced data, or signs with $N^{2\alpha}\delta_N\to\theta\ge0$. At a fixed macroscopic time $s>0$ and position $x\in\R^d$, put $x_N=\lfloor Nx\rfloor$ coordinatewise. For $0\le q\le Q<\infty$ consider
+\[
+ \mathcal Y_N^i(q)=\sum_{y\in\Z^d}i_{N^2s+\ell^2q}(y)\,
+               \delta_{(y-x_N)/\ell},\qquad i=A,B .
+ \tag{47}\label{eq:micro}
+\]
+These processes converge in the path topology of Theorem~4 to independent clouds of Brownian particles with generators $D_i\D$, conditionally on their macroscopic fields. Their initial point processes are independent homogeneous Poisson processes with intensities $(a(s,x),b(s,x))$, where
+\[
+ (a,b)=
+ \begin{cases}
+ (u_+,u_-),&d<4,\\
+ \text{the limiting pair of Theorem~\ref{thm:critical}},&d=4,\\
+ (g_\theta(s),g_\theta(s)+\theta),&d>4,
+ \end{cases}
+ \qquad \text{with }g_\theta\text{ as in \eqref{eq:strictfour}.}
+\]
+The convergence is joint with the positive-time macroscopic paths. In dimension four outside the regimes of Theorems~\ref{thm:unique} and~\ref{thm:weak} take a subsequence along which the macroscopic paths converge. For $d>4$ use mass $N^{2-d}$ instead of $N^{-d/2}$ in \eqref{eq:10}. The assertion holds jointly at finitely many distinct space-time points, with conditionally independent clouds at those points.
+\end{theorem}
+
+\begin{proof}
+For $d>4$ the rescaled means converge to the displayed functions by Theorems~\ref{thm:high} and~\ref{thm:crossover}, and the variance of a fixed macroscopic test is $O(N^{4-d})$ by \eqref{eq:3}. This gives the deterministic path limit. In detail, on a positive strip the drift in \eqref{eq:12} converges after integration, uniformly in the upper endpoint by integrating the mean absolute error. The motion martingale has squared supremum $O(N^{2-d})$ on this strip, by the jump estimate with mass $N^{2-d}$. For nonnegative tests the remainder after subtracting both terms is nonincreasing, so convergence on a finite time grid and continuity of the limit suffice. In every dimension write $X_N$ with mass $N^{2\alpha-d}$.
+
+\mini{A short interval for mixing.}
+Fix $0<\epsilon<s/2$ and continue all labels at time $N^2(s-\epsilon)$ freely until $N^2s$. For a nonnegative continuous compact test $g$ in \eqref{eq:micro}, put $G=1-e^{-g}$. Conditional on the history at the earlier time the free Laplace functional is a product of factors $1-p_j$ with
+\[
+ p_j=\sum_y p_{\epsilon N^2}^{D_i}(y-z_j)\,G((y-x_N)/\ell),
+\]
+where $z_j$ is the starting site of label $j$. The maximum $p_j$ is $O_\epsilon(\ell^d/N^d)=o(1)$, and the expected sum is bounded by translation and the density estimate. Thus the product differs from $\exp(-\sum_j p_j)$ by $o(1)$ in $L^1$. The sum converges jointly with the macroscopic paths to
+\[
+ \left(\int_{\R^d}G\right)\,(T_\epsilon^i a_i(s-\epsilon))(x),
+ \qquad a_A=a,\quad a_B=b .
+\]
+Indeed $\ell^d=N^{2\alpha}$, so the local central limit theorem gives exactly the macroscopic test by a heat kernel. Truncate its input outside a large ball and use the expected density and free tails to remove the truncation. Distinct centres at the same time give disjoint test supports for large $N$, so their exponents add.
+
+The expected number of free endpoints missing from the true configuration on each bounded observation set is at most
+\[
+ C\ell^d[\rho(N^2(s-\epsilon))-\rho(N^2s)].
+\]
+This follows by translating the free endpoints of labels that died, for either species. Its limsup tends to zero as $\epsilon\downarrow0$ by continuity of the limiting means. In each case $T_\epsilon^i a_i(s-\epsilon)\ge a_i(s)$ by the subsolution inequality. Its excess tends to zero in mean per unit volume, again by continuity. At a fixed point use stationary mean-square versions, obtained by mollification as in Section~\ref{sec:energy}. This proves the claimed limiting Laplace exponent as $\epsilon\downarrow0$.
+
+\mini{Joint conditioning.}
+To include a bounded Lipschitz function of finitely many macroscopic tests, replace any tests later than $s-\epsilon$ by their conditional means given that history. The argument for \eqref{eq:cond} gives expected conditional variance $O(N^{2\alpha-d})$ for each test, from $O(N^{d-2\alpha})$ labels in expectation on its rescaled support and the squared particle weight. The replacement therefore costs $o(1)$, and can be undone after evaluating the conditional product. At several distinct times start with the latest time, choosing $\epsilon$ so the earlier observations are already in the history. The resulting heat test at $s-\epsilon$ can be truncated as above and included among the macroscopic tests for the earlier observations. Iterating the argument and letting the mixing intervals shrink gives the product of the conditional Laplace functionals. Tightness at time zero of the local windows follows from bounded expected counts on compact sets.
+
+\mini{Following the labels.}
+Continue the labels at $N^2s$ freely over the local window. On a bounded set the expected number of paths that enter it \emph{after or at} their removal is at most
+\[
+ C_Q\ell^d[\rho(N^2s)-\rho(N^2s+Q\ell^2)]=o(1).
+\]
+Indeed send a unit from each reaction site along the removed label's future free path. By the strong Markov property at removal, the sum over possible starting sites of the probabilities of visiting the set is at most $C_Q\ell^d$. This follows by the exponential maximal displacement bound at scale $\ell$ over time $Q\ell^2$. The density difference tends to zero after rescaling since $\ell^2=o(N^2)$. Thus the actual and free paths agree locally with probability tending to one.
+
+For free motion truncate starting positions to a large bounded set in the spacing coordinates. The same displacement bound and initial mean estimate make the probability of any visitor from outside tend to zero uniformly as the set grows. For the finitely many retained particles, independent walk convergence to Brownian motion gives the asserted path convergence, by conditioning on their initial positions and taking truncation boundaries of zero limiting mass. For joint convergence one can include these independent future motions in the conditional product above, replacing $G$ by one minus the expected exponential of a finite list of path tests started at each local position. On the truncated set these expectations converge uniformly by the walk invariance principle and translation. Use disjoint initial sets for distinct centres and disjoint time windows for distinct times. The conditional variance argument is unchanged. The same truncation for the Brownian clouds gives locally finite, continuous measure-valued paths.
+\end{proof}

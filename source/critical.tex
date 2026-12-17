@@ -1,0 +1,181 @@
+\section{The critical dimension}
+\label{sec:four}
+Take $d=4$. Use \eqref{eq:10} with fixed diffusivities, either at balance or for signs with $N^2\delta_N\to\theta\ge0$. Write $T_s^i$ for the continuum heat semigroup of $D_i\D$. The factor $k_*$ in \eqref{eq:green} will now multiply a \emph{local} product.
+
+\begin{theorem}[Critical limit]\label{thm:critical}
+The pairs in \eqref{eq:10} are tight on compact positive-time intervals in the topology of Theorem~4. Every limit has continuous paths with smooth nonnegative densities $(a,b)$ at positive times and satisfies
+\[
+ \partial_t a=D_A\D a-k_* ab,\qquad \partial_t b=D_B\D b-k_* ab,\qquad
+ (a-b)(0)=\sqrt v\,\wh-\theta .
+ \tag{32}\label{eq:crit}
+\]
+The initial trace is in mean square against each smooth compactly supported test. The reaction measures $R_N$ converge along the same subsequence on positive-time strips to $k_* ab\dd t\dd x$.
+
+If $D_A=D_B=D$, the limit is unique, and the mean densities converge locally uniformly at positive times. At balance,
+\[
+ \lim_{t\to\infty}t\rho(t)=c_4(v,D,\lambda),\qquad
+ \tau_*<c_4(v,D,\lambda)\le
+ \tau_*+\frac{k_*v}{4(8\pi D)^2}.
+ \tag{33}\label{eq:four}
+\]
+Theorems~\ref{thm:unique} and~\ref{thm:weak} below give two regimes of uniqueness for unequal diffusivities.
+\end{theorem}
+
+\subsection{Uniform integrability in the critical dimension}
+We first show
+\[
+ \lim_{L\to\infty}\limsup_{t\to\infty} t^2 b_t(L)=0
+ \quad\text{uniformly for }\delta t\le M.
+ \tag{34}\label{eq:ui}
+\]
+It suffices to show uniform integrability of the squares of $Y=t m_i(t,x)$ as $t\to\infty$, since $mn\le\max(m,n)^2$. By \eqref{eq:free}, $\E Y^2\le C$. Let $J_y=|Y-Y^{-y}|$ for deletion of the input at $y$ at time zero. For $k=K_y$ and $p=2,4$,
+\[
+ J_y\le Ck/t,\qquad
+ \E[J_y^p\mid k]\le C_p(k/t)^p w_y,\qquad
+ w_y=\exp(-c|y-x|/\sqrt t).
+\]
+Indeed $p_{t/2}^{D_i}(z)\le C t^{-2}\exp(-c|z|/\sqrt t)$ by splitting the walk into two equal intervals, using the heat kernel supremum on one and the displacement tail on the other. For a displacement $z$, at least one half must have length at least $|z|/2$. The same exponential moments for a discrepancy as in Section~4.1, with scale $\sqrt t$, give the estimates after summing over the $k$ insertions.
+
+Apply the deletion inequality to $(Y-u)_+$ for $u$ large. Its mean is at most $C/u$. For $k\le t$, a nonzero deletion difference requires $Y^{-y}\ge u-C$. Conditional on $k$ this event has probability at most $C/u^2$, since $Y^{-y}$ is independent of $k$ and uniformly bounded in $L^2$. By conditional Cauchy--Schwarz, this part of the squared difference has conditional mean at most $C(k/t)^2w_y^{1/2}/u$. For $k>t$ use the second moment estimate directly. Since $\sum_y w_y^{1/2}\le Ct^2$,
+\[
+ \E (Y-u)_+^2\le C/u+C\E[K^2\one_{\{K>t\}}].
+\]
+Use $Y^2\one_{\{Y>2u\}}\le4(Y-u)_+^2$. This proves \eqref{eq:ui} under the given second moment assumption.
+
+\subsection{A conditional approximation of the local loss}
+Let $s$ be a microscopic time, $1\le h\le s/4$, and $s\delta\le M$. Put
+\[
+ U_i(x)=P^{D_i}_h i_{s-h}(x).
+\]
+We claim that for $s\to\infty$, $h\to\infty$,
+\[
+ s^2\sup_x\E\left|\E[L_s(x)\mid\mathcal F_{s-h}]-k_*U_A(x)U_B(x)\right|
+ \le C s^2 b_s(L)+C L(h+1)/s+o(1).
+ \tag{35}\label{eq:replace}
+\]
+The last term tends to zero uniformly as $h\to\infty$.
+
+For $y-x=z$ fixed, \eqref{eq:third} first replaces the conditional expectation of the true product by that of $V_{s,h}(x,y)$. The error bound holds in $L^1$ since the difference before conditioning is nonnegative. The latter conditional expectation is the two-walk kernel with pair killing applied to $A_{s-h}\otimes B_{s-h}$ at $(x,y)$, by symmetry of the joint kernel.
+
+\mini{Reversal over the last interval.}
+In $\ell^1$ of the two endpoints, the killed kernel started at $(x,y)$ differs from
+\[
+ H(z)\,p_h^{D_A}(\cdot-x)\otimes p_h^{D_B}(\cdot-y)
+\]
+by $o(1)$. In fact ignore killing after a fixed time $l<h$ at cost $O(l^{1-d/2})$. Given both positions at $l$ and survival, the remaining free kernels differ from the two displayed free kernels by $o(1)$ in $\ell^1$ for each fixed pair of positions. This follows from the local central limit theorem on a diffusive ball and the tail bound outside. Use dominated convergence and then let $l\to\infty$. Fixed translations of either final free kernel also cost $o(1)$. By \eqref{eq:coarse} at $s-h$ the cost of these kernel errors after multiplication by the initial product and expectation is $o(s^{-2})$. Use $z=0$ for finite rates and the neighbours for instant reaction, invoking \eqref{eq:stack} for the latter. The two formulas for $k_*$ prove \eqref{eq:replace}.
+
+\subsection{Passage to the random product}
+We give the details because replacing a conditional intensity in mean alone would not identify the random reaction measure.
+
+\mini{Compactness away from zero.}
+On $[\sigma,T]\subset(0,\infty)$ the estimates in Section~3.1 apply with a bounded rescaled density. Up to time zero the right side of \eqref{eq:13} is now $O_T(N^{-2}\log(2+N))$. By \eqref{eq:coarse} the expected rescaled reaction measure on an interval $I\subset[\sigma,T]$ and a bounded spatial set is at most $C|I|$, since the time factor $N^2$ cancels the particle weight $N^{-2}$. Extract the positive space-time measures for both species and reactions on positive strips, along with the initial charge tests, the species tests at positive rational times and the martingale suprema as in Section~3.1. Use a joint Skorokhod representation. The limiting reaction measure $R$ has no atom at any fixed deterministic time almost surely, by the expectation bound on open intervals. The limiting species measures have locally bounded densities by \eqref{eq:15}. Passing \eqref{eq:12} between rational times gives
+\[
+ a(t)f-a(r)f=D_A\int_r^t a(q)\D f\dd q-R((r,t],f)
+ \tag{36}\label{eq:balance}
+\]
+and the corresponding equation for $b$. Here the rational-time limits agree with the space-time densities in the following sense. Starting at rational $r$, the primitives in \eqref{eq:12} converge uniformly on compact strips and the reaction integrals converge at every continuity time. The resulting right-continuous path thus represents the limiting space-time measure. The local essential bounds extend to every time by right averages. In particular the paths at rational times used in \eqref{eq:balance} have these representatives.
+
+The proof of \eqref{eq:17} works here on positive strips with $d=4$, giving bounds on all moments of the local suprema. Indeed for $0<\tau\le1$ a cube of side $L\simeq N\sqrt\tau$ now has $\sqrt V\simeq N^2\tau$, and the normalized count on the enlarged strip still has bounded second moment. The argument does not require time integrability at zero. Summing on unit cubes as for \eqref{eq:18} gives almost sure polynomial growth uniformly on each positive strip. Translation invariance passes to the joint limit by lattice approximation. Equation \eqref{eq:balance} and $R\ge0$ give
+\[
+ a(t)\le T^A_{t-r}a(r),\qquad b(t)\le T^B_{t-r}b(r),\qquad 0<r<t .
+ \tag{37}\label{eq:subheat}
+\]
+For example, test the equation backwards with the heat evolution of a nonnegative compact test, inserting large spatial cutoffs, and drop the reaction loss. The heat tails and growth bound remove the cutoffs.
+
+\mini{Conditional fluctuations.}
+For rational $r<t$ in the strip and a fixed smooth compact test $f$,
+\[
+ \left\|R_N((r,t],f)-\E[R_N((r,t],f)\mid\mathcal F_{N^2r}]\right\|_2=o(1).
+ \tag{38}\label{eq:cond}
+\]
+To prove this, condition on the history at $N^2r$. The remaining instructions can be grouped independently by living label, storing fresh pair clocks at the $A$ label. Previously assigned priorities can be kept fixed. Deleting one label changes any later count test $N^{-2}\sum i\,g$ by at most $N^{-2}|g|$ at the discrepancy. For bounded $g$ supported on a fixed rescaled compact set the expected conditional variance is $O(N^{-2})$. Indeed the sum of the expected numbers of discrepancies in that set is bounded by $O(N^4)\den(N^2r)=O(N^2)$ by translation, sending one unit from each living label to its own deletion discrepancy. Multiply by $N^{-4}\|g\|_\infty^2$. Apply this to $g=f,\D_N f$, use Cauchy--Schwarz for the integrated drift and the motion martingale bound in \eqref{eq:12}. This gives \eqref{eq:cond} without a moment assumption on the square of the instantaneous reaction rate.
+
+\mini{Freezing the left endpoint.}
+Partition a rational interval $[\sigma,T]$ into rational intervals $[r,t]$ of mesh at most $\eta<\sigma/4$. For each interval use \eqref{eq:cond} and compensate conditionally at its left endpoint. In the intensity integral at $q\in(r,t]$, take $s=N^2q$, $h=N^2(q-r)$ in \eqref{eq:replace}. With
+\[
+ U_{N,i}(r,q,x)=N^2(P^{D_i}_{N^2(q-r)}i_{N^2r})(x)
+\]
+the replacement for the whole interval is
+\[
+ k_*\int_r^t N^{-4}\sum_x f(x/N)
+                U_{N,A}(r,q,x)U_{N,B}(r,q,x)\dd q.
+ \tag{39}\label{eq:frozen}
+\]
+For each fixed partition the limsup of the $L^1$ error summed over intervals is at most
+\[
+ C_{\sigma,T,f}\left[\limsup_{s\to\infty}s^2 b_s(L)+L\eta\right].
+\]
+Here take the uniform supremum in \eqref{eq:ui}. To apply dominated convergence near a left endpoint, both the true intensity and the expected product before rescaling are $O_{\sigma,T}(N^{-4})$ by \eqref{eq:coarse}, including when $h<1$.
+
+For $q-r$ bounded below by a positive number, \eqref{eq:frozen} converges in probability on our representation to the integral with integrand
+\[
+ k_*\int f(x)\,(T^A_{q-r}a(r))(x)\,(T^B_{q-r}b(r))(x)\dd x.
+\]
+On bounded input regions use the uniform local central limit theorem and vague convergence at $r$ against the compact family of translated, truncated heat kernels. The spatial tails are negligible in $L^1$ for the products by \eqref{eq:coarse} times the free kernel tails, and for the limit by the local moment bounds and stationarity. The same bounds remove a short initial piece at each $r$. Finally, by \eqref{eq:subheat} and the mean reaction bound, the differences $T^A_{q-r}a(r)-a(q)$ and $T^B_{q-r}b(r)-b(q)$ are nonnegative with mean per unit volume at most $C(q-r)$. This last estimate follows from \eqref{eq:balance} by stationarity. Uniform fourth moments on the strip and interpolation give convergence of the products in local $L^1$ in space and probability as $\eta\downarrow0$.
+
+Take first $N\to\infty$, next $\eta\downarrow0$, then $L\to\infty$ in the error bound, using \eqref{eq:ui}. The rational intervals and a countable determining family give $R=k_* ab\dd t\dd x$ almost surely. This identifies both equations on positive strips. Local heat regularity with bounded right side, followed by bootstrapping, gives smooth densities. The absence of time atoms now gives uniform convergence of the reaction primitives for nonnegative tests. Equation \eqref{eq:12} upgrades the convergence to the paths as in Section~3.3, including convergence of their expectations on the chosen subsequence.
+
+\subsection{The charge trace and the equal-rate entrance}
+\mini{Recovering the initial charge.}
+At criticality the bound on each density diverges like $1/t$ at zero. In the charge equation, however, the drift tested against $\D_N f$ has exactly zero mean since the lattice sum of $\D_N f$ is zero. Its $L^2$ norm is bounded uniformly by \eqref{eq:3}. Subtract \eqref{eq:12} from time zero, pass at positive times by Fatou and use the joint central limit theorem of Section~3.1. For $u=a-b$ and $W=\sqrt v\,\wh-\theta$ this gives
+\[
+ \|u(t)f-W(f)\|_{L^2(\PP)}\le C t\,\|\D f\|_{L^2(\R^4)} .
+ \tag{40}\label{eq:trace}
+\]
+One can first take rational times and a countable dense family. The same argument gives $\V(u(t)f)\le C\|f\|_{L^2}^2$ with mean $-\theta\int f$, so density and continuity extend the bounds to all positive times and Schwartz tests.
+
+Assume now $D_A=D_B=D$ and write $T_s=e^{sD\D}$. Subtraction gives the heat equation for $u$. Apply \eqref{eq:trace} with $T_{t-r}f$ at $r\downarrow0$ in $u(t)f=u(r)T_{t-r}f$. Hence $u(t)=T_t W$. The total $n=a+b$ solves
+\[
+ \partial_t n=D\D n-\tfrac12 k_*(n^2-u^2),\qquad n\ge |u|.
+ \tag{41}\label{eq:scalar}
+\]
+We must still rule out different total densities with this same charge.
+
+\mini{A lower barrier from the noise.}
+For $\epsilon>0$ put $Z_\epsilon=\min(1,\epsilon|u(\epsilon)|)$. A subsolution of \eqref{eq:scalar} starting below $n(\epsilon)$ is
+\[
+ \frac{T_{t-\epsilon} Z_\epsilon}{\epsilon+k_*(t-\epsilon)/2},\qquad t\ge\epsilon ,
+\]
+since the numerator is between zero and one. Comparison follows from the heat maximum principle with a nonnegative killing coefficient for the difference. All comparisons on a strip allow polynomial growth, by subtracting a small growing polynomial barrier as in Section~4.3.
+
+Write $V=v/(8\pi D)^2$. At one point $\epsilon u(\epsilon)$ has law $\sqrt V\,G_*-\epsilon\theta$ with $G_*$ standard normal. At two points a distance $l$ apart the Gaussian correlation is $\exp(-l^2/(8D\epsilon))$. The covariance of their clipped absolute values is bounded by that correlation, by expanding the bounded function in normalized Hermite polynomials and omitting its constant coefficient. Thus for fixed $t>0$,
+\[
+ T_{t-\epsilon}Z_\epsilon(x)\longrightarrow
+ m=\E\min(1,\sqrt V\,|G_*|)>0\quad\text{in }L^2(\PP),
+\]
+by integrating this covariance against two heat kernels. We get $n(t,x)\ge2m/(k_*t)$ almost surely, simultaneously by continuity from rational points. Restarting the scalar comparison at $r>0$ with this spatially constant lower bound, and ignoring the nonnegative source $k_*u^2/2$, gives
+\[
+ n(t,x)\ge\frac{2}{k_*(t-r+r/m)}
+ \quad\Longrightarrow\quad n(t,x)\ge\frac{2}{k_*t}.
+ \tag{42}\label{eq:barrier}
+\]
+
+\mini{Uniqueness.}
+For two solutions $n,\tilde n$ with the same $W$, the killing coefficient of their difference is $k_*(n+\tilde n)/2\ge 2/t$. Applying heat comparison to $t^2(n-\tilde n)$ and its negative gives
+\[
+ |n(t)-\tilde n(t)|\le(r/t)^2 T_{t-r}|n(r)-\tilde n(r)|,\qquad 0<r<t .
+\]
+The right side has expectation $O_t(r)$ at each point by the bounds on the two marginal laws. Couple any two limits conditionally independently given $W$ on their standard Borel path spaces. They agree almost surely, so the conditional laws are the same point mass. This gives joint uniqueness and makes the positive-time fields measurable functions of $W$.
+
+\mini{Size of the critical correction.}
+At balance the rescaling $a(t,x)\mapsto l^2 a(l^2 t,lx)$ and likewise for $b$ preserves the equation, trace law and bounds just used for comparison. Hence it preserves the law. Put $w=n-2/(k_*t)\ge0$. Then
+\[
+ (\partial_t-D\D)(t^2w)=\tfrac12 k_* t^2(u^2-w^2).
+\]
+Spatial stationarity and scaling, with $m_1=\E w(1,0)$, give
+\[
+ c_4=\tau_*+\tfrac12 m_1,\qquad
+ m_1=\tfrac12 k_*\left(V-\E w(1,0)^2\right).
+ \tag{43}\label{eq:criticalidentity}
+\]
+Indeed the mean of $t^2 w(t)$ is $tm_1$ and that of $t^2u(t)^2$ is $V$. If $m_1=0$ then $w(1,0)=0$ almost surely, contradicting $V>0$ in the second identity. This proves \eqref{eq:four}. Jensen further gives $c_4\le(\tau_*+\sqrt{\tau_*^2+V})/2$. Dropping the negative source in the equation for $t^2w$, starting at $r$ and sending $r\downarrow0$, gives
+\[
+ \|w(1,0)\|_2\le \tfrac12 k_*\int_0^1 s^2\|u(s,0)^2\|_2\dd s
+ =\tfrac{\sqrt3}2 k_*V .
+\]
+Here the initial term tends to zero in $L^2$ by scaling and the positive-time second moment. In particular the first correction at small charge variance has a two-sided error bound,
+\[
+ 0\le\tau_*+\frac{k_*V}{4}-c_4\le\frac{3k_*^3V^2}{16}.
+ \tag{44}\label{eq:smallvariance}
+\]
+All bounds in this section are analytic.\hfill$\square$

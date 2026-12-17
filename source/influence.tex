@@ -1,0 +1,136 @@
+\subsection{What randomness survives at criticality?}\label{sec:influence}
+We now allow any two positive diffusivities in dimension four. A limit in Theorem~\ref{thm:critical} is a priori coupled to $W$ and could contain further randomness. We show that in each such coupling there is no further randomness, and derive a strict density bound without identifying a common map for different subsequences.
+
+\begin{theorem}[Initial randomness and strict excess]\label{thm:excess}
+Each subsequential pair in Theorem~\ref{thm:critical} is measurable with respect to its own initial charge $W$. For any $t,T>0$, $x,y\in\R^4$,
+\[
+ \operatorname{Cov}(a(t,x),b(T,y))\le0.
+ \tag{I1}\label{eq:negative}
+\]
+For $m(t)=\E a(t,0)$ and $\theta$ as in \eqref{eq:crit},
+\[
+ m(t)>g_\theta(t),\qquad
+ g_\theta(t)=
+ \begin{cases}
+ \theta/(\exp(k_*\theta t)-1),&\theta>0,\\
+ \tau_*/t,&\theta=0.
+ \end{cases}
+ \tag{I2}\label{eq:strictfour}
+\]
+In particular at balance $\liminf_{t\to\infty}t\rho(t)>\tau_*$ for every fixed pair of positive diffusivities.
+\end{theorem}
+
+\begin{proof}
+For clarity we give the details of the passage from one discrepancy to a derivative of a macroscopic observable. We first show that the species of an early discrepancy has vanishing influence on its eventual effect. Only the charge it carries matters. In this proof put $k=k_*$.
+
+\mini{Linearized motion.}
+Fix $t>0$ and $f\ge0$ smooth and compactly supported. Consider either $a(t)f$ or $-b(t)f$. Use signed coordinates $(\delta a,-\delta b)$ for perturbations. The linearized forward equation from a positive time $s$ is the equation for densities of a particle with position and state $A,B$. In state $i$ it diffuses with generator $D_i\D$, and its switching rates at $(q,x)$ are
+\[
+ A\longrightarrow B:\ k b(q,x),\qquad B\longrightarrow A:\ k a(q,x).
+\]
+Indeed its reaction matrix in the signed coordinates has columns $(-kb,kb)^\top$ and $(ka,-ka)^\top$. Denote by $H_i(s,y)$ the expected terminal payoff starting at $(s,y,i)$, conditional on the fields. The payoff is $f$ in the state of the selected species, zero in the other. Thus $0\le H_i\le\|f\|_\infty$. A difference of two solutions has exactly the same representation with the arithmetic means of the two environments in the rates.
+
+Here are the analytic facts about this representation that we use. For smooth bounded nonnegative data at $s>0$, the nonlinear system is well posed up to $t$ by local iteration of its mild equations, positivity by killing and domination by the separate heat flows. The representation for the difference follows by duality with the backward equation. For polynomial growth on a strip one can first stop the motion in balls. Its spatial coordinates are continuous martingales with quadratic variation rates at most $2\max D_i$. Thus on a bounded time interval the maximal displacement has a Gaussian tail, independently of the switching rates. Switching is locally bounded, so there is no explosion. The forward representation extends to data of polynomial growth: equivalently, in the weak equation for a difference use the adjoint for rates cut off outside a large ball. The error there is bounded by the integral of a polynomial times the Gaussian tail of reaching the support of $f$. For fixed cutoff the tests and their spatial derivatives have rapid decay, by the heat formula with compactly supported switching term. This proves the representation on removing the cutoff. Uniqueness on a positive strip follows as well.
+
+\mini{Loss of the initial state.}
+For each fixed $R$ and spatial point $x$, let
+\[
+ \omega_s(x,R)=\sup_{i,j,\,y,z\in B(x,R\sqrt s)}
+                         |H_i(s,y)-H_j(s,z)|.
+\]
+Then
+\[
+ \E\omega_s(x,R)^2\longrightarrow0\quad(s\downarrow0)
+ \tag{I3}\label{eq:osc}
+\]
+uniformly in $x$. To prove this take $q_0<t/2$ sufficiently small. For any error probability $\eta>0$ and fixed large $L$ we specify a good event on the slab $[q,2q]$, $q\le q_0$, of probability at least $1-\eta$. On it the transition from $q$ to $2q$ starting anywhere in $B(x,L\sqrt q)$, in either state, dominates a common probability measure times a constant $\alpha>0$ independent of $q,x$. The measure may depend on the environment.
+
+Rescale by $q$ in time and $\sqrt q$ in space around $x$, multiplying densities by $q$. At rescaled time $3/2$ the total density has mean bounded below by a fixed positive constant by \eqref{eq:1} and \eqref{eq:11}. Its average with a nonnegative smooth test of integral one dilated to radius $M$ has variance at most $CM^{-4}$ by \eqref{eq:3} and passage to the limit. Thus with probability at least $1-\eta/2$ some species exceeds a fixed positive level somewhere in this ball if $M$ is large enough. On the rescaled slab in a ball of radius $\max(L,M)+3$, the two densities are bounded by a fixed constant outside an event of probability $\eta/2$. Use \eqref{eq:17} on slightly enlarged slabs. Interior heat estimates in \eqref{eq:crit} then give a uniform modulus of continuity near time $3/2$ in the smaller ball. Hence one of the switching rates is bounded below on a space-time cylinder of fixed positive size between $5/4$ and $7/4$, and both rates are bounded above in the large ball. If the lower rate is from $A$ to $B$, require one switch in this cylinder when starting from $A$, and no switch when starting from $B$. Keep only paths staying in the large ball. The Dirichlet heat kernels for the two diffusivities have strictly positive minima on the compact space and time ranges before and after this switch, with final position in the unit ball. The upper rate bound gives a uniform lower bound for the no-switch factors. This proves the asserted domination by a multiple of uniform measure on the unit ball in state $B$. The reverse case is identical.
+
+Use the successive slabs with $q=2^j s\le q_0$, in number $l$. Couple two motions at slab endpoints, using the common mass whenever the slab is good and both starts are within $L\sqrt q$ of $x$. Once together keep them together. Given the fields, the probability that either start lies outside at a specified step is at most $C(1+R^2)/L^2$ by the displacement bound. The probability of missing at least half the opportunities is therefore bounded by twice the fraction of bad slabs plus $C'(1+R^2)/L^2$. With at least $\lfloor l/2\rfloor$ attempts the probability of failing at all of them is at most $(1-\alpha)^{\lfloor l/2\rfloor}$, by conditioning at successive attempts. These bounds apply uniformly to any two starts in the defining supremum. Bound the payoff difference by twice its supremum times the failure probability. Take expectations, let $s\downarrow0$ and then take $L$ large and $\eta$ small. No independence of the slabs is required. This proves \eqref{eq:osc}.
+
+Moreover the two $H_i(s,\cdot)$ have a common limit $H_0$ in $L^2(\PP\times\dd x)$ as $s\downarrow0$. For $s'<s$ evolve from $(s',x)$ to time $s$ before evaluating $H$. Within $R\sqrt s$ use \eqref{eq:osc} and outside use the displacement tail. Let $R$ grow after taking the small-time limit. For spatial integration use the uniform Gaussian bound on reaching the compact support of $f$. In particular $H_0\ge0$.
+
+\mini{Observable at an intermediate time.}
+On the subsequence for \eqref{eq:crit} fix $0<s<t$. At time $s$ multiply both particle measures \eqref{eq:10} by a smooth cutoff $\chi_L$, equal to one on the ball of radius $L$ about zero and vanishing outside radius $2L$, with values in $[0,1]$. Convolve with a nonnegative symmetric smooth probability kernel $\varphi_\epsilon$ supported in a ball of radius $\epsilon\le1$. Starting with these densities, solve \eqref{eq:crit} deterministically from $s$ to $t$ and evaluate the selected observable. Call the result $F_N$. It is a function of the independent inputs at the starting sites. Denote the particle observable at $t$ by $F_N^{\rm part}$.
+
+In the order $N\to\infty$, then $\epsilon\downarrow0$ and $L\to\infty$ at fixed $s$,
+\[
+ \|F_N-F_N^{\rm part}\|_2\longrightarrow0 .
+ \tag{I4}\label{eq:approxobs}
+\]
+Indeed the smoothed data converge uniformly on their fixed compact support on the representation of Theorem~\ref{thm:critical}. Their evolutions and the corresponding adjoints converge locally uniformly by the mild equations and continuous dependence on bounded strips. For the limiting data remove the smoothing and cutoff. The initial functions converge locally uniformly with a common polynomial bound. Their evolutions also have a common polynomial bound by heat domination. Local compactness from the mild equations and uniqueness on the strip give local uniform convergence, and stopping in large balls gives the same for the adjoints. For the compactness at $s$ itself use the separate heat terms and the integral of the locally polynomially bounded product.
+
+For passage in squared mean, particle count tests with uniformly bounded weights on a fixed rescaled compact set at a fixed positive time have uniformly integrable squares as $N\to\infty$. This follows exactly as in \eqref{eq:ui}, with threshold $K_y=N^2$ for the input size, deletion bounds $C_p(K_y/N^2)^p$ times the exponential displacement weight at scale $N$, and sum of square-root weights $O(N^4)$. For fixed cutoff and smoothing, $F_N$ is bounded in absolute value by a constant times such a count at $s$ by heat domination. For the limiting fields use the local moment bounds and the heat tails, uniformly in the cutoffs. This proves \eqref{eq:approxobs}.
+
+\mini{Site differences.}
+Let $P_{N,i}(z)$ be the adjoint at $s$ for the smoothed evolution, convolved with $\varphi_\epsilon$ and then multiplied by $\chi_L$, at a rescaled spatial point $z$. Write $P_{N,i}^{-y}$ for the same function after deletion of starting site $y\in\Z^4$. We claim
+\[
+ \sum_y\E\left|F_N-F_N^{-y}
+       -N^{-2}\xi_0(y)P_{N,A}^{-y}(y/N)\right|^2\longrightarrow0
+ \tag{I5}\label{eq:site}
+\]
+in the preceding order of limits followed by $s\downarrow0$.
+
+Indeed, conditional on the inputs up to $s$, use the exact difference representation with the average of the full and deleted environments. After convolution and cutoff as for $P_N$, write this adjoint as $\overline P_N^y$. The difference of the observables equals
+\[
+ N^{-2}\sum_{j\le K_y}\sigma_{yj}\,
+    \overline P_{N,i_{yj}}^y((y+Y_{yj})/N),
+ \qquad \sum_{j\le K_y}\sigma_{yj}=\xi_0(y).
+\]
+Here $\sigma_{yj}=\pm1$ is the initial sign of the inserted label and $i_{yj}$ the carrier's species at microscopic time $N^2s$. This is precisely the signed-coordinate convention, including transfers to the other species.
+
+We detail the error estimates for this sum.
+\begin{itemize}
+\item Each adjoint is bounded by $C e^{-c|z|}$, uniformly in the environment, since reaching the support of $f$ is necessary. The carriers have conditional exponential displacement moments at scale $N\sqrt s$ as in Section~4.1. Cauchy--Schwarz over the $K_y$ insertions therefore bounds the expected squared error at $y$, conditional on $K_y$, by $C N^{-4} K_y^2 e^{-c|y|/N}$ for $s$ small and $N$ sufficiently large. We may restrict to $|y|\le MN$, $K_y\le M$, then let $M$ grow at the end.
+\item For fixed $M,s,L,\epsilon$ the change to the smoothed data from any of these deletions is at most $C_\epsilon M/N^2$ in supremum norm. Their full supremum norms are tight by the mass bound. On bounded sets the evolution is Lipschitz in this norm on the strip by the mild equations. The adjoints also vary continuously, uniformly over starting points, by coupling the switches up to their first disagreement. Hence $\overline P_N^y$ and $P_N^{-y}$ can both be replaced by $P_N$, with a total squared error tending to zero.
+\item Restrict to $|Y_{yj}|\le RN\sqrt s$ at cost tending to zero as $R\to\infty$, uniformly for the retained sites by the same displacement estimate. The remaining difference is bounded by $N^{-2}M$ times the oscillation of $P_N$ over both states on the ball of radius $R\sqrt s$ about $y/N$. The sum of the squared bounds passes by local uniform convergence and Riemann sums to the integral over $|x|\le M$ of $M^2\E\omega_s(x,R)^2$, after removing the smoothing and cutoff. Now use \eqref{eq:osc} and then let $R,M$ grow.
+\end{itemize}
+This proves \eqref{eq:site}.
+
+\mini{The covariance sign.}
+Take a diagonal choice of $s,\epsilon,L$ along the subsequence so that the errors in \eqref{eq:approxobs} and \eqref{eq:site} vanish, simultaneously for any two selected observables. Put $v_N=\V\xi_0(y)\to v>0$, $\zeta_y=(\xi_0(y)-\E\xi_0(y))/\sqrt{v_N}$, and let $E_y$ average over just the input at $y$. Since the deleted objects are independent of that input, centering \eqref{eq:site} in this coordinate gives
+\[
+ \sum_y\|(1-E_y)F_N-\zeta_y d_{N,y}\|_2^2=o(1),
+ \qquad d_{N,y}=N^{-2}\sqrt{v_N}\,P_{N,A}^{-y}(y/N)\ge0 .
+ \tag{I6}\label{eq:gradient}
+\]
+Here $\sum_y\E d_{N,y}^2\le C$ by the uniform spatial bound. Reveal the sites in a fixed enumeration. The martingale difference of $F_N$ at $y$ is the conditional expectation of $(1-E_y)F_N$ given the inputs through $y$. By \eqref{eq:gradient} it equals $\zeta_y$ times the conditional mean of $d_{N,y}$ given the preceding sites, up to errors of vanishing summed squared norms. Two observables of the chosen signs therefore have covariance at least $-o(1)$ by orthogonality and Cauchy--Schwarz. Use \eqref{eq:approxobs} and convergence of the particle observables with their second moments. Taking $a(t)f$ and $-b(T)g$ with nonnegative tests, and then smooth approximations to point masses, proves \eqref{eq:negative}. No sign condition on the covariance of the two initial counts at a site was used.
+
+\mini{Measurability with respect to the charge.}
+Here is why the same approximation rules out residual randomness. Let
+$h_{N,y}=E_y[\zeta_y F_N]$ and extend $N^2 h_{N,y}$ as a step field $h_N(z)$ on the cubes $y/N+[0,1/N)^4$. The diagonal in \eqref{eq:gradient} can be chosen so that $h_N$ has uniformly small spatial tails and uniformly continuous translations in the following mean-square sense,
+\[
+ \begin{aligned}
+ &\lim_{M\to\infty}\limsup_N\int_{|z|>M}\E|h_N(z)|^2\dd z=0,\\
+ &\lim_{\delta\downarrow0}\limsup_N\sup_{|b|\le\delta}
+                 \int\E|h_N(z+b)-h_N(z)|^2\dd z=0 .
+ \end{aligned}
+ \tag{I7}\label{eq:tightgrad}
+\]
+Indeed $\sum_y\|h_{N,y}-d_{N,y}\|_2^2=o(1)$ by conditional projection in \eqref{eq:gradient}. Replacing $P_{N,A}^{-y}$ in $d_{N,y}$ by $P_{N,A}$ costs $o(1)$ in the same norm, by the first two site estimates, with $K_y>M$ now bounded using its probability. The step field of full adjoints times $\sqrt{v_N}$ converges on the representation in $L^2(\PP\times\dd z)$ to $\sqrt v H_0$ in the iterated limits just used. This follows from local uniform convergence, the uniform tail bound and the common limit after \eqref{eq:osc}. Translation continuity in this space gives \eqref{eq:tightgrad}.
+
+Use the orthogonal product decomposition of the independent site inputs, splitting the single-site space into constants, the span of $\zeta_y$, and the orthogonal remainder. It suffices to work first on finite products and then use density of cylinder functions. The component of $F_N$ containing a remainder at any site has total squared norm at most the sum in \eqref{eq:gradient}. Moreover $\sum_y\|(1-E_y)F_N\|_2^2\le C$ counts each squared norm with multiplicity equal to its number of nonconstant sites. Thus, up to a squared error $o(1)+C/(m+1)$, $F_N$ is a sum of terms
+\[
+ \sum_{|I|=j} a_N(I)\prod_{y\in I}\zeta_y,\qquad
+ a_N(I)=\E\left[F_N\prod_{y\in I}\zeta_y\right],\qquad 0\le j\le m .
+\]
+For fixed $j\ge1$ form the symmetric deterministic kernel $K_{N,j}(z_1,\ldots,z_j)$ equal to $N^{2j}a_N(I)$ for distinct $y_i=\lfloor Nz_i\rfloor$ with set $I$, and zero for repeats. Its squared integral is $j!\sum_{|I|=j}a_N(I)^2$. These kernels are relatively compact in $L^2((\R^4)^j)$. In fact for a fixed first coordinate the coefficients with the other $j-1$ indices are exactly the projections of $h_N(z_1)$ onto products of $j-1$ distinct $\zeta$'s, with the remaining scaling factor $N^{2(j-1)}$. Repeats with the first index have zero coefficient by independence of $h_{N,y}$ from the input at $y$. Thus by Bessel, squared tails and squared translation differences in the first variable are bounded by $(j-1)!$ times the respective quantities in \eqref{eq:tightgrad}. Symmetry and the $L^2$ compactness criterion by translations give the claim.
+
+Extract further so these kernels converge for every fixed $j$, and the constants converge. Approximate each limit by a finite sum of symmetrized products of smooth tests on pairwise disjoint compact supports within each product. Such functions are dense in the symmetric subspace by partition into small cubes, dropping the shrinking neighbourhood of the diagonals and approximating inside the cubes. Sample these tests on the lattice. For large $N$ each corresponding random polynomial is $1/j!$ times a sum of products of the initial charge tests $N^{-2}\sum_y f(y/N)\zeta_y$. The squared approximation error is the squared kernel error divided by $j!$. By the joint initial central limit theorem these products converge jointly with the particle observables to functions of $W$. By \eqref{eq:approxobs}, lower semicontinuity of squared error and the bound $C/(m+1)$, the limiting observable is arbitrarily well approximated in $L^2$ by functions of $W$. It is therefore measurable with respect to $W$. A countable determining family at positive rational times proves the assertion for the pair of paths.
+
+\mini{Strictness of the density bound.}
+The two means are $m,m+\theta$. Put $C(t,z)=\operatorname{Cov}(a(t,0),b(t,z))$. By \eqref{eq:negative},
+\[
+ m'=-k\E[ab]\ge-km(m+\theta).
+\]
+The mean diverges at zero by \eqref{eq:1} and \eqref{eq:11}. Integrate using $1/m$ at balance, or $\theta^{-1}\log(1+\theta/m)$ for $\theta>0$, to get $m(t)\ge g_\theta(t)$, first up to any possible zero of $m$ and hence for all $t$. Equality at $t$ would force $C(s,0)=0$ for $0<s<t$. At those times $C(s,\cdot)$ has a maximum at zero. But the two equations and stationarity give, with both fields on the right evaluated at $(s,0)$,
+\[
+ 0=\partial_s C(s,0)
+   =(D_A+D_B)\D_z C(s,0)
+      -k\left(\E[a^2b+ab^2]-(2m+\theta)\E[ab]\right).
+\]
+Differentiation under expectation is valid by the local moment bounds and interior heat estimates on positive strips. The bracket equals $\E[b(a-m)^2+a(b-m-\theta)^2]$ since $\E[ab]=m(m+\theta)$. Hence both squares with their weights vanish. Wherever either density is positive both must equal their positive means, and the means then rule out any mass at the pair $(0,0)$. By continuity and stationarity the charge is the constant $-\theta$ on this interval, contradicting \eqref{eq:trace} with $v>0$. This proves \eqref{eq:strictfour}. At balance every limit point of $t\rho(t)$ is a limit mean at time one by tightness and convergence of expectations. Applying strictness to a subsequence attaining the liminf finishes the proof.
+\end{proof}
+
+The measurability assertion is for each limit law separately. We next give conditions under which the functions obtained along different subsequences agree.

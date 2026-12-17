@@ -4,6 +4,7 @@ import csv
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -13,8 +14,9 @@ MOMENTS = ROOT / "calculations/tail/intervals.csv"
 SUM = ROOT / "calculations/finite/sum.txt"
 
 
-def run(*command):
+def run(*command, extra_env=None):
     env = dict(os.environ, PYTHONUTF8="1", PYTHON=sys.executable)
+    env.update(extra_env or {})
     result = subprocess.run(command, cwd=ROOT, env=env, encoding="utf-8",
                             stdout=subprocess.PIPE)
     print(result.stdout, end="", flush=True)
@@ -65,21 +67,53 @@ def compare_inputs(moments, quad):
                 raise ValueError(f"Unexpected moment order at row {count}")
             for key, x, y in zip(header[1:], a[1:], b[1:], strict=True):
                 overlap(x, y, f"n={count}, {key}")
-        if count != 96:
-            raise ValueError("Expected 96 moment rows")
-    print("All 96 moment rows and the quadrature overlap the reference enclosures.", flush=True)
+        if count != 128:
+            raise ValueError("Expected 128 moment rows")
+    print("All 128 moment rows and the quadrature overlap the reference enclosures.", flush=True)
+
+
+def windows_sum(tmp):
+    """Build against the x64 python-flint wheel without a system FLINT install."""
+    import flint
+    import platform
+    if platform.machine().lower() not in {"amd64", "x86_64"} or sys.maxsize <= 2**32:
+        raise SystemExit("The Windows C++ runner needs x64 Python. Use --full instead.")
+    zig = shutil.which(os.environ.get("ZIG", "zig"))
+    if not zig:
+        raise SystemExit("Set ZIG to the path of zig.exe or use --full.")
+    libdir = Path(flint.__file__).resolve().parent.parent / "python_flint.libs"
+    libraries = list(libdir.glob("libflint*.dll"))
+    if len(libraries) != 1:
+        raise SystemExit("Expected one FLINT DLL in python_flint.libs. Use --full instead.")
+    symbols = """_arb_vec_init _arb_vec_clear arb_set arb_set_si arb_add arb_sub
+                 arb_mul arb_addmul arb_mul_ui arb_div_ui arb_inv arb_sqrt
+                 arb_printn arb_hypgeom_legendre_p_ui_root"""
+    definition, library, exe = [tmp / name for name in ("flint.def", "flint.lib", "sum.exe")]
+    definition.write_text(f"LIBRARY {libraries[0].name}\nEXPORTS\n"
+                          + "\n".join(symbols.split()) + "\n", encoding="ascii")
+    subprocess.run([zig, "dlltool", "-m", "i386:x86-64", "-d", definition,
+                    "-l", library], cwd=tmp, check=True)
+    subprocess.run([zig, "c++", "-std=c++17", "-O3", "-Wall", "-Wextra",
+                    ROOT / "calculations/finite/sum.cpp", library, "-o", exe],
+                   cwd=tmp, check=True)
+    return run(exe, extra_env={"PATH": str(libdir) + os.pathsep + os.environ["PATH"]})
 
 
 def recompute(cpp):
-    if cpp and not sys.platform.startswith("linux"):
-        raise SystemExit("The C++ runner requires Linux. Use --full on this platform.")
+    if cpp and not sys.platform.startswith(("linux", "win32")):
+        raise SystemExit("The C++ runner requires Linux or Windows x64. Use --full instead.")
     with TemporaryDirectory() as tmp:
         moments, quad = Path(tmp) / "intervals.csv", Path(tmp) / "sum.txt"
         run(sys.executable, "calculations/critical/verify_conditional.py")
         run(sys.executable, "calculations/tail/certify_tail.py", "--out", tmp)
-        print("Recomputing the 156 by 156 Gauss-Legendre sum...", flush=True)
-        command = ["bash", "calculations/finite/run.sh"] if cpp else [sys.executable, "calculations/finite/quadrature.py"]
-        quad.write_text(run(*command), encoding="ascii")
+        print("Recomputing the 232 by 232 Gauss-Legendre sum...", flush=True)
+        if not cpp:
+            result = run(sys.executable, "calculations/finite/quadrature.py")
+        elif sys.platform == "win32":
+            result = windows_sum(Path(tmp))
+        else:
+            result = run("bash", "calculations/finite/run.sh")
+        quad.write_text(result, encoding="ascii")
         compare_inputs(moments, quad)
         run(sys.executable, "calculations/finite/verify.py", quad, "--moments", moments)
 
@@ -89,7 +123,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--archive", action="store_true", help="check hashes and local metadata, standard library only")
     mode.add_argument("--full", action="store_true", help="recompute all enclosures with python-flint")
-    mode.add_argument("--cpp", action="store_true", help="full check with C++/OpenMP quadrature on Linux")
+    mode.add_argument("--cpp", action="store_true", help="full check with C++ quadrature on Linux or Windows x64")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Enable assertions by removing -O and PYTHONOPTIMIZE.")

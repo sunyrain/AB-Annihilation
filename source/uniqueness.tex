@@ -1,0 +1,217 @@
+\subsection{Uniqueness for a range of unequal diffusivities}\label{sec:unique}
+We next compare different functions of the same noise. Write $D=(D_A+D_B)/2$, $r=(D_A-D_B)/(2D)$ and $k=k_*$. In particular $k$ stays fixed as $r$ varies at fixed $D,\lambda$.
+
+\begin{theorem}[Uniqueness near equal diffusivities]\label{thm:unique}
+For fixed $v,D,\lambda$ there exists $r_0>0$ such that if $|r|<r_0$, all limits of Theorem~\ref{thm:critical} with the same $\theta$ have the same joint law with $W$. They are given by the same measurable function of $W$, including across initial laws with the same charge variance. The paths and the rescaled means converge on positive strips. At balance,
+\[
+ \lim_{t\to\infty}t\rho_r(t)=c_4(v,D_A,D_B,\lambda)>\tau_* .
+ \tag{U1}\label{eq:unique}
+\]
+This constant is symmetric in $D_A,D_B$ and has the expansion \eqref{eq:jet}. The radius in this theorem is qualitative.
+\end{theorem}
+
+\begin{proof}
+The difficulty is to estimate a difference of candidate solutions relative to its own size. A bound on either solution separately would allow a difference smaller than every power of $r$. We will control the effect of changing distant initial noise on the difference, use this to compare its fourth and second moments, and finally use the damping in the equation for the total density. Throughout take $|r|\le1/2$. Constants can depend on $D,k,v$ and the indicated fixed scales and moments.
+
+\mini{The Gaussian derivative.}
+For $F=a(t)f$ or $-b(t)f$ as in Section~\ref{sec:influence} we have the weak derivative with respect to the standard white noise,
+\[
+ \nabla_{\wh}F(y)=\sqrt v\,H_0(y).
+ \tag{U2}\label{eq:weakder}
+\]
+Here $H_0$ is the common adjoint limit for this observable. To check this, let $f_0,\ldots,f_m$ be smooth functions on pairwise disjoint compact supports. Put $Z_N(g)=N^{-2}\sum_y g(y/N)\zeta_y$ and use the approximations and projection $h_N$ in \eqref{eq:tightgrad}. Averaging at each site in the first support gives exactly
+\[
+ \E\left[F_N\prod_{j=0}^m Z_N(f_j)\right]
+  =\E\left[\left(\int h_N(y) f_{0,N}(y)\dd y\right)
+                    \prod_{j=1}^m Z_N(f_j)\right],
+\]
+with $f_{0,N}$ the sampled step function. Each product of $Z_N$'s converges jointly with the fields, with convergence of its second moment by independence on disjoint supports. Use \eqref{eq:approxobs} and the $L^2$ convergence to $\sqrt v H_0$ proved with \eqref{eq:tightgrad}. In the limit the $Z_N$'s become $\wh$.
+
+For precision, write $I_m$ for the Gaussian multiple integral, with the convention that a product on disjoint supports has no contractions. On tensors of $m$ functions it is the corresponding mixed derivative at zero of $\exp(\wh(g)-\|g\|_2^2/2)$, with $g$ the linear combination with variable coefficients. Multiplying two such exponentials and taking expectation gives the isometry with squared norm $m!$ times the squared norm of the symmetrized kernel. The identity just obtained therefore extends by disjoint tensor density in all $m+1$ variables to
+\[
+ \E[F I_{m+1}(h\otimes K)]
+       =\E[\langle\sqrt v H_0,h\rangle I_m(K)] .
+\]
+By the exponential formula the integral on the left is $\wh(h) I_m(K)-\partial_h I_m(K)$ on finite tensors. This is Gaussian integration by parts. In an orthonormal basis, projection onto finitely many coordinates thus has weak derivatives given by conditional projection of the displayed gradient along those coordinates. Indeed testing with normalized Hermite products gives the derivative coefficients by lowering an index with multiplier the square root of that index. The partial sums and their derivatives converge in $L^2$ by Bessel's inequality. Theorem~\ref{thm:excess} ensures that both $F$ and $H_0$ are functions of $\wh$. This proves \eqref{eq:weakder}, also for linear combinations and smooth averages in time on compact positive strips by integration.
+
+In particular $\V(a(t)f),\V(b(t)f)\le v\|f\|_2^2$. In fact the variance is bounded by the expected squared gradient norm by the same Hermite formula. For an adjoint from $s>0$, Jensen bounds the squared payoff by the average of $f^2$ at the final position. Integrating over starting positions and averaging over the stationary environment gives at most $\int f^2$, since the averaged displacement law is translation invariant. Let $s\downarrow0$. Using both species in the charge equation from a positive time and then \eqref{eq:trace} to pass to zero shows that the constant in \eqref{eq:trace} can be chosen independently of the particle law.
+
+\mini{Smoothing independent of the switching rates.}
+Start a switching motion at $(s,y)$ in either state. Let $P$ be its total spatial probability density at time $q>s$. For fixed $0<\alpha<\beta$ we have deterministically
+\[
+ \int_{s+\alpha t}^{s+\beta t}\int_{\R^4}
+ e^{c|z-y|/\sqrt t}P(q,z)^2\dd z\dd q\le C_{\alpha,\beta}/t .
+ \tag{U3}\label{eq:kernel}
+\]
+This holds for every environment above, including averages of two. By scaling take $s=0,y=0,t=1$ in the kernel estimate. As measures, $P_q=\D(\gamma P)$ with $\gamma$ the conditional mean diffusivity at the given position, hence $D/2\le\gamma\le3D/2$. For fixed $\eta\in\R^4$, $V=e^{\eta\cdot z}P$ has bounded mass up to $\beta$ by the displacement bound. It satisfies
+\[
+ V_q=\D(\gamma V)-2\eta\cdot\nabla(\gamma V)+|\eta|^2\gamma V .
+\]
+First convolve $V,\gamma V$ in space with a smooth nonnegative approximate identity. The latter divided by the former still lies between the same constants wherever defined. Use the same symbols for the smoothed measures and this ratio. With $J=(1-\D)^{-1}$ and $E=\langle V,JV\rangle$, integration gives
+\[
+ E'\le-c\|V\|_2^2+CE .
+\]
+Indeed $\D JV=JV-V$ and $\|JV\|_2^2+\|\nabla JV\|_2^2=E$. For the mollified equations time differentiation is justified in $L^2$ by the mass bounds. Splitting the Fourier integral at radius $R$ in four dimensions gives
+\[
+ E\le C R^2\|V\|_1^2+R^{-2}\|V\|_2^2\le C'\|V\|_1\|V\|_2
+\]
+with the optimizing $R$. Thus $E'\le-c'E^2+CE$, giving $E(q)\le C_\beta(1+1/q)$ uniformly in the mollification. Integrating the preceding energy bound on $[\alpha,\beta]$ and taking weak limits gives the asserted density estimate after summing over positive and negative coordinate vectors $\eta$ and undoing the scaling. The state densities are bounded by $P$.
+
+\mini{Resampling the exterior.}
+Let $U=(a,b)$, $Q=[\alpha t,\beta t]\times B(x,L\sqrt t)$, $L\ge1$. Retain the white noise inside $B(x,2L\sqrt t)$ and sample it independently outside, denoting the new field by $U'$. Write $\mathcal I$ for the retained noise. For every fixed $p\ge2$,
+\[
+ \left(\E\left[\|U-U'\|_{L^2(Q)}^p\mid\mathcal I\right]\right)^{1/p}
+          \le C_p\sqrt{vt}\, e^{-c L}.
+ \tag{U4}\label{eq:resample}
+\]
+We give the conditional argument since the uniformity in the retained noise is important.
+
+Take any finite orthonormal list of smooth vector tests in $Q$ and their integrals against $U$. The sum of squared gradient norms restricted to the exterior is at most $Cvt e^{-c L}$ almost surely. Indeed before sending the adjoint start $s$ to zero, $0<s<\alpha t/2$, these derivatives with the common starting state fixed are represented, up to signs and the factor $\sqrt v$, by the two state kernels tested on this list. At each exterior $y$ use Bessel's inequality and \eqref{eq:kernel} to bound the sum by $Cv t^{-1} e^{-c|y-x|/\sqrt t}$. Spatial integration gives the claim by \eqref{eq:weakder} and passage to the limit in $L^2$. With $L=1$ and any retained set, including the empty set, the bound is $Cvt$, using \eqref{eq:kernel} without a distance gain near the ball.
+
+Here is the moment estimate for such a list. Project onto finitely many Gaussian coordinates inside and outside the retained set. Jensen preserves a deterministic bound $K^2$ on the sum of squared exterior derivatives. For independent exterior standard vectors $G,G'$ join them by $G_\phi=G\cos\phi+G'\sin\phi$ for $0\le\phi\le\pi/2$. Its velocity is a standard vector independent of $G_\phi$ and the inside. Conditional on the inside, the $L^p$ norm of the derivative of the projected list along this arc is at most $C_p K$, by the Gaussian moment bound for a matrix with sum of squares at most $K^2$. This last bound follows by Minkowski on the sum of the squared components. Integrate along the arc. The identity with the integrated derivative holds in $L^2$ by polynomial approximation with derivatives, since the independent velocity gives the derivative norm exactly in squared mean. Take increasing finite projections, use conditional Fatou along an almost surely converging subsequence and then exhaust an orthonormal basis of tests. This proves \eqref{eq:resample}. The same proof with an arbitrary retained set gives $C_p\sqrt{vt}$ on a unit-scale ball.
+
+\mini{Uniformity across particle laws.}
+Taking no retained noise and averaging out the second copy bounds the centered $L^2(Q)$ norm in $L^p(\PP)$ by $C_p\sqrt{vt}$ for $L=1$. In particular, by stationarity,
+\[
+ \int_{t/2}^t (\V a(q,0)+\V b(q,0))\dd q\le Cv/t .
+\]
+The mean satisfies $m'\le-km^2+k(\V a+\V b)/2$. Comparing on $(t/2,t]$ with $1/[k(q-t/2)]$ plus the integral of the variance term from $t/2$ gives $m(t)\le C/t$. Since the other mean is $m+\theta$, \eqref{eq:15} and the centered bound give
+\[
+ \left\|\sup_{[t,2t]\times B(x,L\sqrt t)} t\,n\right\|_p
+    \le C_{p,L}(1+\theta t),\qquad n=a+b.
+ \tag{U5}\label{eq:uniformsup}
+\]
+Use a finite cover of the enlarged cylinder by unit-scale balls. Interior estimates on the rescaled system give the analogous local tightness and moment bounds for derivatives on positive strips.
+
+Consequently, uniformly over these limits and $\theta t\le1$,
+\[
+ \left\|\sup_{\substack{t\le q\le2t\\z\in B(x,\sqrt t)}}
+            (2/k-q\,n(q,z))_+\right\|_2=o(1)
+       \qquad (r\to0).
+ \tag{U6}\label{eq:deficit}
+\]
+Indeed along any sequence rescale by $t$ in time and $\sqrt t$ in space around $x$, multiplying densities by $t$. Extract a locally uniform limit on all positive strips by \eqref{eq:uniformsup}, jointly with the rescaled initial noise on a countable determining family. The trace estimate \eqref{eq:trace} is invariant in form, with the bias now $\theta t$, which can be taken convergent. Thus the limit satisfies the equal-rate equations with that trace. The polynomial growth needed in the comparison follows by summing \eqref{eq:uniformsup} over unit cubes with polynomial weights. The argument of \eqref{eq:barrier} applies, so the bounded deficit tends to zero in squared mean.
+
+\mini{Size of a difference.}
+Let $U^1,U^2$ be two candidates with the same parameters on the same $\wh$. They are jointly stationary. Indeed their joint laws separately with $\wh$ are invariant under each fixed translation, so their measurable maps commute with that translation almost surely. Put $Z=U^1-U^2$, $X=|Z_1|+|Z_2|$. Choose $T>0$ with $\theta T\le1$. For $p=2,4$ and a scalar field $F$ put
+\[
+ M_p(F)=\sup_{0<t\le T,\,x\in\R^4}
+       t^{-1/2}\left\|\|F\|_{L^2([t,2t]\times B(x,\sqrt t))}\right\|_{L^p(\PP)},
+ \qquad M_p=M_p(X).
+\]
+These are finite by \eqref{eq:uniformsup}. The signed coordinates $(Z_1,-Z_2)$ propagate by the switching motion using the arithmetic mean environment. In particular their absolute values are dominated by the same positive evolution on absolute data. For
+\[
+ Y(t,x)=t^{-1}\int_{B(x,\sqrt t)}X(t,z)\dd z
+ \qquad\text{we have}\qquad \|Y(t,x)\|_p\le C M_p,\quad 0<t\le T .
+ \tag{U7}\label{eq:fixedmass}
+\]
+Indeed propagate from $s\in[t/4,t/2]$ and bound the probability of reaching the ball from $z$ by $Ce^{-c|z-x|/\sqrt t}$. Average in $s$, partition space in cubes of side $\sqrt t/2$ and use Cauchy--Schwarz on each space-time box. Its volume is $O(t^3)$, the $L^2$ norm costs $O(\sqrt t M_p)$ in $L^p$, and the integration and averaging have prefactor $O(t^{-2})$.
+
+\mini{A relative estimate.}
+For $R\ge4$ resample the noise outside $B(x,R\sqrt t)$, using the \emph{same} new noise for both candidates. Write primes for the resampled fields. We claim
+\[
+ L_p(R):=\sup_{0<t\le T,\,x\in\R^4}
+ \left\|t^{-1}\int_{B(x,\sqrt t)}|Z(t,z)-Z'(t,z)|_1\dd z\right\|_p
+ \le C e^{-cR} M_p .
+ \tag{U8}\label{eq:relative}
+\]
+Here $|\cdot|_1$ on two coordinates denotes the sum of absolute values. To see why the factor $M_p$ persists, put $w(z)=e^{-c_0|z-x|/\sqrt t}$ for a fixed small $c_0>0$ and write
+\[
+ A^2=t^{-1}\int_{t/32}^t\int w X^2,\qquad
+ B^2=t^{-1}\int_{t/32}^t\int w \sum_{j=1}^2 |U^j-(U^j)'|_1^2 .
+\]
+We omit Lebesgue differentials here. Covering the five dyadic slabs by weighted cubes gives $\|A\|_p\le C M_p$. Also $(\E[B^{2p}\mid\mathcal I])^{1/(2p)}\le Ce^{-cR}$. On the ball of radius $R\sqrt t/2$ use \eqref{eq:resample}. On its complement sum the bound for an arbitrary retained set on unit-scale balls against the exponential weight. Constants absorb polynomial factors in $R$.
+
+From $s\in[t/32,t/16]$ to $t$ the difference of the two signed evolutions can be propagated using either environment, with a source equal to the difference of the switching matrices acting on the other signed field. Integrate the absolute values in the final ball and divide by $t$. By the displacement bound this costs at most
+\[
+ \frac C t \int w(z)|Z(s,z)-Z'(s,z)|_1\dd z
+          + C\min(A,A')B .
+ \tag{U9}\label{eq:twochoices}
+\]
+Indeed the absolute entries of the matrix difference are bounded by $C\sum_j|U^j-(U^j)'|_1$. Cauchy--Schwarz in space-time gives $AB$ in one representation and $A'B$ in the other. The initial term has the same upper bound in both. Given $\mathcal I$, $A,A'$ are independent with the same law. Thus
+\[
+ \E[\min(A,A')^p B^p\mid\mathcal I]
+ \le\left(\E[A^p(A')^p\mid\mathcal I]\E[B^{2p}\mid\mathcal I]\right)^{1/2}
+ \le C e^{-cpR}\E[A^p\mid\mathcal I].
+\]
+No higher moment of the difference is needed here.
+
+Average the initial term in \eqref{eq:twochoices} over $s$. Outside $B(x,R\sqrt t/2)$ the weight gives a bound $C e^{-cR}M_p$ in $L^p$ by \eqref{eq:fixedmass} and summation. Inside that ball first use \eqref{eq:resample} for both candidates, with Cauchy--Schwarz on the cylinder. This gives the preliminary bound $L_p(R)\le C e^{-cR}(1+M_p)$. For the sharper bound, at each $s$ cover the inner ball by $C(1+R)^4$ balls of radius $\sqrt s$ centered inside it. The two noises agree on the concentric balls of radius $2R\sqrt s$. The cost on each smaller ball is at most $2s L_p(2R)$ in $L^p$ before division by $t$. Indeed compare both noises to a third one retaining just the common part on the concentric ball and sampled afresh outside, independently of the first two. It follows that
+\[
+ L_p(R)\le C e^{-cR}M_p+C(1+R)^4 L_p(2R).
+\]
+Iterating, the product of the first $j$ coefficients of the second term is bounded by $C^j(1+R)^{4j}2^{2j(j-1)}$. The preliminary bound kills the terminal term as $j\to\infty$, and summing the other terms against $e^{-c2^j R}$ gives \eqref{eq:relative} with a possibly smaller $c$.
+
+\mini{Fourth moment from the second.}
+We claim
+\[
+ M_4\le C M_2 .
+ \tag{U10}\label{eq:fourtwo}
+\]
+Fix $L\ge2$, let $s=t/L^2$ and tile space by cubes $C_i$ of side $\sqrt s$ centered at $x+\sqrt s\,i$, $i\in\Z^4$. Put $Y_i=s^{-1}\int_{C_i}X(s,z)\dd z$. Propagation from $s$, \eqref{eq:kernel} and Minkowski give
+\[
+ t^{-1/2}\|X\|_{L^2([t,2t]\times B(x,\sqrt t))}
+ \le\frac C t\int e^{-c|z-x|/\sqrt t}X(s,z)\dd z
+ \le C L^{-2}\sum_i e^{-c|i|/L}Y_i .
+\]
+Each $\|Y_i\|_p\le C M_p$ by \eqref{eq:fixedmass}. Replace $Y_i$ by its conditional expectation given the noise within $J\sqrt s$ of the center, $J\ge4$. By conditional Jensen and \eqref{eq:relative} this costs $C e^{-cJ} M_4$ in $L^4$ for each $i$. The cubes fit the balls of radius $\sqrt s$ in dimension four.
+
+Center the conditional expectations and split the lattice into at most $CJ^4$ classes by residues modulo $\lceil 2J+1\rceil$ in each coordinate. Within one class the centered variables are independent. For the weighted sum in that class the fourth moment is bounded by
+\[
+ C\left(L^4 M_4^4+L^8 M_2^4\right).
+\]
+Only fourth powers and pairs of squares remain, and both the squared and fourth-power weights have sums at most $CL^4$. One may first take finite sums. The uncentered means together cost $CL^4 M_2$ before multiplication by $L^{-2}$. We conclude
+\[
+ M_4\le C(L^2+J^4)M_2+C(J^4/L+L^2 e^{-cJ})M_4 .
+\]
+Take $J=L^{1/8}$ and then fix $L$ sufficiently large to absorb the last term. This proves \eqref{eq:fourtwo} uniformly.
+
+\mini{Smallness of the charge difference.}
+Put $P=u^1-u^2$, $Q=n^1-n^2$ with $u^j=a^j-b^j$, $n^j=a^j+b^j$. Then
+\[
+ P(q)=rD\int_0^q\D T_{q-s} Q(s)\dd s,\qquad
+ M_2(P)\le C|r|M_2,\qquad T_h=e^{hD\D}.
+ \tag{U11}\label{eq:smallcharge}
+\]
+The initial term vanishes by \eqref{eq:trace} since the two traces coincide. To bound the early part for $t\le q\le2t$, $0<s\le t/2$, tile by cubes of side $\sqrt s$ at a point $x$ as before. For any tests $|f_i|\le1$ on these cubes put $V_i=s^{-1}\int_{C_i} f_i Q(s)$. Then
+\[
+ |\operatorname{Cov}(V_i,V_j)|\le C e^{-c|i-j|} M_2^2 .
+\]
+Indeed use \eqref{eq:fixedmass} at short distances. At large distances replace both variables by conditional means on disjoint balls of radius $|i-j|\sqrt s/3$ about the respective centers. The same replacement estimate as for $Y_i$ holds in $L^2$ by \eqref{eq:relative}. The two conditional means are independent.
+
+On cube $i$ the kernel for $\D T_{q-s}$ at $x$ is bounded by $Ct^{-3}e^{-c|i|^2s/t}$. The overall mean is zero after applying this kernel by stationarity. The covariance estimate gives
+\[
+ \|\D T_{q-s} Q(s,x)\|_2
+ \le C s t^{-3} M_2\left(\sum_i e^{-2c|i|^2s/t}\right)^{1/2}
+ \le Ct^{-2} M_2 .
+\]
+Here convolution by the exponential covariance bound is bounded on $\ell^2$ by its $\ell^1$ norm. Integrate in $s$ for the early part. For the late part put $V(q)=\int_{t/2}^q T_{q-s} Q(s)\dd s$. Differentiating $D\E|\nabla V|^2$ at a point and integrating by parts by stationarity gives
+\[
+ \int_{t/2}^{2t}\E|D\D V|^2\dd q\le
+ \int_{t/2}^{2t}\E Q^2\dd q\le C M_2^2/t .
+\]
+Indeed $V_q=D\D V+Q$, and the last inequality averages in space over a ball on each of the two dyadic slabs. The strip derivative bounds justify the identity. Together these estimates give \eqref{eq:smallcharge}.
+
+\mini{Closing the energy inequality.}
+Write $\bar n,\bar u$ for the two arithmetic means. Then
+\[
+ P_t=D\D(P+rQ),\qquad Q_t=D\D(Q+rP)-k\bar n Q+k\bar u P .
+\]
+Put $F(q)=\E(P^2+Q^2)(q,0)$. The diffusion contribution to $F'$ is nonpositive by stationarity since $|r|<1$. As $|\bar u|\le\bar n$,
+\[
+ F'(q)+\frac4q F(q)
+ \le \frac4q\E P^2+\frac{2k}q\E[(2/k-q\bar n)_+ Q^2]
+                    +2k\E[\bar n|P Q|] .
+ \tag{U12}\label{eq:closing}
+\]
+The integral of the right side on $[t,2t]$, $t\le T$, is at most
+\[
+ C t^{-2}\left(M_2(P)^2+o(1) M_4^2+M_2(P)M_4\right)
+          \le o(1)t^{-2} M_2^2 \qquad(r\to0).
+\]
+To see this, average over $B(0,\sqrt t)$ by stationarity. In the second term take the $L^2(\PP)$ norm of the supremum of the deficit by \eqref{eq:deficit} and the $L^2(\PP)$ norm of the integral of $Q^2$. In the last term use \eqref{eq:uniformsup} for $t\bar n$ in $L^4(\PP)$ and Cauchy--Schwarz in space-time, taking the resulting two norms in $L^2(\PP)$ and $L^4(\PP)$. Apply \eqref{eq:fourtwo} and \eqref{eq:smallcharge}.
+
+Multiply \eqref{eq:closing} by $q^4$ and sum over successive dyadic intervals down to zero. By \eqref{eq:uniformsup}, $q^4 F(q)\to0$ there. This gives $F(q)\le o(1)q^{-2} M_2^2$ uniformly for $0<q\le2T$. Since $X^2\le P^2+Q^2$, stationarity now gives $M_2^2\le o(1)M_2^2$. Thus for all sufficiently small $|r|$ the fields agree almost surely by smoothness, and agreement extends by the positive-strip evolution to all later times.
+
+This proves uniqueness among the limits in Theorem~\ref{thm:critical}, with the same radius for all the indicated laws and biases. Convergence follows by tightness, and convergence of the means follows as in that theorem. At balance any parabolic rescaling is again a limit by changing $N$ by the same spatial factor, so the law is invariant and \eqref{eq:unique} follows with $c_4=\E a(1,0)$. Symmetry follows by swapping the two species and using universality at fixed $v$. Theorems~\ref{thm:response} and~\ref{thm:excess} give the expansion and strict inequality.
+\end{proof}

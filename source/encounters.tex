@@ -1,0 +1,113 @@
+\section{The effective reaction rate in dimensions four and above}
+\label{sec:encounters}
+
+Below dimension four we could neglect the local minority. In higher dimensions a pair can meet repeatedly before it reacts. To count the loss correctly we need the probability of surviving all these meetings.
+
+Write $D_*=D_A+D_B$. Let $p_s^D$ be the lattice kernel with generator $D\D_{\rm lat}$ and $P_s^D$ its semigroup. In this section and the next, put
+\[
+ \mathcal G(z)=\int_0^\infty p_s^{D_*}(z)\dd s,\qquad
+ \tau_*=\lambda^{-1}+\mathcal G(0),\qquad
+ k_*=\tau_*^{-1},\qquad H(z)=1-k_*\mathcal G(z),
+ \tag{24}\label{eq:green}
+\]
+where $\infty^{-1}=0$. The Green function belongs to the \emph{relative} walk, with the per-neighbour convention of Section~1. The letter $H$ here denotes a deterministic survival probability.
+
+\begin{theorem}[Pair profile and density above dimension four]\label{thm:high}
+Let $d>4$ and $\beta=(d-4)/(d+2)$. At balance,
+\[
+ \rho(t)=\frac{\tau_*}{t}+O(t^{-1-\beta}),\qquad
+ \E[A_t(0) B_t(z)]
+ =\frac{\tau_*^2}{t^2}\,H(z)+O(t^{-2-\beta})
+ \tag{25}\label{eq:high}
+\]
+uniformly in $z\in\Z^d$. More generally, take balanced data or the biased signs of Section~5 and write $C_t(z)=\E[A_t(0) B_t(z)]$. Uniformly for $t\ge1$ and $\delta t\le M$, for each fixed $M<\infty$,
+\[
+ \begin{aligned}
+ C_t(z)&=H(z)\rho(t)(\rho(t)+\delta)+O_M(t^{-2-\beta}),\\
+ j(t)&=k_*\rho(t)(\rho(t)+\delta)+O_M(t^{-2-\beta}).
+ \end{aligned}
+ \tag{26}\label{eq:rate}
+\]
+Here $j$ is the mean number of reactions per site per unit time, so $-\rho'=j$ almost everywhere.
+\end{theorem}
+
+For instantaneous annihilation $H(0)=0$, but $H(e)>0$ at a neighbour $e$. For finite rates $H(0)>0$. Both loss calculations will give the same expression for $k_*$.
+
+\subsection{Two walks and the reaction flux}
+Let $K_h$ be the symmetric kernel of the relative walk killed at rate $\lambda$ at zero, or on hitting zero in the instantaneous case. In the latter case extend it by zero in the row and column indexed by zero. Symmetry follows by path reversal, with survival weight $\exp(-\lambda\int_0^h\one_{\{Z_s=0\}}\dd s)$ at finite rate. If the killing clock rings, the expected free occupation at zero after the ring is $\mathcal G(0)$. Before the ring the expected occupation is $\lambda^{-1}$ times the probability of a ring, by compensation. For immediate killing the first term in time is zero. The strong Markov property therefore gives
+\[
+ \PP_z(\text{ever killed})=k_*\mathcal G(z),\qquad
+ \lambda H(0)=k_*\quad(\lambda<\infty),\qquad
+ D_*\sum_{e\sim0} H(e)=k_*\quad(\lambda=\infty).
+\]
+The last equality uses $-D_*\D_{\rm lat}\mathcal G(0)=1$. Uniformly in $z$, the probability of killing after $h$ but at finite time is $O(h^{1-d/2})$ for $h\ge1$. Indeed, the expected free occupation after $h$ is at most $C\int_h^\infty s^{-d/2}\dd s$ and dominates $\mathcal G(0)$ times this probability. In particular $K_h\one=H+O(h^{1-d/2})$.
+
+Write $\mathcal F_s$ for the history through $s$, and put $L_t(x)$ equal to the instantaneous intensity of reactions at $x$, evaluated on the configuration at $t$. Thus
+\[
+ L_t(x)=
+ \begin{cases}
+  \lambda A_t(x)B_t(x),&\lambda<\infty,\\[2pt]
+  \displaystyle\sum_{e\sim0}\!\left[D_A A_t(x+e)\one_{\{B_t(x)>0\}}
+                  +D_B B_t(x+e)\one_{\{A_t(x)>0\}}\right],&\lambda=\infty .
+ \end{cases}
+ \tag{27}\label{eq:flux}
+\]
+Use the left limits for compensation. The clocks and mass transport in Section~2 give $j(t)=\E L_t(0)$ and $\rho(s)-\rho(t)=\int_s^t j(v)\dd v$. In particular a jump into a stack contributes just one reaction.
+
+\subsection{Separating one pair from the other particles}
+We give the estimates also for $d=4$. Constants can depend on $M$. For $t\ge4$ with $\delta t\le M$, start all labels alive at $t/2$ on their free continuations. For $3t/4\le s\le t$ their conditional mean counts are
+\[
+ m_i(s,x)=P^{D_i}_{s-t/2}i_{t/2}(x),\qquad
+ \E m_i(s,x)\le C/t,\quad \V m_i(s,x)\le C t^{-d/2}.
+ \tag{28}\label{eq:free}
+\]
+These follow from \eqref{eq:1}, \eqref{eq:11} and \eqref{eq:3}, since the squared kernel has sum $p^{D_i}_{2s-t}(0)$. One can truncate the kernel first and pass in $L^2$. Conditional on $\mathcal F_{t/2}$ the free motions are independent. Domination and Cauchy--Schwarz give
+\[
+ \sup_{x,y}\E[A_s(x)B_s(y)]+j(s)\le C/t^2.
+ \tag{29}\label{eq:coarse}
+\]
+The same bound holds for the intensity per site of \emph{all} proposed contacts on these free paths. Count each co-located pair ring at finite rate. For immediate reaction count each pair for which one member jumps onto the other, even when one jump produces several such contacts. The free intensity replaces the indicators in \eqref{eq:flux} by counts.
+
+Fix $1\le h\le t/4$ and two sites $x,y$. For each $A,B$ pair alive at $t-h$, run just that pair from $t-h$ to $t$ with the same motions and common pair clock. Count it in $V_{t,h}(x,y)$ if it survives this two-particle evolution and ends at $(x,y)$. A pair that actually survives is counted. Define
+\[
+ m=m_A(t,x),\quad n=m_B(t,y),\qquad
+ b_t(L)=\sup_{x,y}\E[mn\,\one_{\{\max(m,n)>L/t\}}].
+\]
+For each $L\ge1$,
+\[
+ 0\le\E[V_{t,h}(x,y)-A_t(x)B_t(y)]
+     \le b_t(L)+C Lh/t^3 .
+ \tag{30}\label{eq:third}
+\]
+To see this, the exceptional event costs at most the expected product of the free counts there, giving $b_t(L)$. On its complement a counted pair $(i,j)$ missing from the true product has lost a member to a third label. Suppose it was $i$, of type $A$, lost to $\ell\ne j$. Bound this event by a proposed free contact of $(i,\ell)$ in $(t-h,t]$ and the free endpoint conditions for $i,j$. Drop the requirements of life at $t-h$ and of mutual survival. Conditional on $\mathcal F_{t/2}$, the endpoint of $j$ is now independent of the contact and the endpoint of $i$. Summing over $j\ne\ell$ costs at most $n\le L/t$. The expected number of proposals involving an $A$ with free endpoint $x$ is at most $Ch/t^2$ by \eqref{eq:coarse}, sending each proposal to that endpoint by translation invariance. Interchanging the two types gives \eqref{eq:third}. This argument uses no third moment of the initial counts.
+
+The same separation controls the error of replacing a stack indicator by a count in \eqref{eq:flux}. For example,
+\[
+ \E[A_t(x)(B_t(y)-1)_+]\le b_t(L)+C L/t^3 .
+ \tag{31}\label{eq:stack}
+\]
+On the good event bound $(B-1)_+$ by $B(B-1)$ and use the free conditional factorial moment, at most $n^2$. On the exceptional event use the product as before.
+
+\mini{The exceptional set above dimension four.}
+Choose a fixed $L$ at least twice the common upper bound for $t\E m,t\E n$ in \eqref{eq:free}. On the exceptional event $mn\le4[(m-\E m)^2+(n-\E n)^2]$, by considering the larger variable. Consequently $b_t(L)\le Ct^{-d/2}$. In dimension four the same estimate is of leading order. We will need a different cutoff there.
+
+\subsection{Proof of Theorem~\ref{thm:high}}
+Translation invariance and symmetry of $K_h$ give
+\[
+ \E V_{t,h}(0,z)=\sum_w C_{t-h}(w)K_h(w,z)=(K_h C_{t-h})(z).
+\]
+Indeed sum first over the initial position of the $A$ with initial separation $w$. This removes the common translation and leaves just the transition of the separation. Write $P_h^*=P_h^{D_*}$. The kernel $K_{h/2}P_{h/2}^*-K_h$ is nonnegative, of row sum $O(h^{1-d/2})$, by the late killing estimate. Its action on $C_{t-h}$ costs $O(t^{-2}h^{1-d/2})$. Meanwhile
+\[
+ (P_{h/2}^* C_{t-h})(z)
+ =\E[(P^*_{h/4}A_{t-h})(0)(P^*_{h/4}B_{t-h})(z)]
+ =\rho(t-h)(\rho(t-h)+\delta)+O(h^{-d/2}).
+\]
+The first equality splits a convolution using stationarity. The second bounds both variances by \eqref{eq:3}. Since $\rho(t-h)-\rho(t)=O(h/t^2)$, applying $K_{h/2}$ and using \eqref{eq:third} yields the first line of \eqref{eq:rate} with error
+\[
+ C\left(t^{-d/2}+ht^{-3}+t^{-2}h^{1-d/2}+h^{-d/2}\right).
+\]
+Take $h=t^{6/(d+2)}$, which is at most $t/4$ for sufficiently large $t$. The second and fourth terms both equal $t^{-2-\beta}$ and bound the others up to constants. Equations \eqref{eq:flux} and \eqref{eq:stack} and the identities for $H$ give the second line of \eqref{eq:rate}. At balance \eqref{eq:1} now gives
+\[
+ (1/\rho)'=k_*+O(t^{-\beta}).
+\]
+As $0<\beta<1$, integration and inversion prove \eqref{eq:high}.\hfill$\square$

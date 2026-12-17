@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,microtype}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A time split for critical entrance energies},pdfsubject={Research note for review, 17 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Critical entrance energies}
+\fancyhead[R]{\small\color{muted}Research note for review}
+\fancyfoot[L]{\footnotesize\color{muted}17 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.16em}
+\setlength\parskip{1.7pt plus .6pt}
+\setlength\emergencystretch{2.3em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the arguments, checks and presentation. This research note is for review. Independent mathematical assessment is pending.\par}}
+\linespread{1.083}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A time split for critical entrance energies}{title}
+\noindent{\color{navy}\LARGE\bfseries A time split for critical entrance energies\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries A conditional estimate in dimension four\par}
+\medskip
+\noindent This note gives a conditional estimate for the four-dimensional entrance problem in the \href{https://doi.org/10.5281/zenodo.25236620}{A+B annihilation project}. The key step is to use the negative square already present in the energy balance to control the recent part of a heat potential. The covariance bound is needed only for the earlier part. The argument does not establish the required constants for particle limits.
+
+\head{Fields and norms.} Couple two candidates $(a^i,b^i)$ using the same initial charge. Let $d_f>d_s>0$, $\delta=d_f-d_s$ and $k>0$. Put
+\[
+ A=a^1-a^2,\quad B=b^1-b^2,\quad P=A-B,\quad
+ c=(a^1+a^2)/2,\quad e=(b^1+b^2)/2 .
+\]
+Use the Hilbert norm $\|F\|^2=\EE|F|^2$ for jointly stationary fields evaluated at the origin. Assume strongly continuous spatial translations. Write $D=-d_s\Delta$ for the nonnegative operator in their spectral representation and $F^\circ=F-\EE F$. The required representation, in the indicated spectral domains at positive times, is
+\begin{equation}
+ V(t)=\delta\int_0^t e^{-(t-s)D} A^\circ(s)\dd s,\qquad \Delta V=P . \tag{1}
+\end{equation}
+An improper integral suffices if the cutoffs converge in this representation. In particular no extra homogeneous term may be present. Throughout, functions of $D$ are spectral multipliers. A frequency $\xi$ corresponds to $\omega=d_s|\xi|^2$.
+
+\head{Assumptions.} Let $H,N$ be nonnegative. For $0<t\le T$ require
+\begin{align}
+ E&=\|\nabla V\|^2+H,\qquad L=d_s\|P\|^2+\delta\|A\|^2+N,\notag\\
+ E'&=-2L,\qquad S(t)=\sup_{0<u\le t}uE(u)<\infty . \tag{2}
+\end{align}
+Here $E$ is locally absolutely continuous. For fixed $p>1$ and $K,b\ge0$ suppose, for almost every $s\in(0,T]$,
+\begin{align}
+ \dd\mu_{A^\circ(s)}(\xi)&\le K S(s)\frac{\dd\xi}{(2\pi)^4}
+       \quad\text{on }d_s s|\xi|^2\le p/2,\tag{3}\\
+ pH(s)-2sN(s)&\le b S(s)/s .\tag{4}
+\end{align}
+The spectral measure has total mass $\|A^\circ(s)\|^2$. Equivalently, in the interior of the band the variance of testing against a band-limited function $f$ is at most $K S(s)\|f\|_2^2$. The boundary can be omitted because the multiplier used there vanishes.
+
+\head{Conditional conclusion.} Choose $0<\lambda<1$ and $0<\theta<1$. Set
+\[
+ z=\frac{K\delta^2}{\pi^2d_s^3},\quad
+ C_{p,\lambda}=\int_\lambda^1 q^{-p}\dd q=\frac{\lambda^{1-p}-1}{p-1}.
+\]
+If
+\begin{equation}
+ \frac{\delta}{d_s}\frac{p^2}{8} C_{p,\lambda}\le\theta,\qquad
+ b+\frac{z\lambda^2p^4}{1536(1-\theta)}<p-1, \tag{5}
+\end{equation}
+then $E=0$ throughout $(0,T]$. The loss in (2) gives $A=P=0$ almost everywhere, hence $B=0$. Positive-strip continuity and uniqueness, when available, identify the two solutions at all positive times.
+
+\parttitle{proof}{Proof of the time-split estimate}
+
+\noindent Fix $u\le T$. The bound on $S(u)$ gives $t^p E(t)\to0$. Integrating (2) first from a positive cutoff and then letting it decrease to zero gives
+\[
+ 2\int_0^u t^p L(t)\dd t
+ =p\int_0^u t^{p-1}E(t)\dd t-u^p E(u)<\infty.
+\]
+Define $M_t=(D/d_s)^{1/2}(p-2tD)_+^{1/2}$. By (1), the potential part of $pE-2tL$ is bounded above by $\|M_t V\|^2$ after discarding frequencies with negative weight. Thus
+\begin{equation}
+ u^p E(u)\le\int_0^u t^{p-1}\left(\|M_tV(t)\|^2+
+ b S(t)/t\right)\dd t-Q,\quad Q=2\delta\int_0^u t^p\|A(t)\|^2\dd t . \tag{6}
+\end{equation}
+Split (1) into $V_0$ on $0<s<\lambda t$ and $V_1$ on $\lambda t<s<t$.
+
+\head{Early times.} The band of $M_t$ lies inside the one in (3) at all earlier $s$. Since the heat multiplier is contractive and commutes with $M_t$, use (3), $S(s)\le S(t)$ and $x=d_s t|\xi|^2$ to get
+\[
+ \|M_t e^{-(t-s)D} A^\circ(s)\|^2\le
+ \frac{K S(t)}{16\pi^2 d_s^3t^3}
+ \int_0^{p/2}x^2(p-2x)\dd x
+ =\frac{K S(t)}{16\pi^2 d_s^3t^3}\frac{p^4}{96}.
+\]
+The polar factor is $2\pi^2/(2\pi)^4$ before the change of variables. Integrating the norm in time over length $\lambda t$ now gives
+\[
+ \|M_t V_0(t)\|^2\le \frac{z\lambda^2p^4}{1536}\,\frac{S(t)}t.
+\]
+
+\head{Recent times.} Weighted Cauchy--Schwarz and contractivity give
+\[
+ t^{p-1}\|M_t V_1(t)\|^2\le
+ \delta^2 C_{p,\lambda}\int_{\lambda t}^t s^p\|M_t A^\circ(s)\|^2\dd s .
+\]
+Here $t^{p-1}\int_{\lambda t}^t s^{-p}\dd s=C_{p,\lambda}$. For each $\omega>0$ the integral of $\omega(p-2t\omega)_+/d_s$ over $0<t<\infty$ equals $p^2/(4d_s)$. For $\omega=0$ it vanishes. Interchange the nonnegative integrals, extend the $t$ domain from $[s,\min(u,s/\lambda)]$ to the positive half-line and apply this bound to the fixed field at time $s$. This yields
+\[
+ \int_0^u t^{p-1}\|M_t V_1(t)\|^2\dd t\le
+ \frac{\delta^2 p^2 C_{p,\lambda}}{4d_s}\int_0^u s^p\|A^\circ(s)\|^2\dd s\le\theta Q.
+\]
+Finally $\|x+y\|^2\le\|x\|^2/(1-\theta)+\|y\|^2/\theta$. The recent term in (6) cancels against $Q$. For $u\le t$, bound $S$ by $S(t)$ in what remains and divide by $u^{p-1}$. Taking the supremum gives
+\[
+ (p-1)S(t)\le\left(b+\frac{z\lambda^2p^4}{1536(1-\theta)}\right)S(t).
+\]
+Strict inequality in (5) proves the conclusion. No assumption on independence between times enters this proof.
+
+\parttitle{comparison}{Two explicit choices and the application}
+
+\head{Constants.} Assume $\delta\le d_s$. Choose $\theta=p^2 C_{p,\lambda}/8$. Direct substitution in (5) gives the following sufficient conditions for $b=0$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & $\lambda$ & $C_{p,\lambda}$ & $\theta$ & Sufficient range\\
+\midrule
+$4/3$ & $1/8$ & $3$ & $2/3$ & $z<3456$\\
+$65/64$ & $(9/10)^{64}$ & $64/9$ & $4225/4608$ & $z\le1\,300\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second line $\lambda<1/848$ and even replacing $\lambda$ by this upper bound in the second inequality of (5) leaves strict slack. The two tests need their respective band and reaction bounds. If (3) and (4) hold at $p=4/3$ they also hold with the same $K,b$ at $65/64$, by the smaller band and $H\ge0$. In particular the improvement at $b=0$ costs no additional covariance hypothesis. A fixed positive $b$, however, can consume the entire margin $p-1$. Use (5) directly in that case or when $\delta>d_s$.
+
+\head{A comparison without splitting.} Keeping the heat factor in the early-time argument for the entire interval and bounding frequency shells separately gives the sufficient test
+\[
+ b+\frac z{16}\int_0^{p/2}(p-2x)(1-e^{-x})^2\dd x<p-1.
+\]
+Indeed on each shell use the supremum of the heat multiplier for the time integral, square, and refine the finite partition. Dominated convergence gives the display. For $p=4/3$ replacing $1-e^{-x}$ by $x$ gives the threshold $162$ at $b=0$. Replacing it by $x-x^2/2+x^3/6$ gives the integral bound $9400/413343$ and threshold $275562/1175$. These unsplit tests allow any contrast.
+
+\head{Where the loss comes from.} For positive $c,e$ put $h=A/c$, $j=B/e$, $m=(a^1b^1+a^2b^2)/2$. Nonnegative species imply $m\le2ce$. Take
+\[
+ H_A=\frac\delta k\EE[ch^2],\qquad
+ N_A=\frac{\delta d_f}k\EE[c|\nabla h|^2]+\delta\EE[(ce-m/2)h^2].
+\]
+Define $H_B,N_B$ with $(c,h,d_f)$ replaced by $(e,j,d_s)$, retaining $ce-m/2$. Under stationary integration by parts and the quotient limit, the reaction equations with common sink $-kab$ give
+\begin{align*}
+ H_A'/2&=-N_A-\delta\|A\|^2+\delta\EE[AP],\\
+ H_B'/2&=-N_B-\delta\|B\|^2-\delta\EE[BP].
+\end{align*}
+With $\EE P=0$ the potential derivative divided by two is $-d_s\|P\|^2-\delta\EE[AP]=-d_f\|P\|^2-\delta\EE[BP]$. In the second calculation use $d_fP^2+2\delta PB+\delta B^2=d_sP^2+\delta A^2$. This explains (2) for either pair or a fixed convex mixture. Justifying (1)--(4), including the zero-time and quotient limits and constants, remains necessary before applying the result beyond the perturbative regimes of the main paper.
+\review
+\end{document}

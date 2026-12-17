@@ -1,4 +1,8 @@
-// Ball quadrature. LP64 Linux.
+// Tensor Gauss--Legendre quadrature for Appendix C. 64-bit FLINT.
+// Linux uses OpenMP. Other C++17 builds use a fixed set of worker threads.
+#include <algorithm>
+#include <cstdlib>
+#include <thread>
 #include <cstdio>
 #include <vector>
 #ifdef SYSTEM_FLINT
@@ -7,19 +11,26 @@
 using ptr=arb_ptr;
 #else
 using ptr=void*;
+#if defined(_WIN64)
+using sl=long long;
+using ul=unsigned long long;
+#else
+using sl=long;
 using ul=unsigned long;
+#endif
+static_assert(sizeof(sl)==8, "FLINT wheel declarations require 64-bit limbs.");
 extern "C" {
-ptr _arb_vec_init(long); void _arb_vec_clear(ptr,long);
-void arb_set(ptr,ptr);void arb_set_si(ptr,long);
-void arb_add(ptr,ptr,ptr,long);void arb_sub(ptr,ptr,ptr,long);
-void arb_mul(ptr,ptr,ptr,long);void arb_addmul(ptr,ptr,ptr,long);
-void arb_mul_ui(ptr,ptr,ul,long);void arb_div_ui(ptr,ptr,ul,long);
-void arb_inv(ptr,ptr,long);void arb_sqrt(ptr,ptr,long);
-void arb_printn(ptr,long,ul);
-void arb_hypgeom_legendre_p_ui_root(ptr,ptr,ul,ul,long);
+ptr _arb_vec_init(sl); void _arb_vec_clear(ptr,sl);
+void arb_set(ptr,ptr);void arb_set_si(ptr,sl);
+void arb_add(ptr,ptr,ptr,sl);void arb_sub(ptr,ptr,ptr,sl);
+void arb_mul(ptr,ptr,ptr,sl);void arb_addmul(ptr,ptr,ptr,sl);
+void arb_mul_ui(ptr,ptr,ul,sl);void arb_div_ui(ptr,ptr,ul,sl);
+void arb_inv(ptr,ptr,sl);void arb_sqrt(ptr,ptr,sl);
+void arb_printn(ptr,sl,ul);
+void arb_hypgeom_legendre_p_ui_root(ptr,ptr,ul,ul,sl);
 }
 #endif
-constexpr int M=63,N=20,L=156,prec=120;
+constexpr int M=127,N=32,L=232,prec=176;
 struct A {
  ptr p;
  A():p(_arb_vec_init(1)){}
@@ -60,8 +71,7 @@ void init(){
 int main(){
  init();std::vector<Node> X(L),Y(L);std::vector<A> sums(L);
  for(int h=0;h<L;h++){node(X[h],h,2);node(Y[h],h,4);}
- #pragma omp parallel for schedule(dynamic)
- for(int h=0;h<L;h++){
+ auto row = [&](int h){
   A one,xy,q,qinv,g,r,d,kp,H,dx,dy,U,V,a,b,c,f,z,factor,powq[N+1],hh[N+1],u[N+1],v[N+1],dxi[M+1],dyj[N+1];
   arb_set_si(one,1);powq[0]=one;
   A &x=X[h].x;sub(dx,one,x);
@@ -88,8 +98,20 @@ int main(){
     mul(factor,X[h].w[m],Y[l].w[n]);plusprod(sums[h],z,factor);
    }
   }
- }
+ };
+ #ifdef _OPENMP
+ #pragma omp parallel for schedule(dynamic)
+ for(int h=0;h<L;h++) row(h);
+ #else
+ const char* env=std::getenv("AB_WORKERS");
+ int workers=std::clamp(env?std::atoi(env):8,1,L);
+ std::vector<std::thread> pool;
+ for(int i=0;i<workers;i++) pool.emplace_back([&,i]{
+  for(int h=i;h<L;h+=workers) row(h);
+ });
+ for(auto& worker:pool) worker.join();
+ #endif
  A out;for(const A&a:sums)add(out,out,a);
  scale(out,out,3);divi(out,out,4);
- arb_printn(out,33,0);puts("");
+ arb_printn(out,45,0);puts("");
 }

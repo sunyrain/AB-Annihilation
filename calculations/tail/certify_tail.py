@@ -2,7 +2,7 @@
 """Interval verification of the one-dimensional Hermite tail bounds.
 
 Dependencies: Python 3.10+ and python-flint 0.9.0.
-Write intervals.csv for orders 1..96 and bounds.txt for the five tails to
+Write intervals.csv for orders 1..128 and bounds.txt for the two tails to
 --out (default: next to this script). See Appendix B of the paper.
 """
 from __future__ import annotations
@@ -17,11 +17,8 @@ from flint import acb, arb, ctx
 ROOT = Path(__file__).resolve().parent
 CUTOFF = 1024
 THRESHOLDS = {
-    ("odd", 64): ("0.000058", "0.001866"),
-    ("odd", 96): ("0.000031", "0.001217"),
-    ("even", 16): ("0.002186", "0.000231"),
-    ("even", 20): ("0.001600", "0.000149"),
-    ("even", 24): ("0.001237", "0.000104"),
+    ("odd", 128): ("0.000020", "0.000903"),
+    ("even", 32): ("0.000823", "0.000059"),
 }
 
 
@@ -56,7 +53,7 @@ def moments(n: int):
     I, J = z.real, z.imag
     if not (I.is_finite() and J.is_finite()):
         raise ArithmeticError(f"non-finite integral at {n}")
-    target = arb(10)**(-24 if n <= 96 else -10)
+    target = arb(10)**(-24 if n <= 128 else -10)
     if not (I.rad() < target and J.rad() < target):
         raise ArithmeticError(f"insufficient precision at {n}: {I}, {J}")
     return w, I, J
@@ -94,12 +91,12 @@ def main():
         writer = csv.writer(out)
         writer.writerow(("n","w","I","J","parallel_variance","orthogonal_variance"))
         for n in range(1,CUTOFF+1):
-            if n == 97:
+            if n == 129:
                 ctx.prec = 76
             w,I,J = moments(n)
             par = w*(I-(n%2))**2
             perp = w*(J-I*I)
-            if n <= 96:
+            if n <= 128:
                 writer.writerow([n] + [x.str(30) for x in (w,I,J,par,perp)])
                 out.flush()
             for key,pair in tails.items():

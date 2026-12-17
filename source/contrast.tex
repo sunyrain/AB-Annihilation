@@ -1,0 +1,142 @@
+\subsection{A one-sided estimate at nonzero contrast}\label{sec:onesided}
+For the comparison we only need a lower bound. We test the absolute value against a sign allowed to change near $X=0$, with the change determined by Gaussian coordinates independent of $X$.
+
+Let $Y(0)$ denote the regression at $X=0$ of Section~\ref{sec:regression} and $\Pi_n$ projection onto Gaussian chaos of degree $n$. With the centered gradient and Hessian quadratics of Appendix A put
+\[
+ Z=\mu\left(.8376+.0254\sum_{j=1}^3 Q_{1,j}+.0087\sum_{j=1}^5 Q_{2,j}\right),
+ \qquad \Gamma=\E[Z Y(0)]-\tfrac12\E Z^2 .
+\]
+We use these estimates from the appendices, with $L$ the shifted adjoint of Appendix B.1,
+\[
+ \begin{gathered}
+ \Gamma>.2399,\qquad \|Z\|_2<.693,\qquad \|Y(0)\|_2<.715,\\
+ B>-.0687,\qquad \|Y\|<.577,\qquad \|L\|_2<.424 .
+ \end{gathered}
+ \tag{53}\label{eq:trial}
+\]
+In addition $\E Z^4<.354$ and $\|Z\|_6<1.5$. Indeed $Z-m$ with $m=.8376\mu$ is a sum of independent multiples $a_j$ of centered chi-squares of one degree of freedom. Put $\nu=\V Z<.693^2-m^2$. Its cumulant of order $j\ge2$ has absolute value at most $2^{j-1}(j-1)!(\nu/2)^{j/2}$ by the Gaussian integral and $\sum_i a_i^2=\nu/2$. Thus
+$\E Z^4\le m^4+6m^2\nu+8\sqrt2\,m\nu^{3/2}+15\nu^2$
+and $\E(Z-m)^6\le(480+180+80+15)\nu^3$.
+
+Work with $0<r\le1/1000$. Form $Z_s(x)$ by taking the normalized derivatives of Appendix A at $x$ and times $\lambda s$, with $\lambda s$ replacing $\lambda$ also in the normalizations. Let $F_s=R_s+rZ_s$, $\sigma=\sgn F$, $S=\sgn R$ and $\delta S=\sigma-S$. At the observation $\delta S$ is supported between $0$ and $-rZ$ in the $X$ coordinate. Then
+\[
+ \|d_r\|\le\frac{r\|Y\|}{1-\sqrt2 r}<.58r,\quad
+ \|e_r\|\le\sqrt2 r\|d_r\|<.83r^2,\quad
+ \|\delta S\|_2^2\le2\mu r\E|Z|<1.06^2 r .
+\]
+
+\mini{Testing along the crossing interval.}
+Integrate first in the independent coordinate $X$, substituting $g=-rzZ$. For $Z$ of either sign,
+\[
+ \frac{\E[(\delta S)\,(X+rY)]}{\mu r^2}
+ =\int_0^1\E\left[Z\big(Y(-rzZ)-zZ\big)e^{-r^2z^2 Z^2/2}\right]\dd z
+ \ge \Gamma-2.54r-.000133-.5r^2 .
+ \tag{54}\label{eq:crossingtest}
+\]
+To see this, first replace $Y(-rzZ)$ by $Y(0)$. On $s\le1-10^{-9}$, negate all Gaussian coordinates perpendicular to $X$. This fixes $Z$ and changes the sign of $V_s(y)$. The average change in the absolute value is
+$(rz|Z|\beta_s(y)-|V_s(y)|)_+\ge0$.
+Only the negative part of $Z\D p_{1-s}(y)$ can cost anything. The two signs of the Laplacian have equal mass in absolute value. In fact
+\[
+ \|\D p_h\|_{L^1}
+ =\frac{2(3/2)^{3/2}e^{-3/2}}{h\,\Gamma_{\rm E}(3/2)}<.93/h,
+\]
+by the gamma density, with $\Gamma_{\rm E}$ Euler's gamma function. Bound $\beta_s\le(2/(1+s))^{3/2}\le1+2(1-s)$ by convexity. Integrating in $z$ and using $\E Z_+^2+\E Z_-^2=\E Z^2$ bounds this loss by
+$r\,\E Z^2\cdot .93(9\log 10+2)/4<2.54r$.
+
+On the remaining interval subtract the spatial value at zero in both regressions. The sum of the absolute spatial increments in expectation, multiplied inside by $|Z|$, is at most
+\[
+ (2\|Z\|_2+r\E Z^2)s^{-5/4}|y|/2\le .70 |y|.
+\]
+Both the standard deviation of the residual increment and the absolute increment of $\beta_s$ are bounded by the original standard deviation. Integration against $|\D p_{1-s}|$ costs at most $4.2\sqrt{10^{-9}}<.000133$. This also justifies the substitution at random $g$. Finally the exponential improves the term $-zZ^2$, and its removal from $ZY(0)$ costs at most $r^2\|Z\|_6^3\|Y(0)\|_2/6<.5r^2$.
+
+\mini{A bounded part of the adjoint.}
+For $\zeta=S+(1-\gamma)\delta S$, $\gamma=30r$, write
+\[
+ D_\zeta=\int_1^\infty s^{-1/4}\D P_{s-1}\zeta_s(0)\dd s .
+\]
+The change of variables in Appendix B.1 gives $\E[\zeta\,Tf]=\E[D_\zeta f]$ for the scaling fields here. We show $D_\zeta=D'+D''$ with
+\[
+ |D'|\le30,\qquad \|D''\|_2\le .000052 .
+\]
+By convexity it suffices to treat $\sigma$ and $S$, the latter corresponding to $r=0$. Take $\epsilon=2\cdot10^{-12}$. For $s=1+h$, $0<h<\epsilon$, use in $D'$ the sign of the affine approximation $F_1(0)+\nabla F_1(0)\cdot y$ in place of $\sigma_s(y)$. Its contribution is bounded by one: the heat average at zero of the sign of a fixed affine function is monotone in $h$ with total variation at most one, and its derivative is the convolution with $\D p_h$. For $h\ge\epsilon$ keep the original integrand. Thus $|D'|\le 1+.93(\log(1/\epsilon)+4)<30$ by splitting at $h=1$.
+
+Here are details for the error. The Taylor remainder $E=F_s(y)-F_1(0)-\nabla F_1(0)\cdot y$ satisfies
+\[
+ \|E\|_2\le h+|y|^2 .
+\]
+For $R_s$ the time derivative has norm $\sqrt{3/8}/s$ and the second directional derivative has norm $\sqrt3/(4s)$ by heat covariance. For any of the normalized derivatives of order $l=1,2$ in $Z_s$, the corresponding time derivative, first spatial derivative and second spatial derivative have norms bounded by $1,3,8$ respectively for $s\ge1$. Indeed in the squared Fourier norm the radius variable $2\lambda s|\xi|^2$ has gamma shape $3/2+l$ and unit rate, by homogeneity. A time derivative multiplies the normalized kernel by $((3/2+l)-2\lambda s|\xi|^2)/(2s)$. Spatial derivatives cost at most $|\xi|$ each, and $\lambda\ge1/2$. The product of two Gaussian linear variables has second norm bounded by $\sqrt3$ times the product of their second norms. The sum of absolute coefficients of products in $Z_s$ is at most $\mu(39\cdot .0254+45\cdot .0087)<1.11$. The product rule therefore bounds the time and second spatial derivative norms of $Z_s$ by $4$ and $66$. Integrate the time derivative at $y$ and use the spatial Taylor formula at time one.
+
+The signs can differ only if $|F_s(y)|\le|E|$. Condition on the Gaussian space perpendicular to the standard normal $X'=R_s(y)$. Then $F_s(y)=X'+c$ with $c$ fixed, and $E$ is a polynomial of degree at most two in $X'$. If $B'$ is its conditional second norm, Cauchy--Schwarz in the first three normalized Hermites gives $|E|\le(2+|X'|^2)B'$. On $j\le|X'|<j+1$ the event is contained in an interval of length $2(2+(j+1)^2)B'$. Thus its probability, summed over $j\ge0$ and averaged, is at most $8\|E\|_2$, since $2\sum_{j\ge0}(2+(j+1)^2)\phi(j)<8$ (sum through $j=3$, then bound successive ratios by $1/10$). Cauchy--Schwarz under $p_h$ now gives
+\[
+ \|D''\|_2\le
+ 2\sqrt8\int_0^\epsilon\int|\D p_h(y)|\sqrt{h+|y|^2}\dd y\dd h
+ \le 4\sqrt{8\cdot(3/2)\cdot7}\sqrt\epsilon<.000052.
+\]
+This proves convergence of the adjoint with a cutoff at the lower end in $L^2$, including the bounded affine part by dominated convergence.
+
+\mini{Keeping a nonnegative remainder.}
+Set $\ell=\ell(X,d_r)=|u_r|-S u_r$ at the observation and use the corresponding field elsewhere. We have $\ell\ge0$ and $\ell\ge(\delta S)u_r$. In $\mu(R(r)-1)=\E S d_r+\E\ell$ apply the latter inequality to the fraction $1-\gamma$ of $\ell$. Use $d_r=rY+rT H_r$ and $H_r=rSY+S e_r+\ell$ to obtain
+\[
+ \begin{aligned}
+ \mu(R(r)-1)\ \ge\ &r^2\mu B+(1-\gamma)\E[(\delta S)\,(X+rY)]\\
+ &+(1-\gamma)r^2\E[(\delta S)\,T(SY)]
+   +r\E[\zeta\,T(S e_r)]+\E[(\gamma+rD_\zeta)\ell].
+ \end{aligned}
+ \tag{55}\label{eq:tilted}
+\]
+After division by $\mu r^2$, the last two terms cost at most $.5r$ and $.000076$ respectively. Indeed $D_S=L-S$ and $\E e_r=0$, so the first expectation is bounded in absolute value by
+$(\|L\|_2+\sqrt2\|\delta S\|_2)\|e_r\|$. For the last use $\gamma+rD'\ge0$ and $\|\ell\|_2\le2\|d_r\|$.
+
+\mini{Low odd degrees of the sign change.}
+The operator $T$ commutes with projection by total Gaussian degree, first with time cutoffs and then by mean-square convergence. The fields retain joint scaling and stationarity since translations and normalized dilations act orthogonally on the noise space. Only the odd part $\delta_o$ of $\delta S$ under negation of the noise pairs with $T(SY)$. It has squared norm $\PP(|X|<r|Z|)\le\mu r\E|Z|<.745^2r$, since the odd part equals $-S$ on this set and zero elsewhere.
+
+Let $h_n$ be the normalized Hermites of Appendix B and $b_j=4^{-j}\binom{2j}j$. Fourier inversion of the $n$th Gaussian derivative gives
+\[
+ \sup_g|\phi(g)h_n(g)|\le \phi(0)\E|X|^n/\sqrt{n!}
+                \le\phi(0)\sqrt{b_{\lfloor n/2\rfloor}} ,
+\]
+using Cauchy--Schwarz between consecutive even moments for the odd ones. When $n=2j+1$ use also $(\phi h_n)'=-\sqrt{n+1}\,\phi h_{n+1}$ and $h_n(0)=0$. Project first only in $X$ up to degree $2K-1$, which retains at least as much as projection by total degree. At fixed remaining coordinates $\delta_o$ is odd in $X$. Integration on $|X|<r|Z|$ with the derivative bound gives, for $K=32768$,
+\[
+ \|\Pi_{\le2K-1}\delta_o\|_2
+ \le \phi(0) r^2\sqrt{\E Z^4}
+       \left(\sum_{j=0}^{K-1}(2j+2)b_{j+1}\right)^{1/2}
+ <502 r^2 .
+\]
+The sum is $2K(2K+1)b_K/3$ by induction and $b_K\le1/\sqrt{\pi K}$.
+
+\mini{High degrees of the product.}
+We need $\|\Pi_{\ge2K}(S Y)\|_2<.038$. A Gaussian derivative argument captures the jump of the sign directly. By Appendix B.4,
+\[
+ \sum_{i\ge2} i\|\Pi_i Y\|_2^2
+   \le .2395+\sum_{i\ {\rm even},\,i\ge2} i w_i I_i^2<2.25 .
+\]
+Indeed $I_i^2\le 1+2/i$ by the Jensen bound of Appendix B.3, and $\sum i w_i=1$ by the sign expansion. Work in an orthonormal Gaussian basis whose first coordinate is $X$, and write $a=(j,a')$ for a finite multi-index, $n=|a|$. For $n\ge2K$ the coefficient $c_a$ of $SY$ satisfies
+\[
+ n c_a=\sum_{l:a_l>0}\sqrt{a_l}\,(S\partial_lY)_{a-e_l}
+       +\mu\sqrt j\, h_{j-1}(0)\,Y(0)_{a'} .
+\]
+Omit the last term for $j=0$. This follows by integration by parts, twice on half-lines in the sense of using one integration on each side of zero for the first coordinate. It holds first for polynomials, then by truncation. In detail the Gaussian derivatives converge in squared sum of norms by the preceding estimate, and the traces of the degree truncations converge in $L^2$ by Appendix B.4. Within each fixed degree one can first exhaust the remaining coordinates.
+
+After division by $n$ the first terms have combined norm at most $1.5/\sqrt{2K}$ by Cauchy--Schwarz in $l$ and Parseval. In the last term $|a'|$ is even by parity of $Y(0)$ and only odd $j$ enter. Since $(2i+1)b_i$ increases, $j h_{j-1}(0)^2\le n h_{n-1}(0)^2$ for these indices. Consequently
+\[
+ \|\Pi_{\ge2K}(S Y)\|_2\le\frac{1.5}{\sqrt{2K}}
+      +\mu\|Y(0)\|_2\left(\sum_{i\ge K}\frac{b_i}{2i+1}\right)^{1/2}
+ <.038 ,
+\]
+by $b_i\le1/\sqrt{\pi i}$ and the midpoint integral bound for $i^{-3/2}$. Combining the two projections and $\|T\|\le\sqrt2$ gives
+\[
+ \mu^{-1}|\E[(\delta S)\,T(SY)]|
+ \le\frac{\sqrt2}{\mu}\big(502r^2\cdot .58+.745\sqrt r\cdot .038\big)
+ <520 r^2+.051\sqrt r .
+\]
+
+\mini{Comparison with the prediction.}
+The binomial series in \eqref{eq:48}, with $|\binom{1/2}{j}|\le1$, gives
+$\LC^2\le1+5r^2/16+8r^4/(1-r^2)$, hence $\LC\le1+5r^2/32+5r^4$ here. Combine \eqref{eq:trial}--\eqref{eq:tilted} with the degree estimates, using $1-30r>0$, to obtain
+\[
+ \boxed{\quad
+ \frac{R(r)-\LC(r)}{r^2}>.0147-10.8|r|-.051\sqrt{|r|}>\frac1{500},
+ \qquad 0<|r|\le1/1000 .\quad}
+ \tag{56}\label{eq:gap}
+\]
+The first inequality retains the lower bound $.2399$ on the test gain. The second uses $\sqrt{1/1000}<.0317$. Evenness gives the negative contrasts. This proves the comparison subject to the estimates in the appendices.\hfill$\square$

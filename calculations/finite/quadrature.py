@@ -1,4 +1,4 @@
-"""Recompute (33) before 2/pi and the shift using only python-flint.
+"""Recompute the mixed sum in Appendix C before 2/pi and the shift using only python-flint.
 
 This portable version follows Appendix C directly. Compare with sum.cpp,
 which uses the same arb library, but computes the weights recursively.
@@ -10,9 +10,9 @@ import os
 from flint import arb, ctx
 
 
-ORDER = 156
-ODD = range(1, 64, 2)
-EVEN = range(2, 21, 2)
+ORDER = 232
+ODD = range(1, 128, 2)
+EVEN = range(2, 33, 2)
 
 
 def nodes(power, orders):
@@ -40,7 +40,7 @@ def coefficient(m, n, k):
 def prepare():
     # Each subprocess constructs its own balls at the specified precision.
     global xs, ys, terms
-    ctx.prec = 120
+    ctx.prec = 176
     xs = list(nodes(2, ODD))
     ys = list(nodes(4, EVEN))
     terms = [(m, n, [(m-k, n-k, k, coefficient(m, n, k))
@@ -49,14 +49,14 @@ def prepare():
 
 def row(h):
     x, wx = xs[h]
-    ax = [1 + i*x for i in range(64)]
+    ax = [1 + i*x for i in range(128)]
     total = arb(0)
     for y, wy in ys:
-        ay = [1 + j*y for j in range(21)]
+        ay = [1 + j*y for j in range(33)]
         q = 1 + x*y
         u, v = (1 - x)/q, (1 + y)/q
-        powers = [(1/q.sqrt())**(3*k) for k in range(21)]
-        hs = [k*k*u*v for k in range(21)]
+        powers = [(1/q.sqrt())**(3*k) for k in range(33)]
+        hs = [k*k*u*v for k in range(33)]
         for m, n, values in terms:
             inner = arb(0)
             for i, j, k, c in values:
@@ -66,17 +66,17 @@ def row(h):
                 inner += c * powers[k] * inv**2 * inv.sqrt() * (3*K + 5*hs[k]*inv)
             total += wx[m] * wy[n] * inner
     # arb objects need not be pickleable. str exports an enclosing ball.
-    return total.str(40)
+    return total.str(50)
 
 
 def main():
-    ctx.prec = 120
+    ctx.prec = 176
     workers = int(os.environ.get("AB_WORKERS", min(8, os.cpu_count() or 1)))
     with ProcessPoolExecutor(max_workers=workers, initializer=prepare) as pool:
         result = sum(map(arb, pool.map(row, range(ORDER)))) * 3 / 4
     if not result.is_finite():
         raise ArithmeticError("Non-finite quadrature sum")
-    print(result.str(33))
+    print(result.str(45))
 
 
 if __name__ == "__main__":

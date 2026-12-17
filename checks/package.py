@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,8 +21,11 @@ def main():
     else:
         names = {line.split("  ", 1)[1] for line in MANIFEST.read_text(encoding="utf-8").splitlines()}
     names.discard(MANIFEST.name)
-    if not {PROJECT + ".pdf", "lean/checks.txt", "source/main.tex", "verify.py"} <= names:
-        raise SystemExit("The project inventory is incomplete.")
+    sys.path.insert(0, str(ROOT))
+    from verify import required_files
+    missing = sorted(required_files() - names)
+    if missing:
+        raise SystemExit("The project inventory is incomplete: " + ", ".join(missing))
     rows = []
     for name in sorted(names):
         path = (ROOT / name).resolve()
@@ -41,6 +45,10 @@ def main():
     with ZipFile(out) as archive:
         if archive.testzip() is not None:
             raise SystemExit("ZIP integrity check failed.")
+        for row in rows:
+            digest, name = row.rstrip("\n").split("  ", 1)
+            if sha256(archive.read(PROJECT + "/" + name)).hexdigest() != digest:
+                raise SystemExit(f"ZIP content differs from manifest: {name}")
     print("Created", out)
 
 

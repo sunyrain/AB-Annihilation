@@ -9,7 +9,7 @@ jobs:
   calculations:
     name: Interval bounds and saved data
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 90
     env:
       AB_WORKERS: "2"
       OMP_NUM_THREADS: "2"
@@ -53,7 +53,7 @@ jobs:
           mkdir -p toolchain
           tar --zstd -xf "$archive" -C toolchain --strip-components=1
           echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
-      - name: Compile the eight files and inspect all public theorem reports
+      - name: Compile all thirteen files and inspect all public theorem reports
         run: python3 lean/check.py --fetch
       - name: Build the Lake library
         working-directory: lean
