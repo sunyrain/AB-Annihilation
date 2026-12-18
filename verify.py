@@ -26,6 +26,10 @@ def required_files():
         "research/check_entrance.py",
         "research/Entrance-Energies.pdf",
         "research/Entrance-Energies.tex",
+        "research/Critical-Bands.pdf",
+        "research/Critical-Bands.tex",
+        "research/check_bands.py",
+        "research/CriticalBands.lean",
         "research/README.md",
         "experiments/requirements.txt",
         "experiments/README.md",
@@ -63,10 +67,13 @@ def main():
     if args.full:
         subprocess.run([*python, "checks/reproduce.py", "--full"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_entrance.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_bands.py"], cwd=ROOT, check=True)
     if args.experiments:
         subprocess.run([*python, "experiments/replay.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run([*python, "check.py"], cwd=ROOT / "lean", check=True)
+        subprocess.run(["lake", "env", "lean", "-DwarningAsError=true",
+                        "../research/CriticalBands.lean"], cwd=ROOT / "lean", check=True)
 
 
 if __name__ == "__main__":

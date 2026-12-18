@@ -1,0 +1,10 @@
+AB-Annihilation — research/CriticalBands.lean
+Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
+'CriticalBands.cross_reaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.moving_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.density_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.unshifted_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.strong_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.exceptional_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalBands.explicit_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

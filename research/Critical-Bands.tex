@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Critical entrance energies from relative locality},pdfsubject={Research note for review, 18 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation at criticality\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}18 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Critical entrance energies from relative locality}{title}
+\noindent{\color{navy}\LARGE\bfseries Critical entrance energies from relative locality\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries The four-dimensional potential, quotient limits and an explicit small-noise test\par}
+\medskip
+\noindent This note connects the conditions of \emph{Entrance energies} to estimates in the main manuscript. Our proposed corollary on page 7 gives uniqueness for $d_f/d_s\le2$ and $k_*\sqrt v/d_s\le10^{-6}$. The constants are conservative. General four-dimensional uniqueness remains open.
+
+\head{Inputs and coupling.} Take two subsequential limits as in Theorems 7 and 9 with the same parameters and initial charge. Realize their measurable maps on the same white noise. The two maps commute almost surely with each fixed spatial translation by invariance of their separate joint laws with the noise. Hence the pair is jointly stationary. Work with the faster species first, with diffusivities $d_f>d_s>0$, $\delta=d_f-d_s$ and common loss $-kab$, $k=k_*$. We use the trace (40), the variance estimate after (U2), the local moments (U5) including derivative bounds on positive strips, and relative locality (U7)--(U8). All constants may depend on fixed parameters. For any fixed positive pair the proofs through (U5) and of (U7)--(U8) use uniform ellipticity and a finite resampling constant. One may replace $D/2,3D/2$ in (U3) by $d_s,d_f$ and retain the fixed fluctuation strength in (U4) and (U9). Neither (U6) nor the absorption at (U12) enters here.
+
+Write
+\[
+ A=a^1-a^2,\quad B=b^1-b^2,\quad P=A-B,
+\]\[
+ c=(a^1+a^2)/2,\quad e=(b^1+b^2)/2,\quad m=(a^1b^1+a^2b^2)/2 .
+\]
+Thus $\EE P=0$, $|A|\le2c$, $|B|\le2e$, $0\le m=ce+AB/4\le2ce$.
+Use the norm $\|F\|^2=\EE|F(0)|^2$ at a fixed time and $F^\circ=F-\EE F$. Take $T$ small enough that the uniform strip bounds apply up to $2T$. On the spatial translation space put $D_s=-d_s\Delta$, with spectral variable $\omega=d_s|\xi|^2$. Translations are strongly continuous on Gaussian $L^2$ by density of smooth cylinder functions.
+
+\head{Claim.} For $0<t\le T$ the potential and quotient energies defined below satisfy (1)--(2) of the earlier note. Its band bound (3) holds with a finite $K$ on any fixed band $\omega t\le p/2$. In particular, for
+\[
+ d_f\le 2d_s,\qquad p=161/160,\qquad
+ z=K\delta^2/(\pi^2 d_s^3)\le 300\,000\,000 ,
+\]
+the reaction test on page 4 with $b_0\le1/5000$ implies equality of the two limits. The test can be integrated in time. The earlier sufficient bound was $z\le1\,300\,000$ at $b_0=0$ on a slightly larger band. Pages 5--6 give a second criterion in terms of the lower tail of each candidate's total density. Pages 7--13 quantify the locality bounds and use a smaller shift to establish the stated small-noise result.
+
+\parttitle{energy}{The zero-time potential and the quotient identity}
+\head{The potential.} Put
+\[
+ V(t)=\delta\int_0^t e^{-(t-s)D_s}A^\circ(s)\dd s.
+\]
+The variance estimate for each species tested against $f$ gives $\|\langle A^\circ(s),f\rangle\|_2\le2\sqrt v\|f\|_{L^2(\R^4)}$. For $s<t/2$ this bounds the norm of the integrand with $j=0,1,2$ spatial derivatives by $C(t-s)^{-1-j/2}$, by the $L^2$ norms of the differentiated heat kernel. For $t/2<s<t$, (U5) gives $C/t$ without derivatives. A first derivative costs a further $C(t-s)^{-1/2}$ by the heat kernel $L^1$ bound. To take two derivatives near $s=t$, move them to the smooth field on that positive strip. Hence $V(t)$ belongs to the domain of $\Delta$ and $\|\nabla V(t)\|\le C t^{-1/2}$.
+
+The equation $P_t=d_s\Delta P+\delta\Delta A$ holds on strips. Evolve it from $\epsilon$ to $t$. The initial term $e^{-(t-\epsilon)D_s}P(\epsilon)$ has norm at most $C\epsilon(t-\epsilon)^{-2}$ by (40) applied to the heat kernel, since the two initial charges cancel. Thus $\Delta V=P$. Differentiation on positive strips and stationary integration by parts give
+\[
+ \tfrac12(\|\nabla V\|^2)'=-d_s\|P\|^2-\delta\EE[PA].
+\]
+
+\head{No inverse moment is needed.} Use $h=A/c$ on $c>0$, with value and gradient set to zero on $c=0$. Define
+\[
+ H_A=\frac{\delta}{k}\EE[ch^2],\qquad
+ N_A=\frac{\delta d_f}{k}\EE[c|\nabla h|^2]
+          +\delta\EE[(ce-m/2)h^2].
+\]
+Use $h_\epsilon=A/(c+\epsilon)$ first. The equations
+$A_t=d_f\Delta A-k(eA+cB)$ and $c_t=d_f\Delta c-km$ yield
+\begin{align*}
+ \frac{\delta}{2k}\frac{\dd}{\dd t}\EE\frac{A^2}{c+\epsilon}
+   ={}&-\frac{\delta d_f}{k}\EE[(c+\epsilon)|\nabla h_\epsilon|^2]
+       -\delta\EE[((c+\epsilon)e-m/2)h_\epsilon^2]\\
+      &-\delta\EE[c h_\epsilon B].
+\end{align*}
+For fixed $\epsilon>0$ all derivatives are integrable on compact positive strips. For a nonnegative smooth $u$ the bound
+$|\nabla u(0)|^2\le C u(0)\sup_{B(0,1)}(u+|\nabla^2 u|)$
+follows by Taylor expansion opposite to the gradient, taking step $\min(1,\sqrt{u(0)/M})$ with $M$ the supremum. At a zero the gradient vanishes. Apply this to each $a^i$. Since $|h_\epsilon|\le2$, the gradient integrand
+$|\nabla A-h_\epsilon\nabla c|^2/(c+\epsilon)$ is dominated by a constant times the sum of those suprema. They have finite strip moments by (U5) and interior regularity. All reaction terms are dominated as well. Integrate before applying dominated convergence to obtain
+$H_A'/2=-N_A-\delta\EE[AB]$ almost everywhere.
+
+\parttitle{band}{From relative locality to a spectral estimate}
+\noindent Likewise $H_B'/2=-N_B-\delta\EE[AB]$ with $(e,B,d_s)$ in the quotient and the same factor $ce-m/2$. Take any common fixed convex mixture $H,N$ of the two pairs. Then $N\ge0$ and
+\begin{align*}
+ E&=\|\nabla V\|^2+H,\qquad L=d_s\|P\|^2+\delta\|A\|^2+N,\\
+ E'&=-2L,\qquad S(t)=\sup_{0<u\le t}uE(u)<\infty .
+\end{align*}
+Indeed $PA+AB=A^2$, and $H_A\le4\delta\EE c/k$ with a similar bound for $H_B$. This proves local absolute continuity and finiteness independently of the relative estimate below.
+
+\head{A local norm controlled by the entrance energy.} For $X=|A|+|B|$ let $M_2(s)$ be the norm just before (U7) with terminal scale $s$, so by stationarity
+\[
+ M_2(s)^2=|B_1|\sup_{0<u\le s}u\int_u^{2u}\EE X(t,0)^2\dd t
+ \ \le\ \tfrac12 |B_1|(4/\delta+1/d_s)S(s).
+\]
+Here $B_1$ is the unit ball in four dimensions. Use $X\le2|A|+|P|$, weighted Cauchy--Schwarz and $\int_u^{2u} L\le E(u)/2$. Although the norm sees times up to $2s$, this estimate uses $S$ only through $s$.
+
+\head{Cube averages.} Tile space by cubes $C_i$ of side $\sqrt s$, with centers $\sqrt s\,i$, $i\in\mathbb Z^4$. For arbitrary deterministic tests $|f_i|\le1$ on their cubes put $Y_i=s^{-1}\int_{C_i} f_i A(s)$. Equations (U7)--(U8) with terminal scale $s$ give
+\[
+ |\operatorname{Cov}(Y_i,Y_j)|\le C e^{-c_0|i-j|}M_2(s)^2 .
+\]
+Indeed each cube fits in its radius-$\sqrt s$ ball. At large separation replace each variable by its conditional expectation on the noise within $|i-j|\sqrt s/3$ of its center. The conditional means are independent and each replacement costs at most $C e^{-c_0|i-j|}M_2(s)$ in $L^2$, by resampling and Jensen. Use (U7) at short distances. Scaling the tests and summing against this summable convolution kernel gives, for Schwartz $f$,
+\[
+ \Var\langle A(s),f\rangle\le C s^2 M_2(s)^2\sum_i \sup_{C_i}|f|^2 .
+\]
+The local Sobolev inequality $H^3\hookrightarrow L^\infty$ on a unit cube and dilation bound $s^2$ times the sum by $C\sum_{j=0}^3 s^j\|\nabla^j f\|_{L^2}^2$. For Fourier support on $s d_s|\xi|^2\le p/2$ this is at most $C_{p,d_s}\|f\|_{L^2}^2$ by Plancherel. Consequently
+\[
+ \dd\mu_{A^\circ(s)}(\xi)\le K S(s)\,\frac{\dd\xi}{(2\pi)^4}
+ \quad\text{on the band}.
+\]
+Use a slightly larger band and smooth Fourier tests to include the boundary. The constant is finite and independent of $s$, but contains the relative resampling constant.
+
+\parttitle{split}{Retaining the heat factor in both time intervals}
+\noindent For $p>1$ take $0<\lambda,\theta<1$ and $\theta\le\alpha\le1$. Assume for every $u\le T$ the weighted reaction test
+\[
+ \int_0^u t^{p-1}\big[pH-2tN-2t(1-\alpha)\delta\|A\|^2\big]\dd t
+ \le b_0\,u^{p-1}S(u)/(p-1). \tag{R}
+\]
+The pointwise hypothesis (4) of the earlier note implies this at $\alpha=1$. Put $C=(\lambda^{1-p}-1)/(p-1)$ and
+\[
+ I=\int_0^{p/2}x^2(p-2x)e^{-2(1-\lambda)x}\dd x .
+\]
+A sufficient pair of inequalities is
+\[
+ \boxed{\quad
+ \frac{\delta}{d_s}\frac{C}{4}(p-1+e^{-p})\le\theta,\qquad
+ b_0+\frac{z\lambda^2 I}{16(1-\theta/\alpha)}<p-1,\quad\theta<\alpha .
+ \quad} \tag{S}
+\]
+Indeed $t^pE(t)\to0$ and integration of the energy identity gives $\int_0^u t^p L(t)\dd t<\infty$. Set $M_t=(D_s/d_s)^{1/2}(p-2tD_s)_+^{1/2}$ and $Q=2\delta\int_0^u t^p\|A(t)\|^2\dd t$. Then
+\[
+ u^p E(u)\le \int_0^u t^{p-1}\|M_t V(t)\|^2\dd t
+ +b_0 u^{p-1}S(u)/(p-1)-\alpha Q .
+\]
+Split $V=V_0+V_1$ at $\lambda t$. For $s<\lambda t$ the squared heat multiplier is at most $e^{-2(1-\lambda)t\omega}$. The band bound, four-dimensional polar coordinates $x=t\omega$ and the triangle inequality over an interval of length $\lambda t$ give
+$\|M_t V_0\|^2\le z\lambda^2 I S(t)/(16t)$.
+
+For the recent interval apply Cauchy--Schwarz with weight $s^p$ as in the earlier note, leaving the heat factor in the squared norm. After exchanging $s,t$, each spectral value $\omega>0$ costs at most
+\[
+ \int_s^\infty\omega(p-2t\omega)_+ e^{-2(t-s)\omega}\dd t
+ \le\int_0^{p/2}(p-2x)e^{-2x}\dd x=(p-1+e^{-p})/2.
+\]
+At zero the cost vanishes. Hence $\int_0^u t^{p-1}\|M_t V_1\|^2\dd t\le\theta Q$. Young's inequality with weights $1-\theta/\alpha,\theta/\alpha$ absorbs the recent term. Divide by $u^{p-1}$ and take the supremum for $u\le t$ to force $S(t)=0$ under (S). Then $L=0$ almost everywhere, so $A=B=0$ by stationarity and continuity. Positive-strip uniqueness gives all later times.
+
+\head{Numbers.} Take $\alpha=1$, $p=161/160$, $\lambda=(16/17)^{160}$, $\theta=93/100$. Then $C=10$, $\lambda<613/10^7$ and $I<.006$. Upper Taylor polynomials of orders 8 and 4 for $e^{-x}$ on $x\ge0$ suffice for (S) at the bounds on page 1. See \texttt{check\_bands.py}. In particular (R) remains an input even when the spectral coefficient is small.
+
+\parttitle{density}{A test using the lower tail of the density}
+
+\noindent One can replace (R) by a test on the individual total densities. Write $n^i=a^i+b^i$ and $\ell=\min(n^1,n^2)$. The cross reaction satisfies
+\[
+ 2ce-m=\tfrac12(a^1 b^2+a^2 b^1)\ge c\ell-a^1a^2\ge c(\ell-c) .
+\]
+Thus for $H=H_A$, $N=N_A$ and $\alpha=1/2$ the integrand in (R) before weighting is at most $(\delta/k)\EE[(p-kt\ell)A^2/c]$. A deterministic lower bound $kt\ell\ge p$ would suffice for (R) with $b_0=0$. To allow exceptions without an inverse moment we change the energy.
+
+\head{Quantitative criterion.} Assume $0<\delta\le d_s$. Set $d=7d_s/8$, $p=31/30$, $Q_0=1/8$ and
+\[
+ R(s)=\delta\sup_{0<v\le s}v\int_v^{2v}\EE X(t,0)^2\dd t,\qquad
+ D(t,x)=(3/2-kt\ell(t,x))_+ .
+\]
+Use any $C_4$ valid in (U10) for $M_4(X)\le C_4 M_2(X)$ at every terminal scale $s\le T$. Let
+\[
+ \eta=C_4^2\sup_{0<v\le T}
+ \left\|\sup_{[v,2v]\times B(0,\sqrt v)}D\right\|_{L^2(\mathbb P)} .
+\]
+The supremum norm here is bounded by the sum of the corresponding two individual norms. Let $K_R$ be a constant in the band estimate on page 3 with $S(s)$ replaced by $R(s)$ and band $s d|\xi|^2\le p/2$. Such a constant is finite by the cube argument, since $M_2(s)^2=|B_1|R(s)/\delta$. We claim equality of the candidates if
+\begin{equation*}
+ \eta\le1/(30\,000),\qquad z_R=\frac{K_R\delta^2}{\pi^2 d^3}\le 2000 .
+ \tag{T}
+\end{equation*}
+The constant $K_R$ uses the squared difference on dyadic strips in its normalization.
+
+\head{Moving denominator.} Set $q=Q_0/(kt)$, $g=c+q$, $h=A/g$, $\widehat H=(\delta/k)\EE[gh^2]$ and $\widehat E=\|\nabla V\|^2+\widehat H$. Then $t\widehat E$ is bounded. As on page 2, differentiation gives
+\begin{align*}
+ \widehat E'={}&-2d_s\|P\|^2-2\delta\|A\|^2
+ -\tfrac{2\delta d_f}{k}\EE[g|\nabla h|^2]\\
+ &-\delta\EE[(2ge-m+q'/k)h^2]+2\delta\EE[qhB] .
+\end{align*}
+The last term retains exactly the part that no longer cancels. Use $B=A-P$ and
+$-2\delta qhP\le 2(d_s-d)P^2+\delta r q^2 h^2$ with $r=\delta/[2(d_s-d)]\le4$.
+
+\parttitle{contract}{Closing the density test}
+
+\noindent Since $e\ge\ell-c$, the cross reaction bound gives
+\[
+ \frac{2ge-m}g+g-2q\ \ge\
+ (1+q/g)(\ell-c)+g-2q\ \ge\ (1+q/g)\ell-2q .
+\]
+After adding $p\widehat H/t$ and keeping $\delta\|A\|^2$ on the left, the remaining integrand in units $\delta gh^2/(kt)$ is at most
+\[
+ p+2Q_0-kt\ell+\frac qg(1+rQ_0-kt\ell)\le 2D .
+\]
+Here the $1$ multiplying $q/g$ comes from $q'=-q/t$. As $1/g\le kt/Q_0$, we obtain
+\begin{equation*}
+ \widehat E'+2d\|P\|^2+\delta\|A\|^2+p\widehat H/t
+ \le(2\delta/Q_0)\EE[D A^2]. \tag{5}
+\end{equation*}
+
+\head{Two uses of the strip bound.} By stationarity, average over $B(0,\sqrt v)$, take out the supremum of $D$ and use Cauchy--Schwarz with (U10). This gives
+\[
+ v\delta\int_v^{2v}\EE[D A^2]\dd t\le\eta R(v).
+\]
+Indeed the ball volume is $|B_1|v^2$ and the $L^2(\mathbb P)$ norm of the space-time integral of $X^2$ is at most $v M_4(v)^2$. Integrate (5) from $v$ to $2v$ and use $X\le 2|A|+|P|$ with weighted Cauchy--Schwarz. With $\widehat S(s)=\sup_{0<v\le s}v\widehat E(v)$ this gives
+\[
+ R(s)\le (4+\delta/(2d))\left(\widehat S(s)+2\eta R(s)/Q_0\right).
+\]
+Next multiply (5) by $t^p$ and integrate to $u\le s$. On each $[v,2v]$ starting with $v=u/2$, bound $t^p\le(2v)^p$ and sum. The right side contributes at most $4\eta u^{p-1}R(s)/[Q_0(1-2^{1-p})]$.
+
+\head{Use the split.} Repeat page 4 with $\alpha=1/2$, frequency $d|\xi|^2$ and $R(s)$ on the band. The actual heat factor has diffusivity $d_s\ge d$, so the same upper bounds hold. Use $\lambda=(15/17)^{30}$, $C=4$ and $\theta=9/20$. The recent inequality holds since $(8/7)(p-1+e^{-p})<9/20$. Thus
+\[
+ \widehat S(s)\le\left(
+ \frac{4\eta}{Q_0(1-2^{1-p})}+
+ \frac{z_R\lambda^2 I}{16(p-1)(1-2\theta)}
+ \right)R(s).
+\]
+Here $\lambda<.024$, $I<.007$ and $1-2^{1-p}>.022$. Combining with (T) yields $R(s)\le (44048/48125)R(s)$, forcing $R(s)=0$. The two bounds in (T) are sufficient. Below we vary the splitting parameters to use quantitative estimates.
+
+\parttitle{quantitative}{An explicit small-fluctuation range}
+
+\noindent We now supply numerical bounds from the model. The denominator and the fraction of retained loss will change again. We use the common-noise maps of Theorems 7 and 9, their adjoint derivative (U2) and positive-strip estimates as on page 1. We do not use smallness from (U6), a uniqueness conclusion or a conjectured size of any locality constant.
+
+\head{Proposed corollary.} In the setting of Theorems 7 and 9, the maps with the same bias and initial charge agree almost surely if
+\[
+ \boxed{\qquad 1\le d_f/d_s\le2,\qquad \sigma_s=k_*\sqrt v/d_s\le10^{-6}.\qquad} \tag{6}
+\]
+Thus the subsequence can be dropped, also for the means, by the compactness and uniform integrability in the main manuscript. The equal case is already proved there. Theorem 11 gives a qualitative range at every fixed contrast. Equation (6) only quantifies a subproblem, with no optimality or extension beyond the unknown radius of Theorem 11 asserted.
+
+\head{Units for the rest of this note.} Put $x=\sqrt{d_s}\,z$ and multiply both fields by $k_*$. Reuse the symbols of pages 1--6 in these coordinates. Now $k=d_s=1$, $\delta=d_f/d_s-1$ in terms of the original rates, $0<\delta\le1$. The noise amplitude becomes $\sigma_s$ since white noise in four dimensions scales by the inverse square of the length. A species swap may change the sign of the bias. Take $T$ so that $k_*|\theta|T\le10^{-4}$ in original notation. Rescaling about any $t\le T$ by $q\mapsto tq$, $z\mapsto\sqrt t\,z$ and multiplying densities by $t$ keeps $\sigma_s$ fixed. We call this unit scale.
+
+\head{A weighted version of (U3).} Write $p_u(x)=(4\pi u)^{-2}e^{-|x|^2/(4u)}$. Let $P$ denote just here the total density of either switching motion of (U3), started in either state at $(r,y)$. For $0\le r<a<b$ and $w(q,x)\le(4\pi c_0)^{-2}e^{-|x|^2/(4C_0)}$, $w\ge0$, we claim
+\[
+ \int_a^b\!\!\int w P^2\le
+ \frac{\exp(-|y|^2/(4C_0+8b))}{(4\pi c_0)^2\,4\pi^2(a-r)} . \tag{7}
+\]
+As in (U3), $\partial_q P=\Delta(\gamma P)$ with $1\le\gamma\le2$. Tilt by $V=e^{\zeta\cdot(x-y)}P$, $h=|\zeta|^2>0$. The exponential martingale gives $\|V\|_1\le e^{2h(q-r)}$. Mollify $V,\gamma V$ together in space, keeping this bound and the bounds on the new ratio. Set $J=(h-\Delta)^{-1}$, $E=\langle V,JV\rangle$. Then
+\[
+ E'/2=-\int\gamma V^2+\int\gamma V(2hJV+2\zeta\cdot\nabla JV).
+\]
+The last parenthesis has squared $L^2$ norm at most $4hE$ by Fourier transform. Weighted Young gives $E'\le-\|V\|_2^2+8hE$.
+
+\parttitle{strip}{From switching paths to weighted strip norms}
+
+\noindent Splitting at Fourier radius $L$ gives
+\[
+ E\le L^2\|V\|_1^2/(16\pi^2)+L^{-2}\|V\|_2^2,\qquad
+ E\le\|V\|_1\|V\|_2/(2\pi).
+\]
+The second estimate optimizes $L$. Thus $H=e^{-8h(q-r)}E$ satisfies
+$H'\le-e^{-8h(q-r)}\|V\|_2^2\le-4\pi^2 H^2$. Integrate first to $a$, then from $a$ to $b$ to get $\int_a^b\|V\|_2^2\le e^{8bh}/[4\pi^2(a-r)]$. The estimate survives weak limits, and $\zeta=0$ follows by Fatou. Completing the square in the weight and taking $\zeta=-y/(4C_0+8b)$ proves (7).
+
+\head{Use of the Gaussian derivative.} For a candidate $U=(a,b)$ as a vector in $L^2(w\dd x\dd q)$, a deterministic upper bound for the squared Hilbert--Schmidt norm of its derivative on a noise set $G$ is
+\[
+ K_G^2=\sigma_s^2\int_G
+ \frac{e^{-|y|^2/(4C_0+8b)}}{(4\pi c_0)^2\,4\pi^2 a}\dd y . \tag{8}
+\]
+Here $a,b$ in the fraction are the strip endpoints. Indeed test a finite orthonormal list against the two state densities with signs. Their sum of squares is at most $P^2$. Apply Bessel and (7) before sending the common adjoint starting time $r$ to zero, as in (U2)--(U4). Pass in $L^2$ and then exhaust the weighted space. Compact smooth tests suffice by density, with spatial truncation first. For two candidates add the two bounds.
+
+Upon independent resampling on $G$, the conditional $L^l$ norm of the Hilbert distance given the retained noise is at most
+\[
+ (\pi/2)\|g\|_l K_G,\qquad g\sim N(0,1),\quad l\ge2 .
+\]
+This is the independent Gaussian rotation in (U4). The velocity is standard and independent of the rotated vector. Minkowski on squared coordinates gives $\|g\|_l$ and arc integration gives $\pi/2$. Finite conditional projections preserve the derivative bound by Jensen, then conditional Fatou applies. Taking $G$ to be all space also bounds the centered norm by Jensen. Its second moment is at most $K_G^2$ by Gaussian Poincar\'e.
+
+\head{Weighted size of a difference.} Write $Z=(A,-B)$ and $X=|Z|_1$. For $l=2,4$ put
+\[
+ B_l(t)=\sup_{0<v\le t}\left\|\left(v\int_v^{2v}\!\!\int p_v X^2\right)^{1/2}\right\|_l,
+ \qquad Y_v(y)=v\int p_v(x-y) X(v,x)\dd x .
+\]
+The norms outside integrals are on the probability space. They are finite by (U5) and stationarity, and $R(t)=\delta B_2(t)^2$. We suppress the terminal time, which can be any $t\le T$.
+
+\parttitle{recursion}{Relative locality with explicit constants}
+
+\noindent At unit scale the payoff $p_1$ at time one, from $(s,x)$ in either state, has expectation at most $w_s(x)=(3-2s)p_{3-2s}(x)$. Indeed $(\partial_u-D_i\Delta)[(1+2u)p_{1+2u}]\ge0$ for $1\le D_i\le2$. Use $u=1-s$ and It\^o's formula. By positivity of the signed-coordinate propagator,
+\[
+ Y_1(0)^2/(3-2s)^2\le\int p_{3-2s} X(s)^2 .
+\]
+On each dyadic $[a,2a]\subset[1/16,1]$, $p_{3-2s}=p_a*p_{3-2s-a}$ with second factor at most $9p_{3-3a}$. Hence the $L^{l/2}$ norm of the right side integrated on that interval is at most $9B_l^2/a$, or $B_2^2/a$ at $l=2$ by stationarity. Use $\int_{1/2}^1(3-2s)^{-2}\dd s=1/4$. For the last bound below sum the four intervals, using $3\cdot9(16+8+4+2)<900$.
+\[
+ \|Y_v(y)\|_2\le\sqrt8 B_2,\qquad \|Y_v(y)\|_4\le9 B_4,\qquad
+ \left\|\left(\int_{1/16}^1\int w_s X^2\right)^{1/2}\right\|_l\le30B_l .
+\]
+The first two estimates are in original time scales $v\le t$. Call the last random square root $A_*$ at unit scale.
+
+\head{Exterior resampling.} Resample outside radius $L\sqrt v$ about the test center, using the same fresh noise for both candidates. Let $J_l(L)B_l$ be the supremum of the norms of $v\int p_v(x-y)|Z-Z'|_1(v,x)\dd x$ over $v\le t$ and centers $y$. Zero $B_l$ is trivial. At unit scale let $B_*$ be the weighted strip norm as for $A_*$, replacing $X^2$ by $\sum_i|U^i-(U^i)'|_2^2$ in Euclidean coordinates. In (8) take $c_0=1,C_0=3$. The two bounds sum to at most
+$200\sigma_s^2(1+L^2/20)e^{-L^2/20}/\pi^2$.
+Since $\EE g^8=105$, conditionally
+\[
+ \|B_*\|_{2l\mid\mathrm{inside}}
+ \le20\sigma_s\sqrt{1+L^2/20}\,e^{-L^2/40}.
+\]
+Propagate $Z-Z'$ from $s=1/16$ as in (U9). The difference of switching matrices has column sums of absolute values bounded by $\sqrt2(\sum_i|U^i-(U^i)'|_2^2)^{1/2}$. Using either environment, the source costs at most $\sqrt2\min(A_*,A_*')B_*$. Conditional independence of $A_*,A_*'$ and Cauchy--Schwarz on $(A_*A_*')^{l/2}B_*^l$ bound its $L^l$ norm by $1000\sigma_s B_l f(L)$ for $L\ge32$, where
+\[
+ f(L)=(1+L^2/48)e^{-L^2/48}.
+\]
+
+\parttitle{spectrum}{A spectral bound at every frequency}
+
+\noindent The initial term is bounded by the integral of $|Z-Z'|_1$ against $w_s$ at $s=1/16$. Write $p_{3-2s}=p_{3-3s}*p_s$. For centers within $L/2$ the noises agree on radius $2L\sqrt s$. Compare each noise with a third retaining only that ball and independent outside. The conditional comparison is used only after averaging over the noises. The cost in $L^l$ is at most $3\cdot16\cdot2J_l(2L)B_l$. Beyond $L/2$ the Gaussian tail is at most $f(L)$ and the two $Y_s$ cost at most $18B_l$. Hence
+\[
+ J_l(L)\le96J_l(2L)+(900+1000\sigma_s)f(L),\qquad L\ge32.
+\]
+For the terminal term in iteration it suffices to have any preliminary exponential bound at fixed $B_l>0$. Apply the same payoff comparison separately to $U^i-(U^i)'$ in signed coordinates, which propagates without a source in its own averaged environment. Average over starting times in $[1/2,1]$ and apply weighted Cauchy--Schwarz. The cost is at most a fixed multiple of $\|B_*\|_l$ before division by $B_l$. This kills the terminal term. As $96f(2L)/f(L)\le384e^{-3L^2/48}<1/2$,
+\[
+ J_l(L)\le2(900+1000\sigma_s)f(L).\tag{9}
+\]
+
+\head{Modulating the payoff.} At unit scale form
+$F_\xi(y)=\int p_1(x-y)e^{-i\xi\cdot(x-y)}A(1,x)\dd x$.
+Its covariance with the conjugate at distance $2L$ is bounded in absolute value by $8B_2^2$. For $L\ge32$ replace each observable by its conditional mean on the radius-$L$ ball. These are independent. The two errors together cost at most $2\sqrt8 J_2(L)B_2^2$ by conditional Jensen and Cauchy--Schwarz. Thus if $\sigma_s\le10^4$, the covariance has $L^1$ norm at most
+\[
+ \pi^2 B_2^2\left[64\cdot32^4+
+ 16\cdot48^2\cdot12(900+1000\sigma_s)(u^2+3u+3)e^{-u}\right],
+ \qquad u=64/3 .
+\]
+The bracket is at most $72\,000\,000$. Fourier inversion bounds the density of the centered spectral measure relative to $\dd\xi/(2\pi)^4$ by this $L^1$ norm. Modulation multiplies the underlying measure by $e^{-2|\omega-\xi|^2}$ at frequency $\omega$. Take a countable dense set of $\xi$ and use strict positivity to obtain the same bound for $A^\circ$. The time dilation cancels out of the density in dimension four. In the normalized units we can take
+\[
+ K_R=72\,000\,000\,\pi^2/\delta,\qquad
+ K=36\,000\,000\,\pi^2(4/\delta+1).
+\]
+For $K$ use the energy inequality on page 3. Thus $z\le180\,000\,000$ in (S) and only (R) remains for that test.
+
+\parttitle{fourth}{A numerical fourth moment comparison}
+
+\noindent Continue with $\sigma_s\le10^4$. At unit scale put $s=2^{-56}$ and $J=64$. Use (7) from time $s$ to the strip $[1,2]$ with weight $p_1$. For a particle started at $y$,
+\[
+ \left(\int_1^2\!\!\int p_1 P^2\right)^{1/2}
+ \le\frac{\sqrt2}{8\pi^2}e^{-|y|^2/40}\le300p_{10}(y).
+\]
+By Minkowski and propagation of absolute values, the weighted strip norm defining $B_4$ is bounded samplewise by
+\[
+ 300\int p_{10} X(s)\ =\ \frac{300}{s}\int p_{10-s}(y)Y_s(y)\dd y.
+\]
+Replace each $Y_s(y)$ by its conditional mean on the radius-$J\sqrt s$ noise ball. This costs at most $J_4(J)B_4$ in $L^4$ inside the prefactor by Jensen and (9). The means are bounded by $3B_2$. The centered conditional means have $L^2$ norm at most $3B_2$ and $L^4$ norm at most $18B_4$ by page 9. One can take jointly measurable versions by integrating over independent exterior noise.
+
+\head{A continuous fourth moment count.} Expand the fourth power of the centered average. Take four independent integration centers with density $p_{10-s}$, joining centers within $2J\sqrt s$. An isolated vertex gives zero by independence of disjoint noise restrictions. Conditional on one center the chance of a second in its ball is at most
+\[
+ w=\frac{J^4 s^2}{162}
+\]
+by the volume of the ball times the maximum density, using $10-s\ge9$. A specified forest of $m$ edges has probability at most $w^m$ by integrating leaves first. Two disconnected pairs contribute at most $3w^2(3B_2)^4$ using independence between components. Connected graphs contain a labeled tree, with four stars and twelve paths possible. By H\"older they contribute at most $16w^3(18B_4)^4$. Thus after fourth roots and the scale supremum
+\[
+ B_4\le\frac{300}{s}\left[(3+4\sqrt w) B_2+
+      \big(36w^{3/4}+J_4(J)\big) B_4\right].
+\]
+The coefficient on $B_4$ is below $1/2$ by (9), $162^{3/4}>45$ and $e^{256/3}>10^{36}$. This gives $B_4\le10^{21} B_2$. As $p_v\ge e^{-1/4}/(4\pi v)^2$ on the radius-$\sqrt v$ ball, the norms in (U10) satisfy
+\[
+ M_4\le4\pi e^{1/8}B_4,\qquad M_2=\pi B_2/\sqrt2,\qquad
+ M_4\le10^{22} M_2.\tag{10}
+\]
+The constants are intentionally loose. Only a quantitative comparison is needed for rare events.
+
+\parttitle{lower}{Uniform lower bounds outside a rare event}
+
+\noindent Now take $\sigma_s\le10^{-6}$. At unit scale and for one candidate write $\bar U=\EE U$ and
+\[
+ W^2=\int_{1/4}^{2}\int p_4|U-\bar U|_2^2 .
+\]
+In (8) $K_{\R^4}^2=4\sigma_s^2/\pi^2$. Hence $\|W\|_{200}\le15\sigma_s$ by $\|g\|_{200}\le\sqrt{200}$. Put $\epsilon=6\cdot10^{-5}$. The event $W>\epsilon$ has probability at most $4^{-200}$.
+
+\head{Means.} Each mean on $0<u\le2$ lies between $1/u-10^{-4}$ and $(1+4\sigma_s^2)/u+10^{-4}$. The lower estimate is (I2). For the smaller mean $m_0$, set $e=(\Var a+\Var b)/2$. Then $m_0'\le-m_0^2+e$, so $(u^2(m_0-1/u))'\le u^2e$, with zero boundary term by (U5). By (8) with $p_4$ on $[1,2]$, Poincar\'e and stationarity, $\int_v^{2v} e\le\sigma_s^2/v$ after scaling. Summing the dyadic intervals ending at $u$ gives the upper estimate, including the possible bias for the other species.
+
+\head{A deterministic estimate when $W\le\epsilon$.} We show $qU_i(q,z)\ge.98$ for both species, $1\le q\le2$, $|z|\le1$. Use the heat formula for $U_i$ averaged over starting times $r\in[.65q,.8q]$ and subtract the same formula for $1/q$, whose loss is $1/u^2$. For $D<8$ one has
+\[
+ \|p_D(z-\cdot)/\sqrt{p_4}\|_2
+ =\frac{16}{D(8-D)}e^{|z|^2/(4(8-D))},\qquad
+ \sup_y\frac{p_D(z-y)}{p_4(y)}
+ =\frac{16}{D^2}e^{|z|^2/(4(4-D))}\quad(D<4).
+\]
+For $D=D_i(q-u)\le1.4$, these are at most $3/D$ and $18/D^2$. Here $D_i$ is a normalized diffusivity. After multiplying by $q$, the initial error from below is at most
+$.0002+15\epsilon/\sqrt{.15}<.0026$.
+
+For $r\le u\le .994q$, expand $ab$ around the two means. After convolution and time integration, again including $q$, the excess above the reference loss costs at most
+\[
+ .0003+
+ 1.55\sqrt2\cdot3\epsilon/\sqrt{.006}+
+ 9\epsilon^2/.006^2<.0064 .
+\]
+Indeed each mean is at most $1/u+.00022/q\le1.55/q$, giving the first term on an interval of length at most $.35q$. For the linear terms use space-time Cauchy--Schwarz and $\int^{.994q}(q-u)^{-2}\dd u\le1/(.006q)$. For the product of centered components use half the sum of their squares and the density ratio above.
+
+\parttitle{strong}{The last time interval and absorption}
+
+\noindent For $.994q\le u\le q$ bound either species from above by heat flow from times averaged over $[.875q,.9q]$. The kernel parameter is in $[.06q,.25q]$ and the first norm on page 12 at an arbitrary center $y$ is at most $(36/q)e^{|y|^2/30}$. Thus
+\[
+ U_i(u,y)\le q^{-1}\left(1.17+36\sqrt{40}\epsilon\right)e^{|y|^2/30}
+ \le (1.25/q)e^{|y|^2/30}.
+\]
+For $0\le D\le.16$ and $|z|\le1$, the heat average of $e^{|y|^2/15}$ is at most
+$(1-4D/15)^{-2} e^{1/(15-4D)}<1.2$. The remaining excess therefore costs at most $.006(1.25^2\cdot1.2-1)<.0053$, including $q$. The three errors sum to less than $.02$. All bounds are simultaneous in $q,z$ on this event.
+
+\head{A smaller shift.} In (5) return to the derivation with $q=Q_0/t$, $g=c+q$ and use
+\[
+ Q_0=.001,\qquad d=.998,\qquad p=161/160,\qquad\alpha=.98 .
+\]
+Keep $2\alpha\delta\|A\|^2$ on the left. Now $r=\delta/[2(1-d)]\le250$ and the residual in units $\delta gh^2/t$ is at most
+\[
+ p+2Q_0+(1+rQ_0)q/g-t(2ge-m)/g-2(1-\alpha)tg .
+\]
+It is always at most $3$. If both fields of both candidates are at least $.98/t$, then $(2ge-m)\ge .98g/t$ by the cross reaction and $2qe$. Also $tg\ge.98$ and $q/g\le.001/.98$, so the residual is negative. With $F$ the indicator of failure of the four lower bounds, the new right side of (5) is at most $3000\delta\EE[F A^2]$.
+
+On each dyadic cylinder the supremum of $F$ has $L^2$ norm at most $\sqrt2\,4^{-100}$ by the union bound. Thus by (10) we can use $\eta_*=10^{-14}$ in the strip estimate on page 6 with $F$ instead of $D$. Take the time split and $I$ on page 4 with $\theta=.933$. Its recent inequality holds with $d$ in place of $d_s$, and $z_R\le75\,000\,000$ by page 10. Hence as on page 6
+\[
+ R\le\left(\frac2\alpha+\frac1{2d}\right)
+ \left[3000\eta_*+\frac{6000\eta_*}{1-2^{1-p}}+
+ \frac{z_R\lambda^2 I}{16(p-1)(1-\theta/\alpha)}\right]R<.90R
+\]
+if $R>0$, since $1-2^{1-p}>.004$. This contradiction proves (6). The rational checks in \texttt{check\_bands.py} concern the constants. The analytic steps require separate review.
+\review
+\end{document}

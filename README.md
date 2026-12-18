@@ -5,7 +5,7 @@ Department of Chemical Engineering, Tsinghua University · 16 December 2026 · A
 
 [Paper · 59 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf) · [Zenodo series](https://doi.org/10.5281/zenodo.25236620)
 
-[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
+[Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -107,13 +107,15 @@ The comparison at arbitrary contrast remains open.
 | How do sign changes affect the three-dimensional coefficient? | [§§10–11](source/main.tex#L500-L658), [one-sided bound](source/contrast.tex) | A conditional second moment and a mixed heat integral |
 | How are the constants certified? | [Appendices A–C](source/main.tex#L680-L1121) | Gaussian projections, Hermite tails and finite quadrature |
 
-The density limits, critical expansion and occupation-time results use no numerical input. The interval calculations enter the three-dimensional coefficient and the explicit nonzero-contrast comparison. [Twelve Lean modules](lean/README.md) verify selected implications under explicit hypotheses. The [literature screen](calculations/literature/README.md) records the coverage and gaps of a separate search. It cannot establish priority. See also the [1991 summary by Bramson and Lebowitz](https://doi.org/10.1007/BF01049591) for earlier equal-rate results.
+The density limits, critical expansion and occupation-time results use no numerical input. The interval calculations enter the three-dimensional coefficient and the explicit nonzero-contrast comparison. [Thirteen Lean modules](lean/README.md) verify selected implications under explicit hypotheses. The [literature screen](calculations/literature/README.md) records the coverage and gaps of a separate search. It cannot establish priority. See also the [1991 summary by Bramson and Lebowitz](https://doi.org/10.1007/BF01049591) for earlier equal-rate results.
 
 ## Critical entrance energies
 
 The [time-split estimate](research/Entrance-Energies.pdf) uses the recent part of a heat potential to absorb a square loss. For $p=4/3$, $b=0$ and $\delta\le d_s$ it gives a sufficient test $K\delta^2/(\pi^2 d_s^3)<3456$. The required covariance and reaction bounds remain hypotheses. The small-contrast and small-fluctuation regimes in the main manuscript are unchanged. The [finite-box simulations](experiments/README.md) probe sensitivity to the rates and box size.
 
-The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+The [new critical-dimension draft](research/Critical-Bands.pdf) proposes an explicit sufficient range for uniqueness, $d_f/d_s\le 2$ and $k_*\sqrt v/d_s\le 10^{-6}$, where $d_s$ is the slower diffusivity. It quantifies part of the qualitative small-fluctuation argument and relies on the manuscript's common-noise and derivative results. Independent review is pending. Arbitrary-parameter uniqueness remains open.
+
+The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 
 ## Reproduce the bounds
 

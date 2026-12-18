@@ -1,4 +1,28 @@
-# Critical entrance energies and an explicit sufficient bound
+# Research notes
+
+[中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
+
+## Relative locality and an explicit four-dimensional uniqueness test
+
+[18 December 2026 draft](Critical-Bands.pdf) · [TeX](Critical-Bands.tex) · [Exact checks](check_bands.py) · [Lean](CriticalBands.lean)
+
+The proposed corollary on page 7 is a quantitative sufficient condition for the same-noise uniqueness of the limits of Theorems 7 and 9. Write $d_f\ge d_s$ for the faster and slower diffusivities and $\sigma_s=k_*\sqrt v/d_s$. The range is
+
+$$
+d_f/d_s\le2,\qquad \sigma_s\le10^{-6}.
+$$
+
+Theorem 11 already gives a qualitative small-noise radius for every bounded contrast. The numerical bound here concerns uniqueness and convergence. It makes no claim about the optimal radius or the size of the region for the asymptotic expansion.
+
+- Pages 1–6 justify the potential and quotient limits and derive two conditional criteria. The heat-weighted split at $p=161/160$ allows $z\le300\,000\,000$ and reaction remainder $b_0\le1/5000$ on the stated band. The moving denominator in (T) uses a different spectral normalization.
+- Pages 7–11 use the adjoint derivative (U2), Gaussian resampling and a weighted switching kernel. In units $k=d_s=1$ with $0<\delta=d_f/d_s-1\le1$ and $\sigma_s\le10^4$, they give $z\le180\,000\,000$ and $M_4\le10^{22}M_2$. The reaction criterion still needs (R) at these larger fluctuations.
+- Pages 12–13 bound the probability that either species is small somewhere in a rescaled cylinder by $4^{-200}$ per candidate when $\sigma_s\le10^{-6}$. A smaller offset $1/(1000t)$ and a retained fraction $.98$ give a contraction factor below $.90$.
+
+The rational checks cover the splits, 2,401 direct reaction samples, Gaussian constants and the final contraction. Seven Lean lemmas include the pointwise residuals and the scalar absorption steps. The kernel estimate, common-noise construction, conditional derivative and passage to the PDE require mathematical review.
+
+From the repository root run `python -B research/check_bands.py`. From `lean/` with the pinned Mathlib cache run `lake env lean -DwarningAsError=true ../research/CriticalBands.lean`. These lemmas have their own axiom reports and are counted separately from the archived Lean modules. OpenAI Codex assisted with this draft and its checks. Independent review is pending.
+
+## Critical entrance energies and an explicit sufficient bound
 
 Research note for [the four-dimensional uniqueness argument](../source/uniqueness.tex), after (U10)–(U11). Based on the two critical entrance reports of 17 December 2026, especially the second report §§2.2–2.4. The time split is an additional conditional argument. The 59-page manuscript and its two perturbative regimes are unchanged.
 
@@ -85,6 +109,6 @@ cd lean
 lake env lean -DwarningAsError=true Entrance.lean
 ~~~
 
-Before inserting a new theorem, check the common-noise construction, the zero-time potential representation, quotient limits, inverse moments and the band estimate from (U11). In particular the available proof still needs sufficiently small $K$ and $b$. The formal file does not prove any of these analytic inputs. Preserve the existing small-contrast and small-fluctuation results.
+The earlier conditional proof needs sufficiently small $K$ and $b$. The subsequent note above revisits the zero-time representation, the quotient limit and the relative spectral estimate. The formal file for the earlier note does not establish these analytic inputs. Preserve the existing small-contrast and small-fluctuation results.
 
 The separate three-dimensional simulations suggest a positive endpoint gap. The extrapolation has discretization bias. Keep the certified comparison on $0<|r|\le10^{-3}$ unchanged until an adapted stopping lower bound crosses the analytic threshold or an upper bound proves the opposite sign.

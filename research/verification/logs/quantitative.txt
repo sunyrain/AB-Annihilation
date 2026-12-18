@@ -1,0 +1,18 @@
+AB-Annihilation — 2bafa93
+Python 3.12.16
+python research/check_bands.py
+Fri Dec 18 11:18:30 UTC 2026
+PASS  heat-weighted split: p=161/160, theta=93/100, C=10
+PASS  lambda < 613/10^7, early integral < 0.006
+PASS  z <= 300000000, b <= 1/5000, conservative slack 6079/560000000
+Requires delta <= d_s, alpha=1, the relative band bound and (R).
+PASS  density test at eta=1/30000, z_R=2000, contraction at most 44048/48125
+PASS  2401 direct rational reaction samples, including zeros
+The hypotheses on the density deficit and locality are separate inputs.
+PASS  weighted covariance <= 72000000 pi^2 B_2^2 for sigma_s <= 10000
+PASS  M_4 <= 10^22 M_2 under the kernel and Gaussian inputs
+PASS  two-sided mean and one-sided field constants at sigma_s <= 1e-6
+PASS  contraction at most 2059826711276763/2298394000000000 < 0.90 for d_f/d_s <= 2
+Scalar checks only. The common-noise, kernel and analytic estimates require review.
+Fri Dec 18 11:18:30 UTC 2026
+Exit 0

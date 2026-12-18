@@ -1,0 +1,61 @@
+AB-Annihilation — 2bafa93
+Python 3.12.16
+python verify.py --full
+Fri Dec 18 10:20:43 UTC 2026
+Verified 93 files.
+python-flint 0.9.0
+J_N [0.8095425 +/- 2.73e-8]
+F0 [0.1033171 +/- 2.90e-8]
+F1 [0.04043618 +/- 9.18e-9]
+F2 [-0.0140318 +/- 4.09e-8]
+G0 [0.0374097 +/- 1.90e-8]
+G1 [0.0154670 +/- 2.33e-8]
+G2 [-0.0035050 +/- 2.77e-8]
+M_N [0.589539 +/- 3.62e-7]
+H_N [0.163125 +/- 6.25e-7]
+J_lower [0.8376896 +/- 3.68e-8]
+J_upper [0.8383617 +/- 1.48e-8]
+M_lower [0.589088 +/- 2.52e-7]
+H_lower [0.162900 +/- 4.82e-7]
+w [11.577429898034271492037 +/- 6.73e-22]
+w2 [9.316209359995480186575 +/- 4.28e-22]
+Projection lower bound for A [0.2399440 +/- 6.07e-8]
+Fixed test gain (lower) [0.23993083984287329340212 +/- 3.82e-24]
+Fixed test L2 norm (upper) [0.69257288622714895932139 +/- 2.19e-24]
+Finite sums through 1024; analytic remainders above 1024.
+Each pair is ordered as conditional mean variance, orthogonal variance.
+odd n > 128: checked < 0.000020, 0.000903
+  upper-bound enclosures: [1.94206328096968e-5 +/- 8.52e-21], [0.000902594889771950 +/- 1.55e-19]
+even n > 32: checked < 0.000823, 0.000059
+  upper-bound enclosures: [0.000822094926748994 +/- 1.16e-19], [5.82987142800812e-5 +/- 7.04e-21]
+Recomputing the 232 by 232 Gauss-Legendre sum...
+[-0.0474755363633273605793579142 +/- 6.39e-29]
+All 128 moment rows and the quadrature overlap the reference enclosures.
+Bernstein ellipse enclosures passed.
+Tensor Gauss error at most [4.323285891055956272889365966699200645e-10 +/- 3.21e-47]
+Unshifted, shift, sum [-0.030223865 +/- 4.28e-10] [-0.03207636488347437858283383877 +/- 5.38e-30] [-0.062300230 +/- 3.12e-10]
+Weighted even variance at most [0.239486644926476756826541643874 +/- 3.26e-31]
+Weighted radial projection [0.16888323574641268243692116477 +/- 6.91e-30]
+Losses from the two quadratic directions [0.005912378657499000 +/- 3.76e-19] [0.002613611163453510 +/- 5.96e-19]
+Upper certificate for A [0.25479965359052929901607438444427009777 +/- 8.72e-39]
+Lost norms (odd and even) ([0.02220928074270031994413015011 +/- 5.61e-30], [0.251600657835986557003060933568 +/- 4.50e-31]) ([0.12075888797436787714895743174 +/- 7.14e-30], [0.0521388360395826635301061771 +/- 6.04e-29])
+Relative tail error at most [0.00631125799001838835467798414 +/- 3.90e-30]
+Norm bounds for Y and the shifted adjoint L [0.576101109487916643039810488154 +/- 3.95e-31] [0.423854764787367408857787009069 +/- 2.99e-31]
+Lower and upper certificates for B [-0.068611488 +/- 3.02e-10] [-0.055988972 +/- 3.22e-10]
+Fourth moment bound for Z and high-degree norm bound for sign(X) Y [0.353104507396281210495757314574417639 +/- 2.69e-37] [0.03770852220203857221872793501373080839 +/- 2.15e-39]
+Lower bound on (R - R_LC)/r^2 for 0 < |r| <= 1/1000 [0.002287238393314126540680564292339313548 +/- 2.65e-40]
+Checked 0.1712 < kappa < 0.199 and the one-sided contrast estimate.
+Unsplit bounds  162 and 275562/1175
+Split bounds at delta <= d_s and b = 0
+p = 4/3     z < 3456
+p = 65/64   z <= 1300000 (conservative)
+Analytic assumptions remain to be verified for the particle limits.
+PASS  heat-weighted split: p=161/160, theta=93/100, C=10
+PASS  lambda < 613/10^7, early integral < 0.006
+PASS  z <= 300000000, b <= 1/5000, conservative slack 6079/560000000
+Requires delta <= d_s, alpha=1, the relative band bound and (R).
+PASS  density test at eta=1/30000, z_R=2000, contraction at most 44048/48125
+PASS  2401 direct rational reaction samples, including zeros
+The hypotheses on the density deficit and locality are separate inputs.
+Fri Dec 18 11:15:37 UTC 2026
+Exit 0
