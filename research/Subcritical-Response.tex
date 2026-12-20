@@ -1,0 +1,449 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Differentiation and stopping below dimension four},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation below dimension four\hfill\upshape Differentiation and stopping}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.32}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\field}[1]{{#1}^{[s,z]}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\Del}{\Delta}
+\newcommand{\norm}[2]{\|#1\|_{#2}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\Hess}{\nabla^2}
+\pdfbookmark[0]{Differentiation and stopping below dimension four}{title}
+\noindent{\color{navy}\LARGE\bfseries Differentiation and stopping\\below dimension four\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Common-noise variations, two strict signs and an endpoint error bound\par}
+\medskip
+\noindent Take the balanced limit in Sections 3--4 of the manuscript, with unit white noise and $d=1,2,3$. Write $\alpha=d/4$ and put
+\[
+ \Phi_D(u)=a u_+-b u_-,\quad D=(a,b),\qquad
+ u^D_t=\Del\Phi_D(u^D),\quad u^D(0)=\Wh .
+\]
+Let $c(D)=\EE u^D_+(1,0)$ be the density amplitude and put
+\[
+       \mc(D)=\frac{a-b}{1-\alpha}\,c(D).
+\]
+For $a\ge b$ this is the expected gain in the iterated heat maximum of the manuscript, equation (22).
+
+\head{Proposed results.}
+Throughout the open positive quadrant the charge on common noise, in the norm $\sup_{t,x}t^\alpha\|u(t,x)\|_{L^2(\PP)}$, and the amplitude $c$ are locally $C^{1,\delta}$ for some $\delta>0$ on each compact rectangle. Moreover
+\[
+        \boxed{\quad\partial_a\mc>0,\qquad\partial_b\mc<0 .\quad}
+\]
+The signs here concern the expected gain. For $c$ itself both partial derivatives are negative in a cone around equal rates.
+
+In dimension three let $R(r)=c(1+r,1-r)/c(1,1)$ and use the Lee--Cardy ratio of the manuscript, equation (48). Then
+\[
+ R'(r)=2\kappa r+O(|r|^{1+\delta}),\qquad .1712<\kappa<.199 .
+\]
+Both $R$ and its excess above that ratio increase strictly for small positive $r$.
+
+The same three-dimensional ratio has a continuous extension to $r=1$. A Brownian stopping problem gives its value there. The error of its $N$-step approximation is $O(N^{-1/4}\sqrt{\log(2N)})$. We also bound the error from positive slow diffusivity. These continuation statements do not assume a particle limit with one species immobile.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivations, proofs, checks and presentation. The sign of the endpoint gap remains open.}
+
+\parttitle{setup}{1. Stationary inputs and norms}
+\noindent Let $Q=[-1/2,1/2]^d$, $Q_j=j+Q$, $j\in\bbZ^d$, and $\lc=[1,2]\times Q$. For $s>0,z\in\R^d$ put
+\[
+ Y^{[s,z]}(u,x)=s^\alpha Y(su,z+\sqrt s\,x),\qquad
+ N_{p,l}(Y)=\sup_{s,z}
+       \Big\|\|Y^{[s,z]}\|_{L^l(\lc)}\Big\|_{L^p(\PP)} .
+\]
+Coefficients in the equations rescale without $s^\alpha$. All assertions about uniform constants concern a fixed compact rectangle in the positive quadrant, enlarged slightly as necessary. In particular assume all diffusivities in a fixed interval $[m,M]$ with $0<m<M<\infty$.
+
+\head{Input from the manuscript.}
+Use Theorem 4, with the uniqueness and potential construction in Section 4, at each $D$. For each finite list use the same white noise. Translation and scaling act on the solutions through the corresponding actions on the noise by uniqueness. The fields are jointly stationary and have the simultaneous scaling above. Equation (17) gives
+\[
+                  N_{p,\infty}(u^D)\le C_p
+                      \qquad(2\le p<\infty).                 \tag{1}
+\]
+Here one may use fair signs on the particle side. Uniformity on the rectangle also follows by the varying-rate formulation and the bounds in the proof of (17), which use only the fixed upper and lower speeds. Equation (18) gives almost sure integrability down to zero of the spatial essential supremum divided by $w(x)=1+|x|^4$, and boundedness of this norm on positive strips.
+
+Use the mean-square representatives obtained by spatial mollification as in Section 11.1. Time continuity in local spatial $L^2$, (1) and stationarity give mean-square continuity in $(t,x)$ by averaging squared differences over a unit cube. Hence for each fixed linear combination $P$ of these solutions
+\[
+ \|P\|_*:=\sup_{t,x}t^\alpha\|P(t,x)\|_{L^2(\PP)}
+       =N_{2,2}(P)\left(\int_1^2 u^{-2\alpha}\dd u\right)^{-1/2}.     \tag{2}
+\]
+
+\head{Plan.}
+Sections 2--4 give a linear estimate using the positive power $1-\alpha$. Section 5 controls small charges. Sections 6--9 give the derivatives and signs. Sections 10--11 concern only the three-dimensional endpoint.
+
+\parttitle{kernel}{2. Two facts about scalar transition laws}
+\noindent We use smooth coefficients $m\le k(t,x)\le M$, with bounded derivatives and no constants depending on those derivatives. Start a diffusion with generator $k\Del$ at a point $y$ at time zero. Its density $p$ satisfies $p_t=\Del(kp)$. Two estimates below hold also with reversed time arguments in $k$, with time measured from the new start. For $0<A<B<\infty$,
+\[
+ \|p\|_{L^2([A,B]\times Q_j)}\le C e^{-c_*|y-j|^2}.                  \tag{3}
+\]
+Start instead with density $f=p_4$, where $p_h$ is the heat kernel of $\Del$ at time $h$. Write the new density as $p^f$. Then
+\[
+ \left|\{p^f<\lambda\}\cap([A,B]\times Q)\right|
+                    \le C\lambda^\beta,\quad 0<\lambda\le1,\quad\beta>0. \tag{4}
+\]
+Constants may depend on $A,B,m,M,d$.
+
+\head{Reduction to four dimensions.}
+These are consequences of \emph{Relative-Locality} (Relative), Sections 2--3.1. Extend $k$ to four dimensions by ignoring the extra coordinates. Its diffusion projected onto the original coordinates has exactly the required law, by uniqueness for smooth coefficients. Change time to $mt$, replacing $k$ by $k/m$. Relative (3) applies to this scalar diffusion as its proof uses just the scalar equation, the mass and the exponential martingale estimate. On each unit four-cube choose the exponential weight a small multiple of its displacement from the starting point. This gives (3) there, with exponent depending on $mB$. Take initial extra coordinates zero and sum by Minkowski over extra cubes to obtain (3).
+
+For (4) use $p_4$ in four dimensions and integrate out the extra coordinates. The proof of Relative (5)--(8) starts without change at time zero. To cover $[mA,mB]$ choose the root side $l$ dyadic with $l^2<mA/4$ and tile the unit cube and a covering time interval by boxes of time length $l^2$. All restarts are strictly after zero. The comparison with $p_5$ at the initial time uses a bounded time interval. Thus the root lower bounds and stopping iteration give (4) in four dimensions. If the marginal is below $\lambda$, at least half the extra unit cube has density below $2\lambda$, giving (4) in dimension $d$.
+
+\parttitle{bound}{3. The response to an integrable flux}
+\noindent Suppose $V$ is continuous, $V(0)=0$, and
+\[
+             V_t=k\Del V+Y,\qquad  m\le k\le M,\qquad P=\Del V .   \tag{5}
+\]
+The coefficient may now be measurable and random. Assume pathwise that $V_t,P,Y$ are locally bounded with their $w$-weighted suprema bounded on each positive strip and that $\|V(t)\|_w\to0$ at zero. Here $\|\cdot\|_w$ divides by $w$ before taking the essential supremum. The equation holds in distributions. We claim for $2\le p<\infty$ that
+\[
+ \boxed{\quad N_{p,2}(P)\le C_p N_{p,2}(Y)
+            \qquad\text{if }1-\alpha-\frac d{2p}>0 .\quad}       \tag{6}
+\]
+There is no independence or resampling assumption. In dimension three it suffices to take $p>6$.
+
+\head{Representation on a truncated strip.}
+By scaling take the output to be $\lc$, rescaling $V$ by $s^{\alpha-1}$. Fix $0<\tau<1/8$ dyadic. Approximate $k$ almost everywhere by smooth $k_n$ in the same interval and replace the source on $[\tau,2]$ by $Y_n=Y+(k-k_n)P$. For each fixed realization and $t>\tau$ the value of $V(t,x)$ equals the average of $V(\tau)$ at elapsed time $t-\tau$ plus the time integral of the averages of $Y_n(v)$ at elapsed times $t-v$. Use the diffusion from $x$ with generator $k_n(t-u,\cdot)\Del$ at elapsed time $u$.
+
+Indeed mollify $V$ on a slightly larger positive strip and apply the smooth formula with source $(\partial_t-k_n\Del)V_{\rm moll}$. Initial and terminal values converge by continuity and polynomial growth. On $v\le t-\xi$, $\xi>0$, (3) and weighted local $L^2$ convergence give the limit. The last $\xi$ costs $O(\xi)$ by the weighted boundedness on the fixed strip and the uniform spatial moments of the diffusion. These moments, also with weight $e^{c_*|x-y|^2}$ for small $c_*$ on bounded times, follow from the exponential martingale for each coordinate.
+
+\head{Splitting.}
+The initial term and the source before $1/8$ give a solution $H$ of $H_t=k_n\Del H$ after $1/8$. The remaining solution has zero past there. We bound their Laplacians separately.
+
+\parttitle{early}{3.1. Early forcing and a maximum over cubes}
+\noindent For $1/4\le t\le2$ and $x\in2Q$, the initial contribution to $H$ is at most $C\|V(\tau)\|_w$ in absolute value. Consider a dyadic strip $[v,2v]\subset[\tau,1/8]$. At physical time $3v$ the reversed diffusion has a law $\pi$ with
+\[
+                       \int e^{c_*|y|^2}\pi(\dd y)\le C .
+\]
+Restart at $y$. In units $\sqrt v,v$ the strip corresponds to elapsed times in $[1,2]$. By (3) the $L^2$ kernel norm on the original strip over $\sqrt v Q_i$ is at most
+\[
+             C v^{(2-d)/4}\exp(-c_*|i-y/\sqrt v|^2).
+\]
+The power uses density scaling $v^{-d/2}$ and volume $v^{1+d/2}$. Cauchy--Schwarz, summation and integration against $\pi$ bound the contribution by
+\[
+ C v^{(2-d)/4}\sup_{i\in\bbZ^d}
+   e^{-c_1 v|i|^2}\|Y_n\|_{L^2([v,2v]\times\sqrt v Q_i)} .       \tag{7}
+\]
+Indeed $v|i|^2\le2v|i-y/\sqrt v|^2+2|y|^2$, so a sufficiently small $c_1$ leaves a summable Gaussian in $i-y/\sqrt v$. This bound is uniform in the indicated $t,x$.
+
+\head{From the potential to the charge.}
+For the homogeneous part,
+\[
+          \|\Del H\|_{L^2(\lc)}
+                  \le C\sup_{[1/4,2]\times2Q}|H| .                 \tag{8}
+\]
+For smooth coefficients $H$ is smooth in the interior by heat evolution from $1/8$. Multiply $H_t\Del H=k_n|\Del H|^2$ by $\eta^2(t)\chi^4(x)$ where the cutoffs vanish near $1/4$ and outside $2Q$, and are one on $\lc$. Integrate first in space and then in time. The upper boundary term is nonpositive. Absorb the term with $H_t\nabla H$ by Young, using $|H_t|\le M|\Del H|$. This bounds the left square integral with cutoffs by $C\int\eta\chi^2|\nabla H|^2$. Integrate by parts once more and absorb as in Section 3.3 of the manuscript. This proves (8) independently of $n$.
+
+\head{Why retain the starting distribution?}
+Summing the local norms separately over every possible starting box would cost a factor of order $v^{-d/2}$. In (7) the probabilities of the starting positions sum to one. We can therefore take the maximum of the weighted norms first, and pay for the number of boxes only in a high probability moment.
+
+\parttitle{recent}{4. Recent forcing and a gain in integrability}
+\noindent For the solution $J=V-H$ from the source on $[1/8,2]$,
+\[
+ \|\Del J\|_{L^2(\lc)}
+    \le C\sum_{j\in\bbZ^d} e^{-c_*|j|^2}
+                    \|Y_n\|_{L^2([1/8,2]\times Q_j)} .             \tag{9}
+\]
+Indeed $(\Del J)_t=\Del(k_n\Del J+Y_n)$ there with zero past. For a smooth test $g$ supported on $\lc$ solve $-\psi_t=k_n\Del\psi+g$ with terminal zero at two. Then pair $Y_n$ with $\Del\psi$. The estimate for $\Del\psi$ is that of \emph{Pulse-Response} (Pulse), Section 2. One can first use smooth compact sources and pass to the distributional limit for $J$ by the representation in Section 3. The source approximations can preserve the polynomial bound. This avoids assuming any spatial derivatives of the recent source.
+
+\head{Completing (6).}
+Use (7)--(9) pathwise. At fixed $\tau$ send $n\to\infty$. Dominated convergence on each cube and polynomial growth against the Gaussian tails replace $Y_n$ by $Y$. Then take $\tau\downarrow0$. In probability $L^p$, (9)'s sum costs $C N_{p,2}(Y)$ by a finite cover in time and rescaling the cubes. In (7) bound the $p$th power of a supremum by a sum. Since $\sum_i e^{-p c_1 v|i|^2}\le C_p v^{-d/2}$, the cost is
+\[
+ C_p v^{(2-d)/4}\,v^{(1+d/2)/2-\alpha}\,v^{-d/(2p)}N_{p,2}(Y).
+\]
+The power of $v$ is exactly the one in (6), hence summable.
+
+\head{Extra integrability.}
+For some $q>2$ depending on the rectangle, we also have
+\[
+     N_{p,q}(P)\le C_p\big(N_{p,2}(P)+N_{p,q}(Y)\big).            \tag{10}
+\]
+Use Pulse, Section 7, with the equation $P_t=\Del(kP+Y)$ and a time cutoff. Its proof and the adjoint used in (9) carry over in every $d\le3$. The $L^2$ multiplier estimate and the heat singular integral on $L^3$ use the same proof with volume exponent $d+2$ in the parabolic metric. The integrability of the heat kernel needed in Pulse (17) holds up to every exponent below $1+2/d$. All scalar coefficients can be divided by $m$ after a constant time change.
+
+\parttitle{shift}{5. Small charges by a finite shift of the noise}
+\noindent Fix $D$ and write $u=u^D$. For $0<h\le1$ let $\tilde u$ be the same solution map on $\Wh+h f$, with $f=p_4$ as in Section 2. Absolute continuity under this shift transfers the positive-time regularity, the weighted estimates almost surely, and the equation with the new trace. Set
+\[
+  P=(\tilde u-u)/h,\qquad
+  V(t)=\int_0^t\frac{\Phi_D(\tilde u)-\Phi_D(u)}h\dd v .
+\]
+Then $P=f+\Del V$, $V_t=kP$ with $k$ the secant slope between the charges. The spatially continuous version of $V$ follows from the potential construction of Section 4 of the manuscript, subtracting the initial potentials first. Thus (5) holds with source $kf$ and with $\Del V=P-f$.
+
+\head{The transported density.}
+For smooth $k_n\to k$ as in Section 3 let $P_n$ solve $(P_n)_t=\Del(k_nP_n)$ from $f$ at zero. It is a probability density. Put $V_n=\int_0^t k_nP_n$. Then $P_n=f+\Del V_n$ and
+\[
+ 0\le V_n(t)\le M t\|f\|_\infty
+\]
+by the representation for $(V_n)_t=k_n\Del V_n+k_n f$.
+In fact $V_n\to V$ in local space-time $L^1$ away from zero. Apply the representation to $V-V_n$ from $\tau>0$, with source $(k-k_n)P$. Its contribution tends to zero for each fixed output by the argument of Section 3, splitting off the last $\xi$ first. The initial cost on compact sets is at most $C(\|V(\tau)\|_w+\tau)$, which tends to zero. The bounds on $V_n$ give local domination.
+
+Thus $P_n\to P$ distributionally. By (3) integrated against $f$ the convergence is weak in $L^2(\lc)$, so $P\ge0$. For $E=\{P<\lambda\}\cap\lc$, (4) gives
+\[
+  \lambda |E|\ge\int_E P=\lim_n\int_E P_n
+                   \ge 2\lambda (|E|-C(2\lambda)^\beta).
+\]
+This proves (4) also for $P$ with increased constants, uniformly in $h$. In particular strict positivity on almost every point of the box requires no differentiability with respect to the initial noise.
+
+\parttitle{increment}{5.1. From a positive shift to a sign estimate}
+\noindent Truncate a real variable to $[-h,2h]$ by $\Theta_h$. On $\lc$ we have
+\[
+ \ind_{\{|u|\le h\}}\min(1,P)
+       \le\frac{\Theta_h(\tilde u)-\Theta_h(u)}{h}.
+\]
+The expected integral on the right is at most $Ch$. Indeed shifting multiplies the Gaussian law by $e^{h\Wh(f)-h^2\|f\|_2^2/2}$, as seen by splitting off the single coordinate along $f$. The $L^2$ norm of this multiplier minus one is $(e^{h^2\|f\|_2^2}-1)^{1/2}\le Ch$. Since $|\Theta_h|\le2h$, the claim follows. Split off $P<\sqrt h$ using Section 5. For some $\rho>0$,
+\[
+ \EE|\{|u|\le h\}\cap\lc|\le C h^\rho,\qquad
+             \PP\{|u(1,0)|\le h\}\le C h^\rho .                   \tag{11}
+\]
+The second estimate follows by scaling and stationarity since $t^\alpha\ge1$ on the observation interval. In particular there is no atom at zero.
+
+\head{An exceptional set.}
+Let $v$ be a second charge with $N_{2,2}(v-u)\le C h$. Use the secant of the absolute value
+\[
+  s(u,v)=\frac{|v|-|u|}{v-u}\quad(v\ne u),\qquad
+  s(u,u)=\sgn u,\quad \sgn 0=0.
+\]
+Both $s(u,v)-\sgn u$ and $\sgn v-\sgn u$ vanish outside the set
+\[
+           E=\{|u|\le\sqrt h\}\cup\{|v-u|\ge\sqrt h\}.
+\]
+At unit scale $\EE|E\cap\lc|\le C h^\nu$ with $\nu=\min(\rho/2,1)>0$ by (11) and Chebyshev. For $q$ in (10), $\eta=1/2-1/q$, and finite $p\ge2$ we have
+\[
+ \Big\|\|\ind_E X\|_{L^2(\lc)}\Big\|_{L^p(\PP)}
+          \le C_p h^{\nu\min(\eta,1/(2p))}N_{2p,q}(X).           \tag{12}
+\]
+Use H\"older in space-time and then Cauchy--Schwarz on the $p$th powers in probability. The volume of $E\cap\lc$ is at most one. Apply the same assertion to the rescaled fields on each box. The pointwise sign-change probability costs $Ch^\nu$ at $(1,0)$ whenever $\|v-u\|_*\le Ch$.
+
+\parttitle{first}{6. Comparing diffusivities}
+\noindent Fix $p>6$. Use the linear notation
+\[
+ B_D(z)=(a+b)/2+(a-b)z/2,\qquad k_D=B_D(\sgn u^D).
+\]
+For a vector $e$ of either sign use the same formulas for $B_e,\Phi_e$ as for $D$. Take a parameter increment $w_0$ of length $h\le1$. Put $u=u^D$, $v=u^{D+w_0}$, $P_{D,w_0}=v-u$ and $F_{D,w_0}=\Phi_{D+w_0}(v)-\Phi_D(u)$. Then
+\[
+ F_{D,w_0}=\tilde k P_{D,w_0}+\Phi_{w_0}(u),\qquad
+                      \tilde k=B_{D+w_0}(s(u,v)).
+\]
+All charges in this comparison have the same trace. The potential $V=\int_0^t F_{D,w_0}$ has $\Del V=P_{D,w_0}$, as in Section 5 but without the trace shift. It satisfies all hypotheses of (5) by (1) and the pathwise bounds of Section 1. The same is true of any finite linear combination of these differences and fluxes, moving the discrepancy for any chosen coefficient to the source.
+
+By (6), (10), (1) and (2),
+\[
+        N_{p,q}(P_{D,w_0})+\|P_{D,w_0}\|_*\le C_p h .            \tag{13}
+\]
+There is no assumption about the sensitivity of the solutions to resampling far away. Rewrite the flux as
+\[
+ F_{D,w_0}= k_D P_{D,w_0}+\Phi_{w_0}(u)+E_{D,w_0}.
+\]
+Since
+\[
+ \tilde k-k_D=B_{w_0}(s(u,v))+\tfrac12(a-b)(s(u,v)-\sgn u),
+\]
+(12) and (13), also with $2p$ in place of $p$, give
+\[
+                 N_{p,2}(E_{D,w_0})\le C_p h^{1+\delta_p},
+       \qquad \delta_p=\nu\min(\eta,1/(2p))>0 .                   \tag{14}
+\]
+
+\head{Difference quotients.}
+For a unit direction $e$ compare $P_{D,he}/h$ and $P_{D,le}/l$ with $0<h,l\le1$. Use (6) with $k_D$. The principal sources $\Phi_e(u)$ cancel. By (14) the difference is bounded by $C_p(h^{\delta_p}+l^{\delta_p})$ in $N_{p,2}$, and hence also in $\|\cdot\|_*$ by (2).
+
+\parttitle{derivative}{6.1. Derivatives of the field and its mean}
+\noindent Write the limit of those quotients as $W_D[e]$. It has a mean-square continuous pointwise representative by convergence in $\|\cdot\|_*$. The local limits agree with this representative by integration. To verify Fr\'echet differentiability, compare $P_{D,w_0}$ with $\sum_{i=1}^2(w_0)_i P_{D,le_i}/l$ in the coordinate directions $e_i$. Again the principal sources cancel. By (6), (14) and $l\downarrow0$,
+\[
+  N_{p,2}(P_{D,w_0}-W_D[w_0])+\|P_{D,w_0}-W_D[w_0]\|_*
+                    \le C_p h^{1+\delta_p},                       \tag{15}
+\]
+using linear extension from the coordinate limits. This gives the same limit in every direction. In distributions the derivative satisfies
+\[
+     \partial_t W_D[e]=\Del\big(k_D W_D[e]+\Phi_e(u^D)\big)
+\]
+with zero trace. Indeed the fluxes divided by the step converge in $N_{p,2}$ by (14)--(15). Their integrals on compact tests down to time zero converge by this same norm, using a cover by boxes and the summable dyadic power $1-\alpha$ from spatial $L^1$ integration.
+
+\head{Changing the base point.}
+Let $|D'-D|=h$. Compare the quotients with the same increment $le$ at the two points, taking coefficient $k_D$ in (6). Besides the two errors of size $C_p l^{\delta_p}$ the source is
+\[
+   (k_{D'}-k_D)P_{D',le}/l+\Phi_e(u^{D'})-\Phi_e(u^D).
+\]
+The second term costs $C_p h$ by (13), and the first costs $C_p h^{\delta_p}$ by (12)--(13). Send $l$ to zero. This gives the claimed H\"older bound in operator norm for unit directions.
+
+\head{Amplitude.}
+Since $\EE u^D=0$, $c(D)=\EE|u^D(1,0)|/2$. The absolute value lies above its supporting affine function with error at most twice the increment in absolute value on the event of a sign change and zero otherwise. By (11)--(13) and Cauchy--Schwarz its expected error is $O(h^{1+\nu/2})$. Hence
+\[
+           c'(D)[e]=\tfrac12\EE[\sgn(u^D(1,0))\,W_D[e](1,0)] .   \tag{16}
+\]
+The sign changes in this formula cost $O(h^{\nu/2})$ for unit directions. The other change is H\"older by the preceding estimate. This proves the first regularity assertion.
+
+\parttitle{signs}{7. Strict signs for the expected potential}
+\noindent In a comparison with $w_0=h e_1$, $h>0$, the potential $V/h$ of Section 6 solves (5) with source $Y=u^D_+$. Its mean at time one is
+\[
+          \EE[V(1,x)/h]=(\mc(D+h e_1)-\mc(D))/h
+\]
+by scaling and the definition of $\mc$. For a step $h e_2$ use $-V/h$ and $Y=u^D_-$. We show that the two means so obtained have a uniform strictly positive lower bound on a compact rectangle.
+
+\head{Averaging over terminal positions.}
+Use Section 3 at time one with terminal positions averaged against $f=p_4$. The true source is nonnegative. Restrict its contribution to $J=[1/4,1/2]\times Q$. After spatial averaging this part equals
+\[
+              \int_J p_n^f(1-s,y)\,Y(s,y)\dd y\dd s ,
+\]
+where $p_n^f$ is from Section 2 with coefficient $\tilde k_n(1-v,\cdot)$ at elapsed time $v$. For any $z,\lambda>0$ small it is at least
+\[
+             z\lambda\big(|\{Y\ge z\}\cap J|-C\lambda^\beta\big) . \tag{17}
+\]
+Indeed (4) applies at elapsed times between $1/2$ and $3/4$. This bound is deterministic given the fields, with no condition of independence.
+
+The error source $(\tilde k-\tilde k_n)\Del(V/h)$ vanishes in the averaging as $n\to\infty$ at fixed $\tau$, by the bounded-strip argument of Section 5 integrated over $f$. The initial contribution vanishes next as $\tau\downarrow0$. Thus (17) is a lower bound for the spatial average of the actual potential quotient with the indicated sign.
+
+\head{Taking expectations.}
+The expectation of $\int_J Y$ is bounded below uniformly by positivity, continuity of $c$ and scaling. Its local second moment is uniformly bounded by (1). First choose $z$ so small that $\EE\int_J Y\ind_{\{Y\ge z\}}$ stays bounded below. By Cauchy--Schwarz the expected volume term in (17) is then bounded below. Choose $\lambda$ small enough that the expected bracket stays strictly positive. Passing to the derivative yields $\partial_a\mc>0$ and $\partial_b\mc<0$.
+
+By homogeneity of degree $-\alpha$ and symmetry, $\partial_a c(x,x)=\partial_b c(x,x)=-\alpha c(x,x)/(2x)$. Continuity and scaling extend these two negative signs to an open cone about equality.
+
+\parttitle{second}{8. The second variation in dimension three}
+\noindent Specialize to $d=3$, $D=(1+r,1-r)$. Put
+\[
+       u_r=u^D,\quad G=u_0,\quad W_r=\partial_r u_r,\quad
+       S_r=\sgn u_r,\quad P_r=(u_r-G)/r\quad(r\ne0).
+\]
+Use the operator $T$ in Section 11.1 of the manuscript. There the white noise is multiplied by $(8\pi)^{3/4}$. The equation is positively homogeneous so the same identities hold at the present normalization. In particular,
+\[
+ u_r=G+r T|u_r|,\qquad \|TY\|_*\le\sqrt2\,\|Y\|_*               \tag{18}
+\]
+for the jointly scaling stationary inputs here. This operator bound is for mean-square values at fixed points. Joint scaling of the derivatives follows by passing to the limit in the difference quotients.
+
+\head{An estimate at one point.}
+For $X=W_0$ the bound $N_{p,q}(X)<\infty$ follows from (13) by local convergence and lower semicontinuity. At every scale the sign difference $S_r-S_0$ and the secant difference $s(G,u_r)-S_0$ are bounded by two on the event in (12) and zero off it, using $h=C|r|$. Their products with $W_0$ therefore have $N_{2,2}$ bound $O(|r|^\delta)$ by (12), with some $\delta>0$. Joint scaling transfers this estimate to $\|\cdot\|_*$ by (2). The same argument works at other base points with $W_r$, with the same constants on a compact contrast interval. Thus the derivative of $|u_r|$ in this norm exists and equals $S_r W_r$ by (15) and the secant identity. The sign at a zero does not affect this conclusion by (11).
+
+\head{Two expansions.}
+Differentiate (18) by boundedness of $T$ to obtain
+\[
+  P_r=T|u_r|,\qquad W_r=P_r+rT(S_rW_r),\qquad W_0=T|G|.
+\]
+With $H_*=T(S_0W_0)$, (15) gives
+\[
+  (P_r-W_0)/r=T(s(G,u_r)P_r)=H_*+O(|r|^\delta)
+\]
+in the same norm, reducing $\delta$ if necessary. By H\"older continuity of $W_r$ and the sign estimate, $T(S_rW_r)=H_*+O(|r|^\delta)$. Hence
+\begin{align}
+ u_r&=G+rW_0+r^2 H_*+O(|r|^{2+\delta}),\notag\\
+ W_r&=W_0+2r H_*+O(|r|^{1+\delta}).                            \tag{19}
+\end{align}
+The second line gives an actual second derivative of the field at zero.
+
+\parttitle{slope}{9. The derivative of the three-dimensional comparison}
+\noindent Write
+\[
+ R(r)=\frac{c(1+r,1-r)}{c(1,1)},\qquad
+ R_{\rm LC}(r)=\sqrt{\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}},
+\]
+using value one at zero. Take the value expansion of Theorem 14 of the manuscript,
+\[
+             R(r)=1+\kappa r^2+O(|r|^{5/2}),\qquad
+                           .1712<\kappa<.199 .                     \tag{20}
+\]
+This argument uses only that remainder. Section 19 of \emph{Strong-Curvature} supplies a stronger one.
+
+\head{Recovering the slope.}
+The argument is related to \emph{Amplitude-Response}, Section 8. For small $r>0$ and $|t|\le r/2$, (19) gives
+\[
+           \|u_{r+t}-u_r-tW_r\|_*
+                        \le C(t^2+r^{2+\delta})
+\]
+with $0<\delta\le1/2$. The quadratic terms leave $t^2 H_*$ and the derivative error costs $O(|t|r^{1+\delta})$. At time one and position zero use the supporting inequality for the absolute value with slope $S_r$. Taking expectations and using (16) yields
+\[
+         R(r+t)-R(r)\ge t R'(r)-C(t^2+r^{2+\delta}).
+\]
+On the other hand (20) gives
+\[
+         R(r+t)-R(r)=2\kappa rt+O(t^2+r^{2+\delta}).
+\]
+Take both signs of $t=r^{1+\delta/2}$. By evenness of $R$ we obtain
+\[
+       \boxed{\quad R'(r)=2\kappa r+O(|r|^{1+\delta/2}) .\quad}    \tag{21}
+\]
+In particular $R''(0)=2\kappa$ in the derivative sense, with $.3424<R''(0)<.398$. The slope of the excess has leading coefficient $2\kappa-5/16>.0299$. It follows that both $R$ and $R-R_{\rm LC}$ increase strictly to the right of zero on some interval. No explicit derivative radius follows from (21).
+
+\head{Distinction between the signs.}
+Section 7 implies $R+rR'>0$ throughout $(-1,1)$, since $2rc(1,1)R=(1-\alpha)\mc(1+r,1-r)$. The factor $r$ in this identity prevents (21)'s conclusion about the excess from following at arbitrary contrast.
+
+\parttitle{end}{10. The infinite-ratio endpoint as a stopping problem}
+\noindent Continue in dimension three. Use the potential $H$ of equation (19) of the manuscript, omitting the low-frequency linear compensation. This is allowed since $|\xi|^{-1}$ is square integrable near zero in dimension three. Adding a random affine linear function vanishing at the origin commutes with each heat average and maximum, and leaves the final value there unchanged. We have $H(0)=0$ and
+\[
+               \EE|H(x)-H(y)|^2=C|x-y|
+\]
+by translation, rotation and dilation of its Fourier integral. Use a continuous version and a Brownian motion $B$ of generator $\Del$, started at zero and independent of $H$. Reveal $H$ at time zero and $B$ up to the current time. Write
+\[
+     M_*=\sup_{\tau\le1}\EE H(B_\tau),\quad
+     M_N(\lambda)=\EE\left[(S_{1/N}^{\,N} H)(0)\right],
+     \qquad
+     S_h g=\max\{e^{h\Del}g,e^{\lambda h\Del}g\},
+\]
+where $\tau$ ranges over stopping times, $0\le\lambda<1$, $N\ge1$ is an integer, and the power means composition. On each of the $N$ steps choose an elapsed Brownian time of $1/N$ or $\lambda/N$ using the information available at its start. By the strong Markov property, backward induction gives $M_N(\lambda)$ as the largest expected payoff. This allows the entire Brownian past at each start. The maximizing choices are measurable by comparison of the two heat averages. The terminal Brownian time is a stopping time bounded by one. At $\lambda=0$ this is exactly stopping on the grid. Each terminal time is grid valued, and any grid rule is implemented by taking only zero steps after stopping.
+
+\head{A modulus at a stopping time.}
+Define $\omega(x)=x^{1/4}\sqrt{\log(e/x)}$ for $0<x\le1$, with $\omega(0)=0$. For stopping times $\tau\le\sigma\le1$ with $\sigma-\tau\le z\le1$,
+\[
+               \EE|H(B_\sigma)-H(B_\tau)|\le C\omega(z).           \tag{22}
+\]
+To prove this use $g(r)=\sqrt{r\log(e/r)}$ on $(0,1]$, $g(0)=0$, and $g=1$ above one. There is a random $L\in L^2(\PP)$ depending only on $H$ such that
+\[
+ |H(x)-H(y)|\le L(1+|x|^2+|y|^2)g(|x-y|).
+\]
+Indeed use unit cubes enlarged by a fixed margin. At mesh $2^{-j}$ the $O(2^{3j})$ adjacent increments each have standard deviation $C2^{-j/2}$. Divide by $\sqrt{1+j}\,2^{-j/2}$ and by $1+|i|^2$ on the cube centered at $i\in\bbZ^3$.
+
+\parttitle{round}{11. Rounding a clock that depends on the field}
+\noindent The Gaussian tail bound summed over $i,j$ gives a square-integrable supremum of these quotients. The vertex values divided by $1+|i|^2$ have the same property since their variances before division grow at most linearly. Joining a pair of points at mesh comparable to their distance and summing the finer edges to both points gives the stated bound.
+
+At a stopping time the maximum Brownian displacement over the next $z$ has law $\sqrt z\,Z$, with $Z$ the maximum over unit time from zero. Thus $\EE g(|B_\sigma-B_\tau|)^2\le C\sqrt z\log(e/z)$ since $\EE Z+\EE Z|\log Z|<\infty$. Use Cauchy--Schwarz and independence of $L$ and $B$ to obtain (22). This avoids an assumption that the selected locations are independent of the field.
+
+\head{Endpoint limit.}
+Rounding $\tau$ up to a grid point and then choosing only slow steps gives an admissible strategy ending at most $1/N+\lambda$ later. Thus
+\[
+ 0\le M_*-M_N(0)\le C\omega(1/N),\qquad
+ 0\le M_*-\mc(1,\lambda)\le C\omega(\lambda)\quad(0<\lambda<1), \tag{23}
+\]
+by (22) and the dyadic limit (22) of the manuscript. In particular for $\lambda=(1-r)/(1+r)$,
+\[
+ R(1)=\frac{2^{-3/4}M_*}{4c(1,1)},\qquad
+ |R(r)-R(1)|\le C\omega(1-r)\quad(1/2\le r<1)
+\]
+by homogeneity. The sign of $R(1)-R_{\rm LC}(1)$ equals that of $M_*-4M_1(0)$ by the one-step formula (49) of the manuscript, extended by continuity.
+
+\head{Positive speeds.}
+The corresponding estimate for positive speeds is
+\[
+         0\le\mc(1,\lambda)-M_N(\lambda)\le C\omega(\min(1,2(1-\lambda)/N)).
+\] The lower inequality is the heat comparison in Section 4 of the manuscript. For the other direction compare with an optimal policy on a finer grid of $N2^j$ steps. Its elapsed Brownian times at coarse grid points are $\tau_i$. Start the coarse clock at $\sigma_0=0$. Put $z=(1-\lambda)/N$ and choose fast if $\sigma_i-\tau_i<z$, slow otherwise. Since each fine block takes a time in $[\lambda/N,1/N]$, induction gives $0\le\sigma_i-\tau_i\le2z$. Thus $\tau_i$ and all earlier fine choices are known when needed. Apply (22) at the end and let $j\to\infty$. The refined values tend to $\mc$ by the same nested-grid argument as for (21) of the manuscript, or by running that argument with $N$ initial intervals.
+\end{document}

@@ -1,0 +1,6 @@
+PASS 80 radial block tests and 9120 coefficient identities
+PASS 38880 rational lag comparisons and all block exponents
+PASS 1024 fractional interpolation margins approaching the threshold
+PASS density-to-reaction transfer and both physical branches in (39)
+PASS 8320 entropy splits and 6324 annular schedules
+PASS exterior logarithm, entropy gain and weighted heat exponents

@@ -1,0 +1,4 @@
+PASS separation, averaging, observation and scaling exponents
+PASS 4941 source, truncation, amplitude and threshold cases
+PASS 20736 Green identities and 55296 contact bounds
+PASS 3750 delayed policies with 7444 nonzero terminal terms

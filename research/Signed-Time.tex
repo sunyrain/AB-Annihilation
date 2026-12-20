@@ -1,0 +1,309 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A signed time estimate for critical entrance uniqueness},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Signed time estimate}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avint}{\mathop{\rlap{\hskip1pt$-$}\int}\nolimits}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.105}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A signed time estimate for critical entrance uniqueness}{title}
+\noindent{\color{navy}\LARGE\bfseries A signed time estimate for critical\\entrance uniqueness\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries An alternative proof with a single shifted quotient\par}
+\medskip
+\noindent A charge difference is a time convolution of a species difference at each spatial frequency. The unweighted convolution has a favorable sign. Introducing the time weight adds a positive triangular kernel whose unfavorable contribution comes exclusively from times at which the scalar input has opposite signs. Keeping both facts strengthens the uniqueness test.
+
+\head{Proposed theorem.}
+Subject to the particle-limit inputs listed below, in dimension four let $d_f\ge d_s>0$ denote the faster and slower diffusivities and $k=k_*>0$ the effective reaction rate. At any fixed bias and charge variance $v>0$ the particle limits on a common initial noise agree almost surely if
+\begin{equation}
+ \boxed{\qquad 1\le d_f/d_s\le9/8,\qquad 0<\sigma_s=k\sqrt v/d_s<\infty .\qquad}
+ \tag{1}
+\end{equation}
+In particular the convergence conclusions of Theorem 10 of the manuscript hold in this range. At balance $t\rho(t)\to c_4>1/k$ in original units. This result concerns limits of the particle system. General diffusivity ratios and a radius for the amplitude expansion remain outside the argument.
+
+\head{Dependencies.}
+We use Theorems 7 and 9 of the manuscript, including the common-noise coupling and switching representation, the charge trace (40), and the derivatives and bounds (U2)--(U5). The two companion notes are abbreviated as follows.
+\begin{itemize}
+ \item \emph{Local inverse moments and critical entrance uniqueness} (Local). We need only its Section 2.1, with the simpler quadratic profile in Part A below. The main argument of Local proves the larger range $d_f/d_s\le 4/3$.
+ \item \emph{A uniform spectral estimate for critical entrance uniqueness} (Uniform). We use its (2) with $Y=A$. This estimate uses the weighted switching bound of the earlier band note.
+\end{itemize}
+No moment comparison, small-noise expansion or uniqueness conclusion is assumed here beyond the indicated analytic inputs. Both new companions and the present note require independent mathematical review.
+\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation.}
+
+\parttitle{inverse}{A. A quadratic inverse-moment profile}
+\noindent In the units $d_s=k=1$ put $\delta=d_f/d_s-1$, $D=1+\delta/2$, $r=\delta/(2+\delta)\le1/17$. Write $n=a+b$ and $u=a-b$. For $\epsilon>0$ set $N=n+\epsilon$, $z=u/N$ and define
+\[
+ h(z)=1-z^2/3,\qquad H=Nh(z),\qquad Y=H^{-m},\qquad m=96.
+\]
+We use the same $H$ at $\epsilon=0$ by continuity, with $H=0$ at $n=0$. At positive $\epsilon$ the pair $(N,u)$ has diffusion matrix $D(I+rJ)$, where $J$ exchanges the two coordinates, and source $(-2ab,0)$.
+
+\head{Reaction.} Put $l=H_N=h-zh'=1+z^2/3$ and $j=H_u=h'=-2z/3$. Since $4ab=n^2-u^2\le N^2-u^2$ and
+\[
+ h^2-(1-z^2)l=4z^4/9,
+\]
+the contribution to $Y_t$ from the source is $2mab\,l H^{-m-1}\le(m/2)Y^{1-1/m}$. Shifting $N$ leaves the actual reaction $ab$ unchanged.
+
+\head{Diffusion.}
+For a tangent vector $(v,w)$ put $X=lv+jw$, $Z=w-zv$. In this basis the quadratic form of the Hessian of $Y$ is $mY/H^2$ times
+\[
+ G(X,Z)=(m+1)X^2+b_0Z^2,\qquad b_0=2h/3 .
+\]
+Indeed $\mathrm d^2H=-(2/(3N))(\mathrm du-z\,\mathrm dN)^2$. The same change of basis transforms $J$ into
+\[
+ J'=\begin{pmatrix} \alpha & \beta\\ \gamma &-\alpha\end{pmatrix},\qquad
+ \alpha=\frac{lz+j}{h},\quad \beta=\frac{l^2-j^2}h,\quad
+ \gamma=\frac{1-z^2}h .
+\]
+Here $\alpha^2+\beta\gamma=1$, $|\alpha|\le1$, $1\le\beta\le2$, $0\le\gamma\le1$ and $4/9\le b_0\le2/3$. For instance $\beta=(9+2z^2+z^4)/(3(3-z^2))$.
+
+Write $a_0=m+1$. In the coordinates $(\sqrt{a_0}X,\sqrt{b_0}Z)$ the symmetric part of the transformed $J'$ has trace zero and squared operator norm
+\[
+ \alpha^2+\frac{(a_0\beta+b_0\gamma)^2}{4a_0b_0}
+ =1+\frac{(a_0\beta-b_0\gamma)^2}{4a_0b_0}
+ \le 1+\frac94 a_0 .
+\]
+Thus the Hessian pairing with $(I+rJ)(v,w)$ is at least $mY G/(8H^2)$, because $r^2(1+9a_0/4)\le(7/8)^2$. Also
+\[
+ |\mathrm dH[J(v,w)]|^2=|\alpha X+\beta Z|^2\le10G(X,Z).
+\]
+Apply Section 2.1 of Local with $\sqrt{10G}$ in place of $\sqrt{8G/5}$. The resulting bound $20mr^2\le7$ gives (3) there for this simpler $H$.
+
+\parttitle{comparison}{B. Positive propagation on a small set}
+\noindent For the signed differences $A,B$ write $X=|A|+|B|$, $\ell=\min_i(a^i+b^i)$ and $F_t=\{x:t\ell(t,x)<1431/1000\}$. Put $\|f\|^2=\EE|f(0)|^2$. Suppose $0<\beta_1<\beta_2<1$ and a number $\epsilon>0$ satisfy
+\[
+ T_{D(t-s)}\ind_{F_t}\le\epsilon^2,\qquad \beta_1t\le s\le\beta_2t .
+\]
+Here $T_v=e^{v\Delta}$.
+\head{Propagate both signs.}
+From time $s$ evolve $(|A(s)|,|B(s)|)$ by the linear positive evolution for $(A,-B)$ from Section 7.6 of the manuscript, using the arithmetic means of the two environments. Write $Y$ for the total density of this evolution and $W$ for its first density minus the second. Then $X\le Y$, $|W|\le Y$ and
+\[
+ Y_t=D\Delta(Y+r W),\qquad Y(s)=X(s).
+\]
+On $[s,b]$ use the spatial stationary $L^2$ norm integrated in time, denoted by $\|\cdot\|_{[s,b]}$. Duhamel and the heat estimate give
+\[
+ \|Y-T_{D(\cdot-s)}X(s)\|_{[s,b]}\le r\|Y\|_{[s,b]}
+ \le \frac r{1-r}\sqrt{b-s}\,\|X(s)\| .
+\]
+Indeed the operator $\int_s^t D\Delta T_{D(t-v)} W(v)\dd v$ has norm at most one by the spectral theorem for translations and the time $L^1$ bound of $\omega e^{-\omega v}$ on $v>0$. One may first convolve the positive evolution in space with a smooth compact probability density. The mollified total has finite second moments on the strip by the Gaussian displacement bound for reaching the support and Minkowski applied to $X(s)$. The inequalities for the mollified densities hold with the mollified initial total. Weak compactness then gives the estimates above.
+
+\head{Average over starting times.}
+By Jensen and stationarity,
+\[
+ \|\ind_{F_t}T_{D(t-s)}X(s)\|^2\le\EE[X(s,0)^2(T_{D(t-s)}\ind_{F_t})(0)].
+\]
+Take $b=s/\beta_1$ in the preceding strip bound. On $[s/\beta_2,s/\beta_1]$ the $L^2$ norm of $\ind_{F_t}X$ is thus at most
+\[
+ \left(\epsilon+\tfrac1{16}\right)\sqrt{s(1/\beta_1-1)}\ \|X(s)\|.
+\]
+Here $r/(1-r)=\delta/2\le1/16$.
+
+
+Multiply the squared estimate by $(s/\beta_1)^p\dd s/s$ and integrate over $0<s\le\beta_2 u$, truncating the left interval at $u$. Each $0<t\le u$ sees the full log-length $\log(\beta_2/\beta_1)$. Therefore
+\[
+ \int_0^u t^p\|\ind_{F_t} X\|^2\dd t
+ \le\frac{\beta_1^{-p}(1/\beta_1-1)}{\log(\beta_2/\beta_1)}
+       (\epsilon+1/16)^2\int_0^u t^p\|X\|^2\dd t .
+\]
+
+\parttitle{settings}{1. Inputs on a short time interval}
+\noindent Normalize to $k=d_s=1$ as in Local and write $\delta=d_f/d_s-1$. At equality use Theorem 7. Otherwise $0<\delta\le1/8$. Put $D=1+\delta/2$. Couple the solutions $a^i,b^i$ on the same noise, with the faster species first. Set
+\[
+ A=a^1-a^2,\qquad B=b^1-b^2,\qquad P=A-B,\qquad X=|A|+|B|.
+\]
+The joint fields are stationary in space. Write $\|f\|^2=\EE |f(0)|^2$ for the spatial stationary norm and take $\Omega=-\Delta$ in this representation. Then
+\begin{equation}
+ P(t)=-\delta\int_0^t \Omega e^{-(t-s)\Omega}A(s)\dd s .
+ \tag{2}
+\end{equation}
+Indeed $P_t=-\Omega(P+\delta A)$. As on page 2 of the band note, the common charge trace removes the initial term and the mean of $A$ disappears under $\Omega$. The identity holds first on bounded frequency sets, with the positive-strip regularity for $s$ near $t$.
+
+Take $T$ small enough for the scale-uniform strip bounds of Uniform. Write $\mu_s$ for the spectral measure of $A(s)-\EE A(s)$. For $\tau\le T$, its estimate gives
+\begin{equation}
+ \int_0^\tau\mu_s\dd s
+ \le K\tau \left(\sup_{0<b\le\tau} b\int_b^{2b}\|X(t)\|^2\dd t\right)\ddm ,
+ \quad K=5\cdot10^{82}.
+ \tag{3}
+\end{equation}
+The bound in Uniform is $3\cdot10^{53}$. The present method allows the larger constant shown above. This estimate is independent of $\sigma_s$.
+
+\head{The time norm.}
+Choose
+\[
+ p=1+1/4096,\qquad \lambda=(40/41)^{4096},\qquad
+ C_\lambda=\frac{\lambda^{1-p}-1}{p-1}=\frac{512}{5}.
+\]
+For $u\le T$ set
+\[
+ S(u)=\sup_{0<b\le u} b^{1-p}\int_0^b t^p\|X(t)\|^2\dd t,\qquad
+ R(u)^2=u^{p-1}S(u).
+\]
+These are finite by (U5). The supremum in (3) is at most $2^{p-1}S(u)$ when $2\tau\le u$. On $(0,u)$ write $\|\,\cdot\,\|_*$ for the norm in $L^2(\dd t;L^2(\PP))$ and $\langle\cdot,\cdot\rangle_*$ for the real inner product.
+
+\parttitle{shift}{2. Keep the mixed product in the quotient}
+\noindent Write $c=(a^1+a^2)/2$, $e=(b^1+b^2)/2$, $m=(a^1 b^1+a^2 b^2)/2$, and $\ell=\min_i(a^i+b^i)$. Use
+\[
+ Q_0=43/200,\qquad q=Q_0/t,\qquad g=c+q,\qquad
+ h=A/g,\qquad H=\EE[A^2/g].
+\]
+On positive strips differentiating $H$ as in Section 4 of Local gives
+\[
+ H'=-2(1+\delta)\EE[g|\nabla h|^2]-\EE[(2ge-m+q')h^2]-2\EE[c h B].
+\]
+Expand the last term using $ch=A-qh$ and $B=A-P$. Retain $2\EE[AP]$ with its sign and use $-2qhP\le P^2/3+3q^2h^2$. Then
+\[
+ H'+pH/t+\|A\|^2\le2\EE[AP]+\|P\|^2/3+\EE[(gh^2/t) L],
+\]
+where
+\begin{align*}
+ L&=p+2Q_0+(1+3Q_0)q/g-t(2ge-m)/g-tg\\
+  &\le p+2Q_0-t\ell+(1+2Q_0-t\ell)q/g .
+\end{align*}
+Here $(2ge-m)\ge(g+q)(\ell-c)$ as in Local and the remaining term $-tq^2/g=-Q_0 q/g$ was retained. Thus $L\le(1431/500)\ind_{F_t}$ for $F_t=\{t\ell<1431/1000\}$.
+
+\head{Exceptional time and space.}
+Set $\beta_1=49/50$ and $\beta_2=9993/10000$. For $\beta_1 t\le s\le\beta_2 t$, Local (3) gives
+\[
+ T_{D(t-s)}\ind_{F_t}\le
+ 2(1+8/(1-\beta_2))^2(1431/2000)^{96}\le (.0017)^2 .
+\]
+Use Part B with $\epsilon=.0017$. As $tg\ge Q_0$, the contribution of the last term of the differential inequality to the integral with weight $t^p$ is at most $h_0\int_0^u t^p\|X(t)\|^2\dd t$, where
+\[
+ h_0=\frac3{50}>
+ \frac{1431}{500Q_0}\frac{\beta_1^{-p}(1/\beta_1-1)}{\log(\beta_2/\beta_1)}
+   \left(.0017+\frac1{16}\right)^2 .
+\]
+The propagation loss is $\delta/2\le1/16$. For the rational comparison use $\beta_1^{-p}<1.021$ and $\log(\beta_2/\beta_1)\ge1-\beta_1/\beta_2$.
+
+
+\parttitle{convolution}{3. The unweighted operator and its correction}
+\noindent Put $a=t^{p/2}A$ and $b=t^{p/2}P$ on $(0,u)$. Boundary values of $t^p H$ vanish at zero by (U5) and $tg\ge Q_0$. Integrate Section 2 against $t^p$ and use
+\[
+ X^2=\max\{(2A-P)^2,P^2\}\le4A^2-4AP+2P^2.
+\]
+Thus
+\begin{equation}
+ (1-4h_0)\|a\|_*^2\le c_1\langle a,b\rangle_*+d_1\|b\|_*^2,\quad
+ c_1=2-4h_0,\quad d_1=\tfrac13+2h_0 .
+ \tag{4}
+\end{equation}
+
+For each spectral value $\omega$ of $\Omega$, write
+\begin{align*}
+ (\cR f)(t)&=\int_0^t \omega e^{-(t-s)\omega} f(s)\dd s ,\\
+ (\mathcal E f)(t)&=\int_{\lambda t}^t [(t/s)^{p/2}-1]\omega e^{-(t-s)\omega} f(s)\dd s .
+\end{align*}
+Both act by zero at $\omega=0$. We claim
+\begin{align}
+ \|\cR a\|_*^2 &\le \langle a,\cR a\rangle_* , \tag{5}\\
+ \|\mathcal E a\|_*&\le \tfrac12\sqrt{C_\lambda}\,\|a\|_*,
+ &\langle a,\mathcal E a\rangle_*&\ge-\tfrac14\sqrt{C_\lambda}\,\|a\|_*^2 .
+ \tag{6}
+\end{align}
+For (5) integrate $g'=\omega(f-g)$ against $g=\cR f$, with $g(0)=0$. For (6) the squared Hilbert--Schmidt norm of the time kernel at $\omega>0$ is bounded, after $s=vt$, by
+\[
+ \int_\lambda^1 (v^{-p/2}-1)^2\int_0^\infty
+    t\omega^2 e^{-2(1-v)t\omega}\dd t\dd v
+ =\frac14\int_\lambda^1 v^{-p}
+    \left(\frac{1-v^{p/2}}{1-v}\right)^2\dd v\le \frac{C_\lambda}4 .
+\]
+Here $p\le2$. The kernel is nonnegative and supported on $s<t$. For a real scalar input $f$, only ordered pairs of opposite signs contribute negatively. On those pairs
+\[
+ \iint_{\{s<t,\; f(s) f(t)<0\}} |f(s) f(t)|^2\dd s\dd t
+   =\|f_+\|_2^2\|f_-\|_2^2\le\tfrac14\|f\|_2^4 .
+\]
+Cauchy--Schwarz proves the second part of (6). Apply these estimates to scalar coordinates of a spectral representation of $\Omega$, separating real and imaginary parts if necessary, and integrate. They require no sign assumption on $A$.
+
+\parttitle{early}{4. The part beyond the time cutoff}
+\noindent Write
+\[
+ b=b_0+z,\qquad b_0=-\delta(\cR+\mathcal E)a .
+\]
+By (2), $z$ is the omitted part of the weight correction, namely
+\[
+ z(t)=-\delta t^{p/2}
+ \int_0^{\lambda t} [1-(s/t)^{p/2}]\Omega e^{-(t-s)\Omega}A(s)\dd s .
+\]
+The formula is valid in $L^2$ by the following estimates. First project onto bounded frequencies, where the uncentered mean has no effect. Use Cauchy--Schwarz in $s$, then (3) at $\tau=\lambda t$ with $2\lambda t\le u$, to obtain
+\begin{align*}
+ \|z(t)\|^2
+ &\le\delta^2 t^p\lambda t\int_{\R^4}|\xi|^4e^{-2(1-\lambda)t|\xi|^2}
+       \int_0^{\lambda t}\dd\mu_s(\xi)\dd s\\
+ &\le\delta^2 K\,2^{p-1}S(u)t^p(\lambda t)^2
+     \frac1{16\pi^2}\int_0^\infty y^3e^{-2(1-\lambda)ty}\dd y\\
+ &=\frac{6\delta^2 K\,2^{p-1}\lambda^2 S(u)}{16\pi^2(2(1-\lambda))^4}
+       t^{p-2} .
+\end{align*}
+Here $y=|\xi|^2$ and the integral of the positive spectral measures is understood as in Local (7). Monotone convergence removes the frequency projection. Integrating in $t$ now gives
+\begin{equation}
+ \|z\|_*^2 \le \frac{6\delta^2 K\,2^{p-1}\lambda^2}
+     {16\pi^2(p-1)(2(1-\lambda))^4} R(u)^2
+ \le \frac{R(u)^2}{800^2}.
+ \tag{7}
+\end{equation}
+It suffices to use $\pi^2>9$, $2^{p-1}<1.001$, $\lambda<1.19\cdot10^{-44}$ and $1-\lambda>.999$. The cutoff is small to account for the large uniform constant in (3). It is fixed independently of $u$, the bias and the strength of the noise.
+
+\head{Why keep the full unweighted part?}
+The omitted term $z$ involves the factor $1-(s/t)^{p/2}$. Extending $\cR$ to the whole interval permits (5), thereby controlling the product of the two operators in the expansion of $\|b_0\|_*^2$. Retaining the sign of $\langle a,\mathcal E a\rangle_*$ then saves a factor of two for the remaining mixed term.
+
+\parttitle{absorb}{5. Absorb the mixed term}
+\noindent Write $U=\|a\|_*$, $V=\|\cR a\|_*$ and $W=\|\mathcal E a\|_*$. Equations (5)--(6) give
+\begin{align*}
+ c_1\langle a,b_0\rangle_*+d_1\|b_0\|_*^2
+ &\le \frac{c_1\delta\sqrt{C_\lambda}}4 U^2
+             -c_1\delta V^2+d_1\delta^2(V+W)^2 \\
+ &\le \frac{c_1\delta\sqrt{C_\lambda}}4 U^2
+             +d_1\delta^2\frac{c_1}{c_1-d_1\delta}W^2\\
+ &\le\left(\frac{c_1\delta\sqrt{C_\lambda}}4+
+     \frac{d_1\delta^2 C_\lambda}4\frac{c_1}{c_1-d_1\delta}\right)U^2 .
+\end{align*}
+The second step completes the square in $V$. Since $c_1=44/25$, $d_1=34/75$, $0<\delta\le1/8$ and $\sqrt{C_\lambda}<10.12$, the last coefficient is less than $1-4h_0-.016$. Also
+\[
+ \|b_0\|_*\le \delta(1+\sqrt{C_\lambda}/2)U\le .76\, U.
+\]
+Substitution in (4) and (7) yields
+\[
+ .016\,U^2\le(c_1+2\cdot.76d_1)U R(u)/800+d_1 R(u)^2/800^2 .
+\]
+If $U>R(u)/4$, division by $U^2$ gives a contradiction. Consequently
+\[
+ \|t^{p/2}X\|_*
+ \le 2U+\|b\|_*
+ \le (2+.76)R(u)/4+R(u)/800
+ \le .7 R(u).
+\]
+Divide the squared estimate by $u^{p-1}$ and take the supremum over $u\le T$. This gives $S(T)\le .49 S(T)$, so $S(T)=0$. Spatial stationarity and continuity on positive strips give coincidence through time $T$. Positive-strip uniqueness then propagates the equality to every later time. The conclusions stated after (1) follow from the same compactness, moment convergence and strict excess argument as in the manuscript.
+
+\head{Scope of the checks.}
+The companion arithmetic check evaluates the rational bounds used here. The Lean file checks scalar implications for the time estimates and absorption. Neither check establishes the analytic inputs or the passage from the particle system. The large spectral constant comes from a quantitative estimate for resampling the underlying noise. A sharper localization argument could improve the allowed contrast.
+
+\end{document}

@@ -1,0 +1,6 @@
+PASS particle scaling, product, strength, dimension and drift
+PASS 25988 shifted subintervals of zero-drift finite cycles
+PASS 9639 shifted positive comparisons including c=0
+PASS 4083 integrability gaps with subpower growth
+PASS 4692 absolute rate bounds
+PASS 6336 full weights on the enlarged time windows

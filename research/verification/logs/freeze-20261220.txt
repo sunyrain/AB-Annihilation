@@ -1,0 +1,6 @@
+PASS both moving heat lags, Gaussian normalization, endpoint margin
+PASS Gaussian covariance identities and 192 affine-lag enclosures
+PASS tilted energy multiplier and all scale factors in (24)-(27)
+PASS 2046 stationary word tests for recurrence, no independence
+PASS entropy costs, tangent matching and 6240 rational pressure gaps
+threshold [17.7715317526334649880635 +/- 2.40e-23]

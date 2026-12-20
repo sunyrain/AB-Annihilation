@@ -1,0 +1,5 @@
+PASS heat, Newton, annulus, square comparison and charge product
+PASS 108 polynomial evolution, Ito and moving-lag identities
+PASS 1980 finite positive flux occupations and response signs
+PASS 11424 bridge heat-lag enclosures
+PASS 4096 strict Gaussian margins below the threshold

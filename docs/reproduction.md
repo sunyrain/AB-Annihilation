@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Paper](../AB-Annihilation.pdf) · [Lean](../lean/README.md)
 
-Run commands from the repository root. The archive check needs only Python 3.10 or newer. The numerical checks use [python-flint 0.9.0](../requirements.txt). Keep assertions enabled and unset `PYTHONOPTIMIZE`.
+Run commands from the repository root. The archive check needs only Python 3.10 or newer. The [pinned packages](../requirements.txt) include python-flint 0.9.0 for interval tests and SymPy 1.14.0 with mpmath 1.3.0 for the newer symbolic and high-precision checks. Keep assertions enabled and unset `PYTHONOPTIMIZE`.
 
 ```sh
 python verify.py
@@ -18,6 +18,68 @@ python verify.py --full
 ```
 
 The quick check uses the stored [quadrature](../calculations/finite/sum.txt) and [moment table](../calculations/tail/intervals.csv). The full run writes its new inputs to a temporary directory, checks that the corresponding intervals overlap and passes the **new** inputs to the final calculation. To limit the number of quadrature processes, set `AB_WORKERS` to a positive integer. The default is at most eight.
+
+## Four-dimensional research supplements
+
+For the [20 December notes](../research/README.md), the following checks need only Python with assertions enabled.
+
+~~~sh
+python -B research/check_deficit.py
+python -B research/check_uniform.py
+python -B research/check_signed.py
+python -B research/check_relative.py
+python -B research/check_wider.py
+python -B research/check_strong.py
+python -B research/check_potentials.py
+python -B research/check_strength.py
+python -B research/check_interface.py
+python -B research/check_pulse.py
+python -B research/check_amplitude.py
+python -B research/check_stieltjes.py
+python -B research/check_subcritical.py
+python -B research/check_contrast.py
+python -B research/check_sharper.py
+python -B research/check_layer.py
+python -B research/check_quartic.py
+python -B research/check_phase.py
+python -B research/check_slow_endpoint.py
+python -B research/check_immobile.py
+python -B research/check_capacity.py
+python -B research/check_geometry.py
+python -B research/check_transition.py
+python -B research/check_threshold.py
+python -B research/check_hitting.py
+python -B research/check_exponent.py
+python -B research/check_gauge.py
+python -B research/check_content.py
+python -B research/check_lifetime.py
+python -B research/check_doubling.py
+python -B research/check_fast.py
+python -B research/check_slow.py
+python -B research/check_chaos.py
+python -B research/check_freeze.py
+python -B research/check_entry.py
+python -B research/check_logfreeze.py
+python -B research/check_palm.py
+python -B research/check_measure.py
+python -B research/check_typical.py
+python -B research/check_uniformenergy.py
+python -B research/check_deterministic.py
+~~~
+
+The scalar tests use exact fractions or Python–FLINT interval comparisons. The larger four-dimensional interval uses 160-bit arithmetic for its exponential, integral and ratio bounds. The three-dimensional comparison uses the same precision and the original moment table. The interface check separately uses Python–FLINT ball arithmetic to enclose two ordinary differential equations. The strength dependence check uses the same library for 36-point product rules, with rational verification of the denominator bounds and the coordinate substitutions. The grid samples do not prove identities away from the grid. Printed decimals are approximate. The same checks run at the end of `python verify.py --full`. With the pinned [Lean setup](../lean/README.md), use `python verify.py --lean` for the 106 original statements plus the 1180 supplemental statements. The audit uses `--trust=0` and the same axiom whitelist for all 56 files. Use `python lean/check.py --research --fetch` to include the supplemental files while obtaining the cache. These checks address scalar implications. The limiting PDE, weak derivatives, switching estimates and probabilistic arguments remain subject to review.
+
+### Strong-noise curvature in dimension four
+
+The [curvature check](../research/check_curvature.py) uses the pinned Python FLINT wheel. It recomputes the one-dimensional integrals, projection and error bounds and reads the three [stored ball sums](../research/curvature/sum.txt). This check is included in `python verify.py --full`. To regenerate the tensor rules independently, run
+
+~~~sh
+mkdir -p build
+python -B research/curvature/quadrature.py > build/mixed-4d.txt
+python -B research/check_curvature.py --sum build/mixed-4d.txt
+~~~
+
+The quadrature uses one worker by default. Set `AB_WORKERS` to a positive integer for parallelism. On macOS or Linux with the pinned wheel, the optional `--cpp` flag compiles [sum.cpp](../research/curvature/sum.cpp) with a C++17 compiler. The [paper](../research/output/pdf/Strong-Curvature.pdf) gives the three rectangle sizes, cutoffs and analytic error bounds.
 
 ## What to check in the output
 
@@ -65,3 +127,5 @@ pdflatex -no-shell-escape -halt-on-error -output-directory=build supplement/AB-A
 ```
 
 The [paper](../AB-Annihilation.pdf) has 59 pages and the [guide](../supplement/AB-Annihilation-Guide.pdf) has five. Fonts, engine versions and timestamps can affect the output bytes. Run `python docs/figures.py` to regenerate the two README illustrations with the Python standard library.
+
+For the research drafts dated 20 December run `python -B research/build_notes.py` with pdfLaTeX, Latin Modern, AMS, enumitem, microtype, booktabs, geometry, xcolor and hyperref. The script makes two passes and checks warnings, overflows and page counts. Output goes to `build/research/` and leaves the [review copies](../research/output/pdf/) intact.

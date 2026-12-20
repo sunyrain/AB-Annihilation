@@ -1,0 +1,720 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A freezing law for the high-contrast amplitude},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape A change of slope at high contrast}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.45}
+\begin{document}
+\setlength{\abovedisplayskip}{14pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{14pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\newcommand{\Ga}{\mathscr G}
+\newcommand{\Hr}{\mathcal H}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Eo}{\mathbb E_{\circ}}
+\newcommand{\Qq}{\mathbb Q}
+\pdfbookmark[0]{A freezing law for the high-contrast amplitude}{title}
+\noindent{\color{navy}\LARGE\bfseries A freezing law for the\\high-contrast amplitude\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A continuum entrance, Gaussian tilts and a bound from survival\par}
+\medskip
+
+\noindent In dimension four consider the balanced continuum problem for annihilation. Use the faster diffusivity as unit and denote the slower one by $\be=1/K$. Write $\tau>0$ for the strength of the incoming white noise in these units. We consider self-similar entrances with the positive switching response described below. The companion \emph{Stationary-Entrance} gives a construction for every finite $K$ and fixed $\tau$.
+
+The proposed limit of the mean $m_K$ of either species at unit time is
+\[
+ \boxed{\quad
+    \lim_{K\to\infty}m_K=
+      \begin{cases}
+       1+\tau^2/(32\pi^2), & 0<\tau\le4\sqrt2\,\pi,\\[2pt]
+       \tau/(2\sqrt2\,\pi), & \tau\ge4\sqrt2\,\pi .
+      \end{cases}
+      \quad}                                                        \tag{1}
+\]
+The quadratic and linear branches meet tangentially. The optimizing entropy per logarithmic unit of time reaches one and stays there.
+
+\head{Scope.}
+Uniqueness at finite contrast is not needed for this limit among the specified self-similar solutions. For the microscopic model, (1) applies when a self-similar particle limit with the stated properties has been identified. The construction of a continuum entrance does not identify every subsequential particle limit. In particular the general finite-contrast uniqueness question remains open here.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, checks and typesetting. The analytic and probabilistic arguments require mathematical review.}
+
+\parttitle{model}{1. The class of entrances}
+\noindent Set $\be=K^{-1}\in(0,1)$ and fix $\tau>0$. Write $T_h$ for heat flow of generator $\Delta$, $p_h(z)=(4\pi h)^{-2}e^{-|z|^2/(4h)}$. Let $a,b$ be nonnegative solutions on $(0,\infty)\times\R^4$ of
+\[
+     a_t=\Delta a-ab,\qquad b_t=\be\Delta b-ab,\qquad
+                     (a-b)(0)=\tau\Wh ,                            \tag{2}
+\]
+where $\Wh$ is standard spatial white noise. We use the following assumptions.
+\begin{itemize}
+\item The fields are measurable maps of $\Wh$, jointly stationary and self-similar. For every fixed $u>0,z\in\R^4$ the triple
+\[
+        \big(u a(ut,z+\sqrt u\,x),\ u b(ut,z+\sqrt u\,x),\
+                   u\Wh(z+\sqrt u\,x)\big)
+\]
+has the original joint law, with the last coordinate in distributions. The trace holds in probability against smooth compactly supported tests.
+\item The fields are classical on positive strips, with finite moments of all orders of local suprema and at most polynomial spatial growth there. The two means equal $m_K/t$ with $1\le m_K<\infty$. These are fixed-model assumptions.
+\item The weak Gaussian derivatives of $a,-b$ on smooth spatial tests are $\tau H_a,\tau H_b$ in the switching representation of (U2) of the manuscript. From a starting point $y$ at a positive time tending to zero the motion has diffusivities $1,\be$ in the two states and rates $b$ from fast to slow, $a$ in the other direction. It suffices to have the weak kernel limit on positive strips, with either initial state.
+\end{itemize}
+At each fixed $\tau$ the assertion is for any sequence $K\to\infty$ and any choices of such entrances. We write $m=m_K$ in the proof.
+
+\parttitle{theorems}{1.1. Entropy and the order of limits}
+\noindent In addition to (1) we identify the entropy cost in the following path formula. Let $Y$ be Brownian motion of generator $\be\Delta$ started at zero, initially independent of $\Wh$. Use $\PP$ for this product law. For $n>0$ put
+\[
+ \begin{aligned}
+   s&=e^{-n},\qquad Z=\int_s^1 a(u,Y_u)\dd u,\\
+   \frac{\dd\Qq}{\dd\PP}&=\frac{b(s,Y_s)e^{-Z}}{m},\qquad
+               h_{K,n}=\frac1n\EE_{\Qq}\log\frac{\dd\Qq}{\dd\PP}.
+ \end{aligned}                                                       \tag{3}
+\]
+This is a probability by the slower equation. Indeed translate the path and fields by the random terminal position, conditionally on the path using stationarity, and reverse the increments. The killed heat formula from time $s$ gives the expectation $m$.
+
+\head{Theorem.}
+Under Section 1, (1) holds. With $h_*=\min(1,\tau^2/(32\pi^2))$,
+\[
+ \lim_{K\to\infty}\limsup_{n\to\infty}
+       \left(|h_{K,n}-h_*|
+                 +\left|\EE_{\Qq} Z/n-(1-h_*)\right|\right)=0 .     \tag{4}
+\]
+We take the long-time logarithmic average at fixed contrast before passing to high contrast. In proving (4) it suffices to consider sequences with $n$ sufficiently large depending on each $K$. We will specify the endpoint errors that require this ordering.
+
+\head{Particle units.}
+With $\tau=k_*\sqrt v/d_f$, $K=d_f/d_s$, a balanced particle limit uniquely identified as in the manuscript has $m_K=k_*c_4$. This gives the particle interpretation of (1) for example throughout the small fixed $\tau$ range of \emph{Slow-Transfer} [S]. There [S] also gives a rate. We take no uniform particle-limit hypothesis as $K\to\infty$.
+
+\parttitle{plan}{1.2. Two bounds on the same variational problem}
+\noindent Put $k(\alpha)=\alpha^2/(16\pi^2)$. The value on the right of (1) is
+\[
+     \sup_{0\le h\le1}\left(1-h+\frac{\tau\sqrt{2h}}{4\pi}\right)
+      =\sup_{0<\alpha<4\sqrt2\pi}
+            \left(1+\frac{\tau\alpha}{16\pi^2}
+                                      -\frac{\alpha^2}{32\pi^2}\right). \tag{5}
+\]
+Use $h=k(\alpha)/2$ in the second expression and take limits at the endpoints. The unique maximizer in the first expression is $h_*$. We will prove the lower bound by testing a deterministic Gaussian shift of strength $\alpha$. The need to integrate a heat average against that shift will lead to the condition $k(\alpha)<2$.
+
+For the upper bound the actual cost $h_{K,n}$ comes from the density (3). Two facts suffice. The expected loss $\EE_{\Qq} Z/n$ is at most $1-h_{K,n}$ up to a vanishing error. On a typical logarithmic scale $u$, the faster density along $Y_u$ can be bounded below in expectation by its spatial average with heat lag $\be u$ at the origin, up to a vanishing error. An identity from the charge potential then gives the desired upper bound using the Gaussian entropy inequality.
+
+\head{The main obstruction.}
+Under $\Qq$, the path and field are dependent, and the slow density near the path may be large. To justify averaging the fast density we use a limit on the spatial scale $\sqrt{\be u}$. The slower field is static on the shorter time scale $\be u$. The fast field is bounded and subharmonic in the limit. A bound on the mass tested by small Dirichlet energy, together with a recurrence argument across logarithmic scales, will force its spatial constancy. All tests against a field-dependent set will be controlled by a supremum over deterministic tests before the change of probability.
+
+\parttitle{prelim}{2. Uniformity in the diffusivity ratio}
+\noindent Use $\be\le1/2$, $L=\log K$, and let constants depend on $\tau$ unless specified otherwise. We record several consequences of [S], retaining arbitrary fixed $\tau$. Sections 2--5 of that note use only the entrance properties in Section 1 above. The probabilistic arguments there preceding the final small-strength choice have the following forms.
+
+\head{Heat and path estimates.}
+For $f=a,b$, $p\ge2$ and any deterministic point,
+\[
+ \begin{aligned}
+ |D_yT_h f(u,x)|&\le C\tau h^{-2}\exp(-c|x-y|^2/(u+h)),\\
+ \|T_h f(u)-m/u\|_p&\le C\tau\sqrt p\,(u+h)/h^2,\\
+ \|u a(u)\|_p&\le C(m+\tau\sqrt p),\quad
+           \|u b(u)\|_p\le C(m+K^2\tau\sqrt p).
+ \end{aligned}                                                       \tag{6}
+\]
+The first line follows by an exponential displacement bound for the switching motion, the second by Gaussian concentration and the last by heat subsolutions from time $u/2$. From [S], Section 2.1, $m\le C_\tau K$. Indeed the integrated variance on $[1/2,1]$ is bounded by $C K^2\tau^2$ by Gaussian Poincar\'e and the squared kernel estimate of \emph{Fast-Regime}, (8), in its original slow coordinates. This gives $2m\ge m^2/2-C K^2\tau^2$ by integrating $\EE ab$.
+
+The constant in this last mean bound can depend on $\tau$. In the proof of [S], Section 4, choose $c_0$ correspondingly smaller so that $c_0 m\be\le1/4$. No particle construction is needed for that estimate.
+
+\parttitle{m}{2.1. A uniform bound on the mean}
+\noindent We claim
+\[
+                            1\le m\le C_\tau.                      \tag{7}
+\]
+We detail the modification in using [S], (13)--(16). Write $\nu=1/16$ and use a fresh reverse path $X(u)=Y_{1-u}$ on $[\be,1]$. Since the two scaled means are constant, there is only one band $M\le m<2M$ with $M$ dyadic. No deletion is needed for shifted means. Remove times with $|X(u)-Y_1|>B M^\nu\sqrt{\be u}$. As in [S], Section 4.1, for any fixed large $D$, with $B$ sufficiently large the deleted length in $\dd u/u$ is at most $L/8$ except on probability $K^{-D-2}$.
+
+On the rest test the flux $a-\be b$ at heat lag $\zeta^2\be u M^{-\nu}$ with weight $m^{\nu-1}$. The joint derivative bound from [S], Section 4.2, gives, outside an event of probability at most $K^{-D-2}$, a lower bound on the time integral of
+\[
+                  (1-\be)\tfrac78 m^\nu L - C_{\tau,B,\zeta,D} L .
+\]
+This derivative estimate is valid for all fixed $\tau$, as the positive occupation identity there has no strength restriction. The unsmoothing cost in [S], Section 5.1, is at most $C_{B,D,\tau}\zeta(m^\nu+\tau^2)L$ outside one further event of the same probability. The constant here is independent of $\zeta$, from the two earlier heat averages in (15) of [S]. Thus first choosing $\zeta$ small and then increasing $K$ gives
+\[
+           \PP\left(\int_\be^1 a(u,X(u))\dd u
+                       <\tfrac12 m^\nu L-C_\tau L\right)\le K^{-D}.
+\]
+In this display the last constant may depend on fixed $D$. We used $m^{\nu-1}\le1$ and positivity of both densities.
+
+\parttitle{depend}{2.2. Strength dependence of the path estimate}
+\noindent Here are details to distinguish the preceding use of [S] from its small-strength conclusion (13). Condition on the retained path, with $M$ as in Section 2.1. Let $P=H_a+H_b$, $G=H_a+\be H_b$. For the positive derivative of the flux, compare the shifted test kernel with
+\[
+        C_{B,\zeta}M^{6\nu}p_{\ell u}(Y_1-\cdot),
+          \qquad\ell=4(B+1)^2 M^{2\nu}\be.
+\]
+The Gaussian comparison uses the retained displacement. Since $P_u=\Delta G$, the identity (10) of [S] gives $\int T_{\ell u}G(u,Y_1)\dd u\le N(Y_1-y)$ for the motion from $y$, where $N(x)=1/(4\pi^2|x|^2)$. The derivative is at most $C_{B,\zeta}\tau M^{7\nu-1}N(Y_1-y)$, with $7\nu<1$. By (6) and $m\le C_\tau K$ we can truncate this bound at $C_{\tau,B,\zeta} K^C$ and use Gaussian decay outside radius $K$. Its squared norm is $O_{\tau,B,\zeta}(L)$, giving the stated cost or equivalently $C_{\tau,B,\zeta,D}L$.
+
+For [S], (15), the two averages at $X(u)$ are
+\[
+    A_u=u T_{C u}a(u/2),\qquad B_u=\be u T_{C\be u}b(c_0 M\be u).
+\]
+Their conditional means are $2m$ and $m/(c_0 M)$, respectively. Write $Z_a,Z_b$ for their fluctuations. The bound (12) of [S] uses only the switching derivative and holds for all $\tau$ with the factor $\tau$. Taking moments of order $2L$ there yields
+\[
+      \int_\be^1 (Z_a^2+M^{-\nu}Z_b^2)\frac{\dd u}u\le C_D\tau^2 L
+\]
+outside probability $K^{-D-2}$, since $M^{-\nu}(1+\log M)^2$ is bounded. This gives (16) of [S] for the single band.
+
+\parttitle{pot}{2.3. The charge potential}
+\noindent The deterministic error in [S], (15), after weighting is at most $C\zeta m^{\nu-1}A_u(1+M^{-\nu}B_u)$ per logarithmic unit. Bound this by $C_\tau\zeta(m^\nu+Z_a^2+M^{-\nu}Z_b^2)$ using the two means and $2xy\le x^2+y^2$. Thus the error with coefficient $\zeta$ can be made small relative to $m^\nu L$. The flux cost may then be large, but only of order $L$.
+
+
+Apply the killed heat representation of $b(1,0)$ from time $\be$. In expectation the starting factor costs $K m$. On the exceptional event drop the killing and use (6) and Cauchy--Schwarz, with $D=30$ for example. This gives
+\[
+              m\le K m \exp\big((C_\tau-\tfrac12m^\nu)L\big)+o(1)
+\]
+and proves (7). This use of the path bound only needs an additive cost proportional to $L$.
+
+\head{The potential.}
+Introduce
+\[
+ \Lc(t)=\int_0^t T_t\left(\frac{a(u)-\be b(u)}{1-\be}
+                                     -\frac m u\right)\dd u
+                    -\frac1{1-\be}\int_0^t T_h(a-b)(t)\dd h .
+\]
+As in [S], Section 7, the first integral converges by (6). The centered derivative bound is integrable over $u\in(0,t)$, and its probability norm of order $p$ after integration is at most $C_\tau\sqrt p$. The identities there from the charge trace give
+\[
+  (\partial_t-\be\Delta)\Lc=a-m/t-\tau T_t\Wh,\qquad
+            (1-\be)\Delta\Lc=a-b-\tau T_t\Wh .                      \tag{8}
+\]
+They require no small strength. In particular on any positive strip the calculations can be made after heat smoothing. By (6) and (7) we have
+\[
+             \|\Lc(t)\|_p\le C_{\tau,K}\sqrt p\quad(p\ge2)          \tag{9}
+\]
+at each deterministic point with constant independent of $t$. The constant in (9) may grow with $K$. For the lower bound we will need a more precise estimate under the chosen tilt.
+
+\parttitle{lower}{3. A lower bound from a Gaussian shift}
+\noindent Fix $0<\alpha<4\sqrt2\pi$. Write
+\[
+ h=\alpha\int_\be^1 p_v\dd v,\qquad
+ \omega=\exp\left(-\Wh(h)-\|h\|_2^2/2\right),\qquad
+                          \EE_h F=\EE[\omega F].
+\]
+The norm of a deterministic noise direction is spatial. The tilt shifts $\Wh$ by $-h$. In this lower bound take a reverse Brownian path $X(u)$, $\be\le u\le1$, independent of $\Wh$, with generator $\be\Delta$ in decreasing $u$, started at $u=1$ with spatial density $p_\be$. Its density at $u$ is $p_{l(u)}$ with $l(u)=\be(2-u)$. Write $y=X(\be)$ and $I_X=\int_\be^1 a(u,X(u))\dd u$. By stationarity and the killed heat formula $m=\EE_X\EE[b(\be,y)e^{-I_X}]$.
+
+For each fixed path put $M_h(y)=\EE_h b(\be,y)$. The nonnegative switching derivatives of $a,-b$ give
+\[
+              M_h(y)\ge m/\be,\qquad
+                \EE_h[b(\be,y)I_X]\le M_h(y)\,\EE_h I_X.           \tag{10}
+\]
+Indeed $h\ge0$, and the fields are oppositely monotone in the noise. To justify association under this translated law first test the fields by nonnegative smooth spatial averages. Nonnegative weak derivatives give monotonicity along nonnegative directions by one-dimensional Gaussian Sobolev approximation. Project the translated functionals onto coordinates of normalized indicators of disjoint bounded cells on refining partitions. The conditional means are monotone in those independent Gaussian coordinates. The elementary product association inequality passes by $L^2$ convergence. Translation by a deterministic $L^2$ direction preserves the null sets, and the moment bounds give convergence also after shifting. Remove spatial smoothing using positive-strip continuity and bounds.
+
+\parttitle{jensen}{3.1. Entropy cost at the starting point}
+\noindent Apply Jensen to the logarithm of the noise expectation for a fixed path, using the probability density $\omega b(\be,y)/M_h(y)$. The reciprocal tilt enters with log $\Wh(h)+\|h\|_2^2/2$. By (10) we get
+\[
+ \log\EE[b(\be,y)e^{-I_X}]\ge
+    \log M_h(y)-\EE_h I_X-\tfrac12\|h\|_2^2+\frac{J_h(y)}{M_h(y)},
+\]
+where $J_h(y)=\EE_h[b(\be,y)(\Wh(h)+\|h\|_2^2)]\le0$ by the same association. The inequality is valid also when $b$ can vanish, since the weighted law gives no mass to its zero set.
+
+Apply Jensen once more in the path variable. The last negative term is bounded below after averaging by
+\[
+ \frac{\be}{m}\int p_{l(\be)}(y) J_h(y)\dd y
+        =\frac{\be}{m}\,\EE_h D_h[T_{l(\be)} b(\be,0)]
+                               \ge -C_{\tau,\alpha}\sqrt L .       \tag{11}
+\]
+Use Gaussian integration by parts in the translated law after spatial integration, and (6) at lag $l(\be)\ge\be$. In fact $\|h\|_2=O_\alpha(\sqrt L)$ for large $K$. Thus we have
+\[
+      0\ge L-\tfrac12\|h\|_2^2
+           -\int_\be^1\EE_h T_{l(u)}a(u,0)\dd u-C_{\tau,\alpha}\sqrt L .
+                                                                      \tag{12}
+\]
+The spatial distribution of the starting path was chosen so that the derivative in (11) is tested at a positive lag of the order of $\be$. There is no pointwise bound asserted here on the ratio of a density derivative to that density.
+
+\parttitle{endpts}{4. Controlling the endpoints under the shift}
+\noindent Since $l'=-\be$, (8) gives
+\[
+ \begin{aligned}
+   \int_\be^1\EE_h T_{l(u)}a(u,0)\dd u
+       ={}&mL-\tau\int_\be^1\langle p_{u+l(u)},h\rangle\dd u\\
+          &+\EE_h[T_{\be}\Lc(1,0)-T_{l(\be)}\Lc(\be,0)] .
+ \end{aligned}                                                       \tag{13}
+\]
+The first Gaussian cost and the gain in (13) are
+\[
+  \|h\|_2^2=\frac{\alpha^2}{16\pi^2}L+O_\alpha(1),\qquad
+  \int_\be^1\langle p_{u+l(u)},h\rangle\dd u
+                     =\frac{\alpha}{16\pi^2}L+O_\alpha(1).
+\]
+Use $\langle p_v,p_w\rangle=(4\pi(v+w))^{-2}$. The double integral of $(v+u)^{-2}$ on $[\be,1]^2$ is $\log((1+\be)^2/(4\be))$. Adding $l(u)\le2\be$ to the denominator before squaring costs at most $C\be\int_\be^1\int_\be^1(v+u)^{-3}\dd u\dd v\le C$.
+
+The first integral defining $\Lc$ at each endpoint has a centered probability norm bounded by $C_\tau\sqrt p$ for every $p\ge2$. The second integral at the earlier endpoint also has this bound after applying $T_{l(\be)}$, by (6) since its heat lags are at least $\be$. Therefore all these terms have absolute tilted expectation at most $C_{\tau,\alpha}\sqrt L$. One may use the entropy inequality with entropy $\|h\|_2^2/2$, or their direct derivative bounds.
+
+For an upper bound on the later endpoint we discard the negative term with $a(1)$. It remains to control $\int_0^1\EE[\omega\,T_{\be+v}b(1,0)]\dd v$.
+
+\parttitle{shiftmom}{4.1. A fractional moment of the Gaussian weight}
+\noindent Write $\omega(x)=\exp(-\Wh(h(x-\cdot))-\|h\|_2^2/2)$ and $k=k(\alpha)<2$. For $1<p<2$ we claim
+\[
+            \|T_v\omega\|_p\le C_{\alpha,p}
+                        v^{-k(p-1)/2},\qquad \be\le v\le1 .        \tag{14}
+\]
+Put $X(x)=\alpha\int_v^1 T_l\Wh(x)\dd l$, $D(z)=X(\sqrt v\,z)-X(0)$ and $G(z)=\alpha\int_\be^v T_l\Wh(\sqrt v\,z)\dd l$. With $W=\vr X(0)$, $U=\vr G(0)$ and $c=\EE G(0)X(0)$, the exact formula is
+\[
+    T_v\omega(0)=e^{-X(0)-W/2}J,\qquad
+    J=e^{-c}\int p_1(z)e^{-D(z)}e^{-G(z)-U/2}\dd z .
+\]
+Tilt the probability by $\exp(-pX(0)-p^2 W/2)$. The expected $p$-th power now involves the factor $e^{p(p-1)W/2}$ times the tilted moment of $J$. We have $W\le k\log(1/v)+C_\alpha$. We show the tilted second moment of $J$ is bounded uniformly.
+
+In the rescaled coordinates the two heat intervals are $[\be/v,1]$ and $[1,1/v]$. Covariances are given by the integral of $k(l+r)^{-2}\exp(-|z-z'|^2/(4(l+r)))$ on the corresponding rectangle. Mixed covariances between the lower and upper intervals are bounded in absolute value by $k$. In particular $c$ is bounded. For the increment on the upper interval,
+\[
+            \vr D(z)\le C_\alpha\log(2+|z|).
+\]
+Indeed integrate $\min(1,|z|^2/w)$ in $\dd w/w$ from two to infinity using $w=l+r$. The same logarithm bounds the shift from the tilt since $\EE X(0)D(z)=-\vr D(z)/2$.
+
+\parttitle{shift2}{4.2. The range of admissible shifts}
+\noindent In the second moment integral for $J$, the individual variances of $G$ cancel. The covariance of $G(z),G(z')$ is bounded above by $k\log_+(1/|z-z'|^2)+C_\alpha$, by splitting the same integral at $w=|z-z'|^2$. All other terms in the exponential are bounded above by a constant times $1+\log(2+|z|)+\log(2+|z'|)$. Thus the tilted second moment integral is bounded by the integral of a polynomial times
+\[
+                   p_1(z)p_1(z')(1+|z-z'|^{-2k}).
+\]
+This is finite exactly in the needed strict range $k<2$ for this majorant. This proves (14). At $v<\be$ the same bound holds by the explicit unsmoothed Gaussian moment and Jensen.
+
+For any fixed $q>1$ and $\eta>0$, (6)--(7) and heat propagation from time $v/2$ give, for $0<v\le1$,
+\[
+                 \|T_v b(1)\|_q
+                      \le C_{q,\eta} v^{-1+1/q-\eta}.
+\]
+Indeed the norm at any fixed large order is bounded by a constant divided by $v$. Interpolate it with the bounded first moment. Use stationarity to split the heat lag $\be+v$ equally between $\omega$ and $b(1)$. With $p=q/(q-1)$, H\"older and (14) give an integrable upper bound if
+\[
+                    \frac1q>\frac{k}{2(q-1)}+\eta .
+\]
+Choose $q>2$ large and then $\eta$ small, possible for every $k<2$. This proves the required bound on the later endpoint. Equations (12)--(13) yield
+\[
+        m\ge 1+\frac{\tau\alpha}{16\pi^2}
+                        -\frac{\alpha^2}{32\pi^2}-O_{\tau,\alpha}(L^{-1/2}).
+                                                                      \tag{15}
+\]
+First take $K\to\infty$, then the supremum in (5).
+
+\parttitle{entropy}{5. The actual survival law}
+\noindent Return to (3) with $s=e^{-n}$. Write $\mathcal H=n h_{K,n}$ for the relative entropy and $z_{K,n}=\EE_{\Qq} Z/n$. The density in (3) has finite moments of all orders for each fixed $n,K$, by (6). In particular its entropy is finite. We have
+\[
+       \mathcal H+n z_{K,n}
+           = n+\EE_{\Qq}\log(s b(s,Y_s))-\log m .
+\]
+Here the logarithm is used only under the tilted law. The negative part is integrable by the density factor in (3). For $n\ge2$ the entropy inequality gives
+\[
+  \EE_{\Qq}\log(s b(s,Y_s))
+       \le \frac{\mathcal H}n+\log\|s b(s,Y_s)\|_{L^n(\PP)}
+       \le \frac{\mathcal H}n+C_\tau+2\log K+\tfrac12\log n .
+\]
+Hence along any $K\to\infty$, $n\ge K^{10}$, we have
+\[
+                  0\le h_{K,n},\quad 0\le z_{K,n},\qquad
+                  h_{K,n}+z_{K,n}\le1+o(1).                      \tag{16}
+\]
+We will prove (4) along all such sequences, which implies the iterated assertion. In particular a slowly growing observation duration at high contrast is unnecessary here. The choice $K^{10}$ is only to dominate the elementary endpoint costs.
+
+\head{The averaged law.}
+Denote by $\Eo$ expectation under $\Qq$ together with an independent random $u\in[s,1]$ of density $1/(nu)$. Throughout the upper bound, $\Eo$ includes this logarithmic averaging. The same $\Qq$ is used at every $u$. Define
+\[
+     A(z)=u a(u,\sqrt{\be u}\,z),\qquad
+     B(z)=\be u\, b(u,\sqrt{\be u}\,z),\qquad
+     X=Y_u/\sqrt{\be u}.
+\]
+Then $z_{K,n}=\Eo A(X)$. The random center $X$ need not be independent of the scaled fields.
+
+\parttitle{goal}{5.1. What is needed from local averaging}
+\noindent We will prove the following lower comparison in the indicated joint limit,
+\[
+                   \liminf\big(\Eo A(X)-\Eo T_1 A(0)\big)\ge0 .     \tag{17}
+\]
+For now assume it. We explain why the spatial smoothing can be taken at exactly this lag. In unscaled coordinates (8) yields
+\[
+ \begin{aligned}
+ (1+\be)T_{\be u}a(u)
+    ={}&(1-\be)m/u+(1+\be)\tau T_{(1+\be)u}\Wh\\
+       &+(1-\be)\frac{\dd}{\dd u}T_{\be u}\Lc(u)
+                        +2\be T_{\be u}b(u).
+ \end{aligned}                                                       \tag{18}
+\]
+The last term has favorable sign. Indeed the moving heat parameter adds $\be\Delta\Lc$ to $\partial_u\Lc$, and (8) gives the other copy of $\be\Delta\Lc$. The sign would matter if the smoothing were changed.
+
+Evaluate at the origin, integrate on $[s,1]$ and divide by $n$. The centered Gaussian variable $\int_s^1 T_{(1+\be)u}\Wh(0)\dd u$ has variance at most $n/(16\pi^2(1+\be)^2)$. Under $\Qq$ its expectation is bounded below by minus its standard deviation times $\sqrt{2\mathcal H}$, directly by the entropy inequality. By (6), (7) and Section 2.3 the two endpoint potentials have probability norms of order $p\ge2$ at most $C_\tau K^2\sqrt p$ under $\PP$. The entropy inequality for their absolute values gives cost at most $C_\tau K^2(1+\sqrt{\mathcal H})/n=o(1)$ after division, since $n\ge K^{10}$.
+
+\parttitle{opt}{5.2. Optimization conditional on (17)}
+\noindent The left side of (18), integrated in $\dd u/n$ and averaged under $\Qq$, is $(1+\be)\Eo T_1 A(0)$. By (17)--(18) we obtain
+\[
+         z_{K,n}\ge\frac{1-\be}{1+\be}m
+                -\frac{\tau\sqrt{2h_{K,n}}}{4\pi(1+\be)}
+                       +\frac{2}{1+\be}\Eo T_1 B(0)-o(1).         \tag{19}
+\]
+Together with (16) and the lower bound (15), every limit of $h_{K,n}$ must maximize (5). This gives (1) and forces $h_{K,n}\to h_*$ and $z_{K,n}\to1-h_*$. In addition
+\[
+           \Eo T_1 B(0)\longrightarrow0,\qquad
+                      \Eo[A(X)-T_1 A(0)]\longrightarrow0 .
+\]
+These last conclusions follow by equality of the limiting upper and lower bounds. We only need (17) to prove them.
+
+\head{Remaining steps.}
+Sections 6--7 give local compactness under the law $\Eo$. Section 8 identifies the frozen equation in any limit. Sections 9--10 prove the uniform bound on the slow mass tested with small Dirichlet energy. The slow heat subsolution and stationarity in the logarithmic scale will then exclude any nonconstant spatial limit of $A$. Finally Section 12 proves (17), taking special care that convergence of a random evaluation in law alone need not give convergence of its expectation.
+
+No step in that argument uses (19) or its consequences. In particular the vanishing of the smoothed slow density is not assumed in proving the spatial constancy.
+
+\parttitle{logtime}{6. Bounds at a logarithmically sampled scale}
+\noindent The following estimates will also be used with $u$ multiplied by a fixed positive constant, possibly outside the interval $[s,1]$ in the original units. This is allowed since the fields and Brownian path are defined at all positive times. For any fixed positive $c_1,c_2$, and $l>0$ arbitrary, put
+\[
+       Z(u)=l u\, T_{c_1 l u} f(c_2 l u,0),\qquad f=a,b .
+\]
+Then along the sequences of Section 5,
+\[
+                    \Eo Z(u)^2\le C_{c_1,c_2,\tau},\qquad
+                               \Eo |X|^2\le C.                     \tag{20}
+\]
+The constants are independent of $l$, also if $l$ depends on $K$. The heat ratios $c_i$ may range over a fixed compact subset of $(0,\infty)$.
+
+To verify the first estimate use (6). The absolute derivative is bounded by
+\[
+             C_\tau (lu)^{-1} \exp(-c |y|^2/(lu)) .
+\]
+Its squared norm in $\dd y$ is bounded, and the integral of the product at $u,v$ is bounded by $C_\tau \min(u/v,v/u)$. Thus the family derivative as an operator to $L^2([s,1],\dd u/u)$ has bounded norm by Schur's inequality. The mean of $Z$ is $m/c_2$, bounded by (7). Under $\PP$ the norm $F=\|Z\|_{L^2(\dd u/u)}$ has mean at most $C\sqrt n$ and Gaussian tails around its mean with an absolute scale depending only on the displayed parameters. Therefore for some $c'>0$,
+\[
+                      \log\EE e^{c'F^2}\le C n .
+\]
+Apply the entropy inequality and (16). For the normalized Brownian path the covariance per coordinate under $\PP$ is $2\min(\sqrt{u/v},\sqrt{v/u})$, also of bounded operator norm. The same proof gives the second bound of (20).
+
+\parttitle{localbd}{6.1. Local bounds and heat tails}
+\noindent In the spatial coordinates of $A,B$, for $1/2\le v\le2$ put
+\[
+       \widehat A(v,z)=u a(uv,\sqrt{\be u}\,z),\qquad
+       \widehat B(v,z)=\be u\, b(uv,\sqrt{\be u}\,z).
+\]
+For any fixed $R<\infty$,
+\[
+  \Eo\sup_{1/2\le v\le2,\ |z|\le R}\widehat A(v,z)^2\le C_\tau,
+       \qquad
+  \Eo\sup_{1/2\le v\le2,\ |z|\le R}\widehat B(v,z)^2\le C_{R,\tau}. \tag{21}
+\]
+The first constant is independent of $R$ once $K$ is large enough depending on $R$. Indeed, if $\sqrt\be R\le1$, use the faster heat subsolution from $u/4$ and bound by $C u T_{C u}a(u/4,0)$. For the slower one use the subsolution from $\be u/4$, giving the bound $C_R\be u T_{C\be u} b(\be u/4,0)$. In each case apply (20).
+
+For each fixed $R\ge1$, and all sufficiently large $K$ depending on $R$,
+\[
+         \Eo[(T_2 A(0))^2]\le C_\tau,\qquad
+                     \Eo[(R T_R B(0))^2]\le C_\tau .               \tag{22}
+\]
+The constants in (22) are independent of $R$. Use the subsolution from time $u/2$ for the first. In the second start from $R\be u/2$ and observe that $R\be u+\be(u-R\be u/2)$ lies between $R\be u$ and $2R\be u$. Then apply (20). Rescaling the sampled $u$ by any fixed factor preserves all these estimates.
+
+\parttitle{compact}{7. A faster time scale around the sampled time}
+\noindent Set
+\[
+    A^*(r,z)=\widehat A(1+\be r,z),\qquad
+    B^*(r,z)=\widehat B(1+\be r,z)
+\]
+on $1+\be r>0$, using the same formulas for the hatted variables beyond the displayed range in Section 6.1. Then
+\[
+      \partial_r A^*=\Delta A^*-A^*B^*,\qquad
+         \partial_v\widehat B=\Delta\widehat B-\widehat A\widehat B .
+\]
+The different time variables are deliberate. By (21) the functions and sources are bounded in probability on compact spatial boxes, for bounded $r$ and for $1/2\le v\le2$, respectively. Interior heat estimates give tightness of $A^*$ locally in continuous functions of $(r,z)$ and of $\widehat B$ locally at $v=1$. For instance localize inside a slightly larger cylinder and use the heat formula with bounded source. Spatial derivatives of the heat kernel are integrable at a cost proportional to the inverse square root of the time lag. The cutoff-derivative terms near the boundary are smooth in the interior. The resulting spatial modulus, followed by short heat propagation, gives a time modulus. In particular any limit of $B^*(r,z)$ is independent of $r$.
+
+\head{Logarithmic shifts.}
+Retain these scaled variables also at $u_j=e^j u$ for every integer $j$, and retain $X$ at $u$. The bounds apply to each of these variables. By tightness and a diagonal subsequence obtain a joint limit locally on compact sets. One can extend the fields by constants in time before $r=-1/(2\be)$ to work on a fixed function space. These extensions do not affect any limit. The sequence of limiting fields indexed by $j$ is stationary under integer shifts. Before passage to the limit, the law of the underlying $(\Wh,Y)$ is independent of the sampled $u$ and unchanged between these observations. Translating the log-uniform interval by an integer $j$ changes the expectation of any bounded test by at most $2|j|/n$ times its supremum.
+
+\parttitle{frozen}{8. Bounded solutions for the frozen potential}
+\noindent Write the limiting fields at index zero as $A^*(r,z)$ and $B(z)$. In this section and below limits are distinguished by context, with expectation $\EE_\infty$. The first bound in (21) shows that $A^*$ is almost surely bounded on all of $\R\times\R^4$. Indeed take bounded time intervals and spatial balls, pass by lower semicontinuity with a uniform bound on the second moment of the supremum, then increase them to the whole space. The limit equation is
+\[
+                     \partial_r A^*=\Delta A^*-B A^*
+\]
+by local convergence in distribution of the fields and their products. Here $B\ge0$ is continuous and locally bounded. Interior regularity or a localized mild formula suffices for the following calculation.
+
+\head{Loss of the time variable.}
+For each realization, a bounded entire solution of this last equation is constant in $r$. To prove this, compare $A^*(r+\delta,z)$ and $A^*(r,z)$, $\delta>0$, by backward heat paths starting at $z$ and ending at the common equation time $r-T$. The two free path durations are $T+\delta$ and $T$. In both expectations truncate killing after a fixed path duration $H<T$. The two errors in absolute value are bounded by
+\[
+       \sup |A^*|\,\EE_z\left[
+        e^{-\int_0^H B(Z_l)\dd l}- e^{-\int_0^\infty B(Z_l)\dd l}\right]
+\]
+for a motion $Z_l$ of generator $\Delta$. This goes to zero by monotone convergence. Conditional on the path through $H$, the remaining free endpoint laws have total variation distance tending to zero as $T\to\infty$ by heat scaling. The payoff at the common equation time is bounded. First let $T\to\infty$, then $H\to\infty$. Localization of the initial killed heat formulas uses boundedness of the solution and nonnegativity of the killing. Thus the limiting profile, now written $A(z)$, satisfies $\Delta A=AB$.
+
+\parttitle{largeball}{8.1. Consequences of subharmonicity}
+\noindent Since $A\ge0$ is bounded and $\Delta A=AB\ge0$,
+\[
+                 A_\infty=\lim_{R\to\infty} T_R A(x)
+\]
+exists, is independent of $x$, and $0\le A\le A_\infty$. The independence follows by comparing two translated heat kernels of parameter $R$. For every fixed $L_0\ge1$,
+\[
+ \begin{aligned}
+ \frac1R\int_{|z|\le L_0\sqrt R}
+                 (AB+|\nabla A|^2)\dd z&\longrightarrow0,\\
+ \frac1{R^2}\int_{|z|\le L_0\sqrt R}
+                     (A_\infty-A)^2\dd z&\longrightarrow0 .
+ \end{aligned}                                                       \tag{23}
+\]
+For the first limit use $\Delta(A^2)=2A^2 B+2|\nabla A|^2\ge0$ as well as $\Delta A\ge0$. For either bounded subharmonic function $f$, the heat difference $T_{2R}f(0)-T_Rf(0)$ tends to zero and is at least $c_{L_0}R^{-1}$ times the mass of $\Delta f$ on the indicated ball. Indeed integrate the heat kernel from $R$ to $2R$. The identity can also be justified by smooth cutoff, since testing the nonnegative Laplacian against a cutoff of radius $r\ge1$ gives mass at most $C r^2\sup |f|$. For the second limit use $T_R(A_\infty-A)(0)\to0$ and boundedness.
+
+To exploit (23), we need to test the mass of $B$ against $A_\infty-A$ on growing balls. These fields are not independent. We next prove a uniform bound on such tests, with parameters chosen before taking the limit in Section 7.
+
+\parttitle{capacity}{9. A bound for the slow mass on small sets}
+\noindent For $R,L_0\ge1$ and $\delta>0$, let $\Psi$ be the set of smooth functions $\psi$ supported in $B(0,L_0\sqrt R)$, $0\le\psi\le1$, with $\|\nabla\psi\|_{L^2(\dx)}\le\delta\sqrt R$. We claim that in the limit of Section 7, for every fixed $D\ge1$,
+\[
+     \EE_\infty\sup_{\psi\in\Psi}
+            \frac1R\int B(z)\psi(z)\dd z
+               \le C_{L_0,\tau}\left(D^{-1}+\delta\sqrt D\right).  \tag{24}
+\]
+The constants do not depend on $R,D,\delta$. The supremum can always be taken over a countable uniformly dense subset. We include zero in that subset.
+
+\head{Use an earlier field.}
+Before the limit put $t=D R\be u$, and take $K$ large enough that $t\le u/2$. From the heat subsolution,
+\[
+     \frac1R\int B(z)\psi(z)\dd z
+       \le F_u(\psi):=\frac1{R\be u}\int b(t,y)\varphi(y)\dd y,
+       \quad \varphi=T_{\be(u-t)}[\psi(\cdot/\sqrt{\be u})].
+\]
+Let $F_u=\sup_{\psi\in\Psi}F_u(\psi)$. We have $\EE F_u\le C_{L_0,\tau}/D$ under the original law. Dominate every $\psi$ by the ball indicator, use $\EE b(t)=m/t$ and (7), and use volume proportional to $(R\be u)^2$ after rescaling.
+
+The remaining task is to bound the effect of the tilt after taking the supremum. A derivative bound using only heat smoothing from $t$ to $u$ would lose a factor when $R$ increases. Instead we use a negative Sobolev norm for the switching response to a noise direction.
+
+\parttitle{negative}{9.1. An energy bound for a positive response}
+\noindent Fix the terminal time $t$ of the earlier field. For a real $L^2$ noise direction $g$ supported on a bounded annulus, start the switching motion from nonnegative initial density $|g|$ at a positive time tending to zero. Write $P$ for its total density. Then $P_r=\Delta(\gamma P)$ with $\be\le\gamma\le1$ by the switching equations. The absolute directional derivative of the earlier field against the nonnegative test is bounded, in the weak limit, by $\tau$ times the integral of $P(t)$ against that test.
+
+For $|\zeta|\le t^{-1/2}$, $M=2/t$, set $V=e^{\zeta\cdot x}P$, $J_M=(M-\Delta)^{-1}$ and $E=\langle V,J_M V\rangle$ with spatial pairing. We have
+\[
+ \begin{aligned}
+ E'/2={}&-\int\gamma V^2
+    +\int\gamma V\big((M+|\zeta|^2)J_M V
+                                    +2\zeta\cdot\nabla J_M V\big)
+          \le 2M E .
+ \end{aligned}
+\]
+The squared norm of the expression in parentheses is at most $4M E$ by Fourier transformation. Apply Young's inequality with the weight $\gamma\le1$. This identity follows by spatial mollification of $P,\gamma P$ first, preserving the interval for their ratio, as in [S]'s input [F], Section 8.1. The exponentially weighted masses are finite because the initial density has bounded support and the diffusivities are bounded above. Passing by weak lower semicontinuity gives
+\[
+          \|e^{\zeta\cdot x}P(t)\|_{-1,M}
+                  \le e^4\|e^{\zeta\cdot x}|g|\|_{-1,M},
+              \qquad \|f\|_{-1,M}^2=\langle f,J_M f\rangle .         \tag{25}
+\]
+The estimate is independent of the lower diffusivity. Smooth tests of a terminal time follow from weak continuity of the motion.
+
+\parttitle{testnorm}{9.2. The size of the test}
+\noindent Set $l=\sqrt{R\be u}=\sqrt{t/D}$. Against the norm in (25) the relevant dual test has the bound
+\[
+   \|e^{-\zeta\cdot x}\varphi\|_{1,M}
+              \le C_{L_0}\delta l,\qquad
+      \|f\|_{1,M}^2=M\|f\|_2^2+\|\nabla f\|_2^2 .                    \tag{26}
+\]
+Indeed before heat smoothing the test $\psi(\cdot/\sqrt{\be u})$ is supported on the ball of radius $L_0 l$, with gradient norm at most $\delta l$. By Poincar\'e its $L^2$ norm is at most $C_{L_0}\delta l^2$. On this support $|\zeta\cdot x|\le L_0$, and the derivative of the exponential factor has size at most $C_{L_0}/\sqrt t$. This proves (26) before smoothing. The tilted convolution kernel after taking the exponential through the heat operator has $L^1$ norm $\exp(\be(u-t)|\zeta|^2)\le e$ and derivatives may act on the tilted initial test. This proves the displayed assertion.
+
+For a general noise direction $g\in L^2$, let $g_j$ be its restriction to
+\[
+                2^j\sqrt t\le |y|<2^{j+1}\sqrt t,\quad j\in\mathbb Z.
+\]
+For $j\le0$, apply (25) without a tilt. The input norm is bounded by $C 2^j\sqrt t\|g_j\|_2$ by the dual of the four-dimensional Sobolev inequality $\|f\|_4\le C\|\nabla f\|_2$ and the annulus volume. For $j>0$ split the annulus into a fixed finite number of angular sectors and in each take $\zeta$ of length $1/\sqrt t$ directed oppositely to the sector. Thus $\zeta\cdot y\le -c2^j$ on that sector. The input norm is bounded by $C\sqrt t e^{-c2^j}\|g_j\|_2$ using $J_M\le M^{-1}$.
+
+\parttitle{dir}{10. Averaging the derivative in logarithmic time}
+\noindent Multiplying (25)--(26) and including $1/(R\be u)=l^{-2}$ in $F_u(\psi)$ gives the deterministic inequality
+\[
+       |D_g F_u(\psi)|
+          \le C_{L_0,\tau}\delta\sqrt D\sum_{j\in\mathbb Z}w_j\|g_j\|_2 ,
+    \qquad w_j=\begin{cases}2^j&j\le0,\\ e^{-c2^j}&j>0 .\end{cases} \tag{27}
+\]
+Here $\sqrt t/l=\sqrt D$. First use finitely many annuli, then density. Smooth cutoffs of the test converge in the tilted norms of (26). Equivalently use convergence against its Gaussian tails using (6) and the switching displacement bound. The directional bounds pass to the given weak derivatives by closed convexity on testing also in the noise variable. A countable dense collection of directions suffices.
+
+For a finite maximum of the tested variables the same bound holds for the derivative, by the Gaussian Sobolev chain rule or by approximation by smooth maxima with nonnegative partial derivatives summing to one. Since $t=DR\be u$, each $y\ne0$ belongs to the $j$-th annulus for a set of times of logarithmic length at most $2\log 2$. Thus
+\[
+        \int_s^1\|g_j\|_2^2\frac{\dd u}u\le2\log 2\,\|g\|_2^2 .
+\]
+Use Cauchy--Schwarz in time in (27), and sum $\sum_j w_j<\infty$. It follows that $n^{-1}\int_s^1 F_u\dd u/u$ with any finite maximum has Gaussian derivative norm at most
+\[
+                         C_{L_0,\tau}\delta\sqrt{D/n}.
+\]
+For measurability and integration one may use a common finite family of smooth tests for all times. At each fixed $K,n$ their bounds on this positive strip give the integrated Sobolev formula by testing and Fubini.
+
+\parttitle{applycap}{10.1. Applying the bound to a random set}
+\noindent Gaussian concentration for this scalar average and the entropy inequality imply that its expectation under $\Qq$ exceeds its original expectation by at most
+\[
+            C_{L_0,\tau}\delta\sqrt{D\mathcal H/n}
+                               \le C'_{L_0,\tau}\delta\sqrt D .
+\]
+Increase the finite families to the countable set of Section 9 by monotone convergence. This proves the right side of (24) for the sampled fields before taking limits. For each fixed $R,D,L_0,\delta$ pass by lower semicontinuity of the nonnegative supremum under local convergence in law. This proves (24) for the limiting law. The parameter $D$ is free because the same law of the limiting fields was used throughout. It suffices to take positive integer $D$.
+
+On $\{A_\infty\le M_0\}$ with a fixed $M_0\ge1$, choose a smooth cutoff $\chi_R$ equal to one on $B(0,L_0\sqrt R)$, supported on $B(0,2L_0\sqrt R)$ with gradient bounded by $C/\sqrt R$. Put
+\[
+                       \psi_R=(A_\infty-A)\chi_R/M_0 .
+\]
+It lies in $[0,1]$ and has gradient norm $o(\sqrt R)$ almost surely by (23). For each fixed $\delta>0$, outside an event of probability tending to zero on this set, the gradient norm is at most $\delta\sqrt R/2$. Thus it is admissible in (24) with $2L_0$ in place of $L_0$, by uniform and $H^1$ approximation with smooth nonnegative mollifications. The cutoff can be taken to leave room inside the outer ball. This use of (24) is valid pointwise in the realization, with no differentiation of $\psi_R$ in the noise variables.
+
+For any fixed error tolerance, Markov's inequality and (24) now show
+\[
+     \frac1R\int_{|z|\le L_0\sqrt R}
+                     B(z)(A_\infty-A(z))\dd z
+                           \ \longrightarrow\ 0
+                                     \quad\text{in probability}.   \tag{28}
+\]
+First choose $M_0$ large, then $D$ large and $\delta$ small, finally $R\to\infty$. All these choices are in the limiting law.
+
+\parttitle{recurrence}{11. Slow propagation across scales}
+\noindent By (23) and (28), in the limiting law
+\[
+      \mathbf 1_{\{A_\infty>0\}}\frac1R\int_{|z|\le L_0\sqrt R} B(z)\dd z
+                       \longrightarrow0\quad\text{in probability}.
+\]
+Indeed first restrict to $A_\infty\ge c>0$ and add the two bounds. Then let $c$ decrease to zero, using
+$\PP_\infty(0<A_\infty<c)\to0$. For fixed $x\in\R^4$ this also proves
+\[
+      \mathbf 1_{\{A_\infty>0\}}R\,T_{R-1} B(\sqrt R\,x)
+                       \longrightarrow0\quad\text{in probability}. \tag{29}
+\]
+On the ball just used the kernel with prefactor $R$ is at most $C/R$ for $R\ge2$. On its complement the contribution is at most $C_x e^{-c'L_0^2} R\,T_{4R} B(0)$ by Gaussian comparison. The latter heat average including the factor $R$ has bounded expectation independently of $R$, by (22) and lower semicontinuity, first testing with compact cutoffs.
+
+\head{A comparison with the next fields.}
+Write $A^{(j)},B^{(j)}$ for the limiting fields at index $j$. For each integer $j>0$ and $R=e^j$,
+\[
+                B^{(j)}(x)\le R\, T_{R-1}B^{(0)}(\sqrt R\,x).
+                                                                  \tag{30}
+\]
+Before passage to the limit this is exactly the slow heat subsolution between $u$ and $R u$. It passes to the joint limit for this \emph{fixed} $j$ by the same tail bound just proved, now using (22) before the limit. Explicitly, the truncated convolution converges jointly with $B^{(j)}(x)$ and the error tends to zero in probability uniformly along the tail of the sequence. This argument is enough for countably many $j$ and rational $x$ simultaneously.
+
+\parttitle{recur}{11.1. Recurrence forces spatial constancy}
+\noindent Fix such an $x$ and $c>0$. Define
+\[
+             D_j=\{A_\infty^{(j)}>0,\ B^{(j)}(x)>c\}.
+\]
+By (29)--(30), $\PP_\infty(D_0\cap D_j)\to0$ as $j\to\infty$. On the other hand the sequence of these events is stationary by Section 7. In particular
+\[
+ \begin{aligned}
+ N^2\PP_\infty(D_0)^2
+   &\le\EE_\infty\left(\sum_{j=0}^{N-1}\mathbf 1_{D_j}\right)^2\\
+   &=N\PP_\infty(D_0)+
+            2\sum_{j=1}^{N-1}(N-j)\PP_\infty(D_0\cap D_j)
+     =o(N^2).
+ \end{aligned}
+\]
+Thus $D_0$ has probability zero. Vary $c$ and $x$ over countable dense sets and use continuity. Wherever $A_\infty>0$, the entire field $B$ vanishes, so $A$ is bounded harmonic and constant, by heat averaging for instance. Wherever $A_\infty=0$, $A$ vanishes since $0\le A\le A_\infty$. We have proved
+\[
+                      A(z)=A_\infty\qquad\text{for all }z
+                   \quad\PP_\infty\text{-almost surely}.            \tag{31}
+\]
+No independence of successive observations or ergodicity assumption is used. The order of limits is important. Each application of (24) or (30) uses fixed parameters while passing to the common subsequential law. We then use that law at arbitrarily large scales. The estimate (28) only requires a sequence of radii $R=e^j$ for this argument.
+
+\parttitle{expectation}{12. Passing back to the expected loss}
+\noindent Return to any sequence with $K\to\infty$ and $n\ge K^{10}$. Pass to a subsequence as in Section 7, including $X$ among the variables. It is tight by (20). Evaluation of a continuous function at a finite point is continuous in the joint topology of local uniform convergence of functions and convergence of points. By (31), in this subsequence $A(X)$ converges in law to $A_\infty$. Nonnegativity gives
+\[
+                  \liminf \Eo A(X)\ge\EE_\infty A_\infty .
+\]
+No uniform integrability of the random evaluation is needed for this inequality.
+
+For the smoothed field, the part of $T_1 A(0)$ outside $|z|\le R$ is bounded by $C e^{-cR^2}T_2 A(0)$, with uniformly bounded expectation of $T_2 A(0)$ by (22). Thus $T_1 A(0)$ converges in law to the same limit, first using compact cutoffs, then removing them. Moreover $T_1 A(0)\le4 T_2 A(0)$, and the latter has uniformly bounded second moment by (22). Therefore
+\[
+                  \lim \Eo T_1 A(0)=\EE_\infty A_\infty .
+\]
+This proves (17) along the extracted subsequence. Applying it to a subsequence approaching the original lower limit proves (17) in general. Section 5.2 now proves (1) and (4). In fact the two expectations approach the same value $1-h_*$. In the range $\tau\ge4\sqrt2\pi$ even the limiting constant in (31) is therefore zero almost surely.
+
+All entropy and expectation estimates used to reach this conclusion concerned the original prelimit law. Only (23)--(31), including the recurrence argument, required a choice of limiting law.
+
+\parttitle{tilt}{13. The noise sampled by surviving paths}
+\noindent There is a further consequence of equality in the variational bounds. Put
+\[
+       \alpha_*=\min(\tau,4\sqrt2\,\pi),\qquad
+        \Wh_u(x)=u\Wh(\sqrt u\,x),\qquad
+        V_u(v)=Y_{uv}/\sqrt{\be u}.
+\]
+As above $n\ge K^{10}$, $K\to\infty$. For $0<a_0<b_0<\infty$ consider the pair
+\[
+   \left(\Wh_u\big|_{\{a_0<|x|<b_0\}},
+          (V_u(v)-V_u(a_0))_{a_0\le v\le b_0}\right).              \tag{32}
+\]
+The noise restriction means all its linear tests in $L^2$ of the annulus, equivalently a countable orthonormal system of coordinates.
+
+\head{Corollary.}
+The law in (32) under $\Eo$ converges in total variation to that of white noise shifted by $-\alpha_*N$ on the annulus and independent Brownian increments of generator $\Delta$. Here $N(x)=1/(4\pi^2|x|^2)$. In fact the mean over $u$ of the total variation distance of the individual laws tends to zero. For each fixed bounded measurable test of (32), its logarithmic average converges in $\Qq$-probability to its expectation under this limit. Finally for any finite family of smooth compactly supported tests, without restrictions at the origin, the tested noise together with the path $V_u$ on $[0,b_0]$ converges in law under $\Eo$ to the same shifted noise and independent Brownian path starting at zero.
+
+The assertion on the whole space is intentionally weaker. The new mean is locally integrable but its square has a logarithmic divergence at the origin. The coefficient of this shift increases with the incoming strength only up to the transition. The description is for the law (3) of surviving paths.
+
+\parttitle{equal}{13.1. Entropy relative to the optimal shift}
+\noindent Put
+\[
+       G=\int_s^1T_{(1+\be)u}\Wh(0)\dd u,\qquad
+       \frac{\dd\Rr}{\dd\PP}
+             =\exp(-\alpha_* G-\alpha_*^2\vr_{\PP}(G)/2).
+\]
+A direct integration of $(u+v)^{-2}$ gives
+\[
+        \vr_{\PP}(G)=\frac{n+2\log((1+s)/2)}
+                              {16\pi^2(1+\be)^2}.
+\]
+By equality in Section 5.2 the Gaussian estimate used in (19) must be saturated to leading order. More explicitly, integrate (18), recalling that
+$\Eo T_1A(0)\to1-h_*$ and $\Eo T_1B(0)\to0$. Thus
+\[
+     \lim\frac1n\EE_{\Qq} G
+         =\frac{1-h_*-\lim m_K}{\tau}=-\frac{\alpha_*}{16\pi^2}.
+\]
+The entropy relative to the optimal shift therefore satisfies
+\[
+  \frac1n H(\Qq\mid\Rr)
+      =h_{K,n}+\frac{\alpha_*}{n}\EE_{\Qq} G
+                  +\frac{\alpha_*^2}{2n}\vr_{\PP}(G)
+      \longrightarrow0,                                            \tag{33}
+\]
+since $h_*=\alpha_*^2/(32\pi^2)$. This controls observations that are independent over separated scales under $\Rr$.
+
+At fixed $u$, under $\Rr$ the path still has its original law and the scaled noise has mean
+\[
+             -\alpha_*\int_{s/u}^{1/u}p_{(1+\be)w}(x)\dd w .
+\]
+On a fixed annulus this tends to $-\alpha_*N(x)$ in $L^2$ in probability over $u$. Indeed $s/u\to0$ and $1/u\to\infty$ in probability for the logarithmic averaging. Gaussian translation and Pinsker's inequality give vanishing averaged total variation distance to the desired law under $\Rr$.
+
+\parttitle{blocks}{13.2. Restriction to separated scales}
+\noindent Write $L_u$ for the pair in (32) and use a subscript $u$ on probability measures for its law. For a logarithmic spacing $d>2\log(b_0/a_0)$ the observations at times $u=e^{-r-jd}$, $j\ge0$, $0\le r<d$, are independent under $\Rr$. The tested shells for the white noise are disjoint, as are the time intervals of the Brownian increments. At any fixed $r$ retain the finite string with $r+jd\le n$. By data processing and superadditivity of entropy against a product measure,
+\[
+       \frac1n\int_s^1 H(\Qq_u\mid\Rr_u)\frac{\dd u}u
+                     \le \frac d n H(\Qq\mid\Rr)=o(1).             \tag{34}
+\]
+Indeed for each string the sum of the marginal entropies is at most the joint entropy, by testing sums of functions of separate coordinates in the entropy inequality. Integrate over $r\in[0,d)$. Measurability follows using countably generated coordinate spaces and finite partitions from a countable algebra. One can take jointly measurable versions of the scaled linear noise tests by $L^2$ approximation. Pinsker and Section 13.1 prove the asserted averaged total variation convergence.
+
+For a fixed test $F$ with $|F|\le1$, let $J$ be the integral of $F(L_u)-\EE_{\Rr} F(L_u)$ over $\dd u/u$. For each string its centered sum has exponential moment at parameter $\lambda$ bounded by $\exp(C\lambda^2(1+n/d))$ by independence and boundedness. Jensen over $r$ gives
+\[
+              \log\EE_{\Rr}e^{\lambda J}
+                    \le C\lambda^2 d^2(1+n/d).
+\]
+The same estimate for $-\lambda$, the entropy inequality and (33) imply $\EE_{\Qq}|J|/n\to0$, first taking $\lambda>0$ fixed, then sending it to zero. This proves the assertion about the logarithmic average.
+
+\parttitle{origin}{13.3. Filling the innermost scales}
+\noindent For a fixed ratio of outer to inner radii, the argument for (34) with $\PP$ in place of $\Rr$ gives an upper bound $C$ on the averaged entropy by (16). This bound is uniform under simultaneous multiplication of both radii by any positive number. For a test $\phi$ supported on a shell $\rho/2<|x|<\rho$, apply the entropy inequality to the absolute Gaussian test divided by its standard deviation. It gives
+\[
+                   \Eo|\Wh_u(\phi)|\le C\|\phi\|_2 .
+\]
+The estimate holds also for the limiting noise, since $N$ has bounded $L^2$ norm on every shell of this form. For a bounded smooth test the norms of its restrictions to successive dyadic shells inside radius $\epsilon$ sum to at most $C\epsilon^2\|\phi\|_\infty$. The shell sum agrees almost surely with the original test by convergence under $\PP$ and absolute continuity for each $K,n$.
+
+For the path use the same entropy inequality, now with the Brownian supremum on $[\rho/2,\rho]$ of its increments from $\rho/2$, divided by $\sqrt\rho$. This variable has a fixed Gaussian tail under $\PP$. Consequently
+\[
+    \Eo \sup_{\rho/2\le v\le\rho}|V_u(v)-V_u(\rho/2)|
+                       \le C\sqrt\rho .
+\]
+Summing on dyadic intervals and using path continuity at zero gives a bound $C'\sqrt\epsilon$ on the expected error when replacing the initial segment by zero and using increments from $\epsilon$ thereafter. The same holds for the limiting path. First truncate all the observations away from zero and use (32), taking the outer radius large enough. Then send $\epsilon\downarrow0$. This proves the final claim of the corollary, including independence in the joint limit.
+
+\parttitle{checks}{14. Inputs, checks and remaining questions}
+\noindent The principal inputs from the companion notes are the positive switching representation (U2) of the manuscript, the integrated variance estimate of \emph{Fast-Regime} [F], and the derivative and smoothing arguments of \emph{Slow-Transfer} [S]. The parts of [S] used for arbitrary fixed $\tau$ are detailed in Sections 2--2.3. The companion \emph{Stationary-Entrance} constructs an entrance in Section 1. No assumption of a microscopic realization is needed to prove the continuum limit.
+
+\head{Verification.}
+Run \texttt{python research/check\_freeze.py} with the repository dependencies. The script verifies the moving heat-lag identities, the normalization and fractional-moment exponents in the shift, the Gaussian covariance integrals, the multiplier in the weighted energy, and the powers in the scaling of the tests. It checks the recurrence calculation on 2,046 finite stationary examples and the variational gap at 6,240 pairs of rational parameters. The file \texttt{FreezingLaw.lean} contains 25 scalar statements including the sign in (11), the coefficient in (18), a Fourier multiplier bound for (25) and the variational gap in (5). These checks leave the stochastic and analytic arguments to be reviewed independently.
+
+\head{Scope of the transition.}
+For the entrance class of Section 1 the result gives a limit independent of the choice of entrance. It gives neither a general rate in $K$ nor a finite-$K$ uniqueness theorem. A separate question is whether a microscopic sequence that has only subsequential limits can be analyzed with comparable precision, without assuming self-similarity of each limiting solution. The proof here uses the common scaled mean at both ends of the path and in the averaged potential identity. The noise description in Section 13 concerns the survival law, which reweights both paths and fields. It does not assert the existence of a nonzero limiting slow random measure at every fixed strength under the unweighted law.
+
+\end{document}

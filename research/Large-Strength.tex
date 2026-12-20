@@ -1,0 +1,337 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Large fluctuations at any fixed contrast},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Large fluctuations at fixed contrast}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.385}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\scaled}[1]{{#1}^{[\nu,z]}}
+\newcommand{\dual}{q'}
+\pdfbookmark[0]{Large fluctuations at any fixed contrast}{title}
+\noindent{\color{navy}\LARGE\bfseries Large fluctuations at any fixed\\diffusivity ratio\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Particle-limit uniqueness, separation of the phases and a common-noise rate\par}
+\medskip
+\noindent Work in dimension four under the pre-uniqueness inputs stated on the next page. Given $d_f\ge d_s>0$, effective reaction rate $k_*>0$ and charge variance $v>0$, put
+\[
+                   K=d_f/d_s,\qquad \sigma=k_*\sqrt v/d_s .
+\]
+
+\head{Proposed Theorem 1.}
+For every $1\le K<\infty$ there is a finite $\sigma_0(K)$ such that for $\sigma\ge\sigma_0(K)$ and any fixed bias the particle limits on the same initial noise agree almost surely. The paths and means converge as in Theorem 10 of the manuscript. At balance $t\rho(t)\to c_4>1/k_*$.
+
+\head{Proposed Theorem 2.}
+At balance take the particle limit first. In the units of Section 1 the two fields converge as $\sigma\to\infty$ to $U_+,U_-$ on the same standard white noise, where
+\[
+         U_t=\Delta(KU_+-U_-),\qquad U(0)=\Wh,\qquad U_\pm=(\pm U)_+ .
+\]
+For all sufficiently large $\sigma$, uniformly in $t>0$, $x\in\R^4$,
+\[
+ \boxed{\quad t\,\big\||a_\sigma-U_+|+|b_\sigma-U_-|\big\|_{L^2(\PP)}
+                      \le C_K\sigma^{-1/2}. \quad}
+\]
+Consequently $k_*c_4/\sigma=C_\infty(K)+O_K(\sigma^{-1/2})$, with $C_\infty(K)=\tfrac12\EE|U(1,0)|>0$. Section 9 gives a uniqueness class for the scalar equation.
+
+The threshold and the rate constant are qualitative. At general contrast the intermediate strengths between the small and large regimes remain open. We do not interchange the two limits.
+
+\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This draft and its inputs require independent review.}
+
+\parttitle{units}{1. Units and inputs}
+\noindent Use $x_{\rm old}=\sqrt{d_s}\,x$ and multiply the densities by $d_s/\sqrt v$. Standard spatial white noise rescales by $d_s^{-1}$ in dimension four. In these units the equations and common trace are
+\[
+     a_t=K\Delta a-\sigma ab,\qquad b_t=\Delta b-\sigma ab,
+            \qquad (a-b)(0)=\Wh+\theta .
+ \tag{1}
+\]
+The constant $\theta$ denotes the rescaled bias with sign after putting the faster species first. Balance means $\theta=0$.
+
+\head{Inputs before uniqueness.}
+Use Theorems 7 and 9 of the manuscript, including the trace, measurable realization on the initial white noise and switching representation. As in \emph{Relative-Locality} (Relative), use the Gaussian derivative (U2), resampling and positive-strip bounds for fixed parameters. Relative, Sections 2--4, gives the uniform kernel and derivative bounds for all fixed finite $K$. For each fixed translation the fields commute with translation of the noise almost surely, by the individual joint laws. Pairs on the same $\Wh$ are jointly spatially stationary.
+
+\head{Notation.}
+For $s>0$, $z\in\R^4$, write $f^{[s,z]}(t,x)=s f(st,z+\sqrt{s}\,x)$. Use $Q_j=j+[-1/2,1/2]^4$, $j\in\bbZ^4$, $Q=Q_0$,
+\[
+            \lc=[1,2]\times Q,\quad J=[1/32,2],\quad I=[1/32,1/16].
+\]
+Suppress the scale and center in local estimates. Write $\|f\|_{p,q;G}=\Ln{\|f\|_{L^q(G)}}{L^p(\PP)}$, omitting $G$ on $\lc$. Resampling outside a radius $L$ in the scaled coordinates uses the same new noise for both fields and is denoted by a prime. All constants may depend on $K$.
+
+\head{Two comparisons.}
+Sections 2--3 compare two limits at identical strength before uniqueness is known. They use the stability test of \emph{Localized-Potentials} (Potentials), Theorem B, and the relative bounds of Relative. Sections 4--8 compare two different strengths after Theorem 1. We adapt Sections 2--7 of \emph{Strong-Fluctuations} (Strong) to general $K$ and use the same stability test in place of the time contraction.
+
+\parttitle{same}{2. Comparing two limits at one strength}
+\noindent Put $A=a_1-a_2$, $B=b_1-b_2$, $P=A-B$, $F=KA-B$, $X=|A|+|B|$, $c=(a_1+a_2)/2$, $e=(b_1+b_2)/2$. Then
+\[
+   A_t=K\Delta A-\sigma(eA+cB),\qquad
+   B_t=\Delta B-\sigma(eA+cB),\qquad P_t=\Delta F .
+\]
+Write $B_p(T)=\sup_{s\le T,z}\|X^{[s,z]}\|_{p,2}$ for $p\ge2$. Take $T>0$ so small that the rescaled biases through scale $2T$ satisfy the bound used in Relative, in its units. Its fields are $\sigma$ times the present fields. The relative estimates are homogeneous under this multiplication. In particular $B_p$ and the resampling error both acquire the same factor $\sigma$. The rescaled trace in Relative's notation is $\sigma\Wh+\sigma s\theta$.
+
+\head{Uniform bounds for the difference.}
+We have $B_2(2T)\le C B_2(T)$. Indeed for any scale $s\le 2T$ use (22) of Relative with $M=4$. Each earlier box in that estimate has scale $s/16\le T$, and the sum of its Gaussian weights is bounded. For all $s\le2T$, in scaled coordinates,
+\begin{align}
+  \|X\|_{p,2}&\le C_p B_2(T),\qquad
+  \|X\|_{2,q_+;J\times Q_j}\le C B_2(T)\quad(q_+>2),\tag{2}\\
+  \||A-A'|+|B-B'|\|_{2,2}&\le C e^{-c_* L^2}B_2(T),\qquad L\ge8 .\tag{3}
+\end{align}
+Use Relative (1), (19) and Section 10. Its charge notation is separate from the present choice $P=A-B$. The resampling norm in (3) measures the sum of two absolute changes, so it also bounds the change of $F$ after a factor $K$. For the general $p$ in (2) start the moment iteration there at any even $p\ge4$ and use monotonicity for the others. The preliminary model-dependent $O(\sqrt p)$ bound kills the terminal term in each iteration.
+
+\head{Small total density.}
+On $\lc$, for $0<\epsilon\le1/2$,
+\[
+        \EE|\{c+e\le\epsilon\}\cap\lc|\le C\epsilon^{\beta}
+                   \qquad\text{for some }\beta>0. \tag{4}
+\]
+Apply Relative (9) to the first limit since $a_1+b_1\le2(c+e)$. In Relative's units the cutoff is $2\epsilon\sigma$.
+
+\parttitle{sign}{3. The part outside the scalar interval}
+\noindent Let $Z=\ind_{\{AB>0\}}\min(|A|,|B|)$. Pointwise,
+\[
+ d_K(P,F)=(K-1)Z,\qquad X=|P|+2Z ,
+ \tag{5}
+\]
+where $d_K$ is the distance in Potentials. Indeed $F-P=(K-1)A$ and $F-KP=(K-1)B$. Thus the obstruction to a scalar equation is precisely a same-sign overlap.
+
+\head{Loss of absolute difference.}
+Apply a smooth convex approximation of absolute value to the two equations and take the distributional limit on positive strips. It gives
+\[
+ \partial_t X\le\Delta(K|A|+|B|)
+                  -2\sigma\ind_{\{AB>0\}}(e|A|+c|B|)
+       \le\Delta(K|A|+|B|)-2\sigma(c+e)Z .
+ \tag{6}
+\]
+The sign sum vanishes for opposite signs. On the axes the symmetric approximation with derivative zero at zero gives a nonpositive reaction contribution. Convexity gives the diffusion inequality.
+
+Work at any scale $s\le2T$. Test (6) with a fixed nonnegative smooth cutoff majorizing one on $\lc$ and supported in $[1/2,3]\times 3Q$. The integral of $X$ on this enlargement costs at most $C B_2(T)$ in expectation by a finite cover with scales $1/2,1,3/2$ in current units. For the last of these the physical scale can reach $3T$. Apply the propagation from $s/16$ used above directly at that scale, without any resampling or bias estimate. Thus
+\[
+       \EE\int_{\lc} (c+e)Z\le C B_2(T)/\sigma .
+\]
+By (4), Cauchy--Schwarz on the small set, and (2),
+\[
+ \EE\int_{\lc} Z\le C B_2(T)
+              \left(\epsilon^{\beta/2}+1/(\epsilon\sigma)\right).
+\]
+Take $\epsilon=\sigma^{-1/2}$ for $\sigma\ge4$. Interpolate with $Z\le X$ and $\|X\|_{2,q_+}\le C B_2(T)$. For interpolation in the joint measure use (19) of Relative with probability exponent $q_+$, bounded by (2) and its moment iteration. Consequently $\|Z\|_{2,2}\le o_K(1) B_2(T)$ uniformly in the indicated scales as $\sigma\to\infty$.
+
+\parttitle{threshold}{3.1. A finite threshold for every contrast}
+\head{Proof of Theorem 1.}
+Assume there are distinct pairs at strengths tending to infinity for the same $K$, allowing the biases and particle laws to vary. For each pair choose $T$ as in Section 2. Then $B_2(T)>0$, since vanishing would give coincidence on positive strips through $2T$ by spatial stationarity and continuity, and hence at later times by positive-strip uniqueness.
+
+Pick a scale $\nu\le T$ and center $z$ so $\|\scaled X\|_{2,2}\ge B_2(T)/2$. Use the charge and flux
+\[
+                P_*=\scaled P/B_2(T),\qquad F_*=\scaled F/B_2(T)
+\]
+on $0<t<4$. Their charge trace is zero by the common trace in (1). The mean charge difference vanishes by conservation and the identical biases. All further scales $s<2$ in these coordinates correspond to original scales $s\nu\le2T$.
+
+The finite time version of Potentials, Theorem B applies. Indeed (2)--(3) give its size and resampling hypotheses with $q=2$ and uniform constants. Equation (5) and Section 3 make the interval error tend to zero uniformly in the required scales. Thus $\|P_*\|_{2,2}\to0$. The second identity in (5) contradicts the choice of scale. This proves the existence of $\sigma_0(K)$. The convergence assertions and strict excess follow as in the manuscript using tightness, uniform integrability and Theorem 9. \hfill$\square$
+
+\head{What is uniform.}
+The contradiction gives a finite threshold depending only on the diffusivity ratio under the stated inputs. Dependence of the auxiliary time $T$ on the parameters and on a fixed bias does not enter that threshold. The argument does not supply a value of $\sigma_0(K)$ or assert its monotonicity.
+
+\head{Why a second argument is needed.}
+When two strengths differ, the reaction terms in (6) have no common multiplier. The rest of this note uses (1) separately at each strength. The comparison will carry an additive error set by the size of the minority population.
+
+\parttitle{two}{4. Different strengths on the same noise}
+\noindent Now assume balance. Take $\sigma_i\ge\max(1,\sigma_0(K))$ and put $m=\min_i\sigma_i$. Each pair in (1) is jointly self-similar with $\Wh$ by Theorem 1 and the scaling argument in Strong, Section 1. The dilated joint laws imply equivariance of the measurable map almost surely for each fixed scale. Thus the two pairs on common noise also obey joint scaling.
+
+\head{Uniform absolute estimates.}
+Set $U_i=a_i-b_i$ and $M_i=a_i+b_i-|U_i|=2\min(a_i,b_i)$. For $G=J\times Q_j$ we have
+\begin{align}
+ \|a_i+b_i\|_{p,2;G}&\le C\sqrt p,\qquad
+ \Ln{\int_G a_i b_i}{L^p(\PP)}\le C\sqrt p/\sigma_i,\notag\\
+ \|M_i\|_{p,2;G}&\le C p^{1/4}\sigma_i^{-1/2},\qquad
+ \EE|\{|U_i|\le\epsilon\}\cap G|\le C\epsilon^\alpha ,
+ \tag{7}
+\end{align}
+for $p\ge2$ and some $\alpha>0$, $0<\epsilon\le1$. Resampling either species or $M_i$ on $G$ with $|j|\le L/2$ costs $C\sqrt p\, e^{-c_* L^2}$ in the same mixed norm.
+
+Indeed use Relative (10) at unit noise amplitude and its proof with empty retained set for the centered bounds. The mean at balance is $c_i/t$ for each species. Equation (1) gives $\EE a_i b_i=c_i/(\sigma_i t^2)$. Cauchy--Schwarz on the centered fields on a strip gives $c_i^2\le c_i/\sigma_i+C$, hence a uniform bound. Test (1) with an enlarged smooth cutoff for the product estimate and use $M_i^2\le4a_i b_i$. For the last bound repeat the proof of Relative (9) on $|U_i|\le\epsilon$. Its integration by parts already cuts off the charge in these units and uses the small-total event only as a subset. More explicitly the expected integral of the nonnegative directional charge derivative over $|U_i|\le\epsilon$ costs $4\epsilon$. On the approximating switching densities retain the part at least $\sqrt{\epsilon}$ and use Relative (8) on the complement.
+
+\head{Trace.}
+The variance bound following (U2) applies to either species tested against any smooth compactly supported $f$, with variance at most $\|f\|_2^2$ as the noise amplitude is one. Integration of the charge equation as in Strong gives
+\[
+          \|\langle U_i(t)-\Wh,f\rangle\|_{L^2(\PP)}
+                          \le (K+1)t\|\Delta f\|_2 .\tag{8}
+\]
+
+\parttitle{minority}{5. Changes of the secant and the minority}
+\noindent For this comparison use
+\[
+ P=U_1-U_2,\quad
+ \gamma=\frac{|U_1|-|U_2|}{U_1-U_2},\quad
+ E=M_1-M_2,\quad D=(K+1)/2,\quad r=(K-1)/(K+1).
+\]
+Take $\gamma=\operatorname{sgn}U_1$ on equality. Then $|\gamma|\le1$ and
+\[
+              P_t=\Delta F,\qquad F=D[(1+r\gamma)P+rE].
+ \tag{9}
+\]
+Fix $0<\eta<1/6$ sufficiently small as in Section 6. Take $1/q=1/2+\eta$, $1/q'=1/2-\eta$. In particular $q<2<q'$. For $G$ as in (7) with $|j|\le L/2$ we claim
+\begin{align}
+ \|\gamma-\gamma'\|_{2p,1/\eta;G}
+     &\le C e^{-c_* L^2/p},\tag{10}\\
+ \|E-E'\|_{p,q;G}&\le C\sqrt p\,m^{-1/2}e^{-c_* L^2/p}.
+ \tag{11}
+\end{align}
+
+\head{Secant.}
+Use $|\gamma-\gamma'|\le2\sum_i\ind_{\{|U_i|\le\epsilon\}}+
+4\sum_i|U_i-U'_i|/\epsilon$. This follows by separating the preserved signs as in Strong, Section 3. Taking $\epsilon=e^{-c L^2}$ with $c$ small in (7) bounds the expected integral by $Ce^{-c_* L^2}$. The pointwise bound two and Jensen with exponent $\max(2p,1/\eta)$ give (10).
+
+\head{Minority.}
+On $|U_i|\le \sigma_i^{-1/4}$ apply H\"older with (7) at probability exponent $2p$ and use the same indicator estimate. This gives a bound $C\sqrt p\,\sigma_i^{-1/2-\kappa/p}$ in $\|\cdot\|_{p,q;G}$ for some $0<\kappa<1/4$ depending only on $K,\eta$. Off that set $M_i\le2\sigma_i^{1/4}a_i b_i$. Interpolate the resulting $C\sqrt p\,\sigma_i^{-3/4}$ bound at spatial and temporal exponent one with (7) at two, putting weight $2\eta$ on the former. For example take $\kappa\le\min(1/8,\eta,\alpha\eta/8)$, since $\max(2p,1/\eta)\le 2p/\eta$ and the interpolation gain off the small set is $\eta/2$. For $M_i-M_i'$ interpolate this improved bound with the absolute resampling estimate, placing weight $\kappa/p$ on the latter. Since $(1/2+\kappa/p)(1-\kappa/p)\ge1/2$, summing gives (11).
+
+\parttitle{adjoint}{6. A scalar adjoint estimate for fixed contrast}
+\noindent For smooth $f$ supported in $\lc$ solve on $0<t<2$
+\[
+ -\psi_t=D(1+r\gamma)\Delta\psi+f,\qquad\psi(2)=0 .
+\]
+We require, for $b=2,q'$,
+\[
+ \|\psi\|_{L^b(J\times Q_j)}+\|D\Delta\psi\|_{L^b(J\times Q_j)}
+           \le C e^{-c_* |j|^2}\|f\|_{L^b(\lc)}. \tag{12}
+\]
+This holds also with $[0,2]$ in place of $J$.
+
+\head{Exponential weights.}
+In the notation of Strong, Section 4, use $w=\exp(\zeta\cdot x+N|\zeta|^2(t-2))$ for large fixed $N>D$ and any $\zeta\in\R^4$. Let $\mathcal J_\zeta$ be the conjugate by $w$ of the backward heat solution operator with diffusion $D$ and zero terminal data. Then $\|\mathcal J_\zeta\|_{b\to b}\le2$. With $\Delta_\zeta=\Delta-2\zeta\cdot\nabla+|\zeta|^2$,
+\[
+ \|D\Delta_\zeta \mathcal J_\zeta\|_{b\to b}
+ \le C_b+C\sqrt{D/(N-D)}+D/(N-D) .
+\]
+Here $C_2=1$ and one can take $C_b\to1$ as $b\downarrow2$. Indeed remove the drift by translation. The exponential damping at rate $(N-D)|\zeta|^2$ is an average of time modulations as in Strong. Use the $L^2$ multiplier and the $L^3$ heat estimate in Relative, Section 8.1, interpolating to $b$. The gradient term costs at most $C\sqrt{D/(N-D)}$ by integrating the heat gradient of norm $C/\sqrt{Dt}$ with the damping. At $\zeta=0$ both lower-order terms vanish.
+
+Take $\eta$ small, then $N$ large so $r$ times this bound is strictly below one, possible since $r<1$. The Neumann series in Strong, Section 4.1, gives the same solution in both exponents and all weights, by termwise conjugation and local convergence. Take $\zeta=j/(4N)$ to get (12). As there, the equation gives the time derivative and Plancherel gives the spatial derivatives through order two with each exponential weight at exponent two.
+
+\parttitle{local}{6.1. Relative estimates for the two strengths}
+\noindent Testing
+\[
+    V_t=D\Delta[(1+r\gamma)V+rY]
+\]
+against the adjoint from times averaged over $I$, using (12) and duality, yields
+\[
+ \|V\|_{L^q(\lc)}
+  \le C\sum_j e^{-c_*|j|^2}\big(
+     \|V\|_{L^q(I\times Q_j)}+\|Y\|_{L^q(J\times Q_j)}\big).
+ \tag{13}
+\]
+The justification for locally square integrable data with polynomial growth on positive strips is the cutoff and approximation argument of Strong, Section 4.1. The growth follows almost surely from (7) and summation with polynomial weights.
+
+For $p\ge2$ set
+\[
+ H_p=C_0\sqrt p\,m^{-1/2},\quad B_p=H_p+\sup\|P\|_{p,2},\qquad
+ R_p(L)=\sup\|P-P'\|_{p,q}
+\]
+over all scales and centers. Choose $C_0$ large enough to cover (7) for $E$ and (11). Use (13) on $V=P-P'$ with $Y=(\gamma-\gamma')P'+E-E'$. For $|j|\le L/2$, (10)--(11) and H\"older in both norms give
+\[
+       \|Y\|_{p,q;J\times Q_j}\le C e^{-c_* L^2/p}B_{2p}.
+\]
+The unit strip norms control $J$ by a fixed cover. The initial term costs $C R_p(2L)$ for sufficiently large $L$. Indeed cover the initial box by boxes at scale $1/32$ and compare each noise with a third sharing only its ball of scaled radius $2L$, as in Strong. For $|j|>L/2$ use $C B_p$ and the exponential weight. This gives
+\[
+ R_p(L)\le C\left(R_p(2L)+e^{-c_* L^2/p}B_{2p}\right).
+\]
+The preliminary decay from (7) for each field separately kills the terminal term. Indeed after $n$ iterations this term costs at most $C^n C'\sqrt p\, e^{-c_*4^n L^2}$. The forcing sum is controlled by its first term for $L\ge C\sqrt p$. Iterating for $L\ge C\sqrt p$ and using $F-F'=D[(1+r\gamma)V+rY]$ gives
+\[
+          R_p(L)+\sup\|F-F'\|_{p,q}\le C e^{-c_*L^2/p} B_{2p}. \tag{14}
+\]
+
+\parttitle{moments}{7. Relative moments}
+\head{Propagating an earlier strip.}
+Take an integer $L\ge4$, $s=L^{-2}$ and $w_i=e^{-c_*|i|^2/L^2}$. We use
+\begin{align}
+  \|P\|_{L^2(\lc)}
+  &\le C L^{-2}\sum_i w_i Z_i+\mathcal E_s,\qquad
+        Z_i=s^{-2}\int_s^{2s}\!\!\int_{\sqrt s Q_i}|P|,\tag{15}\\
+  \mathcal E_s&= C\sum_j e^{-c_*|j|^2}\|E\|_{L^2([s,2]\times Q_j)},
+           \qquad \|\mathcal E_s\|_{L^p(\PP)}\le C L H_p.\notag
+\end{align}
+For clarity, smooth $\gamma$ by bounded mollifications $\gamma_n$, adding $(\gamma-\gamma_n)P$ to $E$. Use (12) at exponent two and dominated convergence in the weighted strip norms for the forcing. For the initial term in the adjoint test, use the diffusion with coefficient $D(1+r\gamma_n)\in[1,K]$. The representation follows from smooth approximation as in Strong, Section 6.1. Its transition density from $(v,y)$, $v\in[s,2s]$, has $L^2(\lc)$ norm at most $C e^{-c_*|y|^2}$ by Relative (3).
+ Averaging $v$ gives $s^{-1}s^2=L^{-2}$ in (15). For the forcing, the local $L^2$ norm on $[b,2b]\times Q_j$ costs $C b^{-1/2}H_p$ in probability $L^p$ for $b\le1$ by the covering in Relative (20). Sum over dyadic strips down to $s$.
+
+\head{Independent replacements.}
+We give the argument because loss of a small power of $m$ here would affect the final rate. By scaling $\|Z_i\|_{L^p(\PP)}\le B_p$. Replace $Z_i$ by its conditional mean on the noise ball of radius $J_0\sqrt s$ about $\sqrt s\,i$ for an integer $J_0$. This costs at most $R_p(J_0)$ per term before weighting. The absolute integral in $Z_i$ only requires a local $L^1$ change, controlled by $L^q$.
+
+The means cost $C L^2 B_2$ in (15). Center the replacements and split into at most $81J_0^4$ independent classes by residues modulo $2J_0+1$ in each coordinate. For an even $p\ge4$, the norm of the weighted centered sum within one class is at most
+\[
+           C p (L^2 B_2+L^{4/p}B_p)
+\]
+by the partition estimate of Relative, Section 9, since $\sum_i w_i\le C L^4$.
+
+\parttitle{rate}{8. A rate from the scalar stability test}
+\noindent Combining (15) and these estimates for $L\ge \sqrt p$ gives
+\[
+ B_p\le C\big[(L^2+pJ_0^4) B_2+(pJ_0^4/L) B_p+ L^2 R_p(J_0)\big].
+\]
+Here $L H_p\le L^2 H_2$ and $4/p-2\le-1$. Take $J_0=A p$, $L=A^6 p^6$ with a sufficiently large fixed integer $A$. The middle term is absorbed. The resampling term in (14) costs $C A^{12}p^{12}e^{-c_* A^2 p}B_{2p}$. Enlarging $A$ gives
+\[
+         B_p\le C_K p^{12} B_2+2^{-20p}B_{2p}.
+\]
+Iterate, using the absolute bound $B_p\le C_K\sqrt p$ from (7) for the terminal term. Thus $B_p\le C_{p,K} B_2$ for all finite $p\ge2$.
+
+\head{Normalizing the charge.}
+We claim $B_2\le C_K m^{-1/2}$. Otherwise choose a sequence with $m^{1/2}B_2\to\infty$, necessarily $m\to\infty$. Apply Potentials, Theorem B, to $(P/B_2,F/B_2)$. The zero trace follows from (8), the size bound from (7), (9) and the relative moments, and the resampling bound from (14) at $p=2$ using $B_4\le C_K B_2$. For bounded radii use the size bound. Since $D(1+r\gamma)\in[1,K]$,
+\[
+       \sup\|d_K(P/B_2,F/B_2)\|_{2,2}\le Dr H_2/B_2\to0.
+\]
+It follows that $\sup\|P\|_{2,2}/B_2\to0$, impossible since this ratio equals $1-H_2/B_2$. This proves the claim.
+
+\head{From strips to points.}
+Stationarity and joint scaling give $\EE|P(t,x)|^2=t^{-2}\EE|P(1,0)|^2$, so $\|P\|_{2,2}^2=\EE|P(1,0)|^2/2$. The same identity holds for each $M_i$. Use $a_i=(U_i)_++M_i/2$, $b_i=(U_i)_-+M_i/2$. The two strengths therefore differ in the claimed common-noise norm by $O_K(m^{-1/2})$ after multiplication by $t$.
+
+\parttitle{limit}{9. The limit and the scalar uniqueness class}
+\head{Limit.}
+Let the strengths tend to infinity along any sequence. The previous section makes the charges Cauchy in mean square, uniformly on compact positive time intervals and all of space. Each finite-strength field is mean-square continuous by smoothness and the fixed-parameter strip bounds. The limit $U$ has this continuity and a jointly measurable version. Passing to the limit on the common noise preserves measurability in $\Wh$ and the joint spatial and scaling symmetries.
+
+The minority terms vanish by (7), which proves the rate on page one. Test the charge equation on compact positive strips and pass to the limit in mean square to get $U_t=\Delta(KU_+-U_-)$ distributionally almost surely. A countable determining set of tests suffices. Inequality (8) gives the trace.
+
+\head{Uniqueness.}
+Consider mean-square continuous distributional solutions measurable on the same white noise, jointly spatially stationary with it, with trace $\Wh$ in probability on compact smooth tests. Require at every scale and center
+\[
+ \|U^{[s,z]}\|_{p,2}\le C_p\quad(2\le p<\infty),\qquad
+ \|U^{[s,z]}-(U')^{[s,z]}\|_{2,2}\le C e^{-c_*L^2},\quad L\ge8 .
+\]
+The constructed limit satisfies both by (7), mean-square convergence and Fatou, including convergence on the resampled noise. These conditions require neither a small-charge estimate nor self-similarity of other candidates.
+
+For two candidates set $P=U_1-U_2$ and $F=\Phi(U_1)-\Phi(U_2)$ with $\Phi(u)=Ku_+-u_-$. The bounds of Potentials, Theorem B, follow directly by the Lipschitz constant $K$. The interval error is identically zero. Thus the candidates agree as distributions and at each point in mean square.
+
+\head{Amplitude.}
+Balance gives $\EE U=0$, so $k_*c_4/\sigma\to\EE U_+(1,0)=\frac12\EE|U(1,0)|$ with the stated rate. A zero limit would contradict the trace by scaling and stationarity. At $K=1$ heat propagation and (8) give $U=p_t*\Wh$ and $C_\infty(1)=1/(8\pi\sqrt{2\pi})$. This proves Theorem 2. \hfill$\square$
+
+\head{Checks.}
+The arithmetic and Lean files address scalar implications. They leave the particle-limit inputs, analytic estimates and probabilistic arguments for independent review.
+\end{document}

@@ -1,0 +1,480 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An explicit contact exponent in dimension three},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Contact exponent}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.32}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ca}{c_{\rm crit}}
+\newcommand{\ac}{a_{\rm c}}
+\newcommand{\pd}{\partial}
+\newcommand{\gam}{\operatorname{Gamma}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ui}{U_a(1,\cdot)}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Cyl}{\mathcal M}
+\newcommand{\weight}{\varpi}
+\newcommand{\tC}{\mathbb T}
+\pdfbookmark[0]{An explicit contact exponent in dimension three}{title}
+\noindent{\color{navy}\LARGE\bfseries An explicit contact exponent\\[2pt]in dimension three\par}
+\vspace{6pt}
+\noindent{\color{teal}\bfseries Elliptic dimensional reduction and a local comparison\par}
+\medskip
+
+\noindent For $a>0$ consider the continuous nonnegative solution of
+\[
+     \pd_t U_a-\Del U_a=\Wh+a U_a^{-3},\qquad
+                  U_a(0,\cdot)=0 ,
+\]
+on $\R^3$, driven by a single standard \emph{spatial} white noise. We use the solution of the companion drafts \emph{Capacity-Limit} and \emph{Critical-Geometry}. Put $p_a(h)=\PP(U_a(1,0)\le h)$.
+
+\head{Proposed theorem.}
+The logarithmic exponent has the explicit form
+\[
+ \boxed{\quad q(a)=\lim_{h\downarrow0}\frac{\log p_a(h)}{\log h}
+                       =2+\sqrt{1+64\pi^2 a}.\quad}                \tag{1}
+\]
+In particular, the contact criterion and dimension formula of \emph{Critical-Threshold} become
+\[
+ \begin{aligned}
+      \ac&=\frac{15}{64\pi^2},\\
+ \dim_{\rm H}\{U_a(t,\cdot)=0\}
+        &=2-\half\sqrt{1+64\pi^2 a}&& (0<a<\ac),\\
+               \{U_a(t,\cdot)=0\}&=\varnothing && (a\ge\ac).
+ \end{aligned}                                                     \tag{2}
+\]
+The geometric assertions are on the whole space, almost surely for all positive times and parameters. The inclusion of equality in the last line uses a separate contact argument. Formula (1) alone does not exclude a nonempty set of dimension zero.
+
+\medskip
+\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with derivation, typesetting and checks. The finite-dimensional elliptic quantization theorem is an external input. The passages to the continuum, the singular potential and the original random field are part of this draft.}
+
+\parttitle{strategy}{1. Which law can be calculated?}
+\noindent We will construct on $\R^3$ a second stationary nonnegative continuous field $X=X_a$ solving
+\[
+                      (1-\Del)X=\Wh+aX^{-3}.                     \tag{3}
+\]
+For this \emph{elliptic} field we propose an exact law on each straight line. Set
+\[
+       q=2+\sqrt{1+64\pi^2a},\qquad
+       r=(q-1)/2,\qquad r(r-1)=16\pi^2 a .
+\]
+For a line parametrized by arc length write $S(t)=4\pi X(t)^2$, with $t$ now a spatial coordinate. The process is stationary Markov with
+\begin{align*}
+  S(0)&\ \sim\ \gam(q/2,1),\\
+ \EE\!\left[\e^{-\lambda S(t)}\mid S(0)=z\right]
+   &=D_t^{-q/2}\exp\left(-\frac{\lambda \e^{-2t}z}{D_t}\right),
+         \quad D_t=1+\lambda(1-\e^{-2t})                         \tag{4}
+\end{align*}
+for $t>0$ and $\lambda\ge0$. Here the gamma density is $z^{q/2-1}\e^{-z}/\Gamma(q/2)$ on the positive half-line. In particular
+\[
+    \PP(X(0)\le h)\sim\frac{(4\pi)^{q/2}}{\Gamma(1+q/2)}h^q.
+                                                                    \tag{5}
+\]
+The constant in (5) is specific to (3).
+
+\head{Route.}
+First discretize a circle in $\R^2\times\tC_T$. At a fixed point of the plane the system of smooth equations has a finite-dimensional Gibbs law by the elliptic stochastic quantization theorem of Albeverio, De Vecchi and Gubinelli [ADG]. Removing the mesh and then the smooth cutoff produces a weighted one-dimensional Brownian loop on the positive half-line. Its long-circle limit gives (4).
+
+We then compare both (3) and the time-one slice to one local Dirichlet problem. This transfers the exponent by a Gaussian translation of small relative cost. The parabolic one-point law is not identified by this procedure.
+
+\parttitle{smooth}{2. A bounded source and a continuous linear field}
+\noindent Write $\Cyl_T=\R^2\times\tC_T$, where $\tC_T$ is a circle of length $T\ge 2$ with arclength measure. Include $T=\infty$ for $\R^3$. Denote a point by $(x,z)$ and write $G_c=(c-\Del)^{-1}$ for $c>0$. On Euclidean space its kernel is
+\[
+                  g_c(y)=\frac{\exp(-\sqrt c\,|y|)}{4\pi |y|}.
+\]
+This follows from the radial equation and unit flux at zero. On the cylinder sum its translates by $kT$ in the last variable. Both kernels are positive with integral $1/c$. Use standard white noise with the product volume measure.
+
+Fix a smooth probability density $\rho$ compactly supported in $(1,2)$. For $0<\delta<1$ put
+\[
+ \begin{split}
+ f_\delta(u)&=\int_1^2 a\max(u,\delta v)^{-3}\rho(v)\dd v ,\\
+ V_\delta(u)&=\int_u^\infty f_\delta(w)\dd w .
+ \end{split}
+\]
+The source is positive, smooth, nonincreasing and bounded, with bounded derivative. The potential is smooth, convex, positive and grows at most linearly. Above $2\delta$ the two functions equal $a u^{-3}$ and $a/(2u^2)$ respectively. Both increase as $\delta$ decreases.
+
+\head{The linear field.}
+Let $Y=G_1\Wh$. Its covariance is the kernel of $G_1^2$, the negative $c$-derivative of $G_c$ at one. Thus on $\R^3$ it equals $\e^{-|y|}/(8\pi)$ at separation $y$, and on the cylinder its periodization. The variance is bounded uniformly in $T$, and the variance of increments at distances $d\le1$ is at most $C d$, by the local Lipschitz bound of this covariance. We use the continuous version.
+
+\parttitle{solution}{3. Uniform construction at the singularity}
+\noindent Use the weight
+\[
+   \weight_T(x,z)=8+|x|^2+
+     \begin{cases}
+       (T/\pi)^2\sin^2(\pi z/T),& T<\infty,\\
+       z^2,& T=\infty .
+     \end{cases}
+\]
+It is comparable with $1+|x|^2+|z|^2$ on the central cell, and $(1-\Del)\weight_T\ge\weight_T-6$. Write $\|Y\|_w=\sup |Y|/\weight_T$. Almost surely $Y$ is continuous and the weighted ratio vanishes at infinity. Its norm has a Gaussian upper tail uniformly for $T\ge2$. In fact on each unit cube the maximum has such a bound. Use dyadic nets of cardinality $O(2^{3k})$ at mesh $2^{-k}$ and bound all increments to predecessors by $M(1+k)2^{-k/2}$. The union of failures, including initial values, costs at most $C\e^{-cM^2}$ for $M\ge1$. Summing the cube bounds with the weight gives the assertions, including uniform smallness in probability outside large fixed balls.
+
+\head{The regularized field.}
+For such an input $Y$ put $X_\delta=Y+w_\delta$, where
+\[
+         (1-\Del)w_\delta=f_\delta(Y+w_\delta).
+\]
+Choose $L\ge1$ bounding $|f'_\delta|$. The map
+\[
+              w\longmapsto G_{1+L}\big(Lw+f_\delta(Y+w)\big)
+\]
+is a contraction on bounded continuous functions, with factor $L/(1+L)$. It preserves $0\le w\le\|f_\delta\|_\infty$. The fixed point is a distributional solution, measurable by iteration. Uniqueness for the bounded correction follows also by the maximum principle. When $Y=G_1\Wh$, this gives $(1-\Del)X_\delta=\Wh+f_\delta(X_\delta)$.
+
+\parttitle{stability}{3.1. Stability independent of the cutoff}
+\noindent Compare two inputs $Y,Y'$ with $D=\|Y-Y'\|_w$. On $\{w_\delta-w'_\delta>D\weight_T\}$ the source difference is nonpositive. The positive excess over $D\weight_T$ therefore satisfies $(1-\Del)(w_\delta-w'_\delta-D\weight_T)\le0$ there and cannot have a positive maximum. More precisely, take any slightly larger $D$ so the set is bounded, apply the submean inequality to the continuous distributionally subharmonic excess on that set, and then pass to the limit. Consequently
+\[
+               \|X_\delta[Y]-X_\delta[Y']\|_w
+                                      \le2\|Y-Y'\|_w.             \tag{6}
+\]
+For zero input, $X_\delta$ is constant and at most $a^{1/4}$. In particular the weighted norms of the solutions for white noise have a common Gaussian tail bound, allowing constants depending on $a$.
+
+Approximate an input in weighted norm by smooth compactly supported $Y'$. The forcing $(1-\Del)Y'$ has a finite absolute bound $M$. For some fixed $b>0$,
+\[
+                      b+M<a b^{-3}.
+\]
+When $2\delta<b$ the constant $b$ is a subsolution for $X_\delta[Y']$. Comparison follows as above, using an arbitrarily small multiple of the weight at infinity. Hence $X_\delta[Y']\ge b$ and the solution is independent of all such $\delta$, by uniqueness at the larger cutoff. Applying (6) to the approximations shows convergence of $X_\delta[Y]$ in weighted norm to a continuous nonnegative $X[Y]$. We denote this limit by $X_T$ or $X$ for the random inputs on the cylinder or the whole space.
+
+\head{Order.}
+All these random fields are increasing under nonnegative $L^2$ shifts of the noise. For fixed $\delta$ use iteration on the full field starting at $Y$, with map $U\mapsto G_{1+L}(\Wh+L U+f_\delta(U))$. The identity $G_{1+L}(\Wh+LY)=Y$ recovers the same correction iterates. The resolvent is positive and $L u+f_\delta(u)$ is nondecreasing. Pass to the limit. Stationarity and the isometries of the domain are preserved by the construction.
+
+\parttitle{circle}{4. The circle can be opened}
+\noindent Couple the noise on $\Cyl_T$ to whole-space white noise by using its restriction to the central cell $-T/2\le z<T/2$. For $T\to\infty$, the two linear fields converge to each other in probability on fixed compact sets. At a fixed point this follows from convergence of the convolving kernels in $L^2$. The omitted Euclidean part and the sum of the norms of the other images tend to zero by exponential decay. Concretely an image at vertical distance at least $d\ge1$ costs at most $C\e^{-d}$ in norm by integration outside the radius $d$. The mesh estimate of Section 3 makes convergence uniform on compacts. Together with the tail estimate there this gives
+\[
+   \sup_{\text{central cell}}
+         \frac{|Y_T-Y_\infty|}{1+|x|^2+|z|^2}
+                         \longrightarrow0\quad\text{in probability}. \tag{7}
+\]
+
+\head{A deterministic comparison.}
+For a smooth compact input $Y'$ in $\R^3$, periodize it at $T$ large. Its forcing bound is unchanged and its limiting solution on either space uses the same fixed smooth cutoff by Section 3.1. Both solutions are uniformly bounded. On the central cell the forcing agrees. Thus their absolute difference at height $z$ is at most
+\[
+                          C_{Y'}\frac{\cosh z}{\cosh(T/2)} .
+\]
+Indeed this barrier solves $(1-\Del)g=0$ and bounds the difference at the ends. Compare on each set of a positive excess, adding $\epsilon(8+|x|^2)$ first to force compactness.
+
+From any sequence tending to infinity take a subsequence on which (7) holds almost surely. For each such sample approximate $Y_\infty$ by $Y'$ as above. Its periodic copy approximates $Y_T$ in the weighted norm with arbitrarily small upper limit by (7). The deterministic comparison and (6) give $X_T\to X$ locally uniformly on this subsequence. Thus the convergence holds in probability along the original limit. This argument passes the singular limit before opening the circle.
+
+\parttitle{discrete}{5. Discretize only the circular coordinate}
+\noindent Fix $2\le T<\infty$ and $\delta>0$ as above. Take $n\ge3$ sites $z_j=jb$ modulo $T$, $b=T/n$. Write
+\[
+  \Del_n u_j=b^{-2}(u_{j+1}-2u_j+u_{j-1}).
+\]
+Use noise $\Wh_j$ equal to the average over the cell $[jb,(j+1)b)$ in the last variable. Then $\sqrt b\,\Wh_j$ are independent standard planar white noises. Define $U^n$ by
+\[
+ (1-\Del_x-\Del_n)U^n_j=\Wh_j+f_\delta(U^n_j).                    \tag{8}
+\]
+The inverse $G_{c,n}$ of $c-\Del_x-\Del_n$ is convolution by a positive kernel of total mass $1/c$, by integration of the product of the planar heat kernel and the heat kernel of a continuous-time walk on the cycle against $\e^{-ct}\dd t$. The same contraction for the bounded correction constructs (8). For fixed $n$ the linear field is continuous of at most polynomial growth, by diagonalizing the cycle and using the planar Fourier multipliers. Indeed for each mode the increment variance in the plane is at most $C_n |x-x'|$, since
+$\int_{\R^2}|k|(1+|k|^2)^{-2}\dd k<\infty$. The same dyadic nets apply.
+
+\head{Where dimensional reduction enters.}
+Put $\phi_j=\sqrt b\, U^n_j$. This is a strong solution of
+\[
+             (1-\Del_x)\phi+\nabla V(\phi)=\sqrt b\,\Wh_\bullet,
+ \quad
+     V(y)=\sum_{j=0}^{n-1}
+          \left(\frac{(y_{j+1}-y_j)^2}{2b^2}
+                         +b V_\delta(y_j/\sqrt b)\right).         \tag{9}
+\]
+In particular the gradient of the local term is $-\sqrt b\, f_\delta(y_j/\sqrt b)$. The potential is positive, smooth and convex, with itself and its first two derivatives of at most polynomial growth, and adding the squared Euclidean norm gives strict convexity. The strong solution has the required subexponential growth. These verify Hypothesis C and the solution class for Theorem 4 of [ADG], with mass one.
+
+\parttitle{gibbs}{5.1. The finite Gibbs law}
+\noindent By that theorem and equation (7) of [ADG], at $x=0$ in the plane the density of $\phi$ on $\R^n$ is proportional to $\exp[-4\pi(|y|^2/2+V(y))]$. Returning to the variables $u_j=U^n_j(0)$ gives
+\[
+ \boxed{\quad
+ \frac1{Z_{n,\delta}}\exp\left(
+   -4\pi\sum_{j=0}^{n-1}
+         \left[\frac{(u_{j+1}-u_j)^2}{2b}
+                   +b\left(\frac{u_j^2}2+V_\delta(u_j)\right)\right]
+                   \right)\prod_j\dd u_j .\quad}                   \tag{10}
+\]
+We will pass to the limit on both sides of this law. Its Gibbs form is used only after the planar reduction at finite $n$ and fixed regularization.
+
+\head{A normalization check.}
+Without the nonlinear source, the massive field on $\R^3$ has point variance $1/(8\pi)$. The loop suggested by (10) has Brownian variance per unit length $1/(4\pi)$ and harmonic killing $2\pi u^2$. It gives this same stationary variance. In particular the $\sqrt b$ in (9) and the $4\pi$ in (10) both affect the inverse-square potential after taking the continuum limit.
+
+\head{Why a circle.}
+The compact direction gives a finite normalizing integral with no endpoint conditions in that direction. It also lets us use a finite-component smooth system. We do not invoke dimensional reduction for a singular interaction in three dimensions.
+
+\parttitle{mesh}{6. Removing the mesh on the equation side}
+\noindent At fixed $T,\delta$ we show
+\[
+       \sup_{x,j}\|U^n_j(x)-X_\delta(x,z_j)\|_{L^2(\PP)}
+                                                \longrightarrow0 . \tag{11}
+\]
+Here $X_\delta$ is on $\Cyl_T$ with the cell coupling of Section 5.
+
+\head{Linear part.}
+Use Fourier modes $\exp(2\pi i k z/T)/\sqrt T$ in the last coordinate. At the nodes use the same functions for $-n/2<k\le n/2$, with counting measure times $b$. The discrete eigenvalues of $-\Del_n$ are
+\[
+                 \lambda_{k,n}=4b^{-2}\sin^2(\pi k/n)
+                   \longrightarrow (2\pi k/T)^2.
+\]
+For these indices $\lambda_{k,n}\ge 16 k^2/T^2$. In the discrete white-noise expansion the Fourier functions paired with the noise are constant on the cells, equal to their values at the left endpoints. They are orthonormal and converge in $L^2$ to the continuous modes for every fixed $k$.
+
+For $G_{c,n}\Wh_\bullet$, the contribution to the point variance of a mode is
+\[
+  \frac1T\int_{\R^2}\frac{\dd k'}{(2\pi)^2(c+\lambda_{k,n}+|k'|^2)^2}
+                      =\frac{1}{4\pi T(c+\lambda_{k,n})}.
+\]
+The same formula with the limiting eigenvalues holds in the continuum. Orthogonality makes the tails uniformly small. For the finitely many remaining modes, the noise pairing kernels converge in squared norm by the cell approximation and dominated convergence of the planar multipliers. Translation in the plane and multiplication by node phases leave the bounds uniform. This proves the linear comparison for every fixed $c>0$.
+
+\parttitle{contract}{6.1. Comparing the nonlinear terms}
+\noindent Write $R_n$ for restriction to the cycle nodes. For $H=L X_\delta+f_\delta(X_\delta)$ we have
+\[
+  \sup_{x,j}\left\|
+       G_{c,n}R_n H(x,j)-R_n G_c H(x,j)\right\|_{L^2(\PP)}
+                                            \longrightarrow0 .    \tag{12}
+\]
+Indeed $H$ has uniformly bounded second moments and is uniformly mean-square continuous in the last coordinate. Use continuity, stationarity and the weighted bound of Section 3.1. Approximate in this norm by trigonometric polynomials in the circular coordinate using the positive Fej\'er kernels. Both resolvents have norm at most $1/c$ for the supremum of pointwise $L^2(\PP)$ norms, by Minkowski. On each fixed Fourier mode their difference is given by the planar resolvents with mass parameters $c+\lambda_{k,n}$ and $c+(2\pi k/T)^2$. Its norm tends to zero by the resolvent identity. This proves (12).
+
+Set $c=1+L$ with $L$ from Section 3. Compare
+\[
+ \begin{aligned}
+ U^n &= G_{c,n}\Wh_\bullet+
+                 G_{c,n}\big(L U^n+ f_\delta(U^n)\big),\\
+ X_\delta &=G_c\Wh+G_c H .
+ \end{aligned}
+\]
+The norm on the left of (11) is finite for each $n$. By (12) and the linear comparison it is bounded by $o(1)$ plus $L/c$ times itself. This proves (11).
+
+Consequently the Gibbs array (10), evaluated at the nodes just to the left of a finite list of spatial arguments, converges jointly in law to the corresponding values of $X_\delta(0,\cdot)$. This uses continuity at the target arguments, with the regularization still fixed. No estimate growing with $L$ has to survive a simultaneous removal of both cutoffs.
+
+\parttitle{loops}{7. The loop law and the wall at zero}
+\noindent Rescale height by $y_j=\sqrt{4\pi}\,u_j$. Now (10) is the law of a Brownian loop with grid killing
+\[
+           b\sum_j W_\delta(y_j),\qquad
+ W_\delta(y)=\frac{y^2}{2}
+                  +4\pi V_\delta\left(y/\sqrt{4\pi}\right).
+\]
+More precisely integrate over $y\in\R$ with Lebesgue measure, put $Y_t=y+\bb_t$ for a standard Brownian bridge $\bb$ from zero to zero on $[0,T]$, multiply by the free diagonal heat density $(2\pi T)^{-1/2}$ and by $\exp(-b\sum_j W_\delta(Y_{jb}))$, then normalize. The finite-dimensional bridge density is the product of heat kernels divided by the diagonal heat density, proving this representation.
+
+For bounded continuous tests of a fixed list of coordinates the limit as the mesh goes to zero gives the weight
+\[
+                         \exp\left(-\int_0^T W_\delta(Y_t)\dd t\right).
+\]
+Indeed use pathwise continuity. Uniformly over all grids the weights are at most
+\[
+           \exp\big(-T(|y|-\|\bb\|_\infty)_+^2/2\big).
+\]
+The integral in $y$ is bounded by $2\|\bb\|_\infty+C/\sqrt T$, integrable over bridges by the representation $\bb_t=B_t-(t/T)B_T$ in terms of Brownian motion and the reflection bound. The limiting normalizing integral is positive.
+
+\head{The cutoff limit.}
+Send $\delta\downarrow0$, using the same domination. On strictly positive paths the potential tends to
+\[
+                  W(y)=\frac12\left(y^2+\frac{g}{y^2}\right),
+                   \qquad g=16\pi^2a=r(r-1).
+\]
+A path going strictly negative spends positive time there and its weight tends to zero. For each bridge the set of initial heights for which the minimum is exactly zero consists of one point, hence is null in this integral. The surviving integral is positive, for instance on bridges lying between two positive constants after translation. By Section 3.1 this proves the loop formula for $\sqrt{4\pi}\,X_T(0,\cdot)$.
+
+\parttitle{semigroup}{8. A positive kernel on the half-line}
+\noindent For $y,z>0$ let $K_t(y,z)$ be the free one-dimensional heat density at time $t$ times the bridge expectation from $y$ to $z$ of
+\[
+            \ind_{\{\min_{[0,t]} Y>0\}}\,\exp\left(-\int_0^t W(Y_u)\dd u\right).
+\]
+It is strictly positive since a thin tube around the positive straight segment has positive bridge probability. It is symmetric by reversal and gives a semigroup by conditioning at intermediate points. The same kernel acting on functions can be written as a Brownian expectation starting at $y$, stopped upon hitting zero, with the exponential weight. We also write $K_t$ for this integral operator. It is a contraction on $L^2(0,\infty)$ by comparison with the free heat kernel and is positive semidefinite since $K_t=K_{t/2}^2$.
+
+The loop integral of Section 7 shows that $\int K_t(y,y)\dd y<\infty$ for every $t>0$. By symmetry and the semigroup property this integral is the squared Hilbert--Schmidt norm of $K_{t/2}$. In particular all $K_t$ are trace class, with trace the indicated diagonal integral. For a loop of length $T$ and times $0=t_0<t_1<\cdots<t_m<T$, the expectation of a product of bounded functions $h_j$ at those times is
+\[
+   \frac{\Tr\left(M_0 K_{t_1} M_1 K_{t_2-t_1}\cdots
+                M_m K_{T-t_m}\right)}{\Tr K_T} ,                 \tag{13}
+\]
+where $M_j$ is multiplication by $h_j$. When $m=0$ the numerator is $\Tr(M_0 K_T)$. This follows by the same bridge conditioning and the Hilbert--Schmidt trace pairing, splitting a time interval if necessary. All the multiple integrals for bounded tests are absolutely convergent by the positive-kernel formula.
+
+\parttitle{ground}{9. Opening the loop}
+\noindent Write
+\[
+          \phi(y)=y^r\e^{-y^2/2},\qquad E=r+\half=q/2.
+\]
+The indicial equation $r(r-1)=g$ gives
+\[
+              \half\phi''-W\phi=-E\phi,\qquad
+                         K_t\phi=\e^{-Et}\phi .                  \tag{14}
+\]
+For the second identity apply It\^o's formula to $\phi(B_s)$ times
+$\exp(Es-\int_0^s W(B_u)\dd u)$ for Brownian motion starting at $y$, stopped at the first exit from $(\epsilon,M)$ or time $t$. The stochastic integral has zero expectation on the stopped interval. The boundary terms vanish as $\epsilon\downarrow0$ and $M\to\infty$ since they are bounded by $\e^{Et}$ times the boundary values of $\phi$. Bounded convergence on surviving paths gives (14).
+
+Since $K_1$ is compact, positive semidefinite and has a strictly positive kernel, its largest eigenvalue is simple with a positive eigenfunction. Indeed taking the absolute value of a real maximizer strictly increases the quadratic form if the function has sets of both signs of positive measure. A nonnegative eigenvector at the maximum is positive almost everywhere by the kernel. Two linearly independent real maximizers could be chosen orthogonal, which is impossible. By (14) the largest eigenvalue is $\e^{-E}$. Let $P$ project onto the span of $\phi$.
+
+It follows that $\e^{Et}K_t\to P$ in trace norm. For integer times sum the powers of the remaining eigenvalue ratios, dominated by their summable first powers. For noninteger times use the semigroup property and the uniform bound for the normalized operator over an interval of length one. In particular $\e^{ET}\Tr K_T\to1$.
+
+\parttitle{line}{9.1. The stationary line law}
+\noindent In (13) let $T\to\infty$ with the observation times fixed. By Section 4 we obtain for $\sqrt{4\pi}\,X(0,\cdot)$ the stationary Markov law with initial density and transition kernel
+\[
+       \frac{\phi(y)^2}{\|\phi\|_2^2}\dd y,\qquad
+           P_t(y,\dd z)=\e^{Et} K_t(y,z)\frac{\phi(z)}{\phi(y)}\dd z .
+                                                                    \tag{15}
+\]
+Indeed use first bounded continuous functions to compare the two limits. The limiting trace pairs the remaining product with $\phi/\|\phi\|_2$ on each side and supplies the factor $\e^{Et_m}$. Formula (14) normalizes the transition kernel. Translation and rotation invariance extend the assertion to every fixed straight line. No Markov property in the full three-dimensional domain has been assumed.
+
+Under (15) the variable $y^2$ has the gamma law in (4). To compute the transition transform, the elementary identity
+\[
+  \phi^{-1}\big(\half\pd_y^2-W+E\big)
+                   \big(\phi(y)F(y^2)\big)
+      =2zF''(z)+(q-2z)F'(z),\qquad z=y^2
+\]
+uses $\phi'/\phi=r/y-y$. For initial $F_0(z)=\e^{-\lambda z}$ this evolution has the bounded solution
+\[
+            F_t(z)=D_t^{-q/2}\exp(-\lambda \e^{-2t}z/D_t)
+\]
+by differentiation. Apply the stopped calculation of (14) to
+$\phi(B_s)F_{t-s}(B_s^2)$ with the same exponential factor. The boundary terms obey the previous bound since $0\le F_u\le1$. This gives $\int P_t(y,\dd z)\e^{-\lambda z^2}=F_t(y^2)$. Squaring is invertible on the positive half-line, so (4) follows, and (5) follows by integration of its density.
+
+\parttitle{field}{10. Removing any residual singular measure}
+\noindent The field just constructed is stationary and nonnegative. We now check the full equation (3), including at possible contacts. In particular no extra singular source is needed there.
+
+For fixed $\delta$ the bounded correction equals $G_1 f_\delta(X_\delta)$, by the equation and uniqueness of bounded solutions of the homogeneous massive equation. Stationarity and the mean-zero linear field therefore give
+\[
+           \EE f_\delta(X_\delta(0))=\EE X_\delta(0)
+                                   \longrightarrow\EE X(0).
+\]
+The convergence follows by the common bound of Section 3.1. Since $q>3$, (4) gives a finite negative third moment. More precisely
+\[
+ \frac{\EE X(0)}{\EE X(0)^{-3}}
+       =\frac{\Gamma((q+1)/2)}
+              {(4\pi)^2\Gamma((q-3)/2)}
+       =\frac{(q-1)(q-3)}{64\pi^2}=a .                           \tag{16}
+\]
+Because $X(0)>0$ almost surely, $f_\delta(X_\delta(0))$ converges almost surely to $aX(0)^{-3}$. Both are nonnegative and the expectations converge to the same value. Applying dominated convergence to their minimum gives convergence in $L^1$. By stationarity this is also convergence in expected local $L^1$ norm. The regularized equations now give (3) in distributions almost surely, using a countable exhaustion and a subsequence for the local norms. In particular (3) is valid on a common full-probability event for all spatial test functions.
+
+\head{A two-point consequence.}
+Every pair of points lies on a line. For $\lambda,\mu\ge0$ set $S_x=4\pi X(x)^2$. Integrating (4) against the stationary law gives
+\[
+ \EE \e^{-\lambda S_x-\mu S_y}
+    =\left((1+\lambda)(1+\mu)-\lambda\mu\e^{-2|x-y|}\right)^{-q/2}.
+                                                                    \tag{17}
+\]
+For example $\operatorname{Cov}(S_x,S_y)=(q/2)\e^{-2|x-y|}$. The line law alone makes no claim about a joint law of three noncollinear points.
+
+\parttitle{local}{11. A common local comparison}
+\noindent We next prove (1). The following transfer uses only one-point probabilities for the elliptic reference. Put $U=\ui$ and let $Y_*$ denote either $U$ or $X$. Both are continuous, nonnegative and have locally integrable inverse cubes. Both solve
+\[
+    -\Del Y_*=\Wh+aY_*^{-3}-F_*,
+     \qquad F_*\ge0,\qquad
+    \PP\big(\|F_*\|_{L^\infty(B_1)} > M\big)\le C\e^{-c M^2}.       \tag{18}
+\]
+Here $B_s$ is the ball centered at zero of radius $s$. For $X$ use (3), with $F_*=X$, and Section 3.1. For $U$ use $F_*=\pd_t U_a(1,\cdot)$ in the sense of the time slice of \emph{Critical-Geometry}, Sections 2 and 8. Both fields are increasing under nonnegative deterministic $L^2$ shifts of the noise. For the parabolic field this follows by comparison of the solution maps, as in Section 4 of \emph{Critical-Threshold}.
+
+Fix $0<\eta<1$ and let $V$ be the local solution on $B_\eta$ with constant boundary height $K>0$, driven by the unconditioned white noise in the ball. We use Sections 3--3.1 of \emph{Critical-Threshold}, with space scaled to this ball. Thus $V$ is continuous, nonnegative, has locally integrable inverse cube and
+\[
+         -\Del V\ge\Wh+a V^{-3},\qquad
+         -\Del V=\Wh+a V^{-3}\ \text{on }\{V>0\}.
+\]
+It increases with the forcing. Write $p_V(h)=\PP(V(0)\le h)$ and similarly for $p_{Y_*}$.
+
+\head{Boundary comparison.}
+Choose $K$ sufficiently large that both events $\{\sup_{\pd B_\eta}Y_*\le K\}$ have probability at least $1/2$. These events are decreasing in the noise, as is $\{V(0)\le h\}$.
+
+\parttitle{transfer}{11.1. The logarithmic cost of the comparison}
+\noindent These are events of full white noise. Their intersection has at least the product probability by positive association. For clarity, condition on normalized indicators of disjoint small cubes. The coordinates are independent Gaussian variables and each conditional probability is nonincreasing in each coordinate by the shift comparison and Fubini. The two-function inequality follows in one coordinate by two independent copies and then by induction. Refine the dyadic cubes and exhaust space to pass to the event indicators in $L^2$.
+
+When the boundary event holds, $Y_*\le V$ in the ball. Indeed $Y_*-V$ is distributionally subharmonic on its positive set by (18) and the decreasing power. Consequently
+\[
+                           p_{Y_*}(h)\ge\half p_V(h).              \tag{19}
+\]
+
+\head{The converse with a small loss.}
+Put $\psi(x)=K|x|^2/\eta^2$, so $\psi(0)=0$ and $\Del\psi=6K/\eta^2$. Whenever $\|F_*\|_{L^\infty(B_1)}\le M$, the field $Y_*+\psi$ is a supersolution for the local problem with noise shifted by
+\[
+                -g,\qquad g=(M+6K/\eta^2)\ind_{B_\eta}.
+\]
+This follows from (18), since adding a nonnegative value decreases the inverse cube. Compare on the open set where the shifted local solution exceeds this supersolution. The local solution there is positive and obeys equality. Thus for any $P>1$,
+\[
+  \begin{split}
+   p_{Y_*}(h)
+      &\le C\e^{-cM^2}+\PP\big(V[\Wh-g](0)\le h\big)\\
+      &\le C\e^{-cM^2}
+         +\exp\big((P-1)\|g\|_2^2/2\big)\,p_V(h)^{1-1/P}.
+  \end{split}                                                       \tag{20}
+\]
+The notation $V[\cdot]$ here indicates the forcing. The last inequality is H\"older applied to the Gaussian density $\exp(-\Wh(g)-\|g\|_2^2/2)$. The shift is deterministic even though the field $F_*$ is random.
+
+\parttitle{limits}{12. Transfer of the exact exponent}
+\noindent In (18) take common constants for the two fields. Choose $B>0$ fixed so $cB^2>q+1$ and put $M=B\sqrt{\log(1/h)}$. Then, at fixed $\eta,K,P$,
+\[
+ \lim_{h\downarrow0}
+       \frac{(P-1)\|g\|_2^2}{2\log(1/h)}
+                    =\frac{2\pi}3(P-1)\eta^3 B^2 .
+\]
+In particular for any $P>1$ and any $\epsilon>0$ we can choose $\eta$ so small that the limit is below $\epsilon$. Only after fixing this radius need we choose $K$ for (19). The term $6K/\eta^2$ may be arbitrarily large at fixed radius. Its contribution to the displayed limit is zero.
+
+Use (19) for one field and (20) for the other. In both directions, for all sufficiently small $h$,
+\[
+ \begin{aligned}
+ p_U(h)&\le C h^{q+1}+h^{-\epsilon}(2p_X(h))^{1-1/P},\\
+ p_X(h)&\le C h^{q+1}+h^{-\epsilon}(2p_U(h))^{1-1/P}.
+ \end{aligned}                                                      \tag{21}
+\]
+By (5) the first inequality bounds the lower logarithmic exponent of $p_U$ from below by $q(1-1/P)-\epsilon$. In the second one the term $C h^{q+1}$ is smaller than half the left side for small $h$. This bounds the upper exponent from above by $(q+\epsilon)/(1-1/P)$. Sending $P$ to infinity and $\epsilon$ to zero proves (1). \hfill$\square$
+
+\head{Dependencies.}
+This proof of (1) uses the time-slice estimates, the local Dirichlet comparison and full-noise order. It does not need a prior existence theorem for the exponent, an independent-subtree construction or any geometric conclusion. Thus (1) can be combined with more than one approach to the contact problem.
+
+\parttitle{outcomes}{13. Consequences for the particle limit}
+\noindent Use the stationary tail $\PP(\xi_-\ge L)\sim c_- L^{-4}$ and one-site variance $v>0$ of \emph{Capacity-Limit}, with $\G$ the lattice Green value used there. The normalized strength is $a=c_-\G^3/(3v^2)$. The resulting threshold for $c_-$ is
+\[
+ \boxed{\qquad \ca=\frac{45v^2}{64\pi^2\G^3}.\qquad}               \tag{22}
+\]
+Here $\G=\int_0^\infty p_s(0)\dd s$ is for the lattice walk of that draft and $v$ is fixed. In these units the normalized threshold satisfies
+\[
+      0.02374715241617291518<\ac<0.02374715241617291519
+\]
+by interval evaluation of (2). The assertion is about the zero set of the limiting integrated field. It makes no statement about a count of microscopic stationary particles. The singularity of their limiting density at contact is locally integrable as in \emph{Critical-Geometry}.
+
+\head{Contact.}
+Apply the exponent criterion of \emph{Critical-Threshold}, Sections 12--18. The transition is given by $q(a)=6$ with extinction already at equality. Solving this equation yields (2) and (22). For small $a$ the gap between $3/2$ and the dimension is
+\[
+                  16\pi^2 a+O(a^2).
+\]
+For large $a$ one has
+\[
+          q(a)=8\pi\sqrt a+2+\frac{1}{16\pi\sqrt a}
+                                     +O(a^{-3/2}).
+\]
+The estimates at both ends refine the bounds of that draft. As $a$ approaches $\ac$ from below the dimension is $4\pi^2(\ac-a)+O((\ac-a)^2)$.
+
+\head{Moments.}
+Equation (1) implies that $\EE U(0)^{-s}$ is finite for $0<s<q$ and infinite for $s>q$ by the usual layer integral. At $s=q$ it is important to use more than the logarithmic exponent. The separate probability comparison in \emph{Hitting-Capacity}, Sections 3--8, gives $p_U(h)\asymp h^q$, hence logarithmic divergence of the truncated moment. The exact constant in the elliptic equivalent (5) has not been transferred to $U$.
+
+\parttitle{review}{14. Checks and review priorities}
+\noindent The main external input is [ADG] S. Albeverio, F. C. De Vecchi and M. Gubinelli, \href{https://arxiv.org/abs/1812.04422}{\emph{Elliptic stochastic quantization}}, also published in \href{https://doi.org/10.1214/19-AOP1404}{Annals of Probability}. The numbers Hypothesis C, equation (7) and Theorem 4 refer to the arXiv text. Only its finite-component, convex, full-plane assertion is used.
+
+\head{Items to check independently.}
+\begin{enumerate}[leftmargin=1.7em,itemsep=5pt]
+ \item The discrete Laplacian in (8) has mesh $b$. The planar noise there has variance factor $1/b$. After rescaling the field, (9) uses standard planar white noise. These three choices yield precisely the factor $4\pi$ in (10).
+ \item Equation (11) uses fixed $\delta$. The singular cutoff is removed by a stability estimate with a different norm in Section 3.1. Opening the circle is a third limit. No global estimate uniform in all discretization parameters is asserted.
+ \item The ground function belongs to a killed positive kernel. The stopped Brownian verification in (14) is needed to select the wall behavior. A formal differential equation in the interior alone would not do so.
+ \item Equation (16) is needed for the full distributional identity. A local limit restricted to positive values does not by itself exclude a measure concentrated on the zero set.
+ \item The geometric consequences use the earlier time-slice and contact drafts separately from (1). In (21) one has to choose the radius after the H\"older exponent and keep it fixed as the height decreases.
+\end{enumerate}
+
+\head{Finite checks.}
+The script \texttt{check\_exponent.py} tests the mesh and transition formulas and encloses $\ac$ using 224-bit ball arithmetic. The 24 declarations in \texttt{ExactExponent.lean} include the limiting squeeze from (21). In that check use $t=\log(1/h)$, set $1/P=e$, and first take $\epsilon=e/2$ with $cB^2>q+1$. For large $t$ the factor $2^{1-e}$ is absorbed by $\exp(et/2)$ and the faster Gaussian tail by $\exp(-(q+1)t)$. Dimensional reduction, the estimates yielding the two inequalities and the limit of the reference law remain analytic inputs. The multiplicative constant in the parabolic one-point tail, as distinct from its exponent and two-sided order, remains open here.
+\end{document}

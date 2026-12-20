@@ -1,0 +1,719 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The particle entrance at typical logarithmic times},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Typical logarithmic times}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.45}
+\begin{document}
+\setlength{\abovedisplayskip}{14pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{14pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\newcommand{\Ga}{\mathscr G}
+\newcommand{\Hr}{\mathcal H}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Eo}{\mathbb E_{\circ}}
+\newcommand{\Qq}{\mathbb Q}
+\newcommand{\ddx}{\,\mathrm d x}
+\newcommand{\Th}{\Theta}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\Av}{\mathop{\rm Av}\nolimits}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\XX}{\mathbf X}
+\newcommand{\XXp}{\mathbf X^{\rm part}}
+\newcommand{\Yy}{\mathcal Y}
+\newcommand{\Ps}{P^\dagger}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Es}{\mathbb E^\dagger}
+\newcommand{\Zz}{\mathbb Z}
+\pdfbookmark[0]{The particle entrance at typical logarithmic times}{title}
+\noindent{\color{navy}\LARGE\bfseries The particle entrance at typical\\logarithmic times\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Convergence of the empirical law below the freezing threshold\par}
+\medskip
+
+\noindent Take the balanced four-dimensional particle model of the manuscript. Allow the microscopic law and rates to vary with $K=d_f/d_s\to\infty$, the ratio of fast to slow diffusivity. Write $v$ for the charge variance and $k_*$ for the effective reaction constant of the given model. Suppose
+\[
+         \tau_K=k_*\sqrt v/d_f\longrightarrow \tau<4\sqrt2\,\pi ,
+          \qquad m=1+\frac{\tau^2}{32\pi^2}.
+\]
+On every logarithmic window of length $n=n_K$ with $\liminf n/\log K>0$ we obtain a vanishing \emph{average absolute error},
+\[
+ \boxed{\displaystyle
+   \lim_{K\to\infty}\limsup_{T\to\infty}
+   \frac1n\int_{Te^{-n}}^T
+     \big(|k_*t\rho(t)-m|+|k_* t^2 j(t)-m|\big)\frac{\dd t}t=0 .}
+                                                                    \tag{1}
+\]
+This precludes cancellations in the density and reaction averages. We also identify a limiting law of the rescaled random particle measures. A single particle realization, averaged on such a window, recovers this law in probability. It includes a slow measure of exact local dimension $4-\tau^2/(16\pi^2)$.
+
+\head{Method.}
+We work on the space of probability laws of entire continuum trajectories. Recurrence after changing the time scale lets us use the positive comparison of \emph{Unfrozen-Measure} for entrances whose means can vary with time. Self-similarity and uniqueness at each fixed contrast are not assumed.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, checks and typesetting. The analytical and probabilistic arguments require mathematical review.}
+
+\parttitle{particle}{1. Particle statements}
+\noindent Use i.i.d.\ sites with finite second count moment, positive variance $v$ of the difference, balanced initial means, and a finite positive or instantaneous pair rate. Label the faster species $A$ and the slower $B$. Use the manuscript's mean density $\rho$, mean reaction intensity $j$, opposite pair count expectation $C_t^{AB}(z)$ and pair factor $H(z)$ in (P1). Allow $r_K(T)=o(\sqrt T)$ at each fixed $K$. In addition to (1), the conclusion holds with the integrand replaced by
+\[
+             \sup_{z\in\Zz^4,\ |z|\le r_K(T)}
+                   | k_*^2t^2 C_t^{AB}(z)-H(z)m | .               \tag{2}
+\]
+One may also use the probability that both counts are positive in place of the count product expectation. The supremum is inside the time integral.
+
+Put $R_t=\sqrt{d_f t}$, $w_t=k_*t/R_t^4$ and $\xi_0=A_0-B_0$. Let $\XXp_t$ consist of the following measures with reference time $t$,
+\[
+ \begin{aligned}
+    \Wh_t^{\rm part}&=\frac1{\sqrt v\, R_t^2}
+                  \sum_{z\in\Zz^4}\xi_0(z)\delta_{z/R_t},\\
+    X_{t,u}^{i}&=w_t\sum_{z\in\Zz^4} i_{tu}(z)\delta_{z/R_t},
+                       \quad i=A,B,\quad u>0,\\
+    J_t^{\rm part}&=w_t\sum_{\text{reactions }(s,z)}
+                              \delta_{(s/t,z/R_t)},\qquad s>0 .
+ \end{aligned}                                                       \tag{3}
+\]
+The last sum gives one atom per reaction, at the time and site of removal of the pair. Observations are restricted to compact positive intervals in the variable $u$ and bounded spatial regions. We test the signed initial field against smooth compactly supported functions. The prefactors give unit white noise variance and unit reaction coefficient in the continuum equations.
+
+\parttitle{empirical}{1.1. The observed law on one realization}
+\noindent Write $\Ps$ for the law of
+\[
+            \XX^\dagger=(\Wh,A_u\dx,B_u,A^* B_u\dd u)
+\]
+from \emph{Unfrozen-Measure} [U] at strength $\tau$, with the notation of (3)--(5) there. At $\tau=0$ take $A_u=1/u$, $B_u=\dx/u$ and retain the white noise as a separate observation. We use the following tests $F$.
+\begin{itemize}
+\item Take finitely many smooth spatial tests of the initial field and finitely many evaluations of the species against continuous compactly supported spatial functions at fixed positive times $u$. Allow also integrals of the reaction measure against continuous compactly supported tests in positive time and space.
+\item Apply any bounded continuous real function of these coordinates. Single linear mass tests of either species are allowed without a bound.
+\end{itemize}
+Then
+\[
+       \lim_{K\to\infty}\limsup_{T\to\infty}
+             \EE\left|\frac1n\int_{Te^{-n}}^T F(\XXp_t)\frac{\dd t}t
+                                     -\Es F\right|=0 .              \tag{4}
+\]
+In particular this gives convergence of the empirical distribution of any finite observation vector, weakly in probability. The joint finite observations determine the law of the limit with continuous positive-time paths. Formula (4) tests the \emph{same} realization throughout each time window.
+
+The fast and slow labels in (3) apply to lattice particles. On the right of (4), $A_u$ and $B_u$ refer to the canonical limiting density and measure. For $\tau>0$, $B_u$ is singular with full support, given by the Gaussian measure and potential of [U]. Its dimension assertion in this note concerns this limiting law. There is no change of the order of the limits in (1) or (4), even for long windows.
+
+\parttitle{continuum}{1.2. Continuum conclusions}
+\noindent Use any entrance in the class of Section 1 of \emph{Logarithmic-Freezing} [G]. The joint law $P$ consists of $\Wh,a,b\dx,J\dx\dd t$ with
+\[
+ \begin{gathered}
+ a_t=\Delta a-ab,\qquad b_t=\be\Delta b-ab,\quad J=ab,
+               \qquad (a-b)(0)=\tau_K\Wh,\qquad \be=1/K,\\
+       \mu(t)=t\EE_P a(t,0)=t\EE_P b(t,0),\qquad
+                   \nu(t)=t^2\EE_P J(t,0) .
+ \end{gathered}
+\]
+In these equations subscripts on $a,b$ denote derivatives. These are jointly stationary solution maps of $\Wh$ with $1\le\mu(t)\le C_K$ on all positive times, finite local supremum moments and polynomial spatial growth on compact positive strips, and the Gaussian switching derivative (2) of \emph{Stationary-Entrance}. We use no uniform fixed-time upper bound on $\mu$ across models.
+
+For $t>0$ let $\Ss_t$ be the rescaling giving
+\[
+       \Wh^{[t]}(x)=t\Wh(\sqrt t\,x),\quad
+       a^{[t]}(u,x)=t a(tu,\sqrt t\,x),\quad b^{[t]}=t b(tu,\sqrt t\,x),
+       \quad J^{[t]}=a^{[t]}b^{[t]} ,
+\]
+with the same notation for the law. Write
+\[
+            \Av_{n,T} f=\frac1n\int_{Te^{-n}}^T f(t)\frac{\dd t}t .
+\]
+For the stated lengths, uniformly in the entrance and terminal time $T>0$, we will prove
+\[
+ \begin{aligned}
+       \Av_{n,T}\big(|\mu-m|+|\nu-m|\big)&\longrightarrow0,\\
+       \Av_{n,T}\dist(\Ss_t P,\Ps)&\longrightarrow0 .
+ \end{aligned}                                                       \tag{5}
+\]
+Here $\dist$ is any bounded metric of weak convergence in the topology specified next. We will also compare the two maps on the same noise.
+
+\parttitle{space}{2. A probability law as a state}
+\noindent We work with states $\zz=(P,\mu)$. Use for $P$ the topology of weak convergence on the product of the following local spaces,
+\begin{itemize}
+  \item $H^{-3}_{\rm loc}(\R^4)$ for the white noise,
+  \item $C_tL^1_{x,{\rm loc}}$ locally at positive times for the fast field,
+  \item vaguely continuous paths of locally finite nonnegative spatial measures for the slow field, with uniform convergence on compact positive time intervals in the vague topology,
+  \item locally finite nonnegative space-time measures on $(0,\infty)\times\R^4$ with vague convergence for the reaction.
+\end{itemize}
+The white noise belongs to the indicated space, for example by applying smooth compact cutoffs and integrating the Fourier second moment with weight $(1+|\xi|^2)^{-3}$. Use local uniform convergence on positive time for the extra coordinate $\mu$. These are separable complete metrizable spaces, using countable exhaustion. The extra coordinate permits direct control of the growth bounds needed in weak convergence arguments.
+
+The scaling operation acts continuously for every fixed $t>0$ and changes the profile to $\mu(t\,\cdot)$. On measures the rescalings are
+\[
+        B^{[t]}_u(\dd x)=t^{-1}B_{tu}(\sqrt t\,\dd x),\qquad
+        J^{[t]}(\dd u,\dd x)=t^{-1}J(t\dd u,\sqrt t\,\dd x).
+\]
+They agree with the formulas for densities. The symbol $J$ will also denote the reaction measure when this is clear from the arguments.
+
+From now on fix arbitrary sequences as in (5), including choices of $P_K$ and $T=T_K$. Consider the following probability on states,
+\[
+              \Pi_K=\frac1n\int_{Te^{-n}}^T
+                   \delta_{\Ss_t (P_K,\mu_K)}\frac{\dd t}t .         \tag{6}
+\]
+This averaging acts on laws. The random particle observations on one realization will be treated separately in Sections 12--13.
+
+\parttitle{tight}{2.1. Compactness of the states}
+\noindent By (2) of [G] and the strict inequality on $\tau$,
+\[
+                  \int \mu(u)\,\Pi_K(\dd\zz)\longrightarrow m      \tag{7}
+\]
+for every fixed $u>0$, uniformly even over $u$ by changing the terminal time. Since $\mu(u)/u$ is nonincreasing, bounds at the countable times $2^j$, $j\in\Zz$, suffice to bound the profiles on compact strips. By Markov's inequality choose deterministic upper bounds there holding simultaneously with probability arbitrarily close to one, uniformly for large $K$.
+
+For a sequence of states with such bounds the proof of [U], Sections 2--2.2, gives tightness of the laws of the fields. Indeed (7) there holds with $\mu(u)/u$ as the mean. On a time interval $[l,L]$, the local fast supremum and the time supremum of the slow mass on any fixed cube have norms in each $L^p(P)$ bounded by
+\[
+                         C_{l,L,Q,p}(1+\mu(l/2)).                  \tag{8}
+\]
+The constants are uniform in translates of the cube. Use heat domination from $l/2$, as in [U]. The product then bounds the corresponding local reaction mass per unit time. The same estimates give equicontinuity of the profiles by
+\[
+                          t\mu'(t)=\mu(t)-\nu(t).
+\]
+Indeed $\EE_P J(t,0)$ equals the expected reaction mass per unit time on a unit cube by stationarity. The compactness argument of [U] uses precisely the strip bounds and the weak equations. This proves tightness of (6).
+
+Pass to any weak limit $\Pi$. It is invariant under each $\Ss_t$, since the translation of the interval in (6) changes bounded integrals by at most twice the supremum times $|\log t|/n$. Moreover $\Pi$ is supported on states which are limits of individual rescaled states along subsequences with $K\to\infty$. One way to see this is to intersect the closed tail unions, taking the closure after the union of all rescalings for each tail.
+
+\parttitle{limits}{2.2. Properties at a fixed limiting state}
+\noindent Write $(\Wh,A,B,J)$ for the random objects under such a limiting $P$, retaining the coordinate $\mu$ of the state. The strip bounds hold with the limiting profile. In particular $\mu(t)/t$ is the intensity of $A_t\dx$ and $B_t$ at every positive time by uniform integrability in this deterministic convergent subsequence. This explains why it is important to carry the profile in the state.
+
+Section 2.2 of [U] gives
+\[
+  \partial_t A=\Delta A-J,\qquad \partial_t B=-J,\qquad
+           0\le J\le A^*(t,x)B_t(\dd x)\dd t ,                     \tag{9}
+\]
+where $A^*(t,x)=\lim_{h\downarrow0}T_h A_{t-h}(x)$ and $T_h$ is heat flow of generator $\Delta$. In particular
+\[
+               B_s\ge B_t\ge
+                    \exp\left(-\int_s^t A^*(u,\cdot)\dd u\right) B_s
+                                 \qquad(0<s<t).                    \tag{10}
+\]
+The proof uses only strip bounds, positivity and $\be\to0$. The centered derivative estimates (7) of [U] pass in their moment form with $\tau_K$ bounded. The trace of $A-B$ is $\tau\Wh$ in mean square on compact smooth tests by the integrated centered flux estimate of [U], Section 3.
+
+If $\tau=0$ then each smooth compact spatial field test at a fixed time has vanishing variance in the limit by the derivative bound with prefactor $\tau_K$. Thus $A_t=B_t=\mu(t)/t$ in density notation. The next section gives $\int\mu(1)\dd\Pi=1$ in this case. Since $\mu\ge1$, invariance and continuity give $\mu\equiv1$ for almost every state. This forces $J=\dx\dd t/t^2$ by (9). Hence for $\tau=0$ one may go directly from Section 3 to Section 10, with (27)--(28) already obtained by concentration on this one state and the uniform integrability in Section 3.
+
+\parttitle{drift}{3. Zero mean drift on the space of states}
+\noindent The lower bound in (2) of [G] applies for all diverging lengths. For each $\epsilon>0$ this gives an $N_\epsilon$ such that for all sufficiently large indices of our sequence, every terminal time and all lengths $d\ge N_\epsilon$, the profile average is at least $m-\epsilon$. If not, take increasing indices with counterexamples of increasing lengths. Here the strengths converge to $\tau$, and the amplitude formula of [G] is continuous. Passing to each limiting state gives
+\[
+        \frac1d\int_{t e^{-d}}^t\mu(u)\frac{\dd u}u
+                       \ge m-\epsilon\qquad(d\ge N_\epsilon,\ t>0).
+                                                                    \tag{11}
+\]
+This passage uses fixed finite intervals, and holds simultaneously since the profile convergence is locally uniform.
+
+On the other hand $\int\mu(1)\dd\Pi\le m$ by (7) and lower semicontinuity. Average (11) over $\Pi$ and use invariance. Letting $\epsilon$ decrease to zero yields
+\[
+                     \int\mu(1)\dd\Pi=m .                           \tag{12}
+\]
+The nonnegative variables $\mu(u)$ under $\Pi_K$ are uniformly integrable for each fixed $u>0$ along this subsequence, because they converge in law and their expectations converge to the expectation under $\Pi$.
+
+We will use one more consequence. For $\Pi$-almost every state and each $\eta>0$,
+\[
+         \mu(t)\le C_{\zz,\eta}\max(t^\eta,t^{-\eta})
+                                      \qquad(t>0).                 \tag{13}
+\]
+At $t=2^j$ this follows by summable Markov bounds from (12) and invariance. On the intermediate intervals use monotonicity of $\mu(t)/t$. A countable sequence of positive exponents tending to zero suffices. We work on the invariant set of these states.
+
+\parttitle{return}{4. Recurrence with the integral of the drift}
+\noindent Let $S=\Ss_{e^{-1}}$, an invertible map preserving $\Pi$, and set
+\[
+        D_n(\zz)=\int_{e^{-n}}^1(m-\mu(t))\frac{\dd t}t,\qquad
+                  D_{n+k}=D_n+D_k\circ S^n .
+\]
+For each $\epsilon>0$, (11) and $\mu\ge1$ give
+\[
+         D_k\le\epsilon k+C_\epsilon,\qquad
+         D_n-D_k\le\epsilon(n-k)+C_\epsilon
+                           \quad(0\le k\le n).                     \tag{14}
+\]
+Because $\EE_\Pi D_n=0$, the first bound implies $\EE_\Pi |D_n|=2\EE_\Pi(D_n)_+=o(n)$. By both bounds, $\max_{0\le k\le n}|D_k|/n\to0$ in probability.
+
+Consider the invertible measure preserving map
+\[
+            (\zz,y)\longmapsto(S\zz,y+D_1(\zz))
+\]
+with measure $\Pi(\dd\zz)\dd y$. There is no set of positive measure whose forward images are pairwise disjoint up to null sets. Otherwise restrict it to $|y|\le b$ with measure $a>0$. Choose $0<\epsilon<a/4$. For each large $n$ retain only the part where $\max_{k\le n}|D_k|\le\epsilon n$. At least $a/2$ of the measure remains by the convergence in probability. Its first $n$ images lie in $|y|\le b+\epsilon n$, which has measure $2b+2\epsilon n<na/2$ eventually. This contradicts disjointness.
+
+Consequently almost every point of each measurable set returns to it infinitely often. Indeed the subset with no future return would have disjoint forward images. Points with only finitely many returns belong to countably many inverse images of this null set. This reasoning applies to the product measure without requiring its total mass to be finite.
+
+\parttitle{return2}{4.1. Simultaneous returns of observables}
+\noindent For any chosen countable family $(F_i)$ of finite real measurable functions of the state, almost every $\zz$ admits $n_i\to\infty$ such that
+\[
+ \begin{aligned}
+       S^{n_i}\zz&\longrightarrow\zz,\qquad D_{n_i}(\zz)\longrightarrow0,\\
+           F_j(S^{n_i}\zz)&\longrightarrow F_j(\zz)\qquad\text{for all fixed }j.
+ \end{aligned}                                                       \tag{15}
+\]
+To prove this, apply the recurrence just proved to the inverse images of a countable base in the space of states, the countable product of observable values and the extra real coordinate $y$. Take a sequence of neighborhoods shrinking to the starting point. Fubini permits choosing a suitable $y$ for each of almost all $\zz$. The difference in its values is exactly $D_{n_i}(\zz)$.
+
+The ability to include measurable functions is useful here. The spatial positive parts of random signed measures that occur below are measurable, but one cannot deduce their convergence from weak convergence of states. We will record mean square approximation errors of these observables when choosing (15).
+
+\head{Scaling at a fixed state.}
+Write $P_t$ for the law at $\Ss_t\zz$, so that $\mu_t(u)=\mu(tu)$. A statement under $P_t$ can always be read under $P$ by a change of scale. For the coming calculation $s=e^{-n_i}$ tends to zero and the laws used on unit spatial cells are $P_s$. Except for the original stationarity in space they may differ from $P$. We will need uniform estimates in precisely this sequence of laws.
+
+For $\tau>0$ put $\kappa=\tau^2/(16\pi^2)\in(0,2)$. Use the weights and Gaussian measure of [U],
+\[
+       \ph_{s,t}=\tau\int_s^t T_u\Wh\dd u,\qquad
+       R_{s,t}=(s/t)^{\kappa/2} e^{-\ph_{s,t}},\qquad
+       M_t=\lim_{r\downarrow0}R_{r,t}\dx .
+\]
+In every state the last law is the same, has full support and satisfies $M_t=R_{s,t}M_s$.
+
+\parttitle{potential}{5. The positive comparison with a variable mean}
+\noindent Fix a limiting state satisfying (13). With $N_h=\int_0^h T_v\dd v$ as in [U], put
+\[
+ \begin{aligned}
+   \La_t&=\int_0^t T_t(A_u-\mu(u)/u)\dd u-N_t A_t,\\
+   U_t&=\La_t+N_t B_t,\qquad U_t^*=\lim_{h\downarrow0}T_h U_t .
+ \end{aligned}
+\]
+All centered heat bounds in [U], Section 3, are unchanged, since the estimates are on the fluctuations. Thus the first integral converges with the same local bounds. The calculation in (12)--(13) there gives
+\[
+ \begin{aligned}
+   (\partial_t-\Delta)U&=B-\mu(t)/t,\qquad
+   \partial_t U=A-\mu(t)/t-\tau T_t\Wh,\\
+   U_t^*&=U_s^*+\int_s^t A^*(u,\cdot)\dd u
+                       -\int_s^t\mu(u)\frac{\dd u}u-\ph_{s,t}.
+ \end{aligned}                                                       \tag{16}
+\]
+The last line follows by spatial heat regularization exactly as there, using the time shift in the fast integral. All expressions are covariant under rescaling of the whole state. In particular $U$ at the rescaled state has the law of $U_{tu}(\sqrt t\,\cdot)$ jointly with the other rescaled fields.
+
+To justify finiteness at slow points repeat the future decomposition (14) of [U]. For $u=2^j$, $j\ge0$, put $D=B_u-B_{2u}$. On a bounded cube $Q$,
+\[
+ \begin{aligned}
+ N_1D&\le Z_u=\sup_Q\left(\int_u^{2u} T_1 A_v\dd v +N_1 A_u\right),\\
+ \EE_P D(Q)&\le C_{\zz,\eta,Q}u^{-1+\eta},\qquad
+      \|Z_u\|_{L^p(P)}\le C_{\zz,\eta,Q,p}u^\eta .
+ \end{aligned}
+\]
+For the last estimate scale to a unit interval and use (8) with (13).
+
+\parttitle{coefficient}{5.1. Energy and the admissible coefficient}
+\noindent As $D(Q)\le B_1(Q)$, for each fixed $p\ge2$ Cauchy--Schwarz gives
+\[
+   \EE_P[(Z_uD(Q))^{p/2}]\le
+                 C_{\zz,\eta,Q,p}u^{-1/4+\eta(1/4+p/2)} .
+\]
+Choose $\eta$ small for this $p$ and sum as in [U], Section 4.1. The tail mass tends to zero since (13) gives $\EE_P B_u(Q)\to0$. Thus $B_t$ is locally in $H^{-1}$ with all moments on compact positive strips. Here one also uses domination by the measure at the left endpoint and (13) for each rescaling. The same argument as there gives $U_t\in H^1_{\rm loc}$ with all local norm moments and $|U_t^*|<\infty$ almost everywhere for $B_t$, simultaneously in $t$.
+
+Define
+\[
+  \Th_t=t e^{U_t^*}B_t,\qquad
+  C(s,t)=\exp\left(\int_s^t (m-\mu(u))\frac{\dd u}u\right).
+\]
+Combining (10), (16) and $m=1+\kappa/2$ now gives
+\[
+                  \Th_t\ge C(s,t)R_{s,t}\Th_s .                    \tag{17}
+\]
+The coefficient $C(s,t)$ is deterministic once the state is fixed. Put
+\[
+             c(\zz)=\sup\{c\ge0:\ \Th_1\ge cM_1\quad P\text{-a.s.}\}.
+\]
+It is finite, possibly zero at this stage. Indeed an unbounded sequence of such comparisons would imply $M_1=0$ by sigma finiteness of $\Th_1$. The comparison holds at the supremum. By scaling under $P$, $\Th_s\ge c(\Ss_s\zz) M_s$ for each fixed $s$. Measurability of $c$ follows by using rational comparisons, restricting to bounded cubes and the measurable sets $|U_1^*|\le j$ and $\{U_1^*=+\infty\}$, as in [U], Section 5.1.
+
+\parttitle{obs}{6. Which observables must recur}
+\noindent We choose the family in (15). Include $c$, all positive integer moments under $P$ of the mass and the $H^{-1}$ norm of $B_1$ restricted to a cube of side ten centered at zero, and the following approximation errors.
+
+For rational $a>0$, integer $j\ge1$ and $f_j$ from (17) of [U], set
+\[
+                H_t=(t f_j(U_t^*)B_t-a M_t)_+ .
+\]
+Here $f_j(w)=e^w\eta_j(w)$ with $\eta_j$ a smooth cutoff in $[0,1]$, equal to one on $[-j,j]$ and zero outside $[-j-1,j+1]$. We also use $H_t=\dx$. This is an input for the cell calculation only. All these measures scale with prefactor $t^{-2}$ for the spatial change at scale $t$, just as $M_t$ does.
+
+Use the notation of [U], Sections 8--8.1. For integer $R\ge1$ put
+\[
+ \begin{aligned}
+ g_R(y)&=\mathbf1_{|y|\le R}\,\tau\int_1^\infty p_v(y)\dd v,\\
+ Y_\infty(H)&=\int_{[0,1)^4}
+  \exp\left(-\tau\int_1^\infty(T_v\Wh(x)-T_v\Wh(0))\dd v\right) H_1(\dd x),\\
+ Z_R(H)&=\exp(-\Wh(g_R)-\|g_R\|_2^2/2)\,Y_\infty(H) .
+ \end{aligned}                                                       \tag{18}
+\]
+The norm of $g_R$ is spatial. These observables have all probability moments at each fixed $R$, by Gaussian increments on the unit cube and $H_1\le e^{j+1} B_1$ for the positive part. Unless the input is $\dx$, $Z_R(H)$ depends also on the state through the centered potential.
+
+Take a countable family of bounded smooth cylinders $F$ as in [U], Section 6, dense in $L^2(P)$ for each state. Include the constant functions zero and one. In (15) record $\EE_P|Z_R(H)-F|^2$ for every such choice of parameters and cylinder.
+
+\parttitle{mix}{6.1. Uniform mixing after the returns}
+\noindent The cylinders can use rational evaluation times, test functions from countable dense sets of compact smooth tests, and smooth bounded functions of finitely many real coordinates with bounded derivatives. Such a countable class suffices by approximation on finite-dimensional boxes. The reaction is determined by $B$ by (9). All recorded functions are measurable on the space of states. In particular potentials and increments are obtained by limits of measurable integrals, and the positive part of a signed measure can be tested by taking suprema over countable families. On exceptional states where a needed limit or moment fails one can define the recorded real value to be zero.
+
+Take a state satisfying (15) and the preceding full-measure properties. Along the chosen returns write $s=e^{-n_i}$, $P_s$ for the rescaled law, $C_s=C(s,1)$ and $c_s=c(\Ss_s\zz)$. Then $C_s\to1$ and $c_s\to c(\zz)$.
+
+For fixed cylinders $F,G$ as above the covariance under $P_s$ of $F$ and $G\circ\theta_z$ goes uniformly to zero as $|z|\to\infty$. Indeed the projection proof of (20) in [U] uses an absolute Gaussian derivative bound for fixed cylinder tests uniform in the contrast and in all rescaled maps, from the displacement bound. It passes to every limiting state with the same constants. Here $\theta_z$ is spatial translation.
+
+For two variables $Z_R(H)$ and $Z_R(H')$ in (18), this implies along the returns and $|z|\to\infty$ that
+\[
+  \EE_{P_s}\big[ Z_R(H)\,(Z_R(H')\circ\theta_z)\big]
+               \longrightarrow \EE_P Z_R(H)\,\EE_P Z_R(H') .       \tag{19}
+\]
+Indeed choose the approximating cylinders in $L^2(P)$ first. The recorded errors converge to the same errors on the return sequence, and the second moments stay bounded. The means also converge by the recorded errors with zero and one. Apply the uniform covariance bound for the cylinders and then make the approximation error arbitrarily small. This argument does not assume uniform mixing for discontinuous functions over arbitrary states.
+
+\parttitle{cell}{7. The cell comparison along the returns}
+\noindent The following consequence of Sections 7--10 of [U] will be used at this particular state. For the positive part $H$ with any fixed rational $a>0$ and $j$, suppose $P\{H_1\ne0\}>0$. Then for some deterministic $d=d(\zz,a,j)>0$, along the returns,
+\[
+ \begin{aligned}
+  \sigma_s&=R_{s,1}H_s,\qquad
+       \int\psi\dd\sigma_s\longrightarrow d\int\psi\dd M_1
+                    &&\text{in }L^2(P),\\
+  \sup_s\,\EE_P\int_Q|U_1^*|\dd\sigma_s&<\infty .
+ \end{aligned}                                                       \tag{20}
+\]
+Here $\psi$ is any continuous compactly supported spatial test and $Q$ any bounded cube. We verify the changes of law and the estimates needed for this use of [U]. The upper bound $aM_1\le\Th_1$ is not needed for (20).
+
+\head{Local noise stability.}
+For each limiting state, (21) of [U] compares its two tilted laws using a common realization of the translated noises. That proof uses the uniform negative norm bound on the finite-contrast switching response of \emph{Freezing-Law}, (25), on one strip, together with the bound on the derivative of the centered time integral. None of those derivative estimates depends on a constant profile. The actual centering at each time is deterministic in that state and cancels on taking differences. The coupling passes to the limit along each defining deterministic subsequence by the fixed-tilt approximation of [U], Section 7.2. Thus (21) there holds uniformly for the sequence $P_s$ and for $P$.
+
+Next, (22) of [U] uses local moments of the $H^{-1}$ norm of $B_1$, local mass bounds and bounded shifts. The first two bounds are uniform here by the choice in (15) and spatial stationarity. Hence the stability of the positive part in expected total variation holds uniformly, including after taking fixed higher moments by interpolation. This is the reason for recording the local energy moments separately.
+
+\parttitle{pair}{7.1. Separated cells and the extra tilt}
+\noindent In the cell proof of [U], the fields in coordinates $x=\sqrt s\,y$ now have law $P_s$. In particular the weight becomes $R_{1,1/s}$, and the measures on the cells are multiplied by $s^2$. Under a single shift $h_{1,1/s,z}$, or the sum of two such shifts for separating cells, the errors from spatial truncation to $g_R$ and from replacing the increments by their limits are uniform by the previous page and [U], Section 8.1. All estimates for the Gaussian increments are unchanged. The errors tend to zero taking $s\to0$ along the returns and the separation to infinity first, then $R\to\infty$.
+
+For fixed $R$ the truncated two shifts are disjoint eventually. Their joint density factors, so (19) is exactly the product estimate required. The one-cell tilted mean tends to
+\[
+                     d=\lim_{R\to\infty}\EE_P Z_R(H).
+\]
+This limit is positive by the strict positivity argument of [U], Section 8.2, applied at the single law $P$ using its local noise stability. For $\dx$ the coefficient is one. In particular the mixed centered pair estimate (25) of [U] holds in the current sequence. The domination in the pair sum is still by $C(1+|x-y|^{-2\kappa})$. Section 9 there proves the first line of (20).
+
+We need also (26) of [U] for $\nu_s^B=R_{s,1}sB_s$,
+\[
+          \|T_v\nu_s^B(0)\|_{L^p(P)}
+                     \le C_p v^{-\kappa(p-1)/2},
+                         \quad s\le v\le1,\quad 1<p\le2 .          \tag{21}
+\]
+In (27) there, the first scaling by $v$ leads to law $P_v$. The second scaling, for the fine cells of side $\sqrt{s/v}$, leads to $P_s$. Only the latter law needs uniform bounds on the unit masses under bounded shifts. Indeed the remaining variables in that calculation are Gaussian kernels and increments, including the effect of the extra coarse shift. The mass bounds hold by Section 7. This proves (21) without assuming a uniform bound at intermediate states $P_v$.
+
+\parttitle{tail}{7.2. Localization at the terminal potential}
+\noindent The masses $\nu_s^B(Q)$ have bounded second moments by the same cell estimates with $H_t=tB_t$, where only domination of the pair sum is needed. Thus the $\La_1$ term in the last bound of (20) is controlled by its local supremum moments. To treat $N_s B_1$ use (10) and the support of the truncation to get
+\[
+          N_sB_1\le N_sB_s\le j+1+|\La_s|
+                                             \qquad \sigma_s\text{-a.e.}
+\]
+After scaling by $s$, the supremum moments of $\La_1$ under the one-cell shifts are uniform along the returns. As in [U], Section 10.1, this uses only the centered heat estimates and the smoothed fast bound from time $1/2$ in the rescaled law. The relevant means $\mu(s/2)$ are bounded by (15). Summing the one-cell estimates over $Q$ gives the needed bound.
+
+For the remaining integral from $s$ to one split the heat lag in half by stationarity. For any fixed $P_0>2$ and $\eta>0$, by $B_1\le B_w$, (8) and (13),
+\[
+   \|T_{w/2}B_1(0)\|_{L^1(P)}=\mu(1),\qquad
+   \|T_{w/2}B_1(0)\|_{L^{P_0}(P)}\le C_{\zz,\eta,P_0} w^{-1-\eta}.
+\]
+For the second estimate rescale to state $P_w$ and sum the Gaussian tails over translated cubes. Put $q=4/(2-\kappa)$, $P_0=q^2$. Interpolating to exponent $q$ has weight $\gamma=1/(q+1)$ on the first bound. For $s\le w<2s$ use $p_{w/2}\le4p_s$ in (21) on the positive measure $\nu_s^B$. Thus (21) with $p=q/(q-1)$ bounds the split expectation for all $s\le w\le1$ by
+\[
+                   C w^{-(1+\eta)(1-\gamma)-\kappa/(2(q-1))}.
+\]
+This is integrable for small enough $\eta$, since $\gamma-\kappa/(2(q-1))=(2-\kappa)/(2(q^2-1))>0$. As in [U], Section 10, this completes (20).
+
+\parttitle{identify}{8. The coefficient saturates}
+\noindent Fix a returning state as in Section 6.1. If $\Th_1=c(\zz)M_1$ fails with positive probability, there exist a rational $a>c(\zz)$ and a finite $j$ such that $P\{H_1\ne0\}>0$. Indeed on each bounded cube and $|U_1^*|\le j$ the measure $\Th_1$ is finite and the cutoff there is one. If all the asserted positive parts vanished, send rational $a$ down to $c(\zz)$ and increase $j$. Off the union of these sets $\Th_1$ has zero mass by the energy assertion. This would give equality.
+
+Along the returns we have $c_s\le a$ for sufficiently small $s$. Under $P$ we know $\Th_s\ge c_s M_s$. Hence
+\[
+       \Th_1\ge C_s c_s M_1+C_s\sigma_s,\qquad
+                   C_s\longrightarrow1,\quad c_s\longrightarrow c(\zz) .
+                                                                    \tag{22}
+\]
+To see this use (17), $M_1=R_{s,1}M_s$ and
+\[
+           (s f_j(U_s^*)B_s-aM_s)_+\le\Th_s-c_sM_s.
+\]
+This is why we chose the rational $a$ strictly above the coefficient.
+
+We can pass (22) to random measurable tests on bounded cubes. Indeed, for $0\le F\le1$ supported in such a cube,
+\[
+       \EE_P\int F\dd\sigma_s\le
+               2e^D\EE_P\int F\dd B_1+C_Q/D
+\]
+for all sufficiently small $s$ on the return sequence, by (20), (22) and $C_s\ge1/2$. Thus the first convergence of (20) holds in expectation on these tests by approximation in the finite joint measure $P(\dd\omega)(B_1+M_1)(\omega,\dd x)$, exactly as in [U], Section 11. Restrict (22) to $U_1^*\le D$ there and pass to the limit. Since $\sigma_s$ vanishes where $U_1^*=+\infty$ by (16), so does $M_1$ by (20) and $d>0$.
+
+\parttitle{slack}{8.1. The time comparison has no slack}
+\noindent Exhaust the cubes and $D$ in Section 8. We get $\Th_1\ge(c(\zz)+d)M_1$ almost surely, contradicting the definition of $c(\zz)$. It follows that for $\Pi$-almost all states
+\[
+                 \Th_1=c(\zz)M_1,\qquad 0<c(\zz)<\infty .         \tag{23}
+\]
+Strict positivity follows also from $\mu(1)\ge1$ and finiteness of the potential at slow points.
+
+By invariance, for every time with rational logarithm simultaneously, (23) holds at that scale for almost all states. Write $c_t=c(\Ss_t\zz)$, so $\Th_t=c_tM_t$ under $P$ for these times by scaling. For $s<t$ among them,
+\[
+         L(s,t)=\log c_t-\log c_s-\int_s^t(m-\mu(u))\frac{\dd u}u
+                                                              \ \ge0
+\]
+by (17) and positive mass of $M_t$. These quantities are additive over consecutive intervals. By (15), $L(e^{-n_i},1)\to0$ along the returns. Positivity and additivity imply $L(s,t)=0$ for each such interval ending at or before one. Apply the same assertion at the states shifted by integer logarithmic times to cover every interval with rational logarithmic endpoints.
+
+Define the continuous version for all times by
+\[
+          \bar c_t=c(\zz)\exp\left(\int_1^t (m-\mu(u))\frac{\dd u}u\right),
+                         \qquad V_t=U_t-\log\bar c_t .             \tag{24}
+\]
+In particular $\bar c_t=c_t$ at all the chosen times. The exact ratio in (24), (16) and $M_t=R_{s,t}M_s$ imply equality in the lower bound of (10) for those times. As in [U], Section 12, fix a lower endpoint, use vague continuity and dominated convergence in the time integrals, and then exhaust the positive axis. We obtain equality there for all positive times, $J=A^* B_t\dd t$ and $\Th_t=\bar c_t M_t$ simultaneously.
+
+\parttitle{energy}{9. Comparison with a fixed canonical law}
+\noindent The law under $P$ now satisfies
+\[
+       B_t=t^{-1}e^{-V_t^*}M_t,\qquad
+       (\partial_t-\Delta)V=B-m/t,\qquad
+       \partial_t V=A-m/t-\tau T_t\Wh .                            \tag{25}
+\]
+Here $V^*$ is the spatial heat representative as in [U]. The signs in (25) use $(\log\bar c_t)'=(m-\mu(t))/t$ from (24). The time-dependent profile has disappeared from the equations.
+
+We compare the solution under $P$ with the canonical potential $V^\dagger$ of [U] evaluated at the same $\Wh$. Write $D=V-V^\dagger$, and take a smooth compactly supported nonnegative $\chi$ with integral one. Set
+\[
+                     e_\zz(t)=\EE_P\int\chi D_t^2\dx .
+\]
+This is finite at each fixed state under consideration, by (13), Section 5.1 and the compact bounds of [U]. We need no integrability of $\log c(\zz)$ across the states. The spatial stationarity of the joint comparison follows from the canonical map being determined by the noise. Equation (31) of [U] now gives
+\[
+ \frac12 e_\zz'(t)=
+   -\EE_P\int\chi|\nabla D_t|^2\dx
+    +\EE_P\int\chi D_t^*(\dd B_t-\dd B^\dagger_t)\le0 .            \tag{26}
+\]
+The additional $\Delta\chi$ term vanishes by spatial stationarity. The identity holds integrated over compact positive intervals. Indeed the spatial $H^1,H^{-1}$ bounds and local $L^2$ bound on the time derivative under this fixed law are those used in [U]. Both slow measures are equivalent to $M_t$ and the heat representatives give the pairing. Monotonicity is the scalar inequality $(x-y)(e^{-x}-e^{-y})\le0$.
+
+There is no reason at this step for $e_\zz(t)$ at a single state to be invariant under scaling. Instead we use the scale invariance of the probability over states.
+
+\parttitle{collapse}{9.1. Reduction to one law}
+\noindent For $r$ with rational logarithm, the potential defined by (24) transforms under $\Ss_r$ with no prefactor. The relation $\bar c_{ru}(\zz)=\bar c_u(\Ss_r\zz)$ follows from (24) and $c(\Ss_r\zz)=\bar c_r(\zz)$. The same scaling of $V^\dagger$ follows from its joint scaling with $\Wh$ and its measurability in that noise. Consequently, by spatial stationarity,
+\[
+                          e_{\Ss_r\zz}(1)=e_\zz(r)
+\]
+for almost every state. The laws of these quantities under $\Pi$ are therefore the same for all such $r$. Since $e_\zz$ is nonincreasing and continuous by (26), it must be constant for almost every state. For instance apply the bounded strictly increasing function $x/(1+x)$ for $x\ge0$ and compare its expectations at countably many times.
+
+Both nonpositive terms on the right in (26) vanish. Taking countably many translated test functions, we get a spatial constant for $D_t$ at almost every time, and the second term forces that constant to be zero by strict monotonicity and full support of $M_t$. Continuity in time as distributions gives equality for every time. By (25) this identifies $A,B,J$ with their canonical versions as in [U], Sections 13--13.1. In particular the profile is identically $m$.
+
+Thus for every limiting probability in (6), including the case $\tau=0$,
+\[
+                        \Pi=\delta_{(\Ps,m)} .                     \tag{27}
+\]
+All choices of subsequences have given the same answer. This proves the second assertion of (5). The argument also proves the stronger profile convergence
+\[
+      \Av_{n,T}\left[t\longmapsto
+               \sup_{l\le u\le L}|\mu(tu)-m|\right]\longrightarrow0
+                             \qquad(0<l<L).                        \tag{28}
+\]
+Indeed under (6) the local supremum of the error tends to zero in probability. It is uniformly integrable by the bound $\sup_{[l,L]}\mu(u)\le (L/l)\mu(l)$ and Section 3.
+
+\parttitle{reaction}{10. Absolute error for reaction rates}
+\noindent Consider first a deterministic sequence of finite-contrast states $\zz_i=(P_i,\mu_i)\to(\Ps,m)$ with the contrasts tending to infinity. Use $a_i,b_i$ for their fields and $\nu_i$ for the reaction profiles of Section 1.2. We claim on each interval $I=[l,L]\subset(0,\infty)$ that
+\[
+                     \int_I|\nu_i(u)-m|\frac{\dd u}u\to0 .          \tag{29}
+\]
+Weak convergence of the integrated reaction by itself would not imply (29).
+
+Fix a smooth nonnegative compactly supported $\chi$ of integral one. At $0<\delta<l/2$ put
+\[
+   g_{i,\delta}(u)
+    =u^2\EE_{P_i}\int\chi(x) T_\delta a_i(u-\delta,x)b_i(u,x)\dx .
+\]
+By heat domination and spatial stationarity, $g_{i,\delta}\ge\nu_i$. For fixed $\delta$ these functions converge uniformly on $I$ to
+\[
+           g_\delta(u)=u^2\Es\int\chi T_\delta A_{u-\delta}\dd B_u .
+\]
+Indeed use joint convergence of the smoothed trajectory and the vaguely continuous slow measures. On a compact spatial set the varying continuous integrands converge uniformly, and the limiting family at fixed $\delta$ is compact in the uniform norm. Remove spatial heat tails and pass expectations using (8), whose constants are bounded on the present sequence. This gives convergence of the expectations uniformly in $u$, for instance by almost sure representation of the convergent continuous scalar paths and uniform integrability of the suprema.
+
+By [U], $T_\delta A_{u-\delta}$ decreases to $A^*(u,\cdot)$ as $\delta$ decreases. Its integral here decreases to $m$ after multiplication by $u^2$ and expectation for almost every $u$. This uses $J=A^* B_u\dd u$ and $\EE^\dagger B_u=m\dx/u$. Thus $\int_I |g_\delta-m|\dd u/u\to0$ by domination at a fixed larger lag.
+
+\parttitle{abserror}{10.1. Integrating over the observations}
+\noindent The continuum mean identity gives
+\[
+              \int_l^L\nu_i(u)\frac{\dd u}u=
+                \int_l^L\mu_i(u)\frac{\dd u}u+\mu_i(l)-\mu_i(L).
+\]
+Its right side tends to $m\log(L/l)$. Integrate
+\[
+             |\nu_i-m|\le |g_{i,\delta}-m|+g_{i,\delta}-\nu_i .
+\]
+Let $i$ increase, then decrease $\delta$ to zero. This proves (29) by the absence of a reaction defect in the identified limit.
+
+Under $\Pi_K$ the same local integrated absolute error tends to zero in probability by (27) and (29). More explicitly, if it exceeded a positive number with probability bounded below on a subsequence, one could select a deterministic sequence of such states with distance to $(\Ps,m)$ tending to zero. This contradicts (29). Its uniform integrability follows from
+\[
+      \int_I|\nu_i(u)-m|\frac{\dd u}u
+                   \le C_{I,m}(1+\mu_i(l))
+\]
+by the mean identity and monotonicity of $\mu_i(u)/u$. Hence it tends to zero in expectation.
+
+To read this conclusion for the original $\nu$, apply it with $I=[1,e]$ to the slightly enlarged windows of length $n+1$ and terminal time $T$. Then
+\[
+ \int_{Te^{-n}}^T |\nu(t)-m|\frac{\dd t}t
+ \le \int_{Te^{-n-1}}^T\int_1^e
+                |\nu(tu)-m|\frac{\dd u}u\frac{\dd t}t .
+\]
+Each interior time of the original window has the full logarithmic weight one on the right. Divide by $n$ and use $(n+1)/n\to1$. This gives the first line of (5) together with (28).
+
+The same proof shows that the average over the reference times of the integrated absolute error on any fixed compact relative interval tends to zero. This allows positive time strips around the sampled times, even if the original profiles depend on the continuum subsequence.
+
+\parttitle{shared}{11. Common white noise at the observed scales}
+\noindent For a fixed finite-contrast law $P$ write $\XX$ for its whole trajectory and noise, using measure notation for both species in the observations. Let $\Psi$ denote the canonical map of [U] from the noise to all limiting coordinates, including the noise itself. For every test $F$ of Section 1.1 we have, uniformly as in (5),
+\[
+     \Av_{n,T}\left[t\longmapsto
+        \EE_P\big| F(\Ss_t\XX)-F(\Psi(\Wh^{[t]}))\big|\right]
+                    \longrightarrow0 .                            \tag{30}
+\]
+For bounded tests consider any deterministic sequence of rescaled laws converging to $\Ps$. In the joint law with $\Psi$ evaluated at the same rescaled noise, the marginal of the noise and $\Psi$ is fixed. In any joint subsequential limit the other marginal is $\Ps$, also concentrated on the graph of $\Psi$. The two trajectories therefore agree. All the indicated observations are continuous on the trajectory space of Section 2. This proves convergence of the expected absolute difference along the deterministic sequence. Apply (27) and boundedness as in Section 10.1. For a single linear species mass test the same argument uses (8) to pass expectations on deterministic sequences. The average over states is uniformly integrable since expected absolute masses on a compact set at a fixed relative time $u$ are bounded by $C\mu(u)$.
+
+\head{Averaging the canonical map.}
+For $G(\Wh)=F(\Psi(\Wh))$ the random variable $G$ is square integrable, also for the indicated mass tests by [U]. White noise rescalings are mixing. For compact smooth $\phi,\psi$,
+\[
+ \big|\EE[\Wh^{[r]}(\phi)\Wh(\psi)]\big|
+       =r^{-1}\left|\int\phi(y/\sqrt r)\psi(y)\dd y\right|
+            \le r^{-1}\|\phi\|_\infty\|\psi\|_{L^1}\quad(r\ge1).
+\]
+Use joint Gaussianity and approximation by bounded continuous cylinders in $L^2$ to obtain vanishing covariance for $G(\Wh^{[r]})$ and $G(\Wh)$ as $r\to\infty$.
+
+\parttitle{shared2}{11.1. One realization of the continuum map}
+\noindent In the average over logarithmic time, stationarity under dilation of the white noise gives
+\[
+ \begin{aligned}
+ &\EE\left|\Av_{n,T}[t\mapsto G(\Wh^{[t]})]-\Es F\right|^2\\
+ &\qquad =\frac2{n^2}\int_0^n(n-r)\,
+      \operatorname{Cov}\big(G(\Wh^{[e^r]}),G(\Wh)\big)\dd r
+                \longrightarrow0 .
+ \end{aligned}
+\]
+The integral tends to zero with the prefactor by the covariance limit and bounded second moments. This step involves a fixed function of the noise at the limiting strength $\tau$.
+
+Combining with (30) proves
+\[
+    \EE_P\left|\frac1n\int_{Te^{-n}}^T F(\Ss_t\XX)
+                          \frac{\dd t}t-\Es F\right|\longrightarrow0 .
+                                                                    \tag{31}
+\]
+Thus the average is close to the deterministic answer on one realization in the indicated sense. Uniformity holds over all the finite-contrast choices and terminal times. No independence of observations at finite contrast is assumed.
+
+There is also a conclusion for the expected observation at a randomly sampled time,
+\[
+           \Av_{n,T}\left[t\longmapsto
+                 \big|\EE_P F(\Ss_t\XX)-\Es F\big|\right]\to0 .     \tag{32}
+\]
+This follows from (30) by Jensen's inequality. Equation (32) does not insert an absolute value around a centered random observation itself. A single observation can retain order-one fluctuations in the limiting law.
+
+For mass measurements one may for instance use $F(\XX)=\int\chi\dd B_1$ with $\chi$ nonnegative, compactly supported, continuous and of integral one. The limit of its time average is $m$. To describe its whole distribution, apply (31) to bounded continuous functions of this mass and any accompanying observations from Section 1.1.
+
+\parttitle{inner}{12. The inner particle limit}
+\noindent Fix a particle model at a fixed $K$ and a finite length $n$. Take any sequence of $T\to\infty$ and extract a subsequence by the manuscript's Critical limit theorem with scale $\sqrt T$. Use its joint convergence with the initial charge tests, as in the proof there. The normalized fields in (3) at reference time $T$ have limiting law $P$ in Section 1.2 with parameters $1,\be,\tau_K$. Indeed if $(a_0,b_0)$ are the limiting densities in the original spatial units then
+\[
+        a(u,x)=k_*a_0(u,\sqrt{d_f}\,x),\qquad
+        b(u,x)=k_*b_0(u,\sqrt{d_f}\,x).
+\]
+The spatial Jacobian contributes $d_f^2$, so (10) of the manuscript has to be multiplied by $k_*/d_f^2$ after spatial pushforward for both species. Its reaction measure has the same particle weight, and its limit $k_*a_0 b_0\dx\dd u$ becomes $ab\dx\dd u$ in these units. The noise is $d_f\Wh_0(\sqrt{d_f}\,\cdot)$ when $\Wh_0$ is standard in the original units. This yields precisely the initial normalization of (3).
+
+The verification of all entrance assumptions is that of [G], Section 11, using the manuscript's (I2), (U2) and density bounds. In particular no assertion that $P$ is self-similar is needed here. The parameter $n$ is still fixed, so for $q\in[e^{-n},1]$ the rescaled means converge uniformly on this interval along the subsequence,
+\[
+ \begin{aligned}
+       k_* Tq\,\rho(Tq)&\longrightarrow\mu(q),\\
+       k_*(Tq)^2 j(Tq)&\longrightarrow\nu(q),\\
+       k_*^2(Tq)^2 C_{Tq}^{AB}(z)&=H(z)\nu(q)+o(1).
+ \end{aligned}                                                       \tag{33}
+\]
+The last two assertions follow from (P1). The error is uniform over $|z|\le r_K(T)$, also for pair probabilities. These are exactly the finite-strip conclusions used in [G].
+
+\parttitle{transfer}{12.1. Time averages of the microscopic errors}
+\noindent Since $0\le H(z)\le1$, the last line of (33) gives
+\[
+    \sup_{|z|\le r_K(T)}
+        | k_*^2(Tq)^2 C_{Tq}^{AB}(z)-H(z)m|
+                  \le |\nu(q)-m|+o(1).
+\]
+The first two absolute errors of (1) converge uniformly to $|\mu(q)-m|$ and $|\nu(q)-m|$. Integrate in $\dd q/q$ and divide by $n$. By extraction along arbitrary sequences the inner limsup is at most the supremum of the corresponding continuum averages in (5) at terminal time one. Let $K$ tend to infinity at the required lengths. This proves (1) and (2).
+
+For clarity, these results hold with the absolute value taken before integrating even at separations where the pair factor vanishes. No lower bound on $H$ or inversion of a small pair factor occurs. The same argument with (28) gives for fixed $0<l<L$,
+\[
+       \lim_{K\to\infty}\limsup_{T\to\infty}
+        \Av_{n,T}\left[t\mapsto
+          \sup_{l\le u\le L}|k_*tu\,\rho(tu)-m|\right]=0.            \tag{34}
+\]
+Here take a slightly larger fixed positive strip at the inner limit when necessary.
+
+\head{Consequences for exceptional times.}
+For every fixed tolerance, the fraction of the logarithmic window where any of the absolute errors in (1), (2), (34) exceeds that tolerance tends to zero in the same order of limits. The statements allow exceptions and give no bound on the largest error at one prescribed time for general entrances. Nothing in the inner extraction requires parameters or strip estimates to be uniform across the particle models.
+
+The quantity $m$ in (1)--(5) and (34) can equivalently be replaced in the scalar errors by $1+\tau_K^2/(32\pi^2)$, since their deterministic difference tends to zero, also after multiplying by $H(z)$.
+
+\parttitle{empirical2}{13. Transferring observations on one realization}
+\noindent We now prove (4). For a bounded observation $F$ and fixed $n,K$ put
+\[
+        Y_T=\frac1n\int_{e^{-n}}^1 F(\XXp_{Tq})\frac{\dd q}q ,
+        \qquad
+        Y=\frac1n\int_{e^{-n}}^1 F(\Ss_q\XX)\frac{\dd q}q .
+\]
+The second variable lives under the law $P$ extracted at time scale $T$ in Section 12. For each fixed tuple $q_1,\ldots,q_j$ in the interval we have joint convergence along that subsequence of the $j$ observation vectors used in $Y_T$ to those used in $Y$.
+
+Indeed all the spatial kernels at these times are deterministic rescalings of the indicated tests. The species paths in the manuscript converge in the vague Skorokhod topology to continuous limit paths, so evaluation at the finitely many scaled times is valid. The reaction tests are compactly supported on a fixed positive strip. For the initial field we need only finitely many smooth charge tests, now dilated by the factors $\sqrt{q_i}$. The limiting white noise is the one in the joint extraction, since its trace is identified there. If needed the convergence for any extra fixed smooth tests follows from countable dense approximation in spatial $L^2$, using the covariance of the i.i.d.\ charges and Riemann sums. No uniform control in a topology for the signed lattice measures is needed.
+
+By boundedness and Fubini the convergence for each tuple implies convergence of every fixed moment of $Y_T$ to the corresponding moment of $Y$. Since the variables are bounded, polynomial approximation on the common compact interval gives
+\[
+                      \EE|Y_T-\Es F|\longrightarrow
+                                       \EE_P|Y-\Es F| .
+\]
+The inner limsup in (4) is bounded by the supremum of the right side over all admissible continuum laws of the given model. Now apply (31) with terminal time one. This proves (4) for bounded observations.
+
+\parttitle{unbounded}{13.1. Species masses and the empirical distribution}
+\noindent For a nonnegative continuous compactly supported spatial test of a species at a fixed $u>0$, truncate the observed mass from above at $D$. At fixed $q$ along the extracted subsequence the lattice expectations of the original masses converge to the continuum expectations by the first line of (33) at $qu$ and a Riemann sum. They are bounded uniformly in $q$ for this fixed model and fixed observation window by the positive-strip density estimate. The truncated expectations converge by the bounded case at each fixed $q$. Hence the expectation of the integrated truncation error tends to the corresponding continuum expectation by dominated convergence. In the continuum this error tends to zero when $D\to\infty$ by finite integrated means. This proves the same passage of expected absolute error for $Y_T$ as in Section 13. Use positive and negative parts of the spatial test for a general linear mass, and apply (31).
+
+For a finite vector of observations as in Section 1.1, its empirical distribution is the probability on the Euclidean observation space assigning mass $\dd t/(nt)$ to the vector at time $t$ in the window. Choose a countable determining family of continuous tests with absolute value bounded by one. The sum of their absolute integral differences with weights $2^{-j}$ gives a metric for weak convergence on probabilities, using for example a countable dense family of continuous compactly supported tests in the unit ball of the uniform norm. The target measure is a probability. Formula (4) applied first to any finite part and then using the uniform tail proves convergence in mean of this metric and hence in probability.
+
+There is also a deterministic conclusion with the average of
+\[
+                       |\EE F(\XXp_t)-\Es F|
+\]
+for the bounded tests. At fixed $K,n$ pass expectations at each relative time $q$, then integrate by bounded convergence. Apply (32) to the resulting continuum expression. This is useful when looking at the law of a measurement made at one logarithmically sampled time.
+
+\parttitle{parameter}{14. A fixed microscopic law}
+\noindent For example hold the fast diffusivity, the reaction rule and the initial law fixed and let $d_s\downarrow0$. As in Section 12.1 of [G], let $G_4$ be the integral of the lattice return probability for the walk jumping to each neighbor at rate one, and define
+\[
+    k_\infty=(\lambda^{-1}+G_4/d_f)^{-1},\qquad
+                      v_c=32\pi^2(d_f/\lambda+G_4)^2 ,
+\]
+using $\lambda^{-1}=0$ for instantaneous reaction. Then $k_*\to k_\infty$. For $0<v<v_c$ the limiting strength is $k_\infty\sqrt v/d_f<4\sqrt2\,\pi$, and
+\[
+ \begin{aligned}
+     C_\infty&=k_\infty^{-1}+\frac{k_\infty v}{32\pi^2 d_f^2},\\
+   \lim_{d_s\downarrow0}\limsup_{T\to\infty}
+     &\Av_{n,T}\big[t\mapsto
+                  |t\rho(t)-C_\infty|+|t^2j(t)-C_\infty|\big]=0 .
+ \end{aligned}
+\]
+Here $\liminf n/\log(d_f/d_s)>0$. The slow spatial measure in (4), with normalization (3), has dimension $4-2v/v_c$ at almost every point for that measure. This is the exact dimension after convergence of the laws of the rescaled observations, using [U]. It is not a statement about the dimension of the discrete spatial measures at finite $T$.
+
+\head{Order of limits.}
+For each fixed model the observation window could first be sent to late times along any subsequence, because the inner conclusions are uniform over possible subsequential continuum laws. Neither the inner extraction nor the subsequent averaging on states establishes a unique law at a fixed contrast. The proof also does not give (4) when a species is immobile from the outset or when the limiting strength equals the freezing threshold.
+
+For the previously known signed averages in [G], the linear branch beyond the threshold is available as well. In the present argument the strict heat integrability in Section 7.2, the Gaussian second moment in Section 7.1 and the coefficient of the deterministic drift in Section 5.1 depend on the open quadratic branch.
+
+\parttitle{checks}{15. Verification and reading guide}
+\noindent The qualitative inputs from \emph{Logarithmic-Freezing} [G] are its signed mean convergence on proportional windows and its lower bound on every diverging length. Section 3 uses them separately. The critical particle limit, (I2), (U2) and (P1) of the manuscript enter the fixed-model extraction summarized in Section 12.
+
+For the nonlinear identification the main inputs from \emph{Unfrozen-Measure} [U] are the local coupling of shifted laws, the Gaussian cell calculation and the comparison of potentials. The steps requiring care when self-similarity is unavailable are the return of the measurable approximation errors in (15), the two-cell limit (19), the dependence on the intermediate state in (21), and the passage from (26) to equality using the law over states. The scalar weight $C(s,t)$ in (17) must be retained until Section 8.1. The empirical assertion (4) uses a separate dilation average on the original white noise in Section 11.1.
+
+\head{Reproducible checks.}
+Run \texttt{python check\_typical.py} in the repository verification environment. The script checks the change of units, variance and amplitude formulas, 25,988 shifted subintervals of finite zero-drift cycles, 9,639 positive comparisons with a varying coefficient, 4,083 strict integrability margins with a subpower loss, 4,692 bounds on absolute errors and 6,336 window weights. The finite cycles test the algebra in (14). The general recurrence proof uses measure preservation and the small range of the partial sums in probability.
+
+The companion \texttt{TypicalEntrance.lean} verifies selected scalar implications including the packing contradiction, the shift in the potential, the positive-part inequality and the passage from a regularized upper bound to an absolute error. The finite checks do not formalize the measure-theoretic, scaling, PDE or probabilistic arguments.
+
+\end{document}

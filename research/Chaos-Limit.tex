@@ -1,0 +1,748 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Multiplicative chaos and the slower species in dimension four},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Random measures at large contrast}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.50}
+\begin{document}
+\setlength{\abovedisplayskip}{14pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{14pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\pdfbookmark[0]{Multiplicative chaos and the slower species}{title}
+\noindent{\color{navy}\LARGE\bfseries Multiplicative chaos and the\\slower species in dimension four\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A strong limit, an entrance equation and positive powers\par}
+\medskip
+
+\noindent At high diffusivity contrast, the slower density in the four-dimensional annihilation problem has a logarithm with fluctuations of order $\sqrt{\log K}$ on its own spatial scale. We study it here as a measure on the length scale of the faster species.
+
+Write $K=d_f/d_s$ and $\tau=k_*\sqrt v/d_f$ for the diffusivity ratio and the strength in fast units. For fixed sufficiently small $\tau>0$ at balance, the proposed limiting slow measure has full support and is singular with respect to volume. Its local dimension is almost surely
+\[
+                              4-\frac{\tau^2}{16\pi^2}
+\]
+at almost every point for that measure. It evolves by multiplication by the survival factor in the limiting fast field.
+
+We obtain a scalar equation with a decreasing exponential source driven by Gaussian multiplicative chaos. An energy comparison between two finite contrasts gives a power rate in a common noise coupling. A second comparison identifies the limit of every fixed positive power of the slow density after renormalization, for sufficiently small strength depending on the power.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. We use the finite-contrast estimates of \emph{Slow-Transfer}. OpenAI Codex assisted with the derivation, checks and typesetting. The analytic and probabilistic arguments require mathematical review.}
+
+\parttitle{laws}{1. Model and random measures}
+\noindent Assume the hypotheses of \emph{Slow-Transfer} [S] at balance. Use the same standard spatial white noise $\Wh$ on $\R^4$ at every finite $K$. Write $\be=1/K$ and use $a_K,b_K$ for the faster and slower densities after the particle limit in the units of [S]. They satisfy
+\[
+ \begin{aligned}
+    \partial_t a_K&=\Delta a_K-a_K b_K,\\
+    \partial_t b_K&=\be\Delta b_K-a_K b_K,\qquad
+                    (a_K-b_K)(0)=\tau\Wh.
+ \end{aligned}                                                        \tag{1}
+\]
+The coupling uses the unique measurable solution maps of [S]. In this note $K\to\infty$ after the particle theorem at fixed $K$. No simultaneous microscopic limit is claimed.
+
+Write $T_t$ for heat flow of generator $\Delta$ and $p_t(z)=(4\pi t)^{-2}e^{-|z|^2/(4t)}$. For $0<s<t$ set
+\[
+ \ph_{\alpha;s,t}(x)=\alpha\int_s^t T_h\Wh(x)\dd h,\qquad
+ \Omega_{\alpha;s,t}(x)
+    =\exp\big(-\ph_{\alpha;s,t}(x)-\tfrac12\vr\ph_{\alpha;s,t}(x)\big).
+\]
+For small $|\alpha|$ let $\Gg_{\alpha,t}$ denote the limit of $\Omega_{\alpha;s,t}\dx$ as $s\downarrow0$. We give the construction in Section 3 in $L^2$ against continuous compactly supported functions. The choice of sign of $\ph$ matters in coupling the two species.
+
+\head{Notation for the exponent.}
+In this note
+\[
+               k(\alpha)=\frac{\alpha^2}{16\pi^2},\qquad
+               \kappa=k(\tau),\qquad m=1+\kappa/2.
+\]
+Thus $\kappa$ here is independent of $K$. Probability norms are written $\|\,\cdot\,\|_p$. All assertions of spatial stationarity include joint stationarity with the white noise.
+
+\parttitle{main}{1.1. Convergence on the same noise}
+\noindent\textbf{Theorem A.}
+For each sufficiently small fixed $\tau>0$ there are continuous fields $U,a$ on $(0,\infty)\times\R^4$, $a\ge0$, measurable in $\Wh$, with
+\[
+ \begin{aligned}
+       b(t,\dd x)&=t^{-1}e^{-U(t,x)}\Gg_{\tau,t}(\dd x),\\
+       (\partial_t-\Delta)U&=b-m/t,\qquad
+                 \partial_t U=a-m/t-\tau T_t\Wh .
+ \end{aligned}                                                        \tag{2}
+\]
+The equations use distributions where needed. The pair $(a,b)$ then satisfies
+\[
+ \partial_t a=\Delta a-ab,\qquad
+ b(t,\dd x)=\exp\left(-\int_s^t a(r,x)\dd r\right)b(s,\dd x)
+                           \quad(0<s<t).                            \tag{3}
+\]
+The charge $a-b$ has trace $\tau\Wh$. The mean of each species is $m/t$ per unit volume. The slow measure has full support, and for every $t>0$,
+\[
+     \lim_{r\downarrow0}\frac{\log b(t,B(x,r))}{\log r}=4-\kappa
+                                  \quad b(t)\text{-a.e. }x          \tag{4}
+\]
+almost surely, simultaneously in time.
+
+The faster fields converge locally uniformly in probability to $a$ on positive strips. For each smooth compactly supported spatial test, the slower measures converge in probability uniformly on compact positive time intervals. For $1/2\le t\le2$ we have
+\[
+ \|a_K(t,x)-a(t,x)\|_2\le C K^{-1/24},\qquad
+  \|\langle b_K(t)-b(t),f\rangle\|_2\le C_f K^{-1/24}              \tag{5}
+\]
+for such tests $f$. The same holds on every positive compact interval with its own constants. We will also give a uniqueness statement for the scalar entrance in (2).
+
+\parttitle{power}{1.2. Renormalized powers}
+\noindent\textbf{Theorem B.}
+For each fixed real $p>0$, for sufficiently small $\tau>0$ depending on $p$, and each fixed $t>0$,
+\[
+      K^{-\kappa p(p-1)/2}(t b_K(t,x))^p\dx
+             \ \longrightarrow\ d_p\,e^{-pU(t,x)}\Gg_{p\tau,t}(\dd x) . \tag{6}
+\]
+Convergence holds in $L^1$ of the probability space against each continuous compactly supported spatial test. The deterministic constant $d_p\in(0,\infty)$ is given by a local Gaussian integral in (29). We have $d_1=1$ and an explicit formula for $d_2$ in Section 15.
+
+The limiting measure has full support and exact local dimension $4-p^2\kappa$. In particular its dimension changes with the chosen power. With $Q=[0,1]^4$,
+\[
+ \lim_{K\to\infty} K^{-\kappa p(p-1)/2}\EE[(t b_K(t,0))^p]
+          =d_p\,\EE\int_Q e^{-pU(t,x)}\Gg_{p\tau,t}(\dd x)
+                                \in(0,\infty).                      \tag{7}
+\]
+This identifies the constant in the two-sided estimates of [S].
+
+\head{Proof route.}
+First obtain a quantitative approximation to the Gaussian measure in a stationary negative Sobolev norm. The transformed slow density has this same measure as its leading source. The scalar equation for the potential and joint scaling eliminate the time boundary term in a comparison of two contrasts. Spatial smoothing controls the nearly constant part left over by the energy estimate.
+
+For (6), we work with the Gaussian approximation of [S] at a single time. Two separated observations allow the fluctuations at the final smoothing scale to be averaged out. We keep the dependence of those fluctuations on the larger Gaussian scales through a change of measure.
+
+\parttitle{inputs}{2. Inputs at finite contrast}
+\noindent Use $m_K=\EE[t a_K(t,0)]=\EE[t b_K(t,0)]$, $F_K=(a_K-\be b_K)/(1-\be)$ and $q_K=a_K-b_K$. Define
+\[
+ \begin{aligned}
+ \Lc_K(t)&=\int_0^t T_t(F_K(u)-m_K/u)\dd u
+              -\frac1{1-\be}\int_0^t T_h q_K(t)\dd h,\\
+ C_K&=\EE[t b_K(t,0)e^{\Lc_K(t,0)}],\qquad U_K=\Lc_K-\log C_K .
+ \end{aligned}
+\]
+The first integral converges as detailed in [S], Section 7. Its pointwise derivatives through any fixed order on the external heat kernel are bounded in probability norm of order $p\ge2$ by $C_j \sqrt p\,t^{-j/2}$ at spatial derivative order $j$. Equation (21) there gives the exact identities
+\[
+  (\partial_t-\Delta)U_K=b_K-m_K/t,\qquad
+       (\partial_t-\be\Delta)U_K=a_K-m_K/t-\tau T_t\Wh.             \tag{8}
+\]
+In particular the heat-smoothed charge reference cancels in the first equation at every contrast.
+
+\head{Joint scaling.}
+Let $\Wh^{[r,z]}(x)=r\Wh(z+\sqrt r\,x)$ in the sense of distributions. Each pair of fields $r a_K(ru,z+\sqrt r\,x), r b_K(ru,z+\sqrt r\,x)$ has the same joint law with $\Wh^{[r,z]}$ as the unscaled pair with $\Wh$. This uses [S], Section 15.1. The solution maps are measurable so the same assertion holds simultaneously for any finite list of contrasts at fixed $r,z$. The field $U_K$ scales with no density prefactor, as do the Gaussian weights with their two time parameters rescaled accordingly. This is particularly useful for the difference of two such potentials.
+
+\parttitle{input2}{2.1. Quantitative approximation}
+\noindent Take a fixed $D>1$ as in [S], Section 16. Define
+\[
+ \lambda_K=\frac{\tau}{1-\be},\qquad
+ s_K=\be^D,\qquad
+ M_K(t)=T_{\be t}\Omega_{\lambda_K;s_K t,t}.
+\]
+The following are the estimates used from [S], in addition to (7) and the derivative bounds there:
+\[
+ \begin{aligned}
+ |m_K-m|&\le C\be^{1/4},&  c&\le C_K\le C,\\
+ t b_K(t)&=e^{-U_K(t)}M_K(t)+R_K(t),&
+              \|R_K\|_2&\le C\be^{1/4},\qquad
+              \|R_K\|_{64}\le C .
+ \end{aligned}                                                       \tag{9}
+\]
+The moment estimates are uniform at deterministic space-time points. The first line follows from (3) and (53) of [S] since $\lambda_K-\tau=O(\be)$. The second line follows from the proof of (48) there with the following choice of exponents.
+
+The estimate before multiplication by $e^{-\Lc_K}$ in [S], Section 17, gives
+\[
+           \|t b_K(t)e^{U_K(t)}-M_K(t)\|_2
+                                              \le C_\eta\be^{1/2-\eta}.
+\]
+At each prescribed higher fixed order the same expression and $e^{-U_K}$ have norms bounded by $C_\eta\be^{-\eta}$ by [S], (19), (22), Gaussian moments and the bounds on $C_K$. For order two in (9), interpolate the pre-multiplication error between orders two and eight at order $8/3$, with weight $2/3$ on the first estimate. Multiply by $e^{-U_K}$ in order eight and choose $\eta<1/24$. More generally for any prescribed finite $q\ge2$ we may use
+\[
+                    \|R_K(t)\|_q\le C_q\be^{1/(8q)}               \tag{10}
+\]
+by [S], (48). In these assertions decrease the upper strength threshold depending on the finite list of required exponents.
+
+\parttitle{measure}{3. The Gaussian measure on common noise}
+\noindent For $z=x-y$, the covariance of two fields $\ph$ equals
+\[
+ \frac{\alpha\alpha'}{16\pi^2}
+      \int_s^t\int_{s'}^{t'}e^{-|z|^2/(4(h+k))}
+                         \frac{\dd k\dd h}{(h+k)^2} .              \tag{11}
+\]
+This follows by convolution. In particular
+\[
+             \vr\ph_{\alpha;s,t}
+                 =k(\alpha)\log\frac{(s+t)^2}{4st}.
+\]
+For $t,t'\le2$ and $|\alpha|,|\alpha'|\le a_*$ the absolute covariance is bounded by
+\[
+                        \rho\log_+(1/|z|^2)+C\rho,\qquad
+                                    \rho=k(a_*).
+\]
+Use $w=h+k$ and the length bound $w$ at each $w$. We can take $a_*=2\tau$ for the main convergence proof. Require $\rho\le10^{-5}$. In the later power argument one may increase the coefficient range and impose a correspondingly smaller bound on $\tau$.
+
+For continuous compactly supported tests the integrals of $\Omega_{\alpha;s,t}$ converge in $L^2(\PP)$ as $s\downarrow0$, also if the coefficients vary with a finite limit $\alpha$. Indeed the mixed second moments use the exponential of (11), bounded by $C(1+|z|^{-2\rho})$ and converging off the diagonal. This argument works at every fixed $t$ by scaling.
+
+\head{Measure version.}
+At $t=1$ take a subsequence converging almost surely for a countable uniformly dense set of tests on every bounded cube and for smooth upper cutoffs of these cubes. Local mass bounds and positivity extend the limit to a positive Radon measure $\Gg_{\alpha,1}$. It has mean Lebesgue measure. No choice of subsequence affects the limit for a given test. Thus convergence holds also vaguely in probability, by the same local mass bounds.
+
+\parttitle{joint}{3.1. Varying the terminal time}
+\noindent For any $0<r<t$ there is the exact relation
+\[
+           \Gg_{\alpha,t}=(r/t)^{k(\alpha)/2}
+                         e^{-\ph_{\alpha;r,t}}\Gg_{\alpha,r}.       \tag{12}
+\]
+Indeed the difference of the two variances at common lower cutoff $s$ tends to $k(\alpha)\log(t/r)$, and the difference of the Gaussian fields is independent of the cutoff once $s<r$. The exponential of that difference is a continuous function with local bounds. No independence between the two factors in (12) is assumed. Use (12) with the time-one version to define a vaguely continuous family, simultaneously for all positive times.
+
+Each nonempty open ball has positive mass almost surely. For a continuous nonnegative test positive somewhere in the ball, the event of zero limiting integral is unchanged by resampling any finite initial segment of coordinates in a smooth bounded orthonormal basis. Such a basis can be obtained by orthogonalizing a dense sequence in $C_c^\infty$. The resampled exponent differs on compact sets by a bounded random amount uniformly in the lower cutoff, since the heat integral of each basis element is bounded. Pass to almost sure limits along a common subsequence. Invariance under each such resampling implies that the event is in the completed tail field. The positive mean then gives zero probability. A countable base and (12) prove full support at every time.
+
+\head{Scaling.}
+From the heat definition, $\Gg_{\alpha,ru}(z+\sqrt r\,\dd x)$ has the law of $r^2\Gg_{\alpha,u}(\dd x)$ jointly with the transformed noise of Section 2. This follows by first transforming the lower cutoff as well as the upper one. In particular all calculations below on a single time slice may be made at $t=1$ and at a point of our choice, using joint scaling and translations.
+
+\parttitle{neg}{4. A stationary negative norm}
+\noindent For jointly stationary square integrable fields at time one, write
+\[
+ \begin{aligned}
+  \|f\|_{-1}^2&=\int_0^\infty e^{-h}\EE[f(0)T_h f(0)]\dd h,\\
+  \|g\|_{1,2}^2&=\EE[|g(0)|^2+|\nabla g(0)|^2].
+ \end{aligned}
+\]
+These are the norms with squared spectral weights $(1+|\xi|^2)^{-1}$ and $1+|\xi|^2$ in the translation representation. We use them through the bounds
+\[
+              |\EE[f g]|\le\|f\|_{-1}\|g\|_{1,2},\qquad
+              \|\Delta g\|_{-1}\le\|\nabla g\|_2 .                \tag{13}
+\]
+These follow by the spectral theorem on the stationary Hilbert space, or by testing the resolvent $(1-\Delta)^{-1}f$ and integrating by parts. The relevant fields have strongly continuous translations by approximation by spatially continuous fields, or by Gaussian cylinder approximation on the common noise.
+
+\head{Comparison.}
+Use indices $i=1,2$ for two finite contrasts with $\be_i\le1/2$, $\varepsilon=\max_i\be_i$. Suppress time one and write
+\[
+       \Omega_i=\Omega_{\lambda_{K_i};s_{K_i},1},
+                 \qquad M_i=T_{\be_i}\Omega_i .
+\]
+We claim that
+\[
+                         \|M_1-M_2\|_{-1}\le C\varepsilon^{3/8}.    \tag{14}
+\]
+The cutoffs can be very different. A bound that depends on the ratio of the two cutoffs could fail to give a Cauchy estimate. We will use decay of the covariance differences away from the diagonal instead.
+
+\parttitle{cov}{4.1. Cost of removing small heat times}
+\noindent For $z\ne0$ write $C_0(z)$ for (11) with coefficients $\tau,\tau$, upper times one and both lower parameters zero. The mixed covariance $C_{ij}(z)$ for the exponents of $\Omega_i,\Omega_j$ satisfies
+\[
+      |C_{ij}(z)-C_0(z)|\le C\varepsilon(1+|z|^{-2}) .
+\]
+The coefficient error is $O(\varepsilon)$ times the logarithmic bound of Section 3. A missing interval of length $s_{K_i}\le\varepsilon$ on one axis costs at most $C\varepsilon/|z|^2$, by integrating in the other variable with the upper limit extended to infinity and changing variables to the reciprocal of $h+k$.
+
+Since $|e^v-e^w|\le(e^v+e^w)\min(1,|v-w|)$, we obtain
+\[
+ |e^{C_{ij}(z)}-e^{C_0(z)}|
+        \le C\varepsilon^{3/4}\big(1+|z|^{-2\rho-3/2}\big).
+\]
+Use $\min(1,x)\le x^{3/4}$ for $x\ge0$. In the expression for $\|\Omega_1-\Omega_2\|_{-1}^2$ the common exponential cancels. The displayed majorant is integrable against the resolvent kernel since $2\rho+3/2<2$, or directly by integrating $e^{-h}(1+h^{-\rho-3/4})$ over $h>0$.
+
+It remains to remove the spatial smoothing. For $z\ge0$,
+\[
+              \frac{(1-e^{-\be z})^2}{1+z}
+                           \le\int_0^\be e^{-h z}\dd h .
+\]
+Thus
+\[
+        \|(1-T_{\be_i})\Omega_i\|_{-1}^2
+             \le\int_0^{\be_i}\EE[\Omega_i T_h\Omega_i]\dd h
+             \le C\be_i^{1-\rho},
+\]
+again by Section 3. This proves (14).
+
+\parttitle{uniform}{5. Uniform bounds on positive time strips}
+\noindent Throughout Sections 5--8 the norms are at deterministic spatial points unless stated otherwise. Estimates at time one extend to any fixed compact positive interval by scaling. For $n=128$ we have
+\[
+       \|T_h M_K(1)\|_n\le C h^{-\rho(n-1)/2},\qquad 0<h\le1.       \tag{15}
+\]
+In fact omit the final smoothing $T_\be$ by Jensen and stationarity. Expand the $n$-th moment with $n$ Gaussian kernels. The remaining expectation is the exponential of the sum of covariances over all unordered pairs. By Section 3 and scaling the spatial variables by $\sqrt h$, each pair contributes at most $C h^{-\rho}(1+|z_i-z_j|^{-2\rho})$. The product is integrable by H\"older using the number $n(n-1)/2$ of pairs as the exponent, since $2\rho n(n-1)/2<4$. This proves (15).
+
+\head{An envelope on cubes.}
+On any unit cube $Q'$ the fields at time one satisfy
+\[
+              \left\|\sup_{Q'}(a_K+e^{-U_K})\right\|_p\le C_p       \tag{16}
+\]
+for every fixed $p$ once (9) is available. To see this, $a_K(1)$ is bounded by $T_{1/2}a_K(1/2)$ and (50) of [S] gives
+\[
+ U_K(1)\ge -C+\int_0^1 T_1(F_K(u)-m_K/u)\dd u-C T_2 a_K(1/2).
+\]
+The two heat terms involving $a_K$ have cube suprema bounded by a constant times another heat average at the center. By (7) of [S] and the mean bound those suprema have norms at most $C\sqrt p$ for $p\ge2$. The integral satisfies the same estimate in absolute supremum by Section 2 and spatial $H^3$ embedding on a slightly larger cube. Exponential moments of these suprema follow by Gaussian tails. This proves (16).
+
+\parttitle{smooth}{5.1. Heat averages of weighted densities}
+\noindent Write $a_i=a_{K_i}$, $b_i=b_{K_i}$, $U_i=U_{K_i}$. For $0<h\le1$ at time one we have
+\[
+ \begin{aligned}
+   &\|T_h b_i\|_{32}+\|T_h (a_i b_i)\|_{32}\le C h^{-1/16},\\
+   &\|T_h(e^{-U_i} M_j)\|_{32}
+             +\|T_h(a_i e^{-U_i}M_j)\|_{32}\le C h^{-1/16}.
+ \end{aligned} \tag{17}
+\]
+For the second line tile by unit cubes and take the supremum of the smooth factors on each cube using (16). The kernel there is at most $C e^{-c\,{\rm dist}(0,Q')^2}p_{2h}$ for evaluation at zero. Sum after applying H\"older and (15), using $\rho(128-1)/2<1/16$. When $2h>1$ use heat contraction from one. The first line follows by (9), H\"older and (16). In particular each field inside these heat averages has bounded negative norm by (13) and
+\[
+                \EE[f T_h f]=\|T_{h/2}f\|_2^2 .
+\]
+
+\head{Gradients.}
+The representation for $\Lc_K$ and the kernel bound $|\nabla p_h|\le C h^{-1/2}p_{2h}$ give
+\[
+  \|U_K\|_{32}+\|\nabla U_K\|_{32}
+                   +\|a_K\|_{32}+\|\nabla a_K\|_{32}\le C .        \tag{18}
+\]
+For $\nabla a_K$ use the mild equation from time $1/2$, integrating the bound for $a_K b_K$ in (17), valid throughout this strip up to constants. The power $1/2+1/16$ at small lags is integrable. These estimates require no uniform pointwise bound on $b_K$ itself.
+
+\parttitle{time}{5.2. Time increments}
+\noindent The heat estimate (15), also applied at $h=\be$ to the unsmoothed exponential in its proof, gives $\|M_K(1)\|_{128}\le C\be^{-1/16}$. Thus (9), (16) and H\"older imply $\|b_K(1)\|_{32}\le C\be^{-1/16}$. The difference of the equations in (8) now gives $\|\be\Delta U_K\|_{32}\le C\be^{15/16}$, and hence
+\[
+                      \|\partial_t U_K\|_{32}\le C
+\]
+on each compact positive time interval. For $a_K$ between times $r,t$ on such an interval with $0<t-r\le1$,
+\[
+   \|a_K(t,x)-a_K(r,x)\|_{32}\le C|t-r|^{1/2}.
+\]
+Subtract the value at $r$ from its heat propagation using the gradient bound (18), and use (17) on the integral of the loss. This costs at most $C(|t-r|^{1/2}+|t-r|^{15/16})$.
+
+Together with (18), these estimates give uniform bounds on compact positive space-time boxes on the $L^{32}(\PP)$ norm of the ordinary $1/4$-H\"older norm of both $a_K$ and $U_K$. Indeed their increments at Euclidean distances $d\le1$ have norms at most $C d^{1/2}$. On dyadic grids of mesh $2^{-j}$ the maximum over neighboring increments costs $C2^{5j/32-j/2}$. Multiply by $2^{j/4}$ and sum over $j$ to get the claimed bound by chaining, using continuity. In particular a Cauchy estimate at deterministic points in probability norm of order two will imply convergence in that norm of the local supremum by taking sufficiently fine finite grids.
+
+\parttitle{energy}{6. Comparing two different contrasts}
+\noindent Keep $\varepsilon=\max_i\be_i$. On the common noise space put
+\[
+        D_*=U_1-U_2,\qquad A=a_1-a_2,\qquad B=b_1-b_2,\qquad
+                d=m_{K_1}-m_{K_2}.
+\]
+By joint scaling $\EE D_*(t,0)^2$ is constant in time. At time one, using (8) and spatial stationarity,
+\[
+          \EE|\nabla D_*|^2=\EE[D_*(B-d)] .                        \tag{19}
+\]
+All quantities are finite at the two fixed contrasts. The identity follows by differentiating the second moment and stationary integration by parts. Alternatively integrate on a compact positive time interval and use joint scaling of the two sides as $1/t$.
+
+Use (9) to expand
+\[
+ B=(e^{-U_1}-e^{-U_2}) M_1
+                     +e^{-U_2}(M_1-M_2)+R_{K_1}-R_{K_2}.
+\]
+The contribution of the first term in (19) is nonpositive pointwise. For the second use (13)--(14) and
+\[
+                 \|D_* e^{-U_2}\|_{1,2}\le C
+\]
+by (16), (18) and the product rule. The error and mean terms cost $O(\varepsilon^{1/4})$ by (9), (18). Consequently
+\[
+                            \|\nabla D_*\|_2\le C\varepsilon^{1/8}. \tag{20}
+\]
+The monotonicity in this calculation works with either one of the two positive measures as the reference. The coupled scaling is needed only for the time derivative. There is no need to impose matching initial values on the potentials at zero time.
+
+\parttitle{mean}{6.1. Fixing the constant mode}
+\noindent Put $D_*^\circ=D_*-\EE D_*$. For $R\ge1$ the derivative bounds in [S], (7) and Section 7, give
+\[
+                        \|T_R\Lc_K(1)\|_2\le C/R .
+\]
+In fact on the first integral in Section 2 the heat parameter is $R+1$ and the interval has length one. In the second the heat parameters are at least $R$. Both integrands are centered. Therefore
+\[
+           \|D_*^\circ\|_2\le C R^{-1}+C\sqrt R\,\|\nabla D_*\|_2
+                              \le C\varepsilon^{1/12}               \tag{21}
+\]
+on choosing $R=\varepsilon^{-1/12}$. Use integration along a segment for the inequality with $\sqrt R$.
+
+Let $h=\EE D_*=\log(C_{K_2}/C_{K_1})$, bounded by (9). From the means of the approximations at time one,
+\[
+ \begin{aligned}
+ m_{K_1}-e^{-h}m_{K_2}
+   ={}&\EE[M_1(e^{-U_1}-e^{-h-U_2})]\\
+      &+e^{-h}\EE[(M_1-M_2)e^{-U_2}]+O(\varepsilon^{1/4}).
+ \end{aligned}
+\]
+The second expectation is $O(\varepsilon^{3/8})$ by (13)--(14). The first is bounded in absolute value by $C\EE[|D_*^\circ| M_1(e^{-U_1}+e^{-U_2})]$. By (17) the factor multiplying $|D_*^\circ|$ has bounded negative norm, so (13), (20)--(21) give $C\varepsilon^{1/12}$. Here $|\nabla |D_*^\circ||\le|\nabla D_*|$, by smooth approximation if needed. Since $m_{K_i}\ge1$ and $|d|\le C\varepsilon^{1/4}$, we have
+\[
+          |h|+\|D_*\|_2\le C\varepsilon^{1/12}.                    \tag{22}
+\]
+In particular $C_K$ tends to a finite positive limit.
+
+\parttitle{fast}{7. Recovering the densities}
+\noindent At time one (8) gives
+\[
+             A=B+\Delta D_*-\be_1\Delta U_1+\be_2\Delta U_2 .
+\]
+Multiply by $A$ and integrate in expectation. The Laplacian terms cost at most $C\varepsilon^{1/8}$ by (18), (20) and stationary integration by parts. For $\EE[A B]$ use the decomposition from Section 6. The first term is bounded in absolute value by
+\[
+       \EE[ |D_*|(a_1+a_2)(e^{-U_1}+e^{-U_2})M_1].
+\]
+The factor after $|D_*|$ has bounded negative norm by the proof of (17). Its smooth factors can come from either contrast, since the cube estimate used only H\"older. Thus (13), (20) and (22) make this $O(\varepsilon^{1/12})$. For the second term use $\|A e^{-U_2}\|_{1,2}\le C$ with (14). The last two errors again cost $O(\varepsilon^{1/4})$. This proves
+\[
+               \|A\|_2\le C\varepsilon^{1/24},\qquad
+                         \|B\|_{-1}\le C\varepsilon^{1/24}.        \tag{23}
+\]
+For the last bound use the displayed Laplacian identity with (13). Testing it directly also shows
+\[
+ \|\langle B,f\rangle\|_2\le
+      C\left(\varepsilon^{1/24}\|f\|_{L^1(\dx)}
+                 +\varepsilon^{1/8}\|\nabla f\|_{L^1(\dx)}\right)
+\]
+by Minkowski. This gives the required Cauchy estimates at any deterministic time in a compact positive interval, with changed constants by scaling.
+
+\parttitle{limit}{8. Passage to the measure equation}
+\noindent The grid argument of Section 5.2 and (22)--(23) give continuous limits $U,a$ in $L^2(\PP)$ of the local supremum norm on positive strips. The limits are measurable in the white noise and retain joint stationarity and scaling. We have $a\ge0$ and $\EE a(t,x)=m/t$. Define the random distribution
+\[
+                      b=a-\Delta U-\tau T_t\Wh .
+\]
+At finite contrast
+\[
+             b_K=a_K-(1-\be)\Delta U_K-\tau T_t\Wh
+\]
+by (8). Thus testing against a fixed $f\in C_c^\infty$ gives convergence uniformly on compact positive time intervals in $L^2(\PP)$, using the local supremum bounds. The rates (5) follow from (23) and its test version by passing to the limit at the second contrast.
+
+For every fixed $t>0$, $M_K(t)\dx$ converges vaguely in probability to $\Gg_{\tau,t}$. Section 3 gives this before heat smoothing. The additional smoothing has vanishing cost in $L^1(\PP)$ against a continuous compactly supported test $f$, since its mean absolute error is bounded by $\|T_{\be t}f-f\|_{L^1(\dx)}$. By (9) and local uniform convergence of $U_K$ in probability, it follows that $b(t)=t^{-1}e^{-U(t)}\Gg_{\tau,t}$. Indeed the random measures in the product have locally tight masses, and one may pass along a subsequence with almost sure vague convergence and uniform convergence of the factors on compact sets. This proves the assertion for all times on a common full-probability event by a countable set of tests and times, (12), and continuity of the distributional version. In particular $\EE b(t,\dd x)=(m/t)\dx$ by (5) and stationarity.
+
+\parttitle{equations}{8.1. Reaction, survival and trace}
+\noindent Pass to (8) using the preceding convergence. The term $\be\Delta U_K$ tends to zero in distributions on every compact positive strip. This proves (2). In particular $\partial_t U$ is continuous. By (12) and the second equation of (2),
+\[
+ \begin{aligned}
+ b(t,\dd x)
+     &=(r/t)^{1+\kappa/2}e^{U(r,x)-U(t,x)-\ph_{\tau;r,t}(x)}
+                                               b(r,\dd x)\\
+     &=\exp\left(-\int_r^t a(h,x)\dd h\right)b(r,\dd x).
+ \end{aligned}
+\]
+The cancellation uses $m=1+\kappa/2$. Thus $\partial_t b=-ab$ as distributions. Also $\partial_t(a-b)=\Delta a$ follows from $a-b=\Delta U+\tau T_t\Wh$ and (2). This proves (3), including the product of the continuous faster field with the locally finite measure.
+
+\head{Trace.}
+Since $U_K-\EE U_K=\Lc_K$, Section 6.1 and scaling imply
+\[
+       \|T_h(U(t)-\EE U(t))\|_2\le Ct/h\qquad(h\ge t).
+\]
+Pass to the limit first at each fixed $h,t$ by stationarity. The centered field itself has bounded second moment uniformly in $t$. For a smooth compactly supported test $f$ we obtain
+\[
+   \|\langle\Delta U(t),f\rangle\|_2\le C_f(t/h+h).
+\]
+Move the smoothing to the test for the remainder, using $\|T_h\Delta f-\Delta f\|_{L^1(\dx)}\le h\|\Delta^2 f\|_{L^1(\dx)}$. Take $h=\sqrt t$ as $t\downarrow0$. Since $T_t\Wh\to\Wh$ against the same test in $L^2(\PP)$, the charge trace follows.
+
+\parttitle{rigid}{9. A uniqueness class for the scalar entrance}
+\noindent Among jointly stationary and scale-invariant laws with the given white noise, (2) determines $U$ uniquely already from
+\[
+         (\partial_t-\Delta)U=t^{-1}(e^{-U}\Gg_{\tau,t}-m\,\dx).
+                                                                      \tag{24}
+\]
+Here $U$ is continuous and scales with no prefactor. Assume that on each compact positive time interval and bounded cube $Q'$ the $L^4(\PP)$ norms of the spatial suprema of $|U|$ and $e^{-U}$ are bounded uniformly at each time. The solution just constructed belongs to this class by (16), (18) and Section 5.2, passing by Fatou.
+
+Couple two such laws by conditional independence over $\Wh$. The joining is stationary and scale invariant, since the transformations of the white noise are invertible and conditional independence is preserved. This argument also applies if a candidate is already a measurable map of the noise. Put $D_*=U-\widetilde U$ and
+\[
+      R(t)=t^{-1}(e^{-U}-e^{-\widetilde U})\Gg_{\tau,t}.
+\]
+Mollify in space at scale $\delta$ by a smooth nonnegative compact mollifier. On a compact interval $[s,t]$ stationarity and the heat equation give
+\[
+ \frac12\EE[D_{*,\delta}(t)^2-D_{*,\delta}(s)^2]
+       +\int_s^t\EE|\nabla D_{*,\delta}|^2\dd u
+                 =\int_s^t\EE[D_{*,\delta}R_\delta]\dd u .
+\]
+The left endpoint difference tends to zero by continuity, the moment assumptions and scaling. To take the limit on the right, integrate also against a smooth nonnegative compactly supported spatial weight of integral one, which does not change the value. Move the second convolution onto its multiplier.
+
+\parttitle{rigid2}{9.1. Monotonicity and the law of the limit}
+\noindent The resulting integral converges to that of $D_* R$ against the same weight by local uniform convergence of the mollified continuous functions. For domination use a constant times
+\[
+       \sup_{Q'}|D_*|
+          \left(\sup_{Q'}e^{-U}+\sup_{Q'}e^{-\widetilde U}\right)
+                              \Gg_{\tau,u}(Q')
+\]
+on a cube containing the enlarged support. This has uniformly bounded expectation for $s\le u\le t$ by the assumed fourth moments and the second moment from Section 3. Thus the limiting integral is nonnegative by the energy identity. Its integrand is nonpositive by strict decrease of $e^{-x}$.
+
+Consequently $U=\widetilde U$ almost surely everywhere. Indeed use a countable family of positive tests and intervals, full support of $\Gg_{\tau,u}$ and continuity in time and space. This proves uniqueness under the joining, hence uniqueness in law. It also forces the conditional distribution given $\Wh$ to be a point mass. The other fields are recovered by (2).
+
+\head{Why a common normalization is needed.}
+The spatially constant term in $U_K$ cancels in (8). It is fixed in (9) by the expected transformed mass $C_K$. The same choice in (24) places the coefficient one in front of the exponential source. Allowing an arbitrary positive multiple would permit a corresponding constant shift. With the present normalization, (22) also identifies
+\[
+                       \lim_{K\to\infty} C_K
+                                       =\exp(-\EE U(1,0)).
+\]
+There is no use of a pathwise value for the potential at time zero.
+
+\parttitle{dimension}{10. Dimension of the slow measure}
+\noindent We prove exact local dimension $4-k(\alpha)$ for $\Gg_{\alpha,1}$ when $k=k(\alpha)$ is sufficiently small. We can take $k\le10^{-5}$. Fix $0<r\le1/2$ and a deterministic center $x$. Consider a cube $Q_r$ centered there with side $r$ or $3r$. Put
+\[
+ X=\ph_{\alpha;r^2,1}(x),\qquad
+ D_r(z)=\ph_{\alpha;r^2,1}(x+r z)-X,\qquad
+                  v=\vr X .
+\]
+Let $\widehat{\Gg}_{\alpha,1}$ be formed from the noise rescaled by $r^2$ around $x$, using Section 2. By (12) and spatial rescaling,
+\[
+ \begin{aligned}
+   \Gg_{\alpha,1}(Q_r)&=
+             r^{4+k}e^{-X} J_r,\qquad
+   J_r=\int_{(Q_r-x)/r}e^{-D_r(z)}\widehat{\Gg}_{\alpha,1}(\dd z).
+ \end{aligned}                                                       \tag{25}
+\]
+The rescaled measure and increment field are generally dependent. Changing open and closed conventions at the deterministic cube boundaries costs no mass almost surely, by the mean measure.
+
+Under the probability tilt $\omega=e^{-X-v/2}$ we have
+\[
+                     \EE[\omega J_r^2]\le C                         \tag{26}
+\]
+uniformly. To check this replace the rescaled measure by the normalized exponential with a lower cutoff. In the original units the fine interval lies inside $(0,r^2)$ and the coarse interval is $[r^2,1]$. By (11) each fine-coarse covariance is bounded by $k\int_0^{r^2}\int_{r^2}^1 l^{-2}\dd l\dd h\le k$, at arbitrary spatial positions.
+
+\parttitle{dim2}{10.1. Mass-weighted exceptions}
+\noindent On the bounded rescaled cubes $\vr D_r(z)\le C k$ by $1-e^{-v'}\le v'$ in (11). Also $\EE[X D_r(z)]=-\vr D_r(z)/2$ by stationarity. Thus the effect of the tilt on each Gaussian exponent in (25) is bounded. The fine pair contributes at most $C(1+|z-z'|^{-2k})$ by Section 3. This proves (26) by integration and Fatou on removing the cutoff.
+
+Write $l=\log(1/r)$, so $v=2kl+O(1)$. Under the tilt, $X$ has mean $-v$ and variance $v$. Also $r^{4+k}e^{-X}=r^4((1+r^2)/2)^k\omega$. Given $\eta>0$, mark $Q_r$ if its mass lies outside
+\[
+                        [r^{4-k+\eta},r^{4-k-\eta}] .
+\]
+For small $r$ the mark requires $|X+v|>\eta l/3$ or $J_r$ outside $[r^{\eta/3},r^{-\eta/3}]$. Hence for some $c_\eta>0$
+\[
+              \EE[\Gg_{\alpha,1}(Q_r){\bf1}_{\rm mark}]
+                                            \le C_\eta r^{4+c_\eta}.
+\]
+Indeed under the tilt, integrate $J_r$ on the first exceptional event by Cauchy--Schwarz and the Gaussian tail. On the lower and upper exceptions for $J_r$ use the cutoff itself and (26), respectively.
+
+Take dyadic $r$ and all grid cubes of side $r$ meeting a fixed compact set, together with their concentric triples. The expected sum over scales of their marked masses is finite. Thus almost every point for $\Gg_{\alpha,1}$ lies in only finitely many marked cubes. A ball of radius $r$ is covered by the triple around its center's grid cube. It contains a grid cube containing its center of side $r/4$. Taking countably many $\eta\downarrow0$ and using monotonicity between dyadic radii proves exact local dimension.
+
+\parttitle{dim3}{10.2. Simultaneous times and singularity}
+\noindent By (12) all positive-time measures are related to the time-one measure by strictly positive continuous multipliers. The same holds after multiplication by $e^{-pU(t,\cdot)}$ for any fixed $p$. These identities hold at every time on one event of probability one. A positive continuous factor does not change pointwise local dimension. This proves (4) and the analogous dimension assertion of Theorem B with $\alpha=p\tau$ once (6) is shown.
+
+In particular for $\tau>0$ the measure in (2) is singular with respect to four-dimensional volume. The ratio of its mass on a ball to the volume of that ball tends to infinity at almost every point for the measure. The Lebesgue differentiation theorem for Radon measures rules out a nonzero absolutely continuous part. Full support was proved in Section 3.1.
+
+\head{Transfer back to the particle interpretation.}
+For fixed positive time, in fast units the average mass of the slower species per unit volume tends to $m/t$. The mass is carried by sets of volume zero in the high-contrast limit, while every open ball receives positive mass. Equation (3) also shows that the collection of sets of zero mass for this spatial measure does not change at positive times. The densities at every finite contrast are ordinary functions. This distinction is relevant even at arbitrarily small fixed strength.
+
+This finishes Theorem A. The remainder of the note identifies the normalized powers of the slower density at the observation scale. This requires retaining a local random factor that disappears upon taking the first moment.
+
+\parttitle{powerlimit}{11. Powers at the observation scale}
+\noindent Fix $p>0$ and decrease the upper threshold on $\tau$ depending on $p$. We may work at $t=1$. Write $\lambda=\lambda_K$, $s=s_K$, $v=\vr\ph_{\lambda;\be,1}(0)$ and
+\[
+      X(x)=\ph_{\lambda;\be,1}(x),\qquad
+      O(x)=e^{-pX(x)-p^2v/2}=\Omega_{p\lambda;\be,1}(x).
+\]
+Define the fields, for $z\in\R^4$,
+\[
+  D_x(z)=X(x+\sqrt\be\,z)-X(x),\qquad
+  H_x(z)=\ph_{\lambda;s,\be}(x+\sqrt\be\,z).
+\]
+Put $w=\vr H_0(0)$ and $b_0=\EE[H_0(0) X(0)]$. By [S], (54), or splitting the heat integral and its variance,
+\[
+ \begin{aligned}
+ M_K(x)&=e^{-X(x)-v/2}J_x,\\
+ J_x&=e^{-b_0}\int p_1(z)e^{-D_x(z)}e^{-H_x(z)-w/2}\dd z .
+ \end{aligned}                                                        \tag{27}
+\]
+In particular
+\[
+ \begin{aligned}
+ K^{-\kappa p(p-1)/2}M_K(x)^p &= d_{K,p}O(x)J_x^p,\\
+ d_{K,p}&=\exp\left(\tfrac12p(p-1)(v-\kappa\log K)\right)
+                            \longrightarrow 4^{-\kappa p(p-1)/2}.
+ \end{aligned}                                                        \tag{28}
+\]
+Here the variance formula in Section 3 uses $k(\lambda)$, and $(k(\lambda)-\kappa)\log K\to0$.
+
+We will show that $O(x)J_x^p\dx$ approaches $j_p\Gg_{p\tau,1}$ for a constant $j_p>0$. The proof supplies a formula for $j_p$ on a single copy of white noise.
+
+\parttitle{fine}{11.1. The local Gaussian integral}
+\noindent With a fresh white noise $W$ write
+\[
+       D_\infty(z)=\tau\int_1^\infty (T_h W(z)-T_h W(0))\dd h,
+                  \qquad V(z)=\EE D_\infty(z)^2 .
+\]
+The integral converges in the probability norm of order two of the local uniform norm. Indeed the difference at a point costs $C\tau |z|h^{-3/2}$ in order two, using the gradient of the heat kernel. Each spatial derivative of order $j=1,2,3$ costs $C_j\tau h^{-1-j/2}$. Integrate and use spatial Sobolev embedding. Set
+\[
+        F(z)=\kappa\int_0^1\!\int_1^\infty
+          \exp\left(-\frac{|z|^2}{4(h+l)}\right)\frac{\dd l\dd h}{(h+l)^2}.
+\]
+In particular $F(0)=\kappa\log 2$. Define
+\[
+ \begin{aligned}
+ J^{(p)}&=2^{-\kappa}\int_{\R^4}p_1(z)
+         \exp\left(-D_\infty(z)+p(F(z)-V(z)/2)\right)
+                                           \Gg_{\tau,1}^W(\dd z),\\
+ j_p&=\EE[(J^{(p)})^p],\qquad
+                d_p=4^{-\kappa p(p-1)/2}j_p.
+ \end{aligned}                                                        \tag{29}
+\]
+The superscript on $\Gg$ signifies the \emph{same} noise $W$ as in $D_\infty$. In particular the cross covariance of the fine and coarse fields has not been discarded. We will verify that $0<j_p<\infty$ and that $J^{(p)}$ is the limiting local law under the tilt $O(x)$.
+
+\parttitle{tilt}{12. One or two changes of measure}
+\noindent For a deterministic center $x$, write $\EE_x$ for expectation under density $O(x)$. For centers $x,y$, write $\EE_{x,y}$ for expectation under the normalized product $O(x)O(y)/\EE[O(x)O(y)]$. These are Gaussian changes of mean. Under the first tilt, expectations of functions of $J_x$ are computed from (27) under the original law by adding
+\[
+       p\,\EE[(D_x(z)+H_x(z))X(x)]
+         =p\left(F_K^0(z)-\tfrac12\vr D_x(z)\right)
+\]
+to the exponent inside the integral, where $F_K^0(z)=\EE[H_x(z)X(x)]$. By (11),
+\[
+ F_K^0(z)=k(\lambda)\int_{s/\be}^1\!\int_1^{1/\be}
+               e^{-|z|^2/(4(h+l))}\frac{\dd l\dd h}{(h+l)^2}.
+\]
+Thus $F_K^0\to F$ uniformly, and $b_0\to\kappa\log 2$.
+
+The second tilt adds the further deterministic term
+\[
+                 p\,\EE[(D_x(z)+H_x(z))X(y)] .                    \tag{30}
+\]
+The contribution from $H_x$ is bounded by $p k(\lambda)$, by the disjoint heat ranges as in Section 10. To bound the one from $D_x$, differentiate (11) in the displacement. For the two coarse intervals the gradient has size at most
+\[
+          C k(\lambda)\int_\be^1\int_\be^1 (h+l)^{-5/2}\dd l\dd h
+                                      \le C k(\lambda)/\sqrt\be.
+\]
+Hence (30) costs at most $Cp k(\lambda)(1+|z|)$ uniformly in the separation. At each fixed pair $x\ne y$ it tends to zero uniformly on bounded sets of $z$, using the off-diagonal exponential to bound the same gradient by a constant and the integral on the shrinking fine interval by $C_{x,y}\be$.
+
+\parttitle{tiltmom}{12.1. Uniform integrability under the changes of mean}
+\noindent Fix an integer $n>\max(2,4p)$ and decrease the threshold on $\tau$ depending on $n,p$. We have uniformly in $x,y,K$,
+\[
+                  \EE_x J_x^n+\EE_{x,y}J_x^n\le C_{p,n}.           \tag{31}
+\]
+Moreover the contributions to $J_x$ from $|z|>R$ tend to zero in these norms as $R\to\infty$, uniformly. Here and below the same bounds hold with $x,y$ interchanged in the two-center case.
+
+To check this, rescale by $\sqrt\be$. Then $D_x(z)$ has the law of
+\[
+         \lambda\int_1^{1/\be}(T_h W(z)-T_h W(0))\dd h
+\]
+and $H_x(z)$ has the law of $\ph_{\lambda;s/\be,1}(z)$ with the same $W$. In particular $\vr D_x(z)\le C k(\lambda)|z|^2$ and $|\EE D_x(z)H_x(z')|\le2k(\lambda)$ by the disjoint heat intervals. Expand the $n$-th moment including the deterministic shifts from Section 12. The variance of the sum of the $D_x$ terms is at most $Cn k(\lambda)\sum|z_i|^2$. The $n$ individual variances of $H_x$ cancel against the normalizations. All terms besides the pairs of distinct fine observations can be absorbed in the Gaussian density at the cost of enlarging its variance and multiplying by a fixed constant. We get the integrable majorant
+\[
+         C_{p,n}\exp\left(-\tfrac18\sum|z_i|^2\right)
+                      \prod_{i<j}\big(1+|z_i-z_j|^{-2\rho}\big)
+\]
+by Section 3, choosing $\rho n(n-1)<4$. Integrability follows as in Section 5, and the same majorant proves the uniform assertion on tails.
+
+\parttitle{localconv}{13. Limits of the local factors}
+\noindent Under the single tilt the law of $J_x$ converges to (29). Indeed, after putting the change of mean explicitly into the integrand, make the spatial rescaling in Section 12.1. On compact sets the resulting Gaussian increments $D_x$ converge in law jointly with the normalized fine exponential measure. They can be coupled using fixed $W$, so that the increments converge in probability locally uniformly to $D_\infty$ by Section 11.1, and the fine measure converges vaguely in probability to $\Gg_{\tau,1}^W$ by Section 3. The deterministic means in Section 12 converge locally uniformly since the same estimates give locally uniform convergence of the variances. Integrate with compact cutoffs and remove them by (31). This proves the assertion and finiteness of the integral in (29), by monotone convergence on the limiting cutoffs. It is positive almost surely by full support.
+
+\head{Separated centers.}
+For fixed $x\ne y$ under the normalized two-center tilt, the pair $(J_x,J_y)$ converges in law to two independent copies of $J^{(p)}$. The shifts from the other center vanish on compact sets by (30). It remains to justify the independence assertion for the original centered Gaussian variables and their local integrals, since at finite $K$ the white noises in the two sets of rescaled coordinates come from the same noise.
+
+For this, regard the explicit shifted local integral at one center as a measurable functional $H_K(W)$ of one rescaled white noise. We just proved convergence in probability in that representation to a fixed functional $H(W)=J^{(p)}$. The additional deterministic shifts from the other center do not change this convergence by (30)--(31). This works for both centers separately. It therefore also works in probability under any coupling of the two rescaled noises, replacing each functional by its own copy of $H$.
+
+\parttitle{independence}{13.1. Removing the local randomness in spatial averages}
+\noindent In the actual coupling the two rescaled noises are translates by $(y-x)/\sqrt\be$. Approximate the fixed functional $H$ in probability by bounded functions of the noise within a finite ball about its own origin. This is possible by increasing the ball, conditioning bounded truncations and taking the limit. The two approximations are exactly independent once the separation exceeds twice the chosen radius. This gives joint convergence to independent copies, first with the approximations and then without them. Together with (31), it proves that for $x\ne y$
+\[
+                \EE_{x,y}\big[(J_x^p-j_p)(J_y^p-j_p)\big]\to0.
+\]
+The integrability follows from H\"older since $n>4p$.
+
+For a continuous compactly supported test $f$, integrate this estimate against $f(x)f(y)\EE[O(x)O(y)]\dx\dd y$. The last expectation is bounded by $C(1+|x-y|^{-2p^2\rho})$ by (11), and the tilted moments are uniformly bounded. Thus
+\[
+                \Norm{\int f(x) O(x)(J_x^p-j_p)\dx}_2\to0 .       \tag{32}
+\]
+This uses only pairwise separation at each fixed $x\ne y$ and an integrable bound near the diagonal. In conjunction with (28) and Section 3 this proves
+\[
+ K^{-\kappa p(p-1)/2} M_K(x)^p\dx
+                       \ \longrightarrow\ d_p\Gg_{p\tau,1}(\dd x)
+\]
+in $L^2(\PP)$ against every such test. For $p=1$ we have $\EE M_K=1$ exactly, whence $d_1=1$.
+
+\parttitle{finalp}{14. Multiplying by the solution and removing the error}
+\noindent The convergence just proved persists in probability on compact tests after multiplying the measures by $e^{-p U_K}$, with limit multiplied by $e^{-pU}$. This follows from vague convergence in probability of positive measures and local uniform convergence in probability of the continuous multipliers. To see convergence also in $L^1(\PP)$, use the second moment bound for the masses on compact sets from (32) and the bounded fourth moments of the local suprema of the factors from (16). H\"older gives uniform integrability. No independence of the limiting measure and the multiplier is assumed.
+
+It remains to replace $e^{-U_K}M_K$ by $b_K$ at time one. For $0<p<1$ the expected absolute difference of their powers is at most $C_p\be^{p/4}$ by (9). The renormalization factor is $\be^{-\kappa p(1-p)/2}$, and the product tends to zero. For $p\ge1$, use
+\[
+               |u^p-v^p|\le p|u-v|(u^{p-1}+v^{p-1})
+                              \qquad (u,v\ge0).
+\]
+The right side has expectation tending to zero by (9) and the bounds of [S], (19), (22), for any prescribed moment of the two variables at the cost of arbitrarily small powers of $K$, decreasing the threshold on $\tau$ after choosing $p$. Here the renormalization is bounded by one. Both estimates are uniform at deterministic points, so the replacement is valid also on compact tests.
+
+Joint scaling gives (6) at every fixed positive $t$. Taking expectations and using stationarity gives (7) since $Q$ has unit volume. More explicitly the expectations of the random measures are constant multiples of volume and therefore determined by any compact continuous test with integral one. Positivity and finiteness follow by Section 3.1, (16) and the second moment bound. Section 10 gives the dimension with $k(p\tau)=p^2\kappa$. This finishes Theorem B.
+
+\parttitle{jointp}{14.1. Different powers and finite collections}
+\noindent A consequence of (6) is that for two distinct positive powers $p,q$ in the proved range, their limiting measures at any fixed positive times are mutually singular almost surely. The local dimensions $4-p^2\kappa$ and $4-q^2\kappa$ differ. If the measures had a nonzero common part, the differentiation theorem applied with respect to their sum would give a positive finite limiting ratio of ball masses on a set of positive mass for both. Such a ratio forces equal local dimensions there. This contradiction proves the claim.
+
+Moreover all limits for any fixed finite list of times, powers and compact tests hold jointly, using one noise $\Wh$ and a common sufficiently small $\tau_0$ for the list. The faster field and the limiting slow measure can be included in the joint limit. The constants $d_p$ require only the separate local calculation (29), and add no independent spatial field to the limit.
+
+\head{An identity at power one.}
+For $p=1$, the mean in Theorem A and $d_1=1$ give
+\[
+                 \EE\int_Q e^{-U(t,x)}\Gg_{\tau,t}(\dd x)
+                                     =1+\frac{\tau^2}{32\pi^2}.
+\]
+The positive dimension deficit in (4) is twice the excess of this mean over one. For the other powers, (7) includes the moment of the local Gaussian factor in (29). Even though $J_x$ has a nontrivial limiting law under a tilt, it is the tilted moment that enters the limiting spatial measure by (32).
+
+\head{Scope.}
+The positive powers in this theorem are fixed before choosing the threshold on $\tau$. No uniform estimate in the order at fixed positive $\tau$ is claimed. The low-strength hypothesis enters the finite-contrast input and the integrability of the Gaussian products. This proof alone gives no transition threshold as the strength increases.
+
+\parttitle{integer}{15. Constants at integer powers}
+\noindent For a fixed positive integer $p$, in the range proved above the local integral also has the following deterministic representation. Let $\gamma_{\rm E}$ denote Euler's constant, and let $Z_1,\dots,Z_p$ be independent with heat density $p_1$ in $\R^4$. Then
+\[
+    d_p=\left(2e^{1-\gamma_{\rm E}}\right)^{\kappa p(p-1)/2}
+                  \EE\prod_{i<j}|Z_i-Z_j|^{-2\kappa}.              \tag{33}
+\]
+In particular
+\[
+             \boxed{\quad d_2=
+                  \left(e^{1-\gamma_{\rm E}}/4\right)^\kappa
+                                      \Gamma(2-\kappa).\quad}       \tag{34}
+\]
+This is the measure prefactor. Formula (7) still contains the expectation involving the solution $U$.
+
+\head{Short-distance covariance.}
+At time one write $C_s(z)$ for the covariance (11) at equal coefficients $\lambda_K$ and equal lower cutoffs $s=s_K$. For fixed $z\ne0$,
+\[
+ C_s(\sqrt\be\,z)-\kappa\log K
+              \ \longrightarrow\
+               \kappa(1+\log 2-\gamma_{\rm E}-\log |z|^2).
+\]
+Indeed missing the two intervals below $s$ costs $O(s/(\be|z|^2))=o(1)$ as in Section 4.1. With zero lower cutoff split the integral according to $w=h+l$ at one, and put $v=\be |z|^2/4$. Up to the factor $k(\lambda_K)$ the result is
+\[
+                \int_0^1 e^{-v/w}\frac{\dd w}w
+                  +\int_1^2(2-w)e^{-v/w}\frac{\dd w}{w^2}.
+\]
+The second term tends to $1-\log 2$. The first is $\int_v^\infty e^{-u}\dd u/u=-\log v-\gamma_{\rm E}+o(1)$, by integration by parts using $\int_0^\infty e^{-u}\log u\dd u=-\gamma_{\rm E}$. This proves the formula since $(k(\lambda_K)-\kappa)\log K\to0$.
+
+\parttitle{integral}{15.1. A product over pairs}
+\noindent Expand the moment of the heat average in (27) using its original definition $M_K=T_\be\Omega_{\lambda_K;s,1}$. Gaussian expectation gives the exact identity
+\[
+ K^{-\kappa p(p-1)/2}\EE[M_K(0)^p]
+       =\EE\prod_{i<j}
+          \exp\big(C_s(\sqrt\be(Z_i-Z_j))-\kappa\log K\big).
+\]
+By (28), (32) and stationarity the left side tends to $d_p$. For the right side each factor is bounded by
+\[
+                    C(1+|Z_i-Z_j|^{-2\rho}).
+\]
+Use the bound in Section 3 with the actual coefficient $k(\lambda_K)$ in front of the logarithm, then $k(\lambda_K)\le\rho$ for the factor involving the separation and the boundedness of $(k(\lambda_K)-\kappa)\log K$. The product is integrable by the same H\"older estimate as in Section 12.1. Passing to the limit proves (33).
+
+For $p=2$, the difference has heat density $p_2$. Direct polar integration gives
+\[
+              \EE|Z_1-Z_2|^{-2\kappa}
+                 =\frac{1}{32}\int_0^\infty
+                                 r^{3-2\kappa}e^{-r^2/8}\dd r
+                 =8^{-\kappa}\Gamma(2-\kappa).
+\]
+Substitution into (33) yields (34). The heat convention in (1), the spatial dimension and the choice of smoothing parameter $\be$ all enter this coefficient.
+
+\parttitle{audit}{16. Checks and outstanding issues}
+\noindent\textbf{Points for review.}
+\begin{itemize}
+\item The input (9) is for the unique particle-limit maps at each fixed contrast. The comparison in (19) needs the joint scaling with the white noise. It uses both maps on the same noise, including the deterministic means in (8).
+\item Every energy and integration-by-parts estimate in Sections 4--7 is performed before passing to the singular limit. In (24) the sign is recovered using compact spatial mollifiers and full support, with no gradient regularity postulated for an alternative solution.
+\item The coarse increments and fine exponential in (25) and (27) share the same white noise. The terms $F(z)-V(z)/2$ in (29) come from tilting both of them. The normalized product tilt also changes the local laws by (30). This additional shift vanishes for fixed distinct centers.
+\item The convergence in (32) tests spatial integrals. The tilted local random variable in (29) need not become a constant at a single point.
+\end{itemize}
+
+\head{Companion files.}
+Use \texttt{python -B research/check\_chaos.py} with the repository requirements. It checks the heat identities, exponent arithmetic, the short-distance covariance and a second evaluation of the radial integral for (34). The radial checks test a deterministic identity at several sample exponents, independent of whether those parameters are in the proved particle range. The scalar proofs in \texttt{ChaosLimit.lean} can be checked in the repository research audit. These files do not certify the analytic estimates or the limit statements.
+
+\head{Range of the results.}
+This note takes the small-strength conclusion of [S] as input. It leaves open the behavior of the slow measure at larger strength, the range of powers with the stated renormalization for a fixed model, and the possible simultaneous large-contrast and particle limit.
+\end{document}

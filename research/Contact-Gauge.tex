@@ -1,0 +1,702 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An exact Hausdorff gauge for contact},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Contact gauge}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\proj}{\Pi}
+\newcommand{\spc}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\upp}{\overline{\dim}_{\mathrm B}}
+\newcommand{\cl}{\overline}
+\newcommand{\sg}{\sigma}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\CG}{C_{\mathrm G}}
+\newcommand{\atan}{a_{\rm c}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\low}{p_a}
+\newcommand{\qm}{q_-}
+\newcommand{\qp}{q_+}
+\newcommand{\qa}{q(a)}
+\newcommand{\qb}{\mathfrak q}
+\newcommand{\Zt}{\Z_t(a)}
+\newcommand{\nA}{\mathsf N}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\WT}{\mathcal X}
+
+\newcommand{\bH}{\mathcal H}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dof}{\mathcal I}
+\renewcommand{\Cap}{\operatorname{Cap}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vzero}{V^{0}}
+\newcommand{\vz}{V^{0}}
+\newcommand{\vs}{V^{K}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\mT}{\mathsf T}
+\newcommand{\ga}{g}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\mD}{\mathcal D}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\mQ}{\mathcal Q}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\gauge}{\varphi}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\etaQ}{\eta_{\rm loc}}
+\newcommand{\tail}{\mathsf T}
+\newcommand{\marke}{\mathsf J}
+
+\newcommand{\St}{\mathcal S}
+\newcommand{\limmeas}{\widehat\nu}
+\newcommand{\lk}{\log\log}
+\pdfbookmark[0]{An exact Hausdorff gauge for contact}{title}
+\noindent{\color{navy}\LARGE\bfseries An exact Hausdorff gauge\\for contact\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A double logarithm, occupation moments and the cost of abundant contact\par}
+\medskip
+\noindent Use the positive-intensity inverse-cubic field of \emph{Critical-Geometry} in $\R^3$, driven by standard spatial white noise,
+\[
+    \partial_t U_a-\Del U_a=\Wh+aU_a^{-3},\qquad U_a(0)=0 .
+\]
+Fix $a>0$ in the regime $q=q(a)<6$ of \emph{Critical-Threshold}. Write $U=U_a(1,\cdot)$, $\Z=\{U=0\}$ and
+\[
+       \alpha=q/2,\qquad d=3-\alpha,\qquad \beta=\alpha/3 .
+\]
+Thus $\PP(U(0)\le h)\asymp h^q$ for $0<h\le1$ by \emph{Hitting-Capacity}. That note proved $\dimH\Z=d$ and $\HH^d(\Z)=0$ almost surely.
+
+\head{Proposed result.}
+For sufficiently small $r$ define
+\[
+         \boxed{\quad \gauge(r)=r^d\big(\log\log(1/r)\big)^\beta.\quad} \tag{1}
+\]
+The random measure $\mass=\HH^\gauge\!\restriction_\Z$ is almost surely locally finite and nonzero. It is comparable on all Borel sets to each fixed construction of the averaged occupation measure $\nu$ in Section 1. For $0<r\le1/2$, $u\ge1$,
+\[
+    \boxed{\quad c r^\alpha e^{-C u^{1/\beta}}
+       \le\PP\big(\mass(B_r)\ge u r^d\big)
+       \le C r^\alpha e^{-c u^{1/\beta}}.\quad}                     \tag{2}
+\]
+In particular a fixed compact region need not carry mass on every sample. The comparison constants are deterministic and may depend on $a$.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, checks and typesetting. The stochastic and analytic arguments require independent review.}
+
+\parttitle{measure}{1. The two contact measures}
+\noindent Write $B_r(x)=B(x,r)$, $B_r=B_r(0)$, $B=B_1$. The gauge in (1) tends to zero at zero and is increasing for sufficiently small $r$. Extend it continuously and monotonically at larger radii. Its ratios at fixed multiples of $r$ are bounded above and below near zero. Use Hausdorff measure defined by the sum of the gauge of diameters, with $\gauge(0)=0$.
+
+For a nonnegative continuous field $V$ put
+\[
+       \nu_h[V](\dd x)=h^{-q}\ind_{\{V(x)\le h\}}\dx,\qquad h>0.
+\]
+Fix any deterministic sequence $h_j\downarrow0$ and deterministic subsequence of $l\to\infty$ for which the averages
+\[
+          \limmeas_l[V]=\frac1l\sum_{j=1}^l\nu_{h_j}[V],
+                    \qquad \limmeas_l[U]\longrightarrow\nu          \tag{3}
+\]
+converge vaguely almost surely as indicated for $U$. Existence of such choices, stationarity and almost sure nontriviality of $\nu$ follow from Sections 21--22 of \emph{Hitting-Capacity}. We always use the same sequence of averaging lengths in limits involving (3). We do not assume a local solution has a limit along this sequence.
+
+Our comparison is, on one event of probability one for the fixed construction,
+\[
+                     c\nu\le\mass\le C\nu .                       \tag{4}
+\]
+The constants are uniform in the choice of the construction. A simultaneous assertion over an uncountable family of subsequences is not required. This gives a canonical finite-on-compacts measure class and imposes no claim that the unaveraged occupation measures converge.
+
+\head{Why both estimates matter.}
+To get the first inequality in (4) we bound upper densities at $\nu$-typical points using high moments. For the second we must cover the whole zero set, including any part missed by $\nu$. We use small balls near every potential contact and account quantitatively for failed tests.
+
+\parttitle{notation}{2. Local comparisons used below}
+\noindent In a ball of radius $s$ take the nonnegative solution with boundary $K\sqrt s$ of
+\[
+       -\Del V\ge\Wh+a V^{-3},\qquad
+                -\Del V=\Wh+a V^{-3}\ \text{ on }\{V>0\}.
+\]
+It depends only on the noise in the ball. Write $V^K$ in unit variables. The law scales to unit radius upon dividing the values by $\sqrt s$. Accordingly $\nu_h$ in the original ball equals $s^d$ times the transported unit measure at height $h/\sqrt s$. A forcing change by $-\Del Y$ changes the solution by at most $2\|Y\|_\infty$. All assertions follow from Section 3 of \emph{Hitting-Capacity}, including the choice $K=0$.
+
+A local solution is bounded below by any smaller-ball zero-boundary solution inside that ball, for the same noise. Conversely if the parent boundary values on the smaller ball are bounded above by the prescribed inner boundary, the parent lies below that solution inside. This last comparison applies also to $U$, since
+\[
+                 -\Del U=\Wh+aU^{-3}-F,\qquad F\ge0.              \tag{5}
+\]
+An order on values gives the reverse order on every approximating measure in (3).
+
+\head{Positive association.}
+Low-value events, maximum bounds on a boundary and events of large low-value volume are decreasing functions of the same full white noise. Intersections have probability at least the product as in Section 4 of \emph{Critical-Threshold}. The same holds for limits superior of the volumes tested against nonnegative functions or integrated on a fixed set. For one decreasing event and one increasing event the inequality reverses.
+
+We also use this ordering \emph{in a fixed ball with all exterior noise held fixed}. For almost every exterior the comparison under ordered changes in finitely many independent nonnegative indicator coordinates of the interior holds for almost all ordered pairs, by Fubini. The projection proof in that note, refining dyadic partitions intersected with the ball, gives the conditional product inequalities. Conditioning here is on disjoint spatial noise, never on a hit event.
+
+\parttitle{noise}{2.1. Gaussian and local probability estimates}
+\noindent We record several bounds from \emph{Hitting-Capacity}. Write $G(x)=1/(4\pi|x|)$. In unit variables for any measurable $D\subset B$ set
+\[
+    Z_D=\|G*(\Wh\ind_D)\|_{L^\infty(\R^3)}+|\Wh(\ind_D)|,\qquad Z=Z_B.
+\]
+There exists $\delta_*>0$ with $\sup_D\EE\exp(\delta_* Z_D^2)<\infty$ by (8) there. In a radius-$s$ ball the potential part of a rescaled weight is multiplied by $\sqrt s$ and its scalar noise integral by $s^{3/2}$. A constant forcing shift by $u$ in the unit ball changes the weight by at most $C|u|$.
+
+Let $Q$ now be the closed cube centered at zero of side $1/16$. For some $\eta_0>0$, the following hold for all $h>0$ and all $0<b\le1/16$,
+\[
+ \begin{aligned}
+   \EE[e^{\eta_0 Z^2}\ind_{\{V^0(0)\le h\}}]&\le C h^q,\\
+   \EE[e^{\eta_0 Z^2}\ind_{\{\min_{b Q}V^0=0\}}]&\le C b^\alpha .
+ \end{aligned}                                                     \tag{6}
+\]
+The first follows from (23) there. The second is (28) there for a target consisting of the concentric subcube of relative side $b$ in one fixed small cube, with height zero. The normalized side of the full cube is $1/16$. Use (4) there for the global hit probability.
+
+For the global field and $0<s\le1/2$,
+\[
+       \PP\Big(\sup_{\cl B_s}U\le K_0\sqrt s\Big)\ge c s^\alpha,
+               \qquad \PP(\Z\cap\cl B_s\ne\varnothing)\le C s^\alpha
+                                                                    \tag{7}
+\]
+for sufficiently large fixed $K_0$, by (25) and (4) there. For the zero-boundary unit solution, every fixed integer moment of $\nu_h[V^0](Q)$ is bounded uniformly in $h$ by (26) there and the integration argument of (42). The points in that local estimate can be recentered by restricting to a smaller ball as detailed next.
+
+\parttitle{partition}{3. A moment estimate by subdivision}
+\noindent Put
+\[
+         X_h=\nu_h[V^0](Q),\qquad M_m=\sup_{h>0}\EE X_h^m .
+\]
+To check $M_m<\infty$ for each fixed $m$, consider a tuple of points in $Q$ and use the zero-boundary solution in the ball of radius $7/8$ about the first point. It lies below $V^0$ there. All other points have normalized distances at most $\sqrt3/14<1/8$ from that center. The local joint bound in (26) of \emph{Hitting-Capacity} bounds the probability of all heights at most $h$, divided by $h^{mq}$, by
+\[
+            C_m\prod_{i=2}^m\left(1+\sum_{j<i}
+                                                   |x_i-x_j|^{-\alpha}\right).
+\]
+This is integrable in reverse order since $\alpha<3$. Large $h$ also satisfy the elementary bound $X_h\le h^{-q}|Q|$.
+
+\head{Independent groups.}
+Divide $Q$ into $L^3$ subcubes for an integer $L\ge2$. About each center take the ball of radius $1/L$. It is contained in $B$ and its core cube is the prescribed subcube. In that ball use the zero-boundary solution, which lies below $V^0$. Group the lattice indices modulo 32 in each coordinate. There are at most $b_0=32^3$ groups. Within a group the open balls are disjoint, so the local contributions after rescaling are independent copies of $X_{h\sqrt L}$. By comparison and the triangle inequality in $L^m$,
+\[
+       M_m\le (b_0 L^{-d})^m\sup_{t>0}
+               \EE\Big(\sum_{i=1}^{L^3} X_{t,i}\Big)^m,            \tag{8}
+\]
+where the variables on the right are independent copies. We padded the groups to $L^3$ by additional independent nonnegative terms. The estimate is valid at any integer $m\ge1$ with the very same $b_0$. This uniformity is important because the constants of the fixed-size joint estimates are not controlled as $m$ grows.
+
+\parttitle{factorial}{3.1. The sharp factorial power}
+\noindent First take $L$ fixed and large enough that $\theta=b_0 L^{-d}<1/2$. Put $p=L^3$. Suppose inductively that $M_j\le A^j j!$ for $1\le j<m$. Expand the sum on the right of (8) by the multinomial formula. Terms with a single active variable contribute at most $p M_m$. Every other exponent vector contributes at most $A^m m!$. Thus
+\[
+       M_m\le\theta^m\left(p M_m+
+                           \binom{m+p-1}{p-1} A^m m!\right).
+\]
+Since $p$ is fixed, choose $m_0$ so that for $m>m_0$ both $p\theta^m$ and $\theta^m\binom{m+p-1}{p-1}$ are at most $1/2$. Take $A$ large enough for the finitely many $m\le m_0$. The induction closes for all $m$.
+
+\head{Varying the mesh.}
+Now take $L=\max(2,\lceil m^{1/3}\rceil)$, so $m\le L^3\le8m$. The multinomial bound applies even to a single active term. Equation (8) gives
+\[
+ \begin{aligned}
+       M_m&\le(b_0 A)^m m^{-dm/3}m!\binom{m+L^3-1}{L^3-1}\\
+           &\le C^m (m!)^{1-d/3}=C^m(m!)^\beta .
+ \end{aligned}                                                     \tag{9}
+\]
+Here the binomial coefficient is at most $2^{9m}$ and $m!\le m^m$. Thus subdivision at just two types of scales suffices. In particular the cost of the groups is a fixed exponential in $m$.
+
+\head{With a weight.}
+For $2\eta\le\delta_*$, Cauchy--Schwarz and $\binom{2m}m\le4^m$ give
+\[
+           \sup_{h>0}\EE[e^{\eta Z^2}X_h^m]\le C_1^m(m!)^\beta .    \tag{10}
+\]
+We transfer this estimate to a small region of the original global field, retaining the additional probability of a low region there.
+
+\parttitle{weighted}{4. The probability cost of the first hit}
+\noindent Fix small $\eta>0$ with $\eta\le\eta_0/8$ and $2\eta\le\delta_*$. For $s$ sufficiently small, $0<h\le\sqrt s$ and $u\ge0$ we claim
+\[
+ \PP\big(\nu_h[U](sQ)>u s^d\big)
+           \le C s^\alpha
+               \EE[e^{\eta Z^2}\ind_{\{X_{h/\sqrt s}>u\}}].        \tag{11}
+\]
+We give details since (11) retains both the scale and the tail variable.
+
+Take a fixed small ball $B_R$ and apply (13) of \emph{Hitting-Capacity} with exponent $\eta/8$. In that estimate one splits at integer upper bounds $j$ for $F$, compares $U$ after rescaling with the zero-boundary solution for forcing shifted by $-R^{3/2}j$, then sums using the Gaussian density and the tail of the bound on $F$. On each such event the local shifted solution lies below $U$ in the corresponding coordinates by (5). Therefore the left side of (11) is at most
+\[
+       C\EE\left[e^{\eta Z^2/8}
+               \ind_{\{\nu_{h/\sqrt R}[V^0](rQ)>u r^d\}}\right],
+                            \qquad r=s/R .
+\]
+Take $s<R/4$. The last event implies the corresponding event $\{X_{h/\sqrt s}>u\}$ for the centered radius-$r$ interior in its own unit coordinates, by comparison. It also implies some point of $rQ$ has height at most $\sqrt r$ in the unit parent.
+
+\head{Deletion.}
+Delete the noise on $B_r$ and denote the new zero-boundary solution by $V_o$. If $Z_i$ is the rescaled interior weight, then $V_o$ at the last point is at most $(1+2Z_i)\sqrt r$. The forcing now vanishes on $B_r$. The local height estimate (17) of \emph{Hitting-Capacity} gives
+\[
+                         V_o(0)\le C_a(1+Z_i)\sqrt r .
+\]
+
+\parttitle{moments}{4.1. Global occupation moments}
+\noindent The exterior weight $Z_o=Z_{B\setminus B_r}$ satisfies $Z\le Z_o+\sqrt r Z_i$. By the replacement estimate (16) of \emph{Hitting-Capacity} and (6), for any $v\ge0$,
+\[
+      \EE[e^{\eta Z_o^2/4}\ind_{\{V_o(0)\le v\}}]
+                                          \le C(v+\sqrt r)^q.     \tag{12}
+\]
+Indeed restore an independent interior with bounded weight at a fixed probability cost and apply the first bound in (6). Conditional on the original interior, apply (12) with the height in Section 4. This costs $C r^\alpha(1+Z_i)^q$. Absorb the polynomial in $e^{\eta Z_i^2}$ together with the interior part of the original exponential. Since $R$ is fixed this proves (11).
+
+Integrating (11) against $m u^{m-1}\dd u$ and using (10) gives
+\[
+          \EE[\nu_h[U](sQ)^m]\le C^m(m!)^\beta s^{dm+\alpha}.
+\]
+By stationarity we may center the cube at any fixed point. A ball of radius $r$ fits in such a cube with $s=32r$ for small $r$. For larger $r$ up to $1/2$ cover by a fixed number of small cubes and use the triangle inequality. Thus for all $0<r\le1/2$ and all sufficiently small $h$ depending on $r$, the right side with $r$ in place of $s$ bounds the ball moment after increasing $C$.
+
+\head{Passage to the measure.}
+For fixed $r$ remove any finite initial segment of (3), which does not affect the vague limit. Jensen's inequality for the remaining averages and Fatou on open balls give
+\[
+         \boxed{\quad\EE[\nu(B_r(x))^m]
+                           \le C^m(m!)^\beta r^{dm+\alpha}.\quad}  \tag{13}
+\]
+In particular the constants in (13) are uniform in $m,r,x$ and in the averaging choice.
+
+\parttitle{density}{5. The gauge from high moments}
+\noindent By Markov's inequality in (13), using $m!\le m^m$ and $m$ of order $u^{1/\beta}$ with a sufficiently small factor,
+\[
+        \PP(\nu(B_r(x))\ge u r^d)\le C r^\alpha e^{-c u^{1/\beta}}
+                         \qquad(0<r\le1/2,\ u\ge1).              \tag{14}
+\]
+For bounded $u$ use the first moment. To obtain an upper density at points sampled by the measure itself, cover a fixed compact box $J$ by $O_J(r^{-3})$ cubes of side $r$. For $x$ in each cube, $B_r(x)$ lies in the concentric ball of radius $3r$. Consequently by (13) at order $m+1$,
+\[
+      \EE\int_J\left(\frac{\nu(B_r(x))}{r^d}\right)^m\dd\nu(x)
+                    \le C_J C_2^m(m!)^\beta\qquad(0<r\le1/6).
+\]
+Here $-3+d+\alpha=0$, and the additional factors exponential in $m$ are absorbed in $C_2^m$. We can choose $C_2$ independent of $J$.
+
+Taking $r=2^{-n}$ and the same tail argument at threshold $C_3(\log n)^\beta$ with $C_3$ sufficiently large gives a summable bound in $n$ for the expected exceptional $\nu$-mass. Thus almost surely for $\nu$-almost every $x$,
+\[
+                     \limsup_{r\downarrow0}
+                      \frac{\nu(B_r(x))}{\gauge(r)}\le C_4 .       \tag{15}
+\]
+Use a countable exhaustion in $J$ and dyadic interpolation.
+
+\head{Comparison.}
+On subsets where the upper ball bound holds uniformly below a fixed small radius, cover by arbitrary sets of small diameter. Each covering set meeting the subset lies in a ball about a point in it of twice the diameter, with singletons negligible by (15). The gauge is doubling near zero. Let the fixed radius decrease to zero and use support on $\Z$. This gives $\nu\le C_5\mass$ on all Borel sets at once.
+
+\parttitle{smallball}{6. A Gaussian small ball with the needed power}
+\noindent We need a probability lower bound on abundant occupation of a prescribed region. Let $Y=G*(\Wh\ind_B)$. For any fixed $\epsilon>0$ and integer $L\ge2$,
+\[
+             \PP(\|Y\|_{C(\cl B)}\le\epsilon/\sqrt L)
+                                        \ge e^{-C_\epsilon L^3}.   \tag{16}
+\]
+We include the proof, since any extra power of $\log L$ here could affect the gauge.
+
+\head{Gaussian rectangles.}
+For finitely many centered jointly Gaussian variables the probability of simultaneous symmetric interval tests is at least the product of the marginal probabilities. To verify this, condition all but the last test on the last coordinate, discarding any zero-variance coordinate. The conditional probability of the other tests is an even log-concave function of the scalar coordinate. Indeed write their variables as linear functions of it and an independent finite normal vector. Replace each interval indicator by $\exp(-m(|x|-b)_+)$, where $b$ is its half width. Integrating the product times the normal density preserves log-concavity by the one-coordinate quantile argument of Section 17.1 of \emph{Critical-Threshold}. Then pass to the limit. Evenness follows by symmetry. Thus the conditional probability decreases in the absolute value, and its covariance with the last test is nonnegative by the two-copy difference formula. Induction proves the claim.
+
+\head{Nets.}
+Choose $n$ with $L\le2^n<2L$. On successive nets of $\cl B$ of mesh $2^{-k}$ and cardinality at most $C 2^{3k}$ test increments to nearest predecessors, starting at $k=0$ with the values themselves. Require each absolute increment to be at most
+\[
+                      c_\epsilon 2^{-n/2} 2^{-|k-n|/4}.
+\]
+With $c_\epsilon$ sufficiently small this implies the event in (16) by continuity. The standard deviations are at most $C 2^{-k/2}$ by the Newtonian variance estimate. We bound the total logarithmic cost of the symmetric interval tests next.
+
+\parttitle{forcing}{6.1. A low boundary for many disjoint balls}
+\noindent For $k\le n$ the interval width in standard deviations is at least $c'_\epsilon 2^{-3(n-k)/4}$. Thus the negative log probability per test is bounded by $C_\epsilon(1+n-k)$. For $k>n$ the width is at least $c'_\epsilon 2^{(k-n)/4}$, giving a cost at most $C_\epsilon\exp(-c''_\epsilon 2^{(k-n)/2})$. Multiply by the net cardinalities and sum. The total cost is at most $C_\epsilon 2^{3n}$. Applying the rectangle bound to increasing finite lists and passing to the limit proves (16).
+
+\head{A forced plateau.}
+For every boundary $K\ge0$ we have
+\[
+      \PP\Big(\sup_{\cl B_{1/2}}V^K\le L^{-1/2}\Big)
+                                     \ge e^{-C(1+K^2+L^3)}.      \tag{17}
+\]
+In fact choose a fixed smooth nonnegative $\psi$ equal to zero on $\cl B_{1/2}$ and one on $\partial B$. The strictly positive function $(2\sqrt L)^{-1}+K\psi$ is a supersolution for constant forcing $-A$, with
+\[
+                 A=K\|\Del\psi\|_\infty+8a L^{3/2}.
+\]
+By stability the event in (16) with $\epsilon=1/4$, translated by $-A\ind_B$, suffices. Its probability costs at most a factor $\exp(A^2|B|/2)$ by symmetry of the small ball and the Gaussian translation density. Indeed the linear exponential in that density integrates to its hyperbolic cosine on the symmetric event. This proves (17).
+
+\head{Order of the tests.}
+We will intersect the low-supremum event in (17) with other decreasing events. The centered small ball in (16) is used only to prove its probability bound. No monotonicity of that small ball is required or assumed.
+
+\parttitle{abundant}{7. A lower tail construction inside one ball}
+\noindent Fix any sequence in (3), a deterministic ball $D=B_s(y)$ and its local field $V_D^K$ with boundary $K\sqrt s$. There is $c_0>0$ such that for all $L$ sufficiently large,
+\[
+ \PP\left(\limsup_l\limmeas_l[V_D^K](\cl B_{s/2}(y))
+                      \ge c_0 L^\alpha s^d\right)
+                          \ge e^{-C(1+K^2+L^3)}.                   \tag{18}
+\]
+The constants are uniform in $K,s,y$ and the choice of heights and averaging lengths. The index at which a finite average is sufficiently long need not be uniform.
+
+\head{A fixed positive probability.}
+In unit variables for fixed boundary one, the average of $\nu_{u_j}[V^1](Q)$ over $1\le j\le l$ is at least some $c_1>0$ with probability at least $p_1>0$ for all large $l$, for each sequence $u_j\downarrow0$.
+
+For $x\in Q$ the larger zero-boundary solution on $B_2(x)$ dominates it on $B$, hence $\PP(V^0(x)\le h)\ge c h^q$ by (23) of \emph{Hitting-Capacity} and scaling. Moreover
+\[
+              \EE[e^{\eta Z^2}\ind_{\{V^0(x)\le h\}}]\le C h^q
+\]
+for sufficiently small fixed $\eta>0$, uniformly on $Q$, by comparison with the zero-boundary ball of radius $1/2$ about $x$, splitting the weight as in (9) of that note and using (6) here. Discard $Z>M$ at a fixed large $M$ and use its translation comparison (20), with a bump vanishing on $Q$, to obtain the lower bound also for $V^1$. The expected average is therefore bounded below for large $l$. The second moment is uniformly bounded by (9) and Jensen's inequality since $V^1\ge V^0$. Cauchy--Schwarz proves the assertion.
+
+\parttitle{packing}{7.1. Packing the core}
+\noindent Inside $B_{s/2}(y)$ place disjoint radius-$s/L$ balls in number between $c L^3$ and $C L^3$. Use (17) in the parent to ensure boundary at most $\sqrt{s/L}$ on all these balls. For each smaller ball take the local solution with boundary $\sqrt{s/L}$. Require that its average low volume on its corresponding core cube be at least $c_1(s/L)^d$. This is the test of Section 7 at heights $u_j=h_j\sqrt{L/s}$.
+
+For every sufficiently large averaging length the parent event and all the small-ball tests together have probability at least
+\[
+               e^{-C(1+K^2+L^3)}p_1^{C' L^3}
+                                \ge e^{-C''(1+K^2+L^3)}
+\]
+by positive association of the decreasing events. Comparison then gives average parent volume on the closed half ball at least
+\[
+            c L^3 c_1(s/L)^d=c_0 L^\alpha s^d .
+\]
+The probability of the limit superior of these successes is at least the upper limit of their probabilities. This proves (18). It is important that the tests in different small balls refer to the same finite averaging length. We did not add limits superior of different sequences.
+
+\head{A global lower tail.}
+For $D=B_r$, $0<r\le1/2$, intersect the event in (18) at $K=K_0$ with the first event of (7). On this intersection, $U\le V_D^{K_0}$ inside $D$. Vague convergence on the compact half ball bounds $\nu(\cl B_{r/2})$ below by the limit superior of the approximating masses there. Positive association therefore gives
+\[
+          \PP(\nu(B_r)\ge u r^d)\ge c r^\alpha e^{-C u^{1/\beta}}
+                                  \qquad(u\ge1),                  \tag{19}
+\]
+by choosing $L$ of order $u^{1/\alpha}$ with a sufficiently large constant. Together with (14), this proves the two tails for $\nu$. We need the other direction of (4) before identifying the gauge upper bound for the full zero set.
+
+\parttitle{hosts}{8. Testing the surroundings of a potential contact}
+\noindent Fix a compact unit box $J$. Take all closed dyadic cubes $A$ of side $\ell=2^{-N}$ meeting $J$, with centers $x_A$. Put $E_A=\{\Z\cap A\ne\varnothing\}$. From (7), $\PP(E_A)\le C\ell^\alpha$. In the range
+\[
+                  N/4\le n\le N/2,\qquad r=2^{-n},
+\]
+consider the ball
+\[
+           D=D_{A,n}=B_{\theta r}(x_A+r e_1),
+                                      \qquad 0<\theta<1/8 .        \tag{20}
+\]
+Here $e_1$ is the first unit coordinate vector. For fixed $A$, these balls are disjoint as $n$ varies. Define
+\[
+   K_N=\theta\sqrt{\log N},\qquad L_N=\lfloor b(\log N)^{1/3}\rfloor
+\]
+with small fixed $b>0$. Let $G_n$ mean $\sup_{\partial D}U\le K_N\sqrt r$. Let $I_n$ be the event of (18) for $D$ with $K=K_N/\sqrt\theta$ and $L=L_N$. Then by (18)
+\[
+           p_n:=\PP(I_n)\ge e^{-C(1+(\theta+b^3)\log N)}
+                                             \ge N^{-1/3}          \tag{21}
+\]
+for small enough $\theta,b$ and all large $N$. These parameters will be fixed after the estimates below. The tests $I_n$ use independent noises for fixed $A$. In contrast $G_n$ depends on the whole field.
+
+On $G_n\cap I_n$ the same comparison as in (19) gives, for every $x\in A$,
+\[
+                 \nu(B_{2r}(x))\ge c_0 L_N^\alpha(\theta r)^d
+                                                  \ge c_2\gauge(2r).
+                                                                    \tag{22}
+\]
+Indeed $\cl D\subset B_{2r}(x)$ for large $N$, and $\log\log(1/(2r))\asymp\log N$. The constant $c_2>0$ may depend on $\theta,b$ but is independent of $A,N$.
+
+\parttitle{failure}{9. The cost of a failed boundary test}
+\noindent Our main task is to bound the probability of $E_A\cap I_n\cap G_n^c$. Failure of $G_n$ cannot simply be treated as independent of either the contact or the neighboring noise. We work first on a deterministic truncation event $\mathcal B_T$, then exhaust it.
+
+For $H_t=\int_0^t P_s\dd s$ the integrated heat flow, put
+\[
+       \mathcal B_T=\Big\{\sup_{0\le t\le1,\ x\in\R^3}
+                             \frac{|H_t\Wh(x)|}{1+|x|^6}\le T\Big\}.
+\]
+These events exhaust probability one. On $\mathcal B_{T+1}$ we have $\|F\|_\infty\le C_{T,J}$ on all unit balls around $x_A$ by Section 5 of \emph{Hitting-Capacity}. Fix $T\ge1$ temporarily.
+
+\head{Claim.}
+For a sufficiently large fixed constant $M_*$ and sufficiently small $\theta>0$, put $M_N=M_*\sqrt{\log N}$. Then
+\[
+ \begin{aligned}
+      &\PP(\mathcal B_T,\ E_A,\ I_n,\ G_n^c)\\
+      &\qquad\le C_{T,J}\ell^\alpha\!
+          \left[e^{-c M_N^2}
+            +(1+M_N)^q e^{-c K_N^2}p_n\right] .
+ \end{aligned}                                                    \tag{23}
+\]
+The exponent constants $c>0$ can be taken independent of $T,J,M_*,\theta$. The estimate is for all sufficiently large $N$ depending on these choices. Restricting $\theta$ further is allowed provided it stays fixed as $N$ tends to infinity.
+
+\head{Two distinct mechanisms.}
+The first term covers an unusually large neighboring noise of either sign. The second pays the actual probability of the abundant volume test in addition to a Gaussian tail. The latter factorization uses an independent resampling in $D$ and conditional association. The separation between $D$ and $A$ in (20) is essential for this step.
+
+\parttitle{split}{10. Four independent pieces of the noise}
+\noindent For one fixed pair $A,n$ use the regions
+\[
+      H=B_{r/8}(x_A),\quad P=B_{8r}(x_A),\quad
+               R=P\setminus(H\cup D),\quad B'=B_1(x_A).
+\]
+Inside $B'$ split the noise into $H,R,D$ and the exterior of $P$, ignoring null boundaries. Write $Z_H,Z_R,Z_D$ for the unit weights of Section 2.1, now rescaled using the balls $H,P,D$ respectively, restricting the $P$ field to $R$ for $Z_R$. These three weights are independent and have uniformly bounded Gaussian square moments. Write $Z_o$ for the weight of $B'\setminus P$ in $B'$ coordinates.
+
+Take $L=C_{T,J}$ bounding $F$ on $\mathcal B_T$. A necessary condition for $E_A\cap\mathcal B_T$ is that the local zero-boundary solution on $H$ with forcing $\Wh-L$ have a contact in $A$. Denote this event by $E_H$. Indeed $A$ lies in $H$ for all large $N$, and $U$ is a supersolution there for this forcing. We have for fixed $\eta>0$ independent of $L$,
+\[
+            \EE[e^{\eta Z_H^2}\ind_{E_H}]
+                          \le C_{T,J}(\ell/r)^\alpha .             \tag{24}
+\]
+In the unit ball the target side is $8\ell/r$ and the shift is $-L(r/8)^{3/2}$. Apply the second inequality in (6) with $b=128\ell/r$, which is small uniformly over $n$ in (20). The Gaussian density after changing to the translated noise is bounded by $e^{|u| Z}$ for shift size $|u|$, using the weight of the new noise. The old weight is bounded by $Z+C|u|$. Thus for $\eta$ sufficiently small the total factor is at most $C_L e^{\eta_0 Z^2}$, proving (24). This test uses only $H$ and leaves the neighboring noise in $D$ untouched.
+
+\parttitle{outside}{10.1. The independent exterior test}
+\noindent In $B'$ let $V_o$ be the zero-boundary solution with forcing $(\Wh-L)\ind_{B'\setminus P}$. This depends only on the fourth piece in Section 10. We claim
+\[
+ \begin{aligned}
+    \mathcal B_T\cap E_A &\ \Longrightarrow\
+        V_o(x_A)\le C_{T,J}\sqrt r\,(1+Z_H+Z_R+Z_D),\\
+    \PP(V_o(x_A)\le u)&\le C_{T,J}(u+\sqrt r)^q\qquad(u\ge0).
+ \end{aligned}                                                     \tag{25}
+\]
+For the first line, the solution with forcing $\Wh-L$ in $B'$ must have a contact in $A$ by comparison. Deleting the forcing in $P$ raises that value by at most twice the absolute potential norm of the deleted part. This is at most
+\[
+               C\sqrt r\,(Z_H+Z_R+\sqrt\theta Z_D)+C L r^2 ,
+\]
+where the deterministic constant on a ball has potential of order the squared radius. On $P$ the forcing is now zero, so the local height comparison (17) of \emph{Hitting-Capacity} gives the first line. For the second line change to the Gaussian law with shift $-L\ind_{B'\setminus P}$, whose density is bounded by $C_{L,\eta}e^{\eta Z_o^2}$ for arbitrarily small $\eta>0$. Apply the weighted exterior bound (12) here with deletion radius $8r$.
+
+\head{Two costs.}
+Thus for any event $B_1$ depending only on $H,R,D$, independence gives
+\[
+ \PP(\mathcal B_T,E_A,B_1)\le
+   C_{T,J} r^\alpha
+   \EE\!\left[\ind_{E_H}\ind_{B_1}(1+Z_H+Z_R+Z_D)^q\right].       \tag{26}
+\]
+The cost $r^\alpha$ of the exterior event combines with the factor $(\ell/r)^\alpha$ from (24). Both are needed at the smaller host scale $\ell$.
+
+\parttitle{tails}{10.2. Removing large pieces}
+\noindent Fix $0<\epsilon<1$ small, to be chosen in Section 11. By (24), (26) and the Gaussian moments,
+\[
+           \PP(\mathcal B_T,E_A,Z_D>M_N)
+                               \le C_{T,J}\ell^\alpha e^{-cM_N^2}.
+                                                                    \tag{27}
+\]
+If $Z_D\le M_N$, (26) gives
+\[
+ \begin{aligned}
+  &\PP(\mathcal B_T,E_A,I_n,\ Z_D\le M_N,\ Z_H+Z_R>\epsilon K_N)\\
+  &\hspace{26mm}\le C_{T,J}\ell^\alpha(1+M_N)^q
+                                           e^{-c_\epsilon K_N^2}p_n .
+ \end{aligned}                                                     \tag{28}
+\]
+Indeed the polynomial in the other weights is absorbed by part of the two available Gaussian exponentials. After bounding the $Z_D$ term by $M_N$, integrate $I_n$ over $D$ independently. Equation (27) does not require this extra factor $p_n$.
+
+\head{Exterior configurations admitting a low completion.}
+Let $\mathcal F_o$ record the entire noise off $D$. In that information define
+\[
+  \Omega_o=\{Z_H+Z_R\le\epsilon K_N\}\cap
+     \big\{\PP(\mathcal B_T,E_A,Z_D\le M_N\mid\mathcal F_o)>0\big\}.
+\]
+For $M_N\ge K_N$, (24)--(25) imply
+\[
+                       \PP(\Omega_o)\le
+                           C_{T,J}\ell^\alpha(1+M_N)^q.            \tag{29}
+\]
+Indeed any such configuration up to null sets satisfies $E_H$ and the exterior height bound $V_o(x_A)\le C_{T,J}\sqrt r\,(1+2M_N)$. These two necessary tests involve disjoint noises. This argument estimates an event of the exterior only, with no division by the probability of a completion.
+
+What remains is to show that on $\Omega_o$ a fresh noise on $D$ almost always gives a successful boundary, and that the test $I_n$ cannot increase the probability of a failed boundary under this conditional law.
+
+\parttitle{resample}{11. Resampling one ball}
+\noindent Take two full white noises agreeing outside $D=B_{\theta r}(y)$ and with independent restrictions inside. Use tildes for the second field. For $x\notin D$ and $0\le t\le1$ we claim
+\[
+  |U_a(t,x)-\widetilde U_a(t,x)|
+       \le 2\sqrt{\theta r}\,(Z_D+\widetilde Z_D)
+                                      \frac{\theta r}{|x-y|}.      \tag{30}
+\]
+Both fields have the original law and solve the global equations almost surely. Put $Y=G*((\Wh-\widetilde\Wh)\ind_D)$ and $A_0=\|Y\|_\infty$. For $w=U_a-\widetilde U_a$,
+\[
+            (\partial_t-\Del)(w-Y-A_0)
+                        =a(U_a^{-3}-\widetilde U_a^{-3}).
+\]
+Where $w-Y-A_0>0$ the source is nonpositive almost everywhere. The positive-part argument of Section 10 of \emph{Critical-Geometry} applies since the right side is locally integrable on positive time strips and the fields are continuous with polynomial growth. The initial positive part vanishes. Interchanging the fields gives $|w|\le2A_0$ everywhere.
+
+Off $\cl D$, the source for $w$ itself is the difference of decreasing powers. Compare there with the stationary harmonic function $2A_0\,\theta r/|x-y|$. More explicitly extend this function by $2A_0$ on $\cl D$, and add an arbitrary positive constant. The function $(w-\text{raised barrier})_+$ vanishes locally at every point of $\cl D$, and is subcaloric off it by the same comparison. It is therefore subcaloric globally and has zero initial data. Send the constant to zero and interchange the fields. Since $A_0\le\sqrt{\theta r}(Z_D+\widetilde Z_D)$, we obtain (30).
+
+\head{Distance gained.}
+At any point in the host cube $A$, the denominator in (30) is at least $r/2$. Thus the scale of the perturbation there is $\theta^{3/2}\sqrt r$ times the neighboring weights. The uniform comparison alone would only give $\sqrt\theta\sqrt r$.
+
+\parttitle{newboundary}{11.1. The new boundary is low}
+\noindent On the first completion assume $\mathcal B_T,E_A,Z_D\le M_N$ and $Z_H+Z_R\le\epsilon K_N$. In the fresh ball suppose $\widetilde Z_D\le\epsilon K_N$. The heat potential difference in the norm of Section 9 is at most $2\sqrt{\theta r}(Z_D+\widetilde Z_D)$ since the difference is $(I-P_t)Y$. This tends uniformly to zero, so the new field has $\widetilde F$ bounded by $C_{T,J}$ locally for all large $N$.
+
+At any old contact $x\in A$, (30) gives
+\[
+          \widetilde U(x)\le 8\theta^{3/2} M_N\sqrt r .
+\]
+The new potential $\widetilde Y_P$ on $P$ has norm bounded by $C\epsilon K_N\sqrt r$. Apply the local height argument of Section 7 of \emph{Critical-Threshold} on $B_{4r}(x)\subset P$. It gives
+\[
+      \sup_{B_{2r}(x)}\widetilde U\le C_a\sqrt r\,
+        \big(1+\theta^{3/2}M_N+\epsilon K_N+C_{T,J}r^{3/2}\big).
+                                                                    \tag{31}
+\]
+Indeed $\widetilde U-\widetilde Y_P-C_{T,J}|\cdot-x|^2/6$ is superharmonic. The mean estimate therefore includes the center height, the oscillation of the potential and $O(C_{T,J}r^2)$. On $\{\widetilde U>\sqrt r\}$, $-\Del(\widetilde U-\widetilde Y_P)\le a r^{-3/2}$, giving the same submean bound for the positive part above the cutoff as in that note.
+
+Choose $\epsilon$ with $C_a\epsilon<1/4$ and then require $C_a\sqrt\theta M_*<1/4$. The right side of (31) is at most $K_N\sqrt r$ for large $N$ since $K_N=\theta\sqrt{\log N}$. This proves $G_n$ for the new completion, as $\partial D\subset B_{2r}(x)$. All implications hold for almost every pair conditional on almost every exterior, by Fubini.
+
+\parttitle{blocked}{11.2. The probability of blocking a success}
+\noindent On $\Omega_o$ the first completion in Section 11.1 has positive conditional probability. The second one is independently sampled given the exterior. Consequently for almost every exterior in $\Omega_o$,
+\[
+                 \PP(G_n^c\mid\mathcal F_o)
+                   \le \PP(\widetilde Z_D>\epsilon K_N)
+                   \le C e^{-c_\epsilon K_N^2}.
+\]
+Indeed any positive conditional probability of failure with a small fresh weight would give a positive conditional probability of a forbidden pair. This argument imposes no conditioning on the newly sampled interior.
+
+Under this product interior law $I_n$ is decreasing and $G_n^c$ increasing. By Section 2 and independence of $I_n$ from the exterior,
+\[
+      \PP(I_n\cap G_n^c\mid\mathcal F_o)
+                       \le p_n \PP(G_n^c\mid\mathcal F_o).
+\]
+The part of $\mathcal B_T\cap E_A\cap I_n\cap G_n^c$ not already covered by (27)--(28) lies in $\Omega_o$ almost surely. Integrate the last two bounds using (29). Together with (27)--(28) this proves (23).
+
+\head{Order of choices.}
+First fix $\epsilon$ as in Section 11.1. The first exponent $c>0$ in (27) is independent of the eventual choices $M_*,\theta,b$. Choose $M_*$ large so $c M_*^2>3$. Choose $\theta$ small enough for (31) as well as (21), then $b>0$ sufficiently small for (21). The constants in the second exponential in (23) remain strictly positive. In particular for some $\kappa>0$ and large $N$,
+\[
+     \PP(\mathcal B_T,E_A,I_n,G_n^c)
+             \le C_{T,J}\ell^\alpha(N^{-3}+N^{-\kappa}p_n).        \tag{32}
+\]
+The factor $(1+M_N)^q$ is only a power of $\log N$. The exhaustion parameter $T$ affects multiplicative constants and the starting level, never the threshold $c_2$ in (22).
+
+\parttitle{hostsbad}{12. Covering the missed contact cubes}
+\noindent Declare a host cube $A$ unsuccessful if it meets $\Z$ but no $G_n\cap I_n$ holds at the levels of Section 8. We show that almost surely the part of $\Z\cap J$ lying in such cubes eventually at every $N$ has zero $\HH^\gauge$ measure.
+
+For fixed $A$ write $Y_A=\sum_n\ind_{I_n}$ and $\lambda_A=\sum_n p_n\ge c N^{2/3}$ by (21). By independence within this list, $\PP(Y_A<\lambda_A/2)\le e^{-c\lambda_A}$, for instance by applying the exponential bound to $e^{-Y_A}$. The event of this small count is increasing in the full noise while $E_A$ is decreasing. Thus
+\[
+          \PP(E_A,\ Y_A<\lambda_A/2)
+                                \le C\ell^\alpha e^{-c\lambda_A}.
+\]
+If $A$ is unsuccessful and $Y_A\ge\lambda_A/2$, every successful local test has a failed boundary. Markov's inequality and (32) give
+\[
+ \begin{aligned}
+ \PP(\mathcal B_T,\ A\text{ unsuccessful})
+   &\le C\ell^\alpha e^{-c\lambda_A}
+          +\frac2{\lambda_A}\sum_n\PP(\mathcal B_T,E_A,I_n,G_n^c)\\
+   &\le C_{T,J}\ell^\alpha N^{-\kappa'}
+ \end{aligned}                                                     \tag{33}
+\]
+for some fixed $\kappa'>0$. No independence is needed for the events involving the boundaries.
+
+The expected total gauge cost of the unsuccessful cubes meeting $J$, multiplied by $\ind_{\mathcal B_T}$, is at most
+\[
+         C_{T,J}\ell^{-3+\alpha+d} N^{-\kappa'}(\log N)^\beta
+                                                      \longrightarrow 0.
+\]
+By Fatou the lower limit of the costs is zero almost surely on $\mathcal B_T$. Every set covered by these cubes for all sufficiently large $N$ therefore has zero gauge measure. Take the union over starting indices and exhaust $T$ and $J$ countably.
+
+\parttitle{gaugeupper}{13. The upper gauge bound}
+\noindent Off a $\HH^\gauge$-null set just obtained, each point of $\Z$ lies in a successful cube for arbitrarily large $N$. Therefore by (22),
+\[
+           \limsup_{r\downarrow0}\frac{\nu(B_r(x))}{\gauge(r)}
+                           \ge c_2\qquad
+                      \text{for }\HH^\gauge\text{-almost every }x\in\Z .
+                                                                    \tag{34}
+\]
+If a point belongs to several closed cubes at a given level, any successful one suffices. Points with no successful cube at any large level are covered by the unsuccessful cubes there.
+
+For a bounded Borel subset of $\Z$ satisfying (34), take a bounded open neighborhood $O$ and cover by arbitrarily small balls in $O$ with $\nu(B_r(x))\ge(c_2/2)\gauge(r)$. Choose a disjoint family whose fivefold dilations cover the subset, as in Section 19 of \emph{Hitting-Capacity}. Their dilated diameters have total gauge cost bounded by $C\sum\nu(B_r(x))\le C\nu(O)$ since $\gauge(10r)\le C'\gauge(r)$ for small $r$. First shrink the diameter bound, then take the infimum over open neighborhoods. This gives $\mass\le C\nu$ by (34), and proves (4) together with (15).
+
+\head{Canonical measure.}
+The definition of $\mass$ uses $\Z$ only. Measurability follows on compact sets by the open-cover argument of Section 19 of \emph{Hitting-Capacity}, using continuity of the gauge at small radii. Local finiteness follows from (4), which then also gives measurability on bounded Borel sets by the measure property and approximation from compact sets. The measure is stationary and nonzero almost surely. The comparison does not assert that the support equals the entire zero set.
+
+\head{Exactness.}
+A smaller gauge $\psi=o(\gauge)$ has zero measure on $\Z$ by local finiteness and countable exhaustion. For $\psi/\gauge\to\infty$, every subset of positive gauge measure has infinite $\HH^\psi$ measure. Both statements follow directly by comparing sufficiently small covering costs.
+
+\parttitle{consequences}{14. Tails, moments and time scaling}
+\noindent By (4), (14) and (19) we obtain (2), adjusting constants for bounded $u$ using (7). Since $\mass$ is supported on $\Z$, (7) and (2) also give
+\[
+               \PP\big(\mass(B_r)>0\big)\asymp r^\alpha
+                                    \qquad(0<r\le1/2).
+\]
+In particular the expected mass of a unit volume is strictly positive and finite. Conditional on positive mass, the tails of $\mass(B_r)/r^d$ above one are bounded above and below by exponentials in $u^{1/\beta}$ up to fixed factors.
+
+For all integers $m\ge1$ there are fixed $c,C>0$ such that
+\[
+     c^m(m!)^\beta r^{dm+\alpha}
+      \le \EE[\mass(B_r)^m]
+      \le C^m(m!)^\beta r^{dm+\alpha}.                            \tag{35}
+\]
+The upper bound follows from (13). For the lower one take $u=m^\beta$ in (2) and use $m^m\ge m!$. Thus $\beta$ is determined independently by high moments and by the double logarithm in (1).
+
+\head{Times.}
+For any fixed $t>0$ the spatial zero set at time $t$ has the law of $\sqrt t\,\Z$. A deterministic dilation by $\lambda>0$ multiplies $\HH^\gauge$ by $\lambda^d$, since $\gauge(\lambda r)/\gauge(r)\to\lambda^d$ uniformly for all sufficiently small radii. Consequently (2) holds with prefactor $(r/\sqrt t)^\alpha$ in place of $r^\alpha$ when $0<r\le\sqrt t/2$, with the same normalization $u r^d$ in the event.
+
+In particular the gauge is nonzero and locally finite on the zero set almost surely at every positive time, simultaneously for fixed $a$. Use a countable intersection over positive rational times and monotonicity of the zero sets. The global measure is in fact infinite almost surely, since a stationary factor of white noise with finite positive intensity is ergodic. We give the short argument together with a time-dependent consequence below.
+
+\parttitle{lifetime}{15. The time at which contact ends}
+\noindent Write $\Z_t=\{U_a(t,\cdot)=0\}$ and $\mass_t=\HH^\gauge\!\restriction_{\Z_t}$. At any fixed time the total mass is infinite almost surely. Indeed it is invariant under integer translations of the white noise and hence almost surely constant, allowing infinity. For ergodicity one can approximate events by events on bounded sets and use independence after a large translation. The expected total mass is infinite by the positive intensity. Countable intersection and monotonicity give the assertion for all times.
+
+Set $\Z_{0+}=\bigcup_{n\ge1}\Z_{1/n}$ and $\mass_*=\HH^\gauge\!\restriction_{\Z_{0+}}$. This is a $\sigma$-finite measure on the spatial set of points ever in contact at positive time. By continuity and monotonicity of $U_a$ the last time $T(x)$ of contact, set equal to zero off $\Z_{0+}$, satisfies
+\[
+                     \{T\ge t\}=\Z_t,\qquad
+               \mass_t=\mass_*\!\restriction_{\{T\ge t\}}
+                                      \quad(t>0).                  \tag{36}
+\]
+Almost surely there is no $x$ with $T(x)=\infty$, since on each compact ball the probability of any contact at time $t$ tends to zero by the scaled form of (7).
+
+\head{Intensity of the time marks.}
+Let $m_0=\EE\mass([0,1]^3)$. By stationarity and Section 14, $\EE\mass_t(\dd x)=m_0 t^{-\alpha/2}\dx$. Thus the marked random measure on $\R^3\times(0,\infty)$
+\[
+                 \mass_*(\dd x)\,\delta_{T(x)}(\dd t)
+\]
+is locally finite and has mean
+\[
+           \boxed{\quad \frac{\alpha m_0}{2}\,
+                              t^{-1-\alpha/2}\dx\dd t.\quad}      \tag{37}
+\]
+Indeed subtract (36) at two deterministic times to compute the expected mass on products with half-open time intervals. This is an identity of mean measures. No independence of marks or absence of random jump times is inferred.
+
+\parttitle{spacetime}{15.1. A space-time gauge}
+\noindent Let $\mathcal Z^{\rm st}=\{(x,t):t>0,\ U_a(t,x)=0\}$. For $\kappa=1,2$ use the distance
+\[
+       D_\kappa((x,t),(y,s))=|x-y|\vee |t-s|^{1/\kappa}
+\]
+and the gauge $\gauge_\kappa(r)=r^\kappa\gauge(r)$ near zero. The first distance is equivalent to the usual Euclidean distance, the second is parabolic. Then $\mathcal Z^{\rm st}$ has locally finite $\HH^{\gauge_\kappa}$ measure, and over every positive-length compact time interval inside $(0,\infty)$ its total measure on all of space is infinite. In particular the corresponding dimensions are $d+\kappa$.
+
+\head{Proof.}
+For a spatial compact $A$ and compact interval $I$ of positive length,
+\[
+       \HH^{\gauge_\kappa}_{D_\kappa}(A\times I)
+                                       \asymp |I|\,\HH^\gauge(A).
+\]
+For the upper bound cover $A$ at small positive diameters $r_i$ and subdivide $I$ into at most $1+|I|r_i^{-\kappa}$ pieces of length at most $r_i^\kappa$ above each element. One can use ball covers up to a fixed factor by doubling of the gauge. For the lower bound slice any product-space cover at fixed time. An element of diameter $r_i$ contributes a spatial cost at most $\gauge(r_i)$ on a set of times contained in an interval of length at most $r_i^\kappa$. Integrate the spatial covering lower bound for $A$ at the given maximal diameter over $I$, then send the diameter bound to zero.
+
+For $I=[s,t]$ use
+\[
+        \Z_t\times I\subset\mathcal Z^{\rm st}\cap(\R^3\times I)
+                                            \subset\Z_s\times I .
+\]
+Apply the product comparisons on compact spatial boxes and exhaust space. The dimension statement follows by comparison with powers just above and below $d+\kappa$.
+
+\parttitle{checks}{16. Checks and scope}
+\noindent The proof addresses the continuum field at a fixed positive intensity with $q<6$. The exponent $q$ itself need not be evaluated. The vanishing-contact regime of \emph{Critical-Threshold} has no nonzero contact measure. The formulas here should not be extrapolated to that regime.
+
+\head{Reading routes.}
+For the lower gauge bound read Sections 2--5, which control high moments using the first low event and independent spatial subdivisions. For the converse, Sections 6--8 produce the neighboring tests, Sections 9--11.2 control the probability of a failed boundary, and Sections 12--13 remove all points not reached by successful tests up to a gauge-null set. Sections 14--15.1 give consequences for a canonical measure, its last-contact marks and the space-time zero set.
+
+\head{Finite checks.}
+Run \texttt{python3 research/check\_gauge.py} for the independent-group bounds, dyadic scales, Gaussian costs, resampling inequalities and contact-time calculations. The accompanying \texttt{ContactGauge.lean} checks scalar implications of the proof. These checks do not formalize the limiting random field, the use of conditional probability or the Hausdorff measure arguments.
+
+\head{Remaining questions.}
+The measure in (4) is canonical through its Hausdorff definition. We have not proved convergence of the unaveraged occupation measures to a fixed multiple of it. Equality of the entire zero set with its topological support, the sharp constants in (2), and pathwise regularity in time of the mass on a bounded set are not determined here. Contact of the limiting field and occupation at an individual microscopic site are distinct observables.
+\end{document}

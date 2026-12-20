@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 MODULES = ("Contact", "Direct", "Order", "Encounters", "Response", "Locality", "Slice", "KernelAlgebra", "MixedHeat",
            "Ellipse", "Bounds", "Remainder", "Entrance")
+RESEARCH = ("CriticalBands", "LocalDeficit", "UniformEntrance", "SignedTime", "RelativeLocality", "StrongFluctuations", "WiderContrast", "StrongCurvature", "LocalizedPotentials", "LargeStrength", "EqualInterface", "PulseResponse", "AmplitudeResponse", "StieltjesStrength", "SubcriticalResponse", "ContrastGap", "SharperContrast", "LayerCancellation", "QuarticResponse", "PhaseFraction", "SlowEndpoint", "ImmobileTraps", "CapacityLimit", "CriticalGeometry", "ContactTransition", "CriticalThreshold", "HittingCapacity", "ExactExponent", "ContactGauge", "ContactContent", "ContactLifetimes", "DoublingContrast", "FastRegime", "SlowTransfer", "ChaosLimit", "FreezingLaw", "StationaryEntrance", "LogarithmicFreezing", "PalmGeometry", "UnfrozenMeasure", "TypicalEntrance", "UniformEnergy", "DeterministicEntrance")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
 
@@ -33,6 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean-bin", type=Path, help="directory containing lean and lake")
     parser.add_argument("--fetch", action="store_true", help="fetch imported Mathlib modules")
+    parser.add_argument("--research", action="store_true", help="also audit the supplemental research notes")
     args = parser.parse_args()
     mode = os.environ.get("AB_LEAN_ENV", "lake")
     if mode not in {"lake", "path"} or (mode == "path" and args.fetch):
@@ -49,6 +51,12 @@ def main():
     if {p.stem for p in ROOT.glob("*.lean")} != set(MODULES):
         raise SystemExit("The proof file list differs from the audit list.")
     sources = {m: (ROOT / f"{m}.lean").read_text(encoding="utf-8") for m in MODULES}
+    if args.research:
+        research = ROOT.parent / "research"
+        if {p.stem for p in research.glob("*.lean")} != set(RESEARCH):
+            raise SystemExit("The research proof file list differs from the audit list.")
+        for stem in RESEARCH:
+            sources["../research/" + stem] = (research / (stem + ".lean")).read_text(encoding="utf-8")
     if args.fetch:
         imports = sorted(set(re.findall(r"^import (Mathlib\.[.\w]+)$",
                                         "\n".join(sources.values()), re.M)))
@@ -69,10 +77,12 @@ def main():
         print(f"--- {module}.lean", flush=True)
         if re.search(r"\b(sorry|admit|native_decide|axiom)\b", source):
             raise SystemExit(f"Unexpected proof shortcut or local axiom in {module}.")
-        result = run("-DwarningAsError=true", f"{module}.lean")
+        result = run("--trust=0", "-DwarningAsError=true", f"{module}.lean")
         total += audit(module, source, result)
-    if total != 106:
-        raise SystemExit(f"Expected 106 public theorems, found {total}.")
+        if module == MODULES[-1] and total != 106:
+            raise SystemExit(f"Expected 106 original public theorems, found {total}.")
+    if args.research and total != 1286:
+        raise SystemExit(f"Expected 106 original and 1180 supplemental theorems, found {total}.")
     print(f"Checked {total} public theorems in {len(sources)} files.")
 
 

@@ -1,0 +1,4 @@
+PASS two heat generators, source and mean splits, survival and tilt exponents
+PASS 6240 resolvent inequalities, grid and rate checks, 157 tilt orders
+PASS 77 finite-cutoff covariance enclosures at 224 bits
+PASS 5 radial integrations for d2 against independent gamma evaluations

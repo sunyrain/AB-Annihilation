@@ -1,0 +1,484 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A self-similar parabolic entrance at every finite contrast},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape An entrance on common white noise}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.45}
+\begin{document}
+\setlength{\abovedisplayskip}{14pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{14pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+
+\newcommand{\Sw}{\mathcal S}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Fa}{\mathcal F}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\Dd}{\mathsf D}
+\pdfbookmark[0]{A self-similar parabolic entrance at every finite contrast}{title}
+\noindent{\color{navy}\LARGE\bfseries A self-similar parabolic entrance\\at every finite contrast\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A construction in dimension four by compactness on common white noise\par}
+\medskip
+
+\noindent For positive contrast parameter $0<\be\le1$ and strength $\tau>0$, let $\Wh$ be standard spatial white noise on $\R^4$. We construct a nonnegative solution with balanced means of
+\[
+    a_t=\Delta a-ab,\qquad b_t=\be\Delta b-ab,\qquad
+                         (a-b)(0)=\tau\Wh .                         \tag{1}
+\]
+It is a measurable function of this same noise. It is jointly stationary and self-similar, and has the positive switching derivatives (U2) of the manuscript. In particular this supplies an entrance for the companion \emph{Freezing-Law} at each finite contrast $K=1/\be$. No restriction on $\tau$ is imposed.
+
+A direct finite-time evolution on the prescribed noise need not converge as the initial time decreases. Instead fix a scale step $\Lambda>1$ close to one and find a fixed point of a rescaled evolution on a compact convex set of random fields. The set is formed by finite evolutions and convex combinations. Compactness in the original Gaussian space follows by coupling switching motions along their common sequence of time intervals. The fixed point evolves without any convex averaging and has discrete scaling symmetry. Sending $\Lambda$ to one gives full self-similarity.
+
+\head{Scope.}
+The result is an existence theorem for the continuum equation. It does not prove uniqueness, nor does it assert that the constructed solutions arise as subsequential limits of a particle model.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, checks and typesetting. The probabilistic and analytic arguments require mathematical review.}
+
+\parttitle{model}{1. Statement and normalization}
+\noindent Use $T_h$ for heat flow of generator $\Delta$, with kernel $p_h(z)=(4\pi h)^{-2}\exp(-|z|^2/(4h))$. White noise is realized on its canonical probability space with its completed sigma field. For $r>0,z\in\R^4$ let
+\[
+      \Wh^{[r]}(x)=r\Wh(\sqrt r\,x),\qquad
+                 (\theta_z\Wh)(x)=\Wh(z+x).
+\]
+These formulas are in distributional coordinates. They preserve the Gaussian law. The factors agree precisely with the scaling of the densities in dimension four.
+
+\head{Theorem.}
+For each fixed $\tau>0$, $0<\be\le1$, there are measurable maps $\Wh\mapsto(a,b)$ solving (1) classically on positive strips, with the following properties.
+\begin{enumerate}
+\item The fields are strictly positive at positive times, with finite moments of all orders of local suprema and at most polynomial spatial growth on each compact positive time interval. The charge trace in (1) holds in $L^2(\PP)$ against every smooth compactly supported test.
+\item For each fixed $r>0$ and $z\in\R^4$ the triple
+\[
+     \big(r a(rt,z+\sqrt r\,x),\ r b(rt,z+\sqrt r\,x),\
+                             r\Wh(z+\sqrt r\,x)\big)
+\]
+has the original joint law. In particular $\EE a(t,x)=\EE b(t,x)=m/t$ for a finite $m>1$.
+\item The derivatives with respect to the Gaussian noise satisfy (2) below. In particular, a nonnegative shift of the noise increases the fast field $a$ and decreases the slow field $b$ in the weak derivative sense.
+\end{enumerate}
+All statements of joint scaling refer to the same solution map. No averaging of solution laws over scales is needed.
+
+\parttitle{response}{1.1. Definition of the response}
+\noindent For fixed terminal time $t>0$ and smooth compactly supported $\phi$, select $F=\int a(t)\phi$ or $F=\int(-b(t))\phi$. In a given environment $a,b$, let $H_i(s,y)$ be the expected terminal payoff for a diffusion started from position $y$ and state $i$ at time $0<s<t$. Its position has generator $\Delta$ in state $A$ and $\be\Delta$ in state $B$. The transition rates are $b$ from $A$ to $B$ and $a$ from $B$ to $A$. The payoff at $t$ equals $\phi$ in the state corresponding to $F$, zero otherwise. Then the theorem gives
+\[
+          D_yF=\tau\lim_{s\downarrow0}H_i(s,y)
+               \quad\text{in } L^2(\PP\times\dd y),\quad i=A,B.    \tag{2}
+\]
+The derivative is the weak Gaussian derivative. For a deterministic $L^2$ direction $g$, $D_g F=\langle D F,g\rangle$ is characterized by
+\[
+        \EE[\xi D_g F]=\EE[F(\Wh(g)\xi-D_g\xi)]
+\]
+for smooth bounded cylinder tests $\xi$ with bounded first derivatives.
+
+This is the normalization of (U2) with unit faster diffusivity, unit reaction coefficient and initial charge $\tau\Wh$. The limit in (2) also holds on integrating in terminal time over compact positive intervals for a smooth family of tests on a common compact support. We will have deterministic Gaussian tail bounds, uniform on such strips. They give the time-integrated assertion by dominated convergence.
+
+\head{Plan.}
+We first establish compactness for an auxiliary family with a fixed scale step. The time evolution of those auxiliary fields may include past convex combinations. The response (2) will be proved only for the actual fixed point trajectories and their limits as the step tends to one.
+
+\parttitle{flow}{2. The forward solution map}
+\noindent For nonnegative continuous initial pairs of polynomial growth write $\Sw_h$ for the evolution by (1) through a duration $h$. We recall the strip argument underlying (U2). For bounded continuous data, iteration of the mild formula gives a global solution by positivity and domination by the separate heat flows. For any two solutions the difference in signed coordinates $(\delta a,-\delta b)$ satisfies the linear forward switching equation with the two arithmetic means of the fields in the rates. The reaction matrix in these coordinates is
+\[
+                \begin{pmatrix}-\bar b&\bar a\\ \bar b&-\bar a\end{pmatrix},
+                      \qquad
+       \bar a=(a_1+a_2)/2,\quad \bar b=(b_1+b_2)/2.
+\]
+Thus the difference tested at a terminal time equals the initial signed pair integrated against the two backward payoffs for these rates. This follows by adjoint duality, or by expanding in bounded switching rates on short intervals.
+
+For locally bounded continuous rates the switching diffusion is well defined by stopping on large balls. Its displacement from any start $y$ satisfies, conditionally on the fields,
+\[
+     \Pr\left\{\sup_{0\le l\le h}|X_l-y|\ge R\right\}
+                              \le C e^{-cR^2/h}.                    \tag{3}
+\]
+Indeed each coordinate is a continuous martingale with quadratic variation at most $2h$. This gives (3) by exponential martingales and precludes escape to infinity. Local boundedness then precludes infinitely many switches. The estimate also holds across a finite concatenation of time intervals with changing environments, and for a preliminary free heat flow of generator $\Delta$ followed by a state chosen from the position. The spliced position is still a continuous martingale with the same quadratic variation bound. The estimate is uniform in all these rates and choices.
+
+\parttitle{flow2}{2.1. Polynomial growth and continuity}
+\noindent For solutions of polynomial growth on a compact strip the difference representation still holds. Cut the rates off outside a large ball in the backward equation. Testing the forward difference with this adjoint creates an error bounded by an integral of a polynomial times the Gaussian cost in (3) of reaching the terminal test from outside the ball. This tends to zero. For fixed cutoff the adjoint has the required decay by its heat formula with compactly supported switching source. One may first use smooth approximations on bounded sets and terminal tests in the open strip, then take endpoint limits. This gives uniqueness in the polynomial class.
+
+Now truncate the initial data. The separate heat bounds give a common polynomial bound up to any finite time. On compact sets the mild formulas give compactness after positive time, and at the initial time use convergence of the free terms and the local $O(h)$ bound on the integrated product. Thus the deterministic evolution exists and is continuous for local uniform convergence of initial data with a common polynomial bound. For a compact set of starting positions the adjoints are continuous under local uniform convergence of the rates. Stop in a larger ball, couple the motions up to the first different switch, and use (3) to remove the stopping. This also proves measurability of the maps used below.
+
+\head{Interior estimates.}
+We use the following local consequence. On compact subcylinders of an open strip, bounds for finitely many derivatives and a space-time modulus follow from a polynomial in the suprema of the fields on slightly larger cylinders, with constants depending on $\be$ and the cylinders. For the first spatial derivative localize the heat formula, using the integrable cost $C_\be h^{-1/2}$ on the bounded product. Terms from derivatives of the cutoff are supported away from the subcylinder and can also be estimated by moving derivatives onto the kernel. Iterate with spatial derivatives of the product on nested cylinders and then use the equations for time derivatives.
+
+\parttitle{rescaling}{3. A rescaled evolution on white noise}
+\noindent Fix $1<\Lambda\le3/2$ for now. Let $\Hh=L^2(\PP;\R^2)$. For a pair $f\in\Hh$ reconstruct a stationary random field by $f(\theta_x\Wh)$, using a continuous version in $x$ whenever available. Write
+\[
+          f_{[r]}(\Wh,x)=r^{-1}f((\theta_x\Wh)^{[r]})
+              =r^{-1}f(\theta_{x/\sqrt r}\Wh^{[r]}).
+\]
+With $r=\Lambda^{-1}$ use the map
+\[
+                 \Rc_\Lambda f=
+                    \big(\Sw_{1-r} f_{[r]}\big)(0).                 \tag{4}
+\]
+The domain will consist of nonnegative pairs with continuous stationary fields of polynomial growth. In (4) and in the definition of $f_{[r]}$, changes on a null set do not matter. Indeed stationary reconstruction gives the same value at each fixed point almost surely, hence indistinguishable continuous versions. Jointly measurable versions are obtained by separability.
+
+The operation of (4) at scale $t$ has the exact form
+\[
+          (\Rc_\Lambda f)_{[t]}=
+                         \Sw_{t-t/\Lambda} f_{[t/\Lambda]}.          \tag{5}
+\]
+This follows from translation covariance and time-space scaling of (1), including multiplication of both densities by the time factor. Equivalently, in units where the input time is one the evolution runs from $1$ to $\Lambda$, and its terminal values are multiplied by $\Lambda$.
+
+\head{The generating family.}
+Put $Z=\tau T_1\Wh(0)$ and
+\[
+          f^0=\left(1+\frac{\sqrt{1+Z^2}+Z}{2},\
+                     1+\frac{\sqrt{1+Z^2}-Z}{2}\right).
+\]
+Let $\Fa$ consist of all pairs obtained from $f^0$ by finitely many applications of (4) and deterministic finite convex combinations. Thus $\Fa$ is convex. The seed fields are smooth with all local moments. The forward bounds prove inductively that each member is well defined.
+
+\parttitle{histories}{3.1. Positive derivatives for finite constructions}
+\noindent Each member of $\Fa$ has a finite construction tree. A branch chooses one child at each convex combination with the indicated deterministic probability. The number $j$ of applications of (4) on the branch determines the time $t_0=t\Lambda^{-j}$ of its seed when the terminal time is $t$. We use this randomization only to describe the derivative. All rates on a branch are the actual fields of the construction on the corresponding forward intervals, including any convex combinations in their initial data.
+
+For clarity, if $Z_0(x)=\tau t_0 T_{t_0}\Wh(x)$, the seed at its physical time $t_0$ equals
+\[
+       t_0^{-1}\left(1+\frac{\sqrt{1+Z_0^2}+Z_0}{2},\
+                       1+\frac{\sqrt{1+Z_0^2}-Z_0}{2}\right).
+\]
+In signed coordinates its derivative from noise position $y$ has total density $\tau p_{t_0}(x-y)$, split between the states in proportions
+\[
+                    \frac12\left(1\pm Z_0(x)/\sqrt{1+Z_0(x)^2}\right).
+\]
+By (5) differentiating a branch gives a probability transition from $y$, multiplied by $\tau$. First use free heat to $t_0$ and the displayed split. Then propagate by switching through the successive intervals of lengths $(\Lambda-1)t_0,(\Lambda-1)\Lambda t_0,\ldots$ up to time $t$. The signed-coordinate derivative for the full tree is the expectation over the branches of this transition. In particular for a terminal test $\phi$ in one state,
+\[
+   D_y F=\tau\,\EE_{\rm branch}\EE_y[\text{terminal payoff}],
+     \qquad |D_y F|\le C\tau\|\phi\|_\infty
+             e^{-c\,{\rm dist}(y,{\rm supp}\,\phi)^2/t}.             \tag{6}
+\]
+Here $F$ tests the corresponding field of $f_{[t]}$ with its sign. The same formula holds if we continue a member forward on any extra positive time interval, taking $t$ in (6) to be the new terminal time.
+
+\parttitle{difference}{3.2. Justifying differentiation}
+\noindent To prove (6), shift the original white noise by $\epsilon g$ with $g$ smooth and compactly supported. At each seed the difference quotient in signed coordinates is bounded by $\tau T_{t_0}|g|$ componentwise, and converges to the stated split. For small $\epsilon$ the seed data have a common almost sure polynomial bound and converge locally uniformly. This remains true at all nodes by Section 2.1. At each evolution node use the exact difference representation with arithmetic mean rates. At each combination node the difference is the combination of the differences. Thus each tested quotient is represented by the same branch procedure with the arithmetic mean rates and the seed difference quotient.
+
+The rates converge locally uniformly on each interval. By stopping, (3), and coupling through the finite list of intervals, the terminal payoffs converge. The bound on the seed quotient is integrable, so the tested directional derivative follows. Moreover the tested quotient is bounded by $2\tau\|\phi\|_\infty\|g\|_1$ deterministically. Gaussian translation in expectation against a cylinder test gives the weak derivative formula of Section 1.1. The bound (6) gives the extension from smooth $g$ to $L^2$ directions.
+
+\head{Heat averages.}
+For either unsigned component $f$ at physical time $u$, including on forward extensions, (3) implies
+\[
+ \begin{aligned}
+ |D_y T_h f(u,x)|&\le C\tau h^{-2} e^{-c|x-y|^2/(u+h)},\\
+ \|T_h f(u,x)-\EE f(u,x)\|_p
+                &\le C\tau\sqrt p\,(u+h)/h^2,\quad p\ge2.
+ \end{aligned} \tag{7}
+\]
+Indeed split at displacement $|x-y|/2$ and use the heat kernel bound on the complement. Integrate the squared bound in $y$ and use Gaussian concentration. Noncompact heat tests follow by cutoff using moments for each finite construction and the same displacement estimate for the absolute payoff. For concentration with bounded weak derivative norm one can project to finitely many noise coordinates, smooth the projected function, and pass by Fatou.
+
+\parttitle{mean}{4. Bounds independent of the finite construction}
+\noindent In this section constants may depend on $\Lambda,\be,\tau$ but will be uniform in the number of nodes. Throughout an evolution starting at time one from a member of $\Fa$, write $m(u)$ for its common mean per component at time $u$. The means are equal at the seed, remain equal by the equations and stationarity, and are preserved as equal by convex combinations and common rescaling. In the forward intervals
+\[
+             m'(u)=-\EE[a(u,0)b(u,0)]\ge-m(u)^2 .                   \tag{8}
+\]
+The inequality follows from opposite monotonicity in the noise. For the finite constructions this is immediate by order of the seed under nonnegative shifts, the positive difference representation and convex combinations. To justify the covariance sign, project onto independent Gaussian coordinates given by normalized indicators of disjoint cells in successively refined partitions of growing cubes. Conditional means are monotone in each such coordinate with the prescribed sign, by conditioning on the remaining noise. The covariance inequality for products of independent variables passes by $L^2$ convergence. The seed argument works also for these bounded compactly supported directions.
+
+Since the initial scaled mean at the seed is at least one, (8) implies $m(u)\ge1/u$ on $[1,\Lambda]$ whenever the input mean is at least one. At the output of (4) the mean is $\Lambda m(\Lambda)$, so the same lower bound at unit time holds throughout $\Fa$ by induction.
+
+\head{Upper bound.}
+There is also a finite $M=M_{\Lambda,\be,\tau}$ for which every member at unit time has mean at most $M$. Let $d=(\Lambda-1)/2$ and suppose the input has mean at most $M$. On $u\in[1+d,\Lambda]$ each component is bounded above by the heat evolution of its initial value. The two heat lags are bounded away from zero. By (7),
+\[
+                      \EE\max(a(u,0),b(u,0))\le M+C .
+\]
+Indeed each heat term differs from its common mean in first absolute moment by at most a fixed constant. No upper bound on the individual input variances is required.
+
+\parttitle{uniform}{4.1. Closing the estimates}
+\noindent If $\Lambda m(\Lambda)>M$, monotonicity of $m$ gives $m(u)>M/\Lambda$ on $[1+d,\Lambda]$. As $\Lambda\le3/2$,
+\[
+           \EE\min(a(u,0),b(u,0))> 2M/\Lambda-M-C
+                                             \ge M/3-C .
+\]
+Thus if $M>3C$, integrating $\EE ab\ge(\EE\min(a,b))^2$ implies $M\ge d(M/3-C)^2$. Choose $M$ large enough to contradict this and to include the seed. This proves the uniform bound by induction. Convex combinations preserve it.
+
+\head{Local bounds at unit time.}
+For every $p<\infty$ and compact spatial set the suprema of the unit-time members and any fixed finite collection of their spatial derivatives have uniformly bounded $p$-moments. To see this for outputs of (4) use $[1,\Lambda]$ coordinates. On $[1+d,\Lambda]$ and a fixed ball both heat upper bounds from time one are bounded by a constant times a single heat average of their respective inputs at the center, with a fixed larger lag. Use (7) and the uniform mean bound. The same applies starting at $1+d/2$, so interior estimates at $\Lambda$ give the derivative bounds. One-sided estimates up to the terminal time suffice, or one can continue the evolution slightly further by the same bounds. The seed has these estimates directly from the Gaussian heat kernel. Convex combinations preserve the uniform bounds by Minkowski.
+
+\head{Through the entire step.}
+On $[1,\Lambda]$ the suprema of the fields on each compact spatial set have uniformly bounded $p$-moments. Bound the local heat evolution by the input supremum on a slightly larger set plus a summable Gaussian weighted sum of input suprema on unit boxes outside it. Use stationarity and the preceding estimates. In particular on interior subintervals the equations give uniform local moduli in probability for both fields.
+
+\parttitle{slab}{5. Coupling through a sequence of intervals}
+\noindent We give the version of the switching argument needed for both finite constructions and genuine solutions. Fix a step $1<\lambda\le2$. Consider successive intervals $[q,\lambda q]$ of a geometric mesh and prescribed environments on them. In the units of the left endpoint $q$ and any spatial center $y$, the rates are given by
+\[
+         q a(qv,y+\sqrt q\,z),\qquad q b(qv,y+\sqrt q\,z),
+                 \qquad 1\le v\le\lambda .
+\]
+We allow the environment to change between intervals, with no independence requirement. Suppose in these units on each interval, uniformly in the index and center,
+\begin{enumerate}
+\item the fields solve (1) forward with means between $1/v$ and a common finite constant, and (7) holds at $v_0=(1+\lambda)/2$;
+\item the suprema on $[1,\lambda]$ on fixed spatial balls are bounded in probability, with local moduli of continuity bounded in probability near $v_0$.
+\end{enumerate}
+These conditions hold for each deterministic branch of a finite construction with $\lambda=\Lambda$, on all its intervals after the seed. Indeed the input in each such interval is a rescaled member of $\Fa$, irrespective of the branch used to reach that interval. The law in its own units is the original one for that member. Sections 3 and 4 apply.
+
+\head{A common transition.}
+Fix $L_0\ge1$ and $\eta>0$. There exists $\kappa>0$ independent of the index and center, such that except on an event of probability at most $\eta$ for each interval, the transition from any point of $B(0,L_0)$ in either state in the scaled coordinates dominates $\kappa$ times the uniform probability on the unit ball in state $A$. The event need not be independent of earlier transitions. We first prove the claim and then explain the coupling estimate.
+
+\parttitle{minor}{5.1. Finding a common transition}
+\noindent In the scaled coordinates the heat average $T_h a(v_0,0)$ has mean at least $1/v_0\ge1/2$ and centered second moment at most $C_\tau (h+v_0)^2/h^4$. Choose $h$ large enough that the average exceeds $1/4$ except on probability $\eta/3$. By the upper mean bound and Markov's inequality, its contribution from outside a sufficiently large fixed ball is at most $1/8$ except on another probability $\eta/3$. Hence somewhere in the ball $a(v_0,\cdot)\ge1/8$ on the retained event.
+
+Choose a larger ball containing this ball, the ball of starts and the unit target ball, with margin at least three. With an additional error of at most $\eta/3$, both rates are bounded by a fixed constant on its closure throughout the step, and the modulus near $v_0$ ensures $a\ge1/16$ on a cylinder of fixed positive radius and duration in its interior. The cylinder lies away from the initial and final times and can be taken to have a fixed margin from the spatial boundary. This specification can be made measurable by shrinking slightly and using a countable set of candidate centers.
+
+From state $A$ require no switch. From state $B$ require exactly one switch, inside this cylinder. In each case keep only paths that stay in the larger ball. The Dirichlet heat kernels at diffusivities $1,\be$ have strictly positive minima on the compact space and positive time ranges connecting starts to the cylinder and the cylinder to targets, and for the no-switch path. This follows also from the Brownian bridge formula on a ball. The no-switch factors are bounded below by the exponential of minus the rate bound times the duration. Integrating the positive rate over the cylinder gives the required common mass in state $A$. We may decrease it to obtain $0<\kappa<1$.
+
+This proof only needs one of the two rates to be bounded below somewhere. Both rates were required to be bounded above on the specified compact cylinder containing the paths.
+
+\parttitle{couple}{5.2. Loss of a starting position and state}
+\noindent Fix a center $y$ in the unscaled coordinates. Consider two starts at the beginning $q_0$ of a string of $j$ intervals with arbitrary states. If their positions are in $B(y,R\sqrt{q_0})$ for fixed $R$, then at the start of any interval with left endpoint $q$ the probability of either position falling outside $B(y,L_0\sqrt q)$ is at most $\eta$ by (3) for $L_0$ sufficiently large. This bound is conditional on the environments and holds for any coupling preserving the marginals. It holds as well for two motions run from time zero to $q_0$ with the displacement bound (3) and with initial positions in $B(y,R\sqrt{q_0})$.
+
+Couple at each endpoint using the common part of mass $\kappa$ whenever the environment is good and both positions are in the ball. Keep the two motions together once equal in position and state. For a fixed environment let $p_i$ be the probability still uncoupled before attempt $i$, and $e_i$ the indicator of its bad interval. The conditional bound on positions gives
+\[
+            p_{i+1}\le(1-\kappa)p_i+\kappa(\eta+e_i).
+\]
+The right side gives the same recursion as an upper bound even after taking the supremum over the indicated starting pairs. Since $\EE e_i\le\eta$,
+\[
+       \EE\sup_{\rm starts}p_{j+1}\le (1-\kappa)^j+2\eta .          \tag{9}
+\]
+One can equivalently iterate the upper bound with initial value one and avoid a supremum over couplings. Any subsequent common evolution preserves this bound on the discrepancy of terminal probabilities. For a bounded terminal payoff $\phi$ the absolute difference of the two conditional expectations is at most $2\|\phi\|_\infty$ times the failure probability. Its squared expectation is bounded by $4\|\phi\|_\infty^2$ times the right side of (9).
+
+First select $\eta$ and $L_0$, then send $j\to\infty$ with their corresponding fixed $\kappa$. No mixing property of the environments is used.
+
+\parttitle{compact}{6. Compactness on the original probability space}
+\noindent Fix a test $\phi$ as in Section 1.1 at time one and take $F$ testing the appropriate component of any member of $\Fa$. The derivatives in (6) have a common square integrable deterministic bound. They also obey
+\[
+    \lim_{\delta\downarrow0}\ \sup_{F}\sup_{|y-y'|\le\delta}
+                  \EE |D_y F-D_{y'}F|^2=0 .                         \tag{10}
+\]
+To see this, use the same deterministic branch for both starting points before averaging. Fix an integer $j>0$. If the branch contains at least $j$ evolution intervals, use its final $j$ with $q_0=\Lambda^{-j}$. For $|y-y'|\le\sqrt{q_0}$ the two earlier motions, including their seed steps, satisfy the displacement requirement in Section 5.2 with $R=1$. Thus (9) applies uniformly to all such branches. If the branch is shorter, the initial free heat from the two points has lag at least $q_0$. The distance of the two heat laws in total variation is at most $C|y-y'|/\sqrt{q_0}$. The split at the seed uses the same function of the position, and the subsequent transitions can only decrease the distance.
+
+The branch probabilities in each tree are deterministic. By Jensen the bound for each branch suffices for the mixture. We obtain (10) on choosing $\eta$ small, then $j$ large, then $\delta$ small. The use of the last $j$ intervals avoids any dependence on the full depth of the construction.
+
+\head{Why mean-square continuity matters.}
+A common bound on the derivative norm by itself would allow the random variables to move to distinct independent Gaussian coordinates indefinitely. Together with the uniform spatial tails, (10) rules this out through finite-dimensional projection.
+
+\parttitle{gaussian}{6.1. Projection to finitely many noise coordinates}
+\noindent We detail this compactness criterion so that its use on a fixed white noise is explicit. Let $P$ be the orthogonal projection in $L^2(\dd y)$ onto the normalized indicators of a finite grid of cells in a large cube. First choose the cube large and then the grid fine. By (6) and (10), uniformly in the family,
+\[
+               \EE\|(1-P)D F\|_2^2\le\epsilon^2 .
+\]
+Indeed on the cube subtract the cell average and apply Jensen to pairs in each cell. Outside, use the deterministic tail. Write $\Pi F$ for the conditional expectation on these Gaussian coordinates. Gaussian Poincar\'e on the independent complementary noise gives
+\[
+                 \|F-\Pi F\|_{L^2(\PP)}\le\epsilon .
+\]
+The projected functions have uniformly bounded derivative norm in squared mean, since $D\Pi F=\Pi P D F$ by Gaussian integration by parts. Their $L^2$ norms are bounded by Section 4.
+
+For fixed $P$ the projected functions are precompact in $L^2(\PP)$. Expand in orthonormal Hermite polynomials of its finitely many coordinates. The sum of degree times squared coefficient is bounded by $\EE\|D\Pi F\|_2^2$, by the derivative rule or integration by parts and Bessel's inequality. Hence the tail beyond any degree $k$ has squared norm at most $C/(k+1)$. Each finite-degree projection has finite rank. The same calculation proves the conditional Poincar\'e bound by first using finitely many complement coordinates and then increasing them. This proves precompactness of the tested variables.
+
+Finally approximate the two point evaluations at the origin by smooth spatial mollifications. The errors tend to zero uniformly in $L^2(\PP)$ by the local gradient bounds of Section 4.1. Thus $\Fa$ is precompact in $\Hh$. In particular its norm closure $\mathcal C_\Lambda$ is compact and convex.
+
+\parttitle{fixed}{7. A fixed point and a full trajectory}
+\noindent Stationary reconstruction extends the bounds and continuity of Section 4.1 to $\mathcal C_\Lambda$. Here are details. If $f_n\in\Fa$ is Cauchy in $\Hh$, at every fixed spatial point the reconstructed fields are Cauchy in squared mean by stationarity. On any fixed ball they are Cauchy in probability in the uniform norm, by a finite grid and the uniform modulus bounds in probability. Moreover, for $d>4$ the tails
+\[
+              \sup_{|x|>R}(1+|x|)^{-d}|f_n(\theta_x\Wh)|
+\]
+are uniformly small in first moment as $R\to\infty$ by summation on unit boxes. This gives convergence in probability in a weighted uniform norm. The limit is a continuous nonnegative version of the stationary reconstruction of the $\Hh$ limit, with polynomial growth. The local moment and modulus bounds pass by Fatou. For spatial derivatives one may use interpolation on slightly larger sets with the next higher derivative bound, or just use the resulting Lipschitz modulus.
+
+Consequently $\Rc_\Lambda$ is continuous on $\mathcal C_\Lambda$ in $\Hh$. Indeed the same grid and tail argument applies to any convergent sequence in this closure. Dilation by the fixed factor $1/\Lambda$ preserves convergence in probability of the rescaled initial fields in a weighted uniform norm. By Section 2.1 their evolutions converge locally uniformly in probability, applying the deterministic result along almost surely convergent subsequences. The uniform higher moments of the outputs follow by heat domination and the moment bounds on unit boxes, giving convergence in $\Hh$. Since $\Rc_\Lambda$ maps $\Fa$ to itself, it maps the closure into itself.
+
+By the Schauder fixed point theorem on this nonempty compact convex set there exists
+\[
+               f^\Lambda\in\mathcal C_\Lambda,\qquad
+                    \Rc_\Lambda f^\Lambda=f^\Lambda .              \tag{11}
+\]
+No choice of a random fixed point depending on a realization is involved. The element in (11) is a pair of functions of the original white noise.
+
+\parttitle{orbit}{7.1. Discrete self-similarity}
+\noindent At each time $r=\Lambda^k$, $k\in\mathbb Z$, prescribe the data $f^\Lambda_{[r]}$. By (5) and (11), consecutive data agree with forward evolution almost surely. Indeed (11) is equality in $\Hh$, hence almost surely at all rational spatial points after any of these countably many dilations, then everywhere by continuity. Fill in each interval by the actual flow $\Sw$. The resulting fields solve (1) away from time zero and are measurable maps on the original probability space, jointly stationary with $\Wh$. By construction,
+\[
+             r\, (a,b)(rt,\sqrt r\,x;\Wh)
+                        =(a,b)(t,x;\Wh^{[r]}),
+                                \qquad r\in\Lambda^{\mathbb Z}       \tag{12}
+\]
+almost surely, as fields. They satisfy the local moment and growth properties on compact positive strips. The two means agree and
+\[
+               1\le t\,\EE a(t,0)=t\,\EE b(t,0)\le C_\Lambda .
+                                                                    \tag{13}
+\]
+At each fixed $t$, approximate the preceding prescribed data by finite constructions. The evolutions converge as in Section 7, so (8), the upper estimates and (7) for heat test fluctuations hold by passage in probability with moments, and rescaling. Here we need only the moment assertion of (7).
+
+We can therefore apply Section 5 to the actual trajectory on consecutive intervals of ratio $\Lambda$. The required local bounds follow from (12), Section 7 and the strip estimates. The constants at this stage can depend on $\Lambda$. The same properties also hold at a terminal or junction time because the evolution from earlier data extends through that time.
+
+A separate argument is needed to identify the derivatives. Passing only to a weak limit of finite constructions could leave information on the artificial choices of branches. We identify the derivatives using forward propagation from increasingly early mesh times.
+
+\parttitle{loss}{8. Identifying the actual derivatives}
+\noindent For the trajectory of Section 7.1, fix $t>0$ and a test as in Section 1.1. Write
+\[
+ \omega(s,y,R)=\sup_{i,i',\,z,z'\in B(y,R\sqrt s)}
+                     |H_i(s,z)-H_{i'}(s,z')| .
+\]
+For each fixed $R$,
+\[
+              \lim_{s\downarrow0}\sup_y\EE\omega(s,y,R)^2=0 .       \tag{14}
+\]
+Indeed between a mesh time $s$ and $t$ there are increasingly many full intervals, to which (9) applies. On the remaining time after them use the bounded terminal payoff. For general $s$ one can start the successive intervals at $s$ itself, since the bounds in Section 5 are uniform for $s$ rescaled into $[1,\Lambda]$ by (12). This proves (14).
+
+For $s'<s$ evaluate the motion from $s'$ at $s$ before continuing. By (3) its displacement to $s$ lies in $B(0,R\sqrt{s})$ except on probability at most $C e^{-cR^2}$. Thus
+\[
+           |H_i(s',y)-H_A(s,y)|
+                \le\omega(s,y,R)+C\|\phi\|_\infty e^{-cR^2}.
+\]
+The terminal test and (3) give a common bound $C\|\phi\|_\infty e^{-c\,{\rm dist}(y,{\rm supp}\,\phi)^2/t}$ on each payoff. By (14), first on bounded sets, then removing the spatial tails, both starting states have a common limit in $L^2(\PP\times\dd y)$. Denote this limit by $H_0(y)$.
+
+To identify it with $D F/\tau$, it is useful that a finite construction scaled to any earlier time $s$ has a derivative distributed in space with total mass $\tau$ from each starting point, with the displacement bound (3). Its internal branch choices are otherwise immaterial.
+
+\parttitle{approx}{8.1. Approximation at one early time}
+\noindent Fix $s=\Lambda^{-j}<t$ and choose $f_k\in\Fa$ converging in $\Hh$ to $f^\Lambda$. Start the actual evolution from $(f_k)_{[s]}$ at $s$ and evaluate the signed terminal test $F_k$ at $t$. By Sections 2 and 7,
+\[
+              F_k\longrightarrow F\ \text{in }L^2(\PP).
+\]
+The fields converge locally uniformly on $[s,t]$ in probability. Hence their adjoints $H_i^k(s,z)$ converge to $H_i(s,z)$ uniformly on compact sets of $z$ in probability, by the stopped coupling in Section 2.1.
+
+By (6), $D_y F_k/\tau$ averages $H_i^k(s,z)$ against the earlier terminal transition at time $s$ from $y$, including the branch choice in $(f_k)_{[s]}$. Thus for fixed $R$,
+\[
+ \begin{aligned}
+ |D_y F_k/\tau-H_A(s,y)|\le{}&
+      \sup_{i,\,z\in B(y,R\sqrt s)}|H_i^k(s,z)-H_i(s,z)|\\
+     &+\omega(s,y,R)+C\|\phi\|_\infty e^{-cR^2}.
+ \end{aligned}                                                       \tag{15}
+\]
+The derivatives have the common square integrable bound from (6) at time $t$. Any weak limit is $D F$ by testing against the Gaussian cylinders in Section 1.1. This proves existence of the weak derivative. The first term of (15) tends to zero in $L^2$ on each bounded set in $y$ by boundedness and convergence in probability. By weak lower semicontinuity, the local $L^2$ norm of $D F/\tau-H_A(s,\cdot)$ is bounded by the corresponding norm of the last two terms.
+
+Now send $s\downarrow0$ along the mesh, using (14), then $R\to\infty$. We obtain $D F=\tau H_0$ on every bounded set, hence globally. The order of limits has removed any need to differentiate an unidentified limit of the branch transitions. This proves (2) for the discrete-scale trajectory.
+
+\parttitle{trace}{8.2. The initial charge}
+\noindent We verify the trace directly for any trajectory with (2) and equal means. For a smooth compactly supported $\phi$ take
+\[
+              Q_t=\int (a(t,x)-b(t,x))\phi(x)\dd x .
+\]
+Summing the two signed tests gives terminal payoff $\phi$ independent of the state. For each starting time before $t$, its conditional expectation from $y$ differs from $\phi(y)$ by at most $C\|\nabla\phi\|_\infty\sqrt t$ by (3). It also has a Gaussian bound outside the support. By (2), for $0<t\le1$,
+\[
+        \|D Q_t-\tau\phi\|_{L^2(\PP\times\dd y)}
+                                    \longrightarrow0\quad(t\downarrow0).
+\]
+Use the first bound on each ball and the second bound to make the tail uniformly small. Since $\EE Q_t=0$, Gaussian Poincar\'e gives
+\[
+                   \|Q_t-\tau\Wh(\phi)\|_{L^2(\PP)}
+                                        \longrightarrow0 .          \tag{16}
+\]
+The convergence is uniform over the trajectories just constructed.
+
+\head{The value of working on common noise.}
+Formula (16) determines the trace jointly with the noise used for the evolutions. A bound on derivatives or a convergence statement in law with additional independent randomness would not by itself give this Gaussian Poincar\'e argument for the full variance. The fixed point in (11) belongs to the original $L^2$ space of the noise.
+
+We next remove the dependence on the discrete scale group. To do so we will use estimates for the actual trajectories which are uniform as $\Lambda\downarrow1$. The constants for compactness of the finite constructions in Sections 4--6 need not be uniform in that limit.
+
+\parttitle{uniformmean}{9. Uniform bounds for actual trajectories}
+\noindent Consider more generally the class of jointly stationary nonnegative solution maps on $(0,\infty)$ satisfying (2), the positive-strip regularity, moments and growth in Section 1, and
+\[
+              1\le t\,\EE a(t,0)=t\,\EE b(t,0)\le M
+\]
+with some finite $M$ for each trajectory. Here and in Sections 9--10 full or discrete scaling invariance is not required. The class contains the trajectories of Section 7.1. It is invariant under parabolic rescaling with the corresponding change of noise. Estimate (7) holds by (2) and (3) for all its members.
+
+Take $M$ equal to the supremum of the scaled means of a trajectory and use a rescaling for which $m(1)=\EE a(1,0)\ge19M/20$. On $3/4\le u\le1$ use the heat upper bounds from $2/3$. The heat lags lie in a fixed compact positive range depending on $\be$. Thus by (7),
+\[
+            \EE\max(a(u,0),b(u,0))\le3M/2+C_{\be,\tau}.
+\]
+On the other hand both means are at least $19M/20$ by the equations. Consequently the expected minimum is at least $2M/5-C_{\be,\tau}$. Integrating the product as in Section 4.1 gives
+\[
+ \frac43 M\ge\int_{3/4}^1 \EE[ab](u,0)\dd u
+                \ge\frac14 (2M/5-C_{\be,\tau})_+^2 .
+\]
+This proves an upper bound on $M$ depending only on the fixed parameters $\be,\tau$.
+
+By heat domination from a positive earlier time, (7), and interior estimates, all local moments of the fields and any fixed finite set of derivatives on a common compact positive strip are now uniform over this class. This includes arbitrary rescalings. In particular we can use the coupling argument of Section 5 uniformly over the class with $\lambda=2$, regardless of any original step used in constructing a trajectory.
+
+\parttitle{common}{9.1. Compactness of the full solution class}
+\noindent For any fixed smooth terminal test and time, (14) holds uniformly over this class by using dyadic intervals. Therefore the convergence in (2) is uniform in $L^2(\PP\times\dd y)$ over the class by the argument following (14). The same coupling also gives (10) for these derivatives, interpreted in essential supremum over the starting positions. To see this, choose $s$ small, then $|y-y'|\le\sqrt s$. Compare conditional terminal payoffs from the two positions at any $s'<s$, using displacements up to $s$ and then $\omega(s,y,R+1)$ on the retained event. The error from large displacements is at most $C\|\phi\|_\infty e^{-cR^2}$. Let $s'\downarrow0$ using (2). For instance along a subsequence the convergence holds in $L^2(\PP)$ for almost every starting position, sufficient for integration over pairs in each cell. This gives (10) in the required sense.
+
+Section 6.1 now proves precompactness of all terminal tests, then of point evaluations by the uniform gradient bounds. For a sequence of maps take a diagonal subsequence converging in squared mean on a countable dense set of space-time points. The uniform moduli on compact cylinders give local uniform convergence in probability to fields on the original white noise. All local moments pass, and the moment bounds imply also polynomial growth by summing with polynomial weights on unit boxes. The limiting fields solve the equations by distributional passage and interior regularity, or directly by the mild formulas. Stationarity jointly with the noise and the scaled mean bounds pass as well.
+
+\head{Closure of the derivative property.}
+For each $s>0$ below a fixed terminal time, the adjoints of the sequence converge locally uniformly in probability to the limiting adjoints by Section 2.1. The common Gaussian tail gives convergence in $L^2(\PP\times\dd y)$. The approximation by these adjoints to the derivatives divided by $\tau$ was uniform as $s\downarrow0$. Thus the derivatives are Cauchy, their limit is the derivative of the limiting test by Gaussian integration by parts, and (2) holds for both states.
+
+\parttitle{full}{10. Full self-similarity}
+\noindent We have proved compactness of the class of Section 9 for local uniform convergence in probability of the fields on the given noise. The trace (16) is automatic. Take $\Lambda_i\downarrow1$ and a trajectory from Section 7.1 for each step. Extract a convergent subsequence as in Section 9.1 and denote its limit by $(a,b)$.
+
+For any fixed $r>0$, choose integers $j_i$ with $r_i=\Lambda_i^{j_i}\to r$. The scaled fields
+\[
+       r_i(a_i,b_i)(r_i t,\sqrt{r_i}\,x;\Wh)
+\]
+converge locally uniformly in probability to the corresponding fields at scale $r$ of the limit. This follows by restricting to a larger compact strip and using continuity there. For every smooth compactly supported noise test, $\Wh^{[r_i]}$ converges on that test in squared mean to $\Wh^{[r]}$ by strong continuity of dilations on $L^2(\R^4)$. By (12) the joint law of the scaled pair and the scaled noise at each $i$ equals that of the original pair and noise. Passing on any finite family of noise tests gives the claimed joint scaling law in the limit. The same subsequence works for every fixed $r$, as no extraction was needed for the scaling argument. Combine with joint stationarity to include a spatial shift.
+
+In particular the two means have the form $m/t$ with $1\le m<\infty$ and the equations give
+\[
+                      \EE[a(1,0)b(1,0)]=m .                        \tag{17}
+\]
+To obtain the equality, use the stationary mean equation and continuity with moments on positive intervals. This proves the claims of Section 1 except for strict positivity and the strict inequality for $m$, verified next.
+
+\head{A compactness consequence.}
+At fixed parameters the set of all fully self-similar solutions in Section 9 is closed by the same joint convergence argument. Thus their unit means form a nonempty compact subset of the real line.
+
+\parttitle{strict}{11. Strict positivity and excess}
+\noindent For each positive rational time and each component, the large heat averages in (7) converge in squared mean to a strictly positive number at least the reciprocal time. Thus the nonnegative field is not identically zero almost surely at any of these times. From such a time to any later one the field evolves by heat flow with locally bounded nonnegative killing. Restriction to a large ball containing an open set of positive initial data and the given endpoint shows strict positivity there by the Dirichlet heat kernel. This argument works simultaneously on all positive strips by using rational earlier times. Both rates are consequently positive on every compact positive cylinder.
+
+Let $\phi_\epsilon$ be a nonnegative smooth probability density supported in $B(0,\epsilon)$ with $0<\epsilon<1$ and put
+\[
+             F_\epsilon=\int a(1)\phi_\epsilon,\qquad
+             G_\epsilon=-\int b(1)\phi_\epsilon .
+\]
+The two derivatives in (2) are nonnegative. We claim that on a single event of probability at least $3/4$ both derivatives are at least a fixed $c>0$ for almost every $|y|\le1$, uniformly in the following sense. One can take any countable sequence of $\epsilon\downarrow0$ with the same event and constant.
+
+Indeed from $s<1/4$ and $|y|\le1$ the motion at time $1/4$ is in a deterministic ball except on conditional probability at most $1/2$ by (3). On a larger closed ball with room to the boundary, throughout $[1/4,1]$ both rates are bounded above and away from zero by deterministic constants on an event of probability at least $3/4$. Use continuity and strict positivity on the cylinder to select the constants. Starting anywhere in the smaller ball in either state, the terminal transition on this event dominates a fixed positive multiple of Lebesgue measure on the unit ball in each of the two states separately. Use the no-switch and single-switch paths of Section 5.1 for each choice of target state. Integrate against $\phi_\epsilon$ and pass to (2), preserving the lower bound on the event. The constant includes $\tau>0$.
+
+\parttitle{covariance}{11.1. A strict covariance inequality}
+\noindent With $\Wh'$ independent and $\Wh_\rho=\rho\Wh+\sqrt{1-\rho^2}\Wh'$ we use
+\[
+    \operatorname{Cov}(F,G)=\int_0^1
+       \EE\langle D F(\Wh),D G(\Wh_\rho)\rangle_{L^2(\dd y)}
+                                                        \dd\rho . \tag{18}
+\]
+For smooth Gaussian cylinder functions this follows by differentiating $\EE[F(\Wh)G(\Wh_\rho)]$ in the correlation and integrating by parts in both noises. For the weakly differentiable tests here one may use Hermite truncations as in Section 6.1, with convergence of derivatives in squared mean by the coefficient identity. Alternatively apply the identity first to finite-dimensional smooth conditional expectations and pass by $L^2$ approximation of functions and derivatives.
+
+For $F_\epsilon,G_\epsilon$ the integrand is nonnegative. The event of Section 11 for $\Wh$ and its counterpart for $\Wh_\rho$ intersect with probability at least $1/2$ for every $\rho$, without independence. It follows that
+\[
+          \operatorname{Cov}(F_\epsilon,G_\epsilon)
+                         \ge \tfrac12 c^2 |B(0,1)|>0 .
+\]
+Pass to point values in squared mean. By (17) we have
+\[
+                       m^2-m>0 .
+\]
+Thus $m>1$, completing the theorem. Together with compactness, the excess over one is bounded away from zero for all fully self-similar members of the class at any fixed $\be,\tau>0$. No uniformity as $\tau\downarrow0$ or $\be\downarrow0$ follows from this argument.
+
+The covariance calculation uses strictly positive transitions in both terminal states on a typical compact cylinder. The earlier coupling for compactness only needed one rate to have a positive lower bound somewhere and therefore did not presume this strict positivity.
+
+\parttitle{checks}{12. Verification and interpretation}
+\noindent The construction uses the forward switching equation and the local coupling mechanism of the manuscript's section on surviving randomness at criticality, in particular the arguments for (I3) and (U2). Here the Gaussian input is present from the start. The estimates for the finite families with arbitrary deterministic branch choices and their common-noise compactness precede the identification of (U2).
+
+\head{Verification.}
+Run \texttt{python research/check\_entry.py} with the repository dependencies. It verifies the signed matrix and seed split, the physical scaling and mesh lengths, and the lower comparison under rescaling. It also checks both mean arguments on 2,080 rational parameter pairs, the failure recursion on 510 examples with dependent bad intervals, and the coefficient identity underlying (18) on 6,544 Hermite multi-indices. The 24 statements of \texttt{StationaryEntrance.lean} include the two deterministic mean contradictions and the induction for common transition attempts. Neither check covers the existence of transitions, the infinite-dimensional compactness argument or the limiting equations.
+
+\head{Relation to the particle problem.}
+With $\be=d_s/d_f$, $\tau=k_*\sqrt v/d_f$, the densities in the faster spatial units include the reaction factor $k_*$. The constructed solution has the exact hypotheses in Section 1 of \emph{Freezing-Law} when $\be<1$. That result concerns the high-contrast asymptotic of the scaled mean of these solutions and any others in its class. In a regime with a uniqueness argument covering both these solutions and the particle subsequential limits, one may identify the two. Outside such regimes the fixed point and compactness alone do not imply equality, or even that the original particle density has a unique scaled limit. The convex combinations in the proof are auxiliary operations on continuum data and impose no averaging assumption on the particle model.
+
+\end{document}

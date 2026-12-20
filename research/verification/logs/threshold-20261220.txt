@@ -1,0 +1,8 @@
+PASS 560 nested product tests, 427 strict, opposite signs after projection
+PASS 1092 dependent paths with a single root factor
+PASS 2064 logarithmic scale and endpoint inequalities
+PASS 53133 disjoint neighbor and square-root height tests
+PASS 5580 Gaussian costs, height and supersolution bounds
+PASS 1250 perspective and strict secant checks
+PASS radial Laplacian, Green jump, two kernel norms and cubic cancellation
+PASS 6241 cylinder remainder bounds and reverse Gaussian tilts

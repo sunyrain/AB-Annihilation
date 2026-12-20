@@ -1,0 +1,4 @@
+PASS 1372 two-sided conditional gradient samples at 240 bits
+PASS 2187 frozen multipliers and shifted signs, including endpoints
+PASS 972 exact interval preimages for piecewise affine shifts
+PASS 1400 moving zeros with exact polynomial integration and reflection

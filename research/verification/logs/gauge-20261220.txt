@@ -1,0 +1,7 @@
+PASS 27113 multinomial vectors and single-variable counts
+PASS 250 moment orders, grid geometry and absorption thresholds
+PASS 69 net depths, 1240 forcing shifts and 3500 gauge balances
+PASS 176 conditional opposite-order tests, 176 strict
+PASS 5434 disjoint neighboring balls and resampling bounds
+PASS 5460 outcomes of the boundary-failure counting inequality
+PASS 1284 last-contact interval identities and 392 product covers

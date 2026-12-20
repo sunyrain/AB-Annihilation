@@ -1,0 +1,429 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Critical trap geometry and the inverse-cubic equation},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Critical trap geometry}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\sa}{\lambda_a}
+\newcommand{\GS}{C_{\rm G}}
+\newcommand{\pe}{q_a}
+\newcommand{\gap}{\varepsilon_a}
+\newcommand{\cube}{\mathcal Q}
+\newcommand{\good}{\mathcal G}
+\newcommand{\Zd}{\mathcal Z}
+\newcommand{\Ze}{\mathcal E}
+\newcommand{\dbox}{\overline{\dim}_{\rm B}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dy}{\,\mathrm dy}
+\newcommand{\dt}{\,\mathrm dt}
+\pdfbookmark[0]{Critical trap geometry and the inverse-cubic equation}{title}
+\noindent{\color{navy}\LARGE\bfseries Critical trap geometry and the\\inverse-cubic equation\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Absolute continuity of the stationary phase at the three-dimensional threshold\par}
+\medskip
+\noindent Consider the critical limit of \emph{Capacity-Limit}, with parameters $p=4$, $c>0$ and $\sigma=\sqrt v>0$. In the particle model the initial stationary excess has tail asymptotic to $cL^{-4}$. Divide the integrated field, moving density and stationary measure of that note by $\sigma$, calling them $U,F,\mu$ respectively. Write
+\[
+              a=\frac{c\,\g^3}{3\sigma^4}>0,\qquad
+                      \g=\int_0^\infty p_s(0)\dd s
+\]
+with $p_s$ the lattice kernel. Let $\Wh$ denote standard spatial white noise on $\R^3$.
+
+\head{Proposed result.}
+Almost surely at all positive times,
+\[
+ \boxed{\quad
+       \mu_t=aU(t,\cdot)^{-3}\dx,\qquad
+       \partial_t U-\Del U=\Wh+aU^{-3},\quad U(0)=0 .
+       \quad}                                                      \tag{1}
+\]
+The potential is unique in the distributional class of Section 10. Both phase measures have densities positive almost everywhere. In particular the possible extra singular measure in (33) of \emph{Capacity-Limit} vanishes.
+
+\head{Size of the zero set.}
+For every $a>0$ its local upper box dimension on each time slice is strictly below $3/2$. The stationary density has some local integrability above $L^1$. For sufficiently large $a$ the zero set is empty at all positive times. The explicit sufficient condition is given in Section 1.1.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the argument, checks and typesetting. The stochastic and analytic parts require independent mathematical review.}
+
+\parttitle{dimension}{1. Geometry and negative moments}
+\noindent Write $\Zd_t=\{x:U(t,x)=0\}$. For a compact spatial set $K$ and $0<t_0<T$ the following pathwise estimates are simultaneous. There exists a deterministic exponent $\gap>0$ satisfying, with a numerical constant $c_0>0$,
+\[
+      \gap\ \ge\ c_0\,\frac{\min(1,a)}{1+\log_+(1/a)} .
+\]
+Then
+\[
+ \begin{aligned}
+    \dbox(K\cap\Zd_t)&\le 3/2-\gap\qquad(t>0),\\
+    \PP(U(1,0)\le h)&\le C_a h^{3+2\gap}\qquad(0<h\le1),\\
+    \EE\sup_{t_0\le t\le T}\int_K U(t,x)^{-3-\gap}\dx&<\infty .
+ \end{aligned}                                                     \tag{2}
+\]
+Use the dimension statement for nonempty intersections. The stronger count in Section 8 controls all small dyadic cubes meeting a low level, uniformly in $t\in[t_0,T]$.
+
+\head{The phases.}
+On compact positive time strips the stationary density is continuous in time in local $L^{1+\gap/3}$, and $F$ is continuous in time in every local $L^r$, $1\le r<\infty$. On $\{U>0\}$ the moving density has a continuous strictly positive version. In distributions on positive times,
+\[
+         \partial_t F-\Del F=-3aU^{-4}F,
+                 \qquad U^{-4}F\in L^1_{\rm loc}.                 \tag{3}
+\]
+Values of inverse powers on the spatial null sets may be discarded in density formulas.
+
+\head{Why small positive intensity matters.}
+Without the $cL^{-4}$ tail contribution, the ordinary endpoint of \emph{Slow-Endpoint} has its entire stationary measure on a contact set of dimension $3/2$. Here a quantitative loss of measure in dyadic descendants precludes such a component for every positive $a$.
+
+\parttitle{explicit}{1.1. An explicit high-intensity estimate}
+\noindent Let $\mathrm B$ denote the beta integral. Define
+\[
+ \GS=\frac{16\,{\rm B}(3/4,3/4)}{(4\pi)^{3/2}},\qquad
+ \sa=\frac43(12a)^{1/4},\qquad
+                      \pe=\frac{2\sa^2}{\GS}.
+\]
+For every $q<\pe$ with $q>0$, $\PP(U(1,0)\le h)\le C_{a,q} h^q$ on $0<h\le1$. We also have
+\[
+ \begin{aligned}
+     \dbox(K\cap\Zd_t)&\le 3-\pe/2
+                      &&\text{for nonempty intersections},\\
+     \Zd_t&=\varnothing\quad\text{for all }t>0
+                      &&\text{if } a>\frac{243}{1024}\GS^2 .
+ \end{aligned}                                                     \tag{4}
+\]
+The latter sufficient condition is exactly $\pe>6$. Its right-hand threshold for $a$ is approximately $0.087895$. We give no necessity statement for that condition. It uses the variance of a logarithmic average of the noise.
+
+\head{Proof route.}
+The basic identity is the heat average of (1) with the full stationary measure retained before proving absolute continuity. At a low point its two positive terms control the mean height and the stationary mass at a nearby scale. Sections 3--4 prove that every spatial point has many scales with controlled noise even on nearby smaller cubes. Sections 5--8 use the two positive terms to discard a definite fraction of stationary mass at these scales. This gives (1)--(2). Sections 9--10 prove the statements on the phases and uniqueness. Sections 11--13 obtain (4) by averaging the heat identity over all logarithmic scales.
+
+\head{Scope.}
+We use the particle limit for the existence and time regularity in Sections 16--16.2 of \emph{Capacity-Limit}. The geometric proof below takes place entirely on the limiting continuum equation.
+
+\parttitle{heat}{2. An identity before removing singular mass}
+\noindent From now on $P_s$ is continuum heat flow of generator $\Del$ and $H_s=\int_0^s P_r\dd r$. The starting results of \emph{Capacity-Limit}, in particular (11), (13), (32)--(33) there, give $U$ continuous and nondecreasing in time, $\mu_t$ a nonincreasing measure and, for all positive times,
+\[
+ \begin{aligned}
+   \Del U(t)&=F(t)-\Wh-\mu_t,\qquad F=\partial_t U\ge0,\\
+   \mu_t&=a U(t)^{-3}\dx+\mu_t^{\rm sing},\qquad
+     \operatorname{supp}\mu_t^{\rm sing}\subset\Zd_t,\quad
+                                      |\Zd_t|=0 .
+ \end{aligned} \tag{5}
+\]
+The fields are stationary in space. With $w(x)=1+|x|^6$, for $t_0\le t\le T$,
+\[
+             U(t,x)+F(t,x)\le D\,w(x)
+\]
+in the density sense for $F$. The positive random bound $D$ has a Gaussian tail up to constants depending on $a,t_0,T$. Indeed (12) of that note compares $U$ with the zero-noise deterministic field in weighted norm. The noise heat potential has a Gaussian tail in this norm by (5) of \emph{Slow-Endpoint} and the heat semigroup. The time quotient bound in Section 16.1 of \emph{Capacity-Limit} gives the bound on $F$. Thus $\mu_{t_0}$ has all finite moments on compact sets by testing (5) against smooth majorants.
+
+\head{Both positive terms.}
+For every $x,t$ and $0<s\le1$, using spatial operators at that time,
+\[
+    P_s U(x)+H_s\mu_t(x)
+           = U(x)-H_s\Wh(x)+H_s F(x).                           \tag{6}
+\]
+Integrate the smoothed first equation of (5) from $\epsilon$ to $s$. All terms are tempered by the displayed growth and (5). As $\epsilon\downarrow0$ use continuity for $U$ and for the noise integral, and monotone convergence for $\mu_t$. This gives (6) simultaneously, including on the zero set. On compact spatial sets $H_sF\le C_K D s$ throughout the time strip.
+
+\parttitle{multiscale}{3. Many scales with bounded local noise}
+\noindent Set $Z_s(x)=-s^{-1/4}H_s\Wh(x)$, $r_n=2^{-n}$ and for $m\ge0$ integer let
+\[
+      M_{n,m}(x)=\sup_{|y-x|\le4r_n}|Z_{(2^{-m}r_n)^2}(y)|.
+\]
+There exists a numerical $C$ such that for every integer $N\ge1$, except on an event of probability at most $C_K e^{-2N}$,
+\[
+        \sup_{x\in K}\sum_{n=1}^N M_{n,m}(x)
+                  \le C N\sqrt{1+m}\quad\text{for all }m\ge0 .    \tag{7}
+\]
+In particular a randomly chosen low point cannot force the noise to be large throughout most of its scales. We give the estimates for the spatial suprema since a bound only for deterministic points would be insufficient.
+
+\head{Two covariance bounds.}
+For $0<s\le t$ the heat semigroup gives
+\[
+ \begin{aligned}
+ 0\le\EE Z_s(x)Z_t(y)
+    &\le (4\pi)^{-3/2}(st)^{-1/4}
+              \int_0^s\int_0^t (u+v)^{-3/2}\dd v\dd u\\
+    &\le C (s/t)^{1/4}.
+ \end{aligned}                                                     \tag{8}
+\]
+For the increments, Fourier transformation of the heat kernel gives
+\[
+       \EE|Z_s(x)-Z_s(y)|^2\le C\min(1,|x-y|/\sqrt s).
+                                                                    \tag{9}
+\]
+Indeed after removing the factor $s^{-1/2}$ from the variance, use $(1-e^{-s|\xi|^2})^2\le1$ and integrate
+$C\min(1,|\xi|^2|x-y|^2)|\xi|^{-4}$ over $\R^3$. The bound at large separations follows already from (8). We use the continuous noise versions given by the heat potential in Section 6 of \emph{Capacity-Limit}.
+
+\parttitle{chain}{4. Controlling all choices of centers}
+\noindent For fixed $N$ cover $K$ by $C_K2^{3N}$ balls of radius $2^{-N}$. Replace $x$ by the corresponding center and enlarge the radii $4r_n$ to $6r_n$. At scale $n$, put $\ell_n=2^{-m}r_n$. Use spatial grids of mesh $2^{-j}\ell_n$ for $j=0,1,\ldots$. Each point in the enlarged ball is approximated by its successive nearest grid points. Its value of $Z_{\ell_n^2}$ is the first grid value plus the sum of the increments between consecutive grids.
+
+At level $j=0$ take one such first value for each $n$. At $j\ge1$ take one increment per $n$ across a distance at most $C2^{-j}\ell_n$. Allow arbitrary signs in either case. By (8)--(9) and Cauchy--Schwarz the variance of the sum over $1\le n\le N$ is bounded by
+\[
+      C N\sum_{b\ge0}\min(2^{-j},2^{-b/2})
+                           \le C N(1+j)2^{-j}.                   \tag{10}
+\]
+Here $b$ denotes the difference between two scale indices. For the second term of the minimum apply (8) to each of the at most four covariance terms.
+
+\head{Counting the possibilities.}
+For any one center and any $n$, the grids used at level $j$ have at most $C 2^{3(m+j)}$ relevant points each. Including centers, pairs and signs, the number of sums at level $j$ is bounded by
+$C_K\exp(CN(1+m+j))$. The Gaussian tail at
+\[
+              A N\sqrt{(1+j)(1+m+j)}\,2^{-j/2}
+\]
+therefore suffices to control all sums with failure probability at most $C_K e^{-4N(1+m+j)}$ for a large numerical $A$. The signs permit summing the absolute suprema over $n$. Sum the thresholds over $j$, using $1+m+j\le(1+m)(1+j)$, and the failure probabilities over both $j$ and $m$. The continuous versions allow passage down the grids. This proves (7), with no independence between scales required.
+
+\parttitle{cubes}{5. Two local bounds on a low cube}
+\noindent Fix $K,t_0,T$ and work at any $t$ in the time strip. Use half-open dyadic cubes so that children partition their parent even for a singular measure. For $0<\gamma\le1$ to be fixed, consider
+\[
+        \Ze_N(t)=\{x\in K:U(t,x)\le \gamma r_N^{1/2}\}.
+\]
+Take the event (7) and additionally require
+\[
+   H_s F(y)\le s^{1/4}\qquad
+   (0<s\le 2^{-N/2},\quad y\in K^+,\quad t_0\le t\le T),         \tag{11}
+\]
+where $K^+$ is the closed four-neighborhood of $K$. This holds if $C_{K^+}D\le2^{3N/8}$ by Section 2. Thus the combined event has failure probability at most $C_{K,t_0,T,a} e^{-2N}$, enlarging constants for small $N$.
+
+\head{Good scales.}
+Fix an integer $m\ge1$ to be chosen in Section 6. For each $x\in K$ call an index $\lceil N/4\rceil\le n\le N$ good there if
+\[
+             M_{n,0}(x)\le L,\qquad M_{n,m}(x)\le L\sqrt{1+m}
+\]
+with $L=16C$ for $C$ in (7). At least $N/2$ indices are good by (7). A level $n$ cube meeting $\Ze_N(t)$ is good if one such point $x$ in that cube has a good index there.
+
+Put $r=r_n$, $Q$ the cube and $\mu=\mu_t$. For a good cube (6) at $x$ with $s=r^2$ gives, with a numerical $C_1\ge1$,
+\[
+           \int_Q U(t,y)\dy\le C_1 r^{7/2},\qquad
+                   \mu(Q)\le C_1 r^{3/2}.                        \tag{12}
+\]
+Indeed its right side is at most $(2+L)\sqrt r$. The heat kernel and the integrated heat kernel from $x$ are bounded below throughout $Q$ by numerical multiples of $r^{-3}$ and $r^{-1}$ respectively, integrating over the last half of the interval for the latter. At level $N$, even without goodness, the first bound in (12) holds with $C_1 N$ by (7).
+
+\parttitle{hole}{6. A definite fraction cannot reach the low level}
+\noindent On every measurable $E\subset Q$ of positive volume, (5) and Jensen give
+\[
+       \mu(E)\ge a\int_E U^{-3}\dx
+               \ge \frac{a|E|^4}{(\int_E U\dx)^3}.              \tag{13}
+\]
+For a good cube choose $h=\min(1,(a/(4C_1))^{1/3})$. By (12) the part of $Q$ where $U<h\sqrt r$ has volume at most $|Q|/4$. Subdivide into dyadic cubes of side $\ell=2^{-m}r$. Call a child at this depth high if at least half its volume has $U\ge h\sqrt r$. The union $J$ of the high cubes has volume at least $|Q|/2$.
+
+\head{All points in a high cube.}
+At every $y$ there, $P_{\ell^2}U(y)\ge c_1 h\sqrt r$ with a numerical $0<c_1<1$ by the lower heat kernel bound on that child. Use (6) at $y$ and discard the nonnegative $H_{\ell^2}\mu$. By goodness at the original witness and (11),
+\[
+     U(y)\ge\left[c_1 h-(1+L\sqrt{1+m})2^{-m/2}\right]\sqrt r .
+\]
+Choose $m\ge1$ large enough that the subtracted term is at most $c_1 h/2$. We can do this with $m\le C(1+\log_+(1/a))$ by the exponential decay. Fix $\gamma=c_1 h/4$ for $\Ze_N(t)$ throughout. Every point of $J$ is then strictly above the defining level, even if $n=N$.
+
+\head{Loss of mass.}
+Apply (13) to the union $J$ and use (12). This gives
+\[
+      \mu(J)\ge \frac{a}{16 C_1^3}r^{3/2}
+                         \ge\theta\mu(Q),\qquad
+         \theta=\min\left(\frac12,\frac{a}{16 C_1^4}\right).      \tag{14}
+\]
+Thus for $n\le N-m$ the total mass of the level $n+m$ descendants that meet $\Ze_N(t)$ is at most $(1-\theta)\mu(Q)$. The use of the full union keeps $\theta$ independent of the subdivision depth.
+
+\parttitle{tree}{7. Accumulating the losses}
+\noindent Let $\cube_N(t)$ be the family of level $N$ cubes meeting $\Ze_N(t)$ and let $D_N(t)$ denote their union. For each such cube, any witness point supplies at least $N/2-m$ good ancestors between levels $\lceil N/4\rceil$ and $N-m$. For $N\ge6m$ this number is at least $N/3$.
+
+Separate the levels into $m$ residue classes modulo $m$. In one class $i$, let $g_i(Q)$ count the good ancestors of $Q$ among the indicated levels in that class. Then
+\[
+      \sum_{Q\in\cube_N(t)}\mu_t(Q)(1-\theta)^{-g_i(Q)}
+                                      \le\mu_t(K^+).             \tag{15}
+\]
+Indeed start at the first level of this class under consideration. Its cubes meeting the low set lie in $K^+$ and are disjoint. At each chosen level pass to the descendants $m$ steps below that meet the low set. The factor $(1-\theta)^{-1}$ is added to their weights only when the parent is good. It is paid by (14). Other parents use only disjointness. At the final subdivision to level $N$ use disjointness again.
+
+For each final cube at least one $g_i(Q)$ is at least $N/(3m)$. Summing (15) over $i$ gives
+\[
+ \begin{aligned}
+   \mu_t(D_N(t))&\le m (1-\theta)^{N/(3m)}\mu_t(K^+)\\
+                &\le m\,2^{-\gap N}\mu_{t_0}(K^+),
+                        \qquad \gap=\theta/(4m).
+ \end{aligned}                                                     \tag{16}
+\]
+This exponent has the stated numerical lower bound in Section 1. The estimate holds on the combined event of Section 5 simultaneously for the whole time strip.
+
+\head{Eliminating singular mass.}
+Almost surely the event holds for all sufficiently large $N$ by summability of the failure probabilities. Since $K\cap\Zd_t\subset D_N(t)$, equation (16) gives $\mu_t(K\cap\Zd_t)=0$. Exhaust with countably many compacts and time strips, then use (5). This proves (1) at every positive time.
+
+\parttitle{consequences}{8. Dimension and higher integrability}
+\noindent On the same event every $Q\in\cube_N(t)$ satisfies
+\[
+          \mu_t(Q)\ge \frac{a}{C_1^3 N^3}r_N^{3/2}
+\]
+by (13) and the last estimate of Section 5. Thus (16) gives
+\[
+   \#\cube_N(t)\le C_a N^3\, 2^{(3/2-\gap)N}\mu_{t_0}(K^+).        \tag{17}
+\]
+The cubes cover $K\cap\Zd_t$. Dyadic scales suffice for the upper box dimension since their ratios are fixed. This proves the dimension estimate in (2), including for all times on a single event.
+
+\head{Averaging.}
+For the low set itself we have
+\[
+          \EE\mu_t(\Ze_N(t))\le C_{K,t_0,T,a}\,2^{-\gap N}.
+                                                                    \tag{18}
+\]
+Indeed on the exceptional event use the square moment of $\mu_{t_0}(K^+)$ and Cauchy--Schwarz. This costs $O(e^{-N})$, sufficient since $\gap\le1/8$. All quantities can be tested at a fixed time, with no selection of random witnesses needed for the expectation. On choosing a unit cube for $K$ and $t=1$, stationarity and (1) give
+\[
+    \PP(U(1,0)\le\gamma 2^{-N/2})
+       \le a^{-1}\gamma^3\,2^{-3N/2}\EE\mu_1(\Ze_N(1)).
+\]
+The fixed ratios between the successive thresholds give the second assertion of (2). For inverse moments on a general compact set, split the integral of $U^{-3-\gap}$ between successive thresholds. By (1), (18) the expected contribution of the $N$th band is bounded by
+\[
+      C (\gamma 2^{-(N+1)/2})^{-\gap} 2^{-\gap N}.
+\]
+The sum converges. Monotonicity in time reduces the supremum to $t_0$. This proves (2). Dominated convergence with the same majorant and continuity of $U$ prove the asserted time continuity of the stationary density.
+
+\parttitle{moving}{9. The moving phase}
+\noindent On each compact positive time strip $U$ is locally Lipschitz in time by the quotient estimate of \emph{Capacity-Limit}, Section 16.1. At almost every $x$ we have $U(t_0,x)>0$, so the ordinary chain rule applies at that $x$ throughout $[t_0,T]$ in the absolutely continuous sense. In particular
+\[
+      3a\int_{t_0}^T U(t,x)^{-4}F(t,x)\dt
+        =aU(t_0,x)^{-3}-aU(T,x)^{-3}.
+\]
+Here $F$ agrees almost everywhere in space-time with the ordinary time derivative by (5) and testing against smooth functions. Integrate in $x$ on compact sets. By (1) this gives local integrability of the nonnegative product and identifies $\partial_t\mu$ with $-3a U^{-4}F$. Differentiating (1) proves (3) globally on positive times.
+
+\head{On the positive set.}
+On cylinders compactly inside $\{U>0\}$ equation (3) is a heat equation with bounded absorption, and $F$ is locally bounded by Section 2. It has a continuous representative there. For instance, subtract the heat integral of its bounded right side cut off on a larger cylinder. The integral is continuous by translation continuity of the integrable time-truncated kernel. The remainder is distributionally caloric and hence smooth in the interior. The resulting representatives agree with the slice distributions at every time by the continuity against tests in Section 16.2 of \emph{Capacity-Limit}. Thus $U$ is classically differentiable in time there, with derivative $F$.
+
+Given $U(t,x)>0$, continuity from $U(0,x)=0$ gives earlier $s_1<s_2<t$ with $0<U(s_1,x)<U(s_2,x)$. Hence $F(s,x)>0$ for some $s$ between them. The interval from $s$ to $t$ lies in a positive cylinder about $x$ by monotonicity. Comparison there with the Dirichlet heat evolution of a positive bump below $F(s)$ times $e^{-C(t-s)}$, for an upper bound $C$ on the absorption, gives $F(t,x)>0$. Finally $U(t_0)>0$ almost everywhere. Use continuity on this open set and the local uniform bound on $F$ for dominated convergence in every finite local $L^r$.
+
+\parttitle{uniqueness}{10. Uniqueness and mean identities}
+\noindent Consider continuous nonnegative fields with zero initial value and polynomial growth in space uniformly on bounded time intervals. Require $U^{-3}\in L^1_{\rm loc}$ on positive times and the equation in (1) in distributions for the same noise. This class contains the constructed field by Sections 2 and 8. There is at most one solution in it.
+
+Indeed for two solutions the difference $Y=U_1-U_2$ satisfies
+\[
+            (\partial_t-\Del)Y=a(U_1^{-3}-U_2^{-3}).
+\]
+The right side is nonpositive wherever $Y>0$, almost everywhere. Thus $Y_+$ is distributionally subcaloric. One can smooth the equation locally, apply a smooth convex approximation of the positive part with derivative zero on the negative half-line and bounded by one, and pass first in the smoothing at fixed convex function. The right sides converge locally in $L^1$ and $Y$ is continuous. Let the convex approximation tend to the positive part. Heat comparison gives $Y_+(t)\le P_{t-s}Y_+(s)$ for $0<s<t$, by smoothing the inequality and using polynomial growth for spatial cutoffs. Let $s\downarrow0$ and interchange the two solutions.
+
+\head{A moment form of the amplitude.}
+Write $M=\EE U(1,0)=A_{4,c}(\sigma)/\sigma$ in the notation of \emph{Capacity-Limit}. Spatial stationarity and scaling from that note give $\EE U(t,x)=Mt^{1/4}$. Taking expectations in (1), using the time continuity and integrability already proved, yields
+\[
+            \EE F(t,0)=a\EE U(t,0)^{-3}=\frac M4 t^{-3/4}.       \tag{19}
+\]
+Use translation-covariant versions at deterministic points, or the expected spatial average on a unit cube. In particular the particle density amplitude is $\sigma a\,\EE U(1,0)^{-3}$. By (3), in the same spatial-average convention,
+\[
+                \EE[U^{-4}F](t,0)=\frac{M}{16a}t^{-7/4}
+                              \quad\text{for a.e. }t>0 .
+\]
+No unknown singular contribution remains in these identities.
+
+\parttitle{logarithmic}{11. A logarithmic lower bound for the noise}
+\noindent The remaining argument gives the explicit bound (4). Use (6) at a fixed $x,t$, and define for $r\ge0$
+\[
+   Y_r=e^{r/4}P_{e^{-r}}U(x),\qquad
+   Z(r,x)=-e^{r/4}H_{e^{-r}}\Wh(x).
+\]
+Each $Y_r>0$ by the heat kernel and the null zero set. By Jensen $P_s\mu_t(x)\ge a(P_s U(x))^{-3}$. Substitute $s=e^{-r}$ in (6), using the full range of times for the integrated kernel. On $x\in K$ and $t_0\le t\le T$,
+\[
+  Y_r+a\int_r^\infty e^{-(b-r)/4}Y_b^{-3}\dd b
+          \le e^{r/4} U(x)+Z(r,x)+C_K D e^{-3r/4}.               \tag{20}
+\]
+The weight in this integral includes the time Jacobian $e^{-b}$.
+
+\head{Averaging the positive terms.}
+Integrate in $r$ from zero to $L$ and retain $b\le L$ on the left. By reversing integrals the resulting lower bound on that side is
+\[
+     \int_0^L [Y_b+4a(1-e^{-b/4})Y_b^{-3}]\dd b .
+\]
+For $d\ge0$ the infimum of $y+4ad\,y^{-3}$ over $y>0$ equals $\sa d^{1/4}$. Indeed for $d>0$ it occurs at $y^4=12ad$. Since $(1-e^{-b/4})^{1/4}\ge1-e^{-b/4}$ we conclude
+\[
+    \boxed{\quad
+      \int_0^L Z(r,x)\dd r
+         \ge \sa(L-4)-4e^{L/4}U(t,x)-C_K' D .
+      \quad}                                                      \tag{21}
+\]
+The estimate is useful on any point of height at most $e^{-L/4}$. It permits the remaining argument to use a single Gaussian variable at each center and scale.
+
+\parttitle{variance}{12. Exact integrated covariance}
+\noindent For fixed $x$ the Gaussian process $Z(r,x)$ is stationary in the logarithmic parameter by white-noise scaling. Its covariance is nonnegative. Extend $r$ to the full real line by the same heat formula. The integral of the covariance is
+\[
+ \begin{aligned}
+  &\int_\R \EE[Z(0,x) Z(r,x)]\dd r\\
+  &\quad=(4\pi)^{-3/2}
+        \int_0^\infty s^{-5/4}
+           \int_0^1\int_0^s (u+v)^{-3/2}\dd v\dd u\dd s\\
+  &\quad=4(4\pi)^{-3/2}
+          \int_0^1\int_0^\infty v^{-1/4}(u+v)^{-3/2}\dd v\dd u
+        =\GS .
+ \end{aligned}                                                     \tag{22}
+\]
+The first line of the computation uses $s=e^{-r}$ and the heat semigroup, then $\int_v^\infty s^{-5/4}\dd s=4v^{-1/4}$. For the last identity take $v=uz$ and use $\int_0^1 u^{-3/4}\dd u=4$. The remaining integral is $\mathrm B(3/4,3/4)$.
+
+Consequently the variance of $\int_0^L Z(r,x)\dd r$ is at most $\GS L$. On $U(1,0)\le e^{-L/4}$, (21) bounds this centered Gaussian from below by $\sa L-O(1)-C D$. Fix $0<\eta<\sa$. The probability that the error exceeds $\eta L$ is $O_\eta(e^{-c_\eta L^2})$ for large $L$ by Section 2. Hence
+\[
+ \PP(U(1,0)\le e^{-L/4})
+   \le \exp\left(-\frac{(\sa-\eta)^2}{2\GS}L\right)
+                           +O_\eta(e^{-c_\eta L^2}).
+\]
+Taking $\eta$ small proves the exponent statement of Section 1.1 with $\pe=2\sa^2/\GS$. In particular the negative moments of strictly smaller order are finite. The spatial result needs a bound simultaneous in the centers, proved next.
+
+\parttitle{zero}{13. An explicit bound on the dimension}
+\noindent Almost surely on any compact set, for every $0<\alpha<1/2$,
+\[
+   |H_s\Wh(x)-H_s\Wh(y)|\le C_\alpha |x-y|^\alpha
+                           \qquad(0\le s\le1).
+\]
+Indeed (9) gives a variance bound $C|x-y|$ for the spatial increments before normalization. The time increment variance is at most $C|s-t|^{1/2}$ since $H_s-H_t=P_t H_{s-t}$ for $s\ge t$. On a parabolic grid with spatial mesh $2^{-j}$ and time mesh $2^{-2j}$, bound adjacent increments at $C\sqrt{1+j}\,2^{-j/2}$ by the Gaussian tail over $O_K(2^{5j})$ edges with summable failure probabilities. A nearest-grid telescoping argument and continuity give the stated modulus.
+
+\head{Counting centers.}
+At positive integer $L$ cover $K$ by cubes of side $\ell=e^{-(1/2+\delta)L}$ with $\delta>0$. Take $\alpha$ close enough to $1/2$ that $\alpha(1/2+\delta)>1/4$. Within each cube the oscillation of the left side of (21) is at most $C_\alpha e^{L/4}\ell^\alpha=o(1)$. For every $\eta>0$ small, almost surely for all sufficiently large $L$ the center of each cube containing a zero at any time of the fixed strip therefore satisfies
+\[
+                  \int_0^L Z(r,x)\dd r\ge(\sa-\eta)L .
+\]
+By (22) the expected number of centers satisfying this inequality is at most
+\[
+        C_K\exp\left[\left(3(1/2+\delta)
+                         -\frac{(\sa-\eta)^2}{2\GS}\right)L\right].
+\]
+If the exponent is negative there are eventually no such centers almost surely. Otherwise Markov's inequality with another factor $e^{\eps L}$ gives an almost sure eventual count. Divide its logarithm by $(1/2+\delta)L$ and let $\eps,\eta,\delta\downarrow0$ through sequences. These scales have fixed ratios. Exhaust the time strips and compact sets to obtain (4). Finally $\sa^4=1024a/27$, so $\pe>6$ is precisely $a>243\GS^2/1024$.
+
+\parttitle{checks}{14. Checks and remaining questions}
+\noindent The multiscale estimate (7) uses unrestricted signs and grid choices in (10). This controls suprema in each ball while using covariance decay between the scales. At a good cube (12) the positive terms on the left of (6) control different averages. The stationary mass bound limits the fraction of very low sites. The height bound supplies a lower bound on the discarded stationary mass through (13). The control needed on the smaller high cubes comes from the same witness at the parent scale.
+
+\head{Dependence on the particle argument.}
+The initial support assertion in (5) and continuity of the phase tests come from \emph{Capacity-Limit}. Absolute continuity is proved here using the full measure throughout (6)--(16). In particular (13) is only a lower bound at that stage. The proof does not assume continuity of a pointwise stationary density on the zero set.
+
+\head{Verification.}
+The script \texttt{check\_geometry.py} checks the mass and counting implications on finite trees, the covariance and dimension factors, and the low-level and derivative exponents. It checks (22) independently by integrating the binomial expansion of the time-domain covariance, using consecutive alternating sums to enclose the remainder. The file \texttt{CriticalGeometry.lean} verifies scalar implications. The random fields, parabolic estimates and limiting passages are analytic arguments outside these checks.
+
+\head{What remains open.}
+The sufficient condition (4) for strict positivity is obtained by averaging in scale at one spatial center. It does not imply that zeros actually occur below the indicated intensity. Nor do the moment estimates in (2), (4) identify a sharp negative-moment threshold. The small-intensity behavior of that threshold and the existence or nonexistence of a geometric transition remain questions.
+
+\end{document}

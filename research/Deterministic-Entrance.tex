@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The unfrozen limit at every observation time},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Deterministic observation times}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.12}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\newcommand{\Ga}{\mathscr G}
+\newcommand{\Hr}{\mathcal H}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Eo}{\mathbb E_{\circ}}
+\newcommand{\Qq}{\mathbb Q}
+\newcommand{\ddx}{\,\mathrm d x}
+\newcommand{\Th}{\Theta}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\La}{\Lambda}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\nn}{\mathcal N}
+\numberwithin{equation}{section}
+\pdfbookmark[0]{The unfrozen limit at every observation time}{title}
+\noindent{\color{navy}\LARGE\bfseries The unfrozen limit at every observation time\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Gaussian translations of the surviving measure and decay of differences\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The main inputs are Theorems A--C of the companion \emph{Uniform-Energy}. OpenAI Codex assisted with the derivation, checks and exposition.
+
+\begin{abstract}
+Consider the balanced two-species annihilation model in four dimensions, first at large time and then at large diffusivity ratio. Below the freezing threshold we identify every positive-time limit with one canonical entrance, without requiring an initial scaling symmetry of the entrance law. The argument has three steps. A deterministic bound on the response of the charge potential gives an exact Cameron--Martin transformation for a measure of surviving particles. A comparison on finite Gaussian partitions proves integrability of this measure. A heat-energy inequality then removes any dependence of the remaining scalar factor on the observation time. We also obtain convergence of the instantaneous reaction measures on compact positive time intervals.
+\end{abstract}
+
+\section{The two limits}
+
+In the continuum take the class of Section 1 of \emph{Logarithmic-Freezing} [G]. In the faster length units,
+\[
+ \partial_t a=\Delta a-ab,\qquad
+ \partial_t b=\beta\Delta b-ab,\qquad (a-b)(0)=\tau\Wh
+ \quad\text{on }\R^4.
+\]
+Here $\Wh$ is spatial white noise and $\beta=1/K$. We assume the positive-strip bounds, joint spatial stationarity, charge trace, switching derivative and finite scaled mean bound of that class at each fixed contrast. The entrance may vary with $K$. Throughout, $0<\tau\le \tau_0<4\sqrt 2\,\pi$. Write
+\[
+ m(\tau)=1+\frac{\tau^2}{32\pi^2},\qquad
+ \mu(t)=t\EE a(t,0)=t\EE b(t,0),\qquad
+ \nu(t)=t^2\EE[a(t,0)b(t,0)] .
+\]
+
+\begin{theorem}\label{th:limit}
+Uniformly over these entrances and strengths,
+\begin{equation}\label{eq:uniform}
+ \lim_{K\to\infty}\ \sup_{t>0}
+ \big(|\mu(t)-m(\tau)|+|\nu(t)-m(\tau)|\big)=0 .
+\end{equation}
+For a sequence with $\tau\to\tau_\infty$, the two fields and the instantaneous products converge in probability on the same noise. More precisely on every compact positive time interval we have
+\begin{equation}\label{eq:paths}
+ a\to A\ \text{in local } C_t L^p_x,\qquad
+ b_t\dx\to B_t,\qquad a_t b_t\dx\to A^*(t,\cdot)B_t
+\end{equation}
+for every finite $p\ge1$, the measure convergences being uniform in time against continuous compactly supported spatial functions. Here subscripts $t$ denote time slices. The limit is the self-similar law of \emph{Unfrozen-Measure} [U] at $\tau_\infty$. At zero strength it is $A(t)=1/t$, $B_t=\dx/t$. The result holds also after first choosing any deterministic observation time $r_K>0$ and replacing the maps by their rescalings $r_K f(r_K t,\sqrt{r_K}\,x)$ as functions of the rescaled noise $r_K\Wh(\sqrt{r_K}\,\cdot)$, coupled using a common rescaled input.
+\end{theorem}
+
+\begin{cor}[Balanced particles]\label{cor:part}
+Use the critical model of the main manuscript with i.i.d.\ sites, balanced means, finite second count moment, charge variance $v>0$ and a positive finite or instantaneous pair rate. Write $K=d_f/d_s$, $\tau=k_*\sqrt v/d_f$ and use its notation for $\rho,j,C^{AB},H$. Allow the model to depend on $K$. For any fixed-model sequence $r_K(T)=o(\sqrt T)$,
+\begin{align}
+ \lim_{K\to\infty}\limsup_{T\to\infty}\Big(
+ &|k_* T\rho(T)-m(\tau)|+|k_* T^2 j(T)-m(\tau)|\notag\\
+ &+\sup_{|z|\le r_K(T)}
+       |k_*^2T^2 C_T^{AB}(z)-H(z)m(\tau)|\Big)=0 .
+ \label{eq:particle}
+\end{align}
+The opposite-pair count can be replaced by the probability of both counts being positive. At strengths converging to $\tau_\infty$ the joint scaled particle observables of \emph{Typical-Entrance}, (3), have the canonical limiting law at deterministic times, in the same order of limits.
+\end{cor}
+
+The upper bound on strength stays strictly below the transition. There is no assertion here of uniqueness at every fixed $K$, of any uniform microscopic time to reach the regime, or of interchange of the two limits.
+
+\section{Inputs for a subsequential limit}\label{sec:inputs}
+
+We write $\tau$ from here through Section~\ref{sec:uni} for the limiting strength, $\kappa=\tau^2/(16\pi^2)<2$, $m=1+\kappa/2$. Write $T_t$ for heat flow of generator $\Delta$, $p_t$ for its kernel and
+\[
+ N_t=\int_0^t T_u\dd u,\qquad N_t(x)=\frac{e^{-|x|^2/(4t)}}{4\pi^2|x|^2}.
+\]
+Denote the prelimit by $a^\beta,b^\beta$ whenever there is a risk of ambiguity. We use the following conclusions of \emph{Uniform-Energy} [E] and the local estimates in [U], Sections 2--4.
+
+\begin{enumerate}
+\item The scaled means are bounded above uniformly and bounded below by one. On compact positive strips the local fast supremum and supremum of the slow mass on each unit cube have all finite moments uniformly. The joint limits $A,B$ with the noise are measurable functions of the noise. Almost surely the spatial measure paths $B_t$ are vaguely continuous, and with $A^*(t,x)=\lim_{h\downarrow0}T_h A_{t-h}(x)$,
+\begin{equation}\label{eq:exact}
+ B_t=\exp\left(-\int_s^t A^*(u,\cdot)\dd u\right)B_s,\quad
+ \partial_t A=\Delta A-A^* B,\quad (A-B)(0)=\tau\Wh .
+\end{equation}
+The product in the equation is initially specified only as a space-time measure. In particular $B_t\le B_s$ for $s<t$.
+\item Let now $\mu(t)$ denote the limiting scaled mean, so $\EE B_t=(\mu(t)/t)\dx$ and $\EE A_t=\mu(t)/t$. It is continuous on positive times. For the centered potential use
+\begin{align}
+ \La_t&=\int_0^t T_t\big(A_u-\mu(u)/u\big)\dd u-N_t A_t,\qquad
+ U_t=\La_t+N_t B_t ,\label{eq:potential}\\
+ \Delta U_t&=A_t-B_t-\tau T_t\Wh,\qquad
+ (\partial_t-\Delta)U=B-\mu(t)/t .\label{eq:charge}
+\end{align}
+The heat representative $U_t^*=\lim_{h\downarrow0}T_h U_t$ is $\La_t+N_t B_t$ with its nonnegative kernel integral, finite $B_t$-almost everywhere. On compact positive strips the local $H^1$ norm of $U_t$, the local $H^{-1}$ norm of $B_t$ and the local supremum of $|\La_t|$ have bounded moments of any fixed finite order. These estimates follow from the centered heat estimates and the decomposition over future losses in [U], using the uniform bounds after every deterministic rescaling in place of self-similarity. For $s<t$,
+\begin{equation}\label{eq:potential-time}
+ U_t^*=U_s^*+\int_s^t A^*(u,\cdot)\dd u-
+             \int_s^t\mu(u)\frac{\dd u}{u}-\ph_{s,t},
+ \qquad\ph_{s,t}=\tau\int_s^t T_u\Wh\dd u .
+\end{equation}
+This follows by time integration of $\partial_t U=A-\mu(t)/t-\tau T_t\Wh$ with a final spatial heat smoothing as in [U]. The smooth part $\La_t$ is continuous in space.
+\item For every nonnegative bounded, compactly supported deterministic $f$ write a prime for evaluation at $\Wh+f$. For fixed times the switching order and the potential comparison of [E] give
+\begin{equation}\label{eq:shift}
+ A'_s\ge A_s,\qquad B'_s\le B_s,\qquad
+                 0\le U_s-U'_s\le\tau N_s f .
+\end{equation}
+The last bounds hold in the distributional order and hence after heat smoothing as well. At points where one heat representative is finite, both are finite and obey the same bounds. For signed shifts use the two signs in succession. By the same Gaussian derivative estimate in [E] and the Gaussian Poincar\'e inequality,
+\begin{equation}\label{eq:smooth}
+ \EE |T_R U_1(0)|^2\le C \left\|\int_0^1 p_{R+u}\dd u\right\|_2^2
+                         \le C R^{-2},\qquad R\ge1.
+\end{equation}
+All shifts here belong to $L^2$ and preserve probability null sets. Each comparison is for a specified shift, so no assertion about versions simultaneously for uncountably many shifts is needed.
+\end{enumerate}
+
+The unit-time statements above apply to each time $t$ in coordinates $x=\sqrt t\,y$, with scaled fields $t A_t(\sqrt t\,y)$, $t^{-1}B_t(\sqrt t\,\dd y)$ and potential $U_t(\sqrt t\,y)$. This uses closure of the prelimit class under the rescaling and the uniformity of [E]. The scaled law need not equal the original law.
+
+\section{A surviving measure with an exact translation law}
+
+Define a positive, initially possibly infinite on compact sets, random measure
+\[
+ \Th_t=t\,e^{U_t^*}B_t .
+\]
+It is a measurable function of $\Wh$. All the multipliers are finite and positive almost everywhere for the measures they multiply. We will prove
+\begin{equation}\label{eq:cm}
+ \Th_t(\Wh+f)=e^{-\tau N_t f}\Th_t(\Wh)
+\end{equation}
+for each bounded compactly supported $f$. The point is to control the effect of the shift on the very early slow particles that survive until $t$. A comparison just of their total masses at the early time would be insufficient.
+
+\subsection{The cost of adding a positive charge}
+
+By rescaling take $t=1$. First let $f\ge0$, and write
+\[
+ C_s=B_s-B'_s,\qquad D_s=U_s-U'_s,\qquad
+ S_{s,t}=\exp\left(-\int_s^t A^*(u,\cdot)\dd u\right).
+\]
+All three quantities are nonnegative. By \eqref{eq:charge},
+$\Delta D_s=\tau T_s f-(A'_s-A_s+C_s)$. Integration against heat kernels, or first smoothing by $T_\delta$ and then decreasing $\delta$ to zero, gives for every $\ell>0$
+\begin{equation}\label{eq:cell}
+ N_\ell C_s\le \tau N_\ell T_s f +D_s-T_\ell D_s
+                    \le\tau N_{s+\ell}f .
+\end{equation}
+In the unsmoothed bound it suffices to use Fatou on the left and to take the smooth deterministic upper bound on the right. Since $N_s(x)\ge c/s$ for $|x|\le2\sqrt s$, the mass of $C_s$ in any cube of side $\sqrt s$ is at most $C_f s^2$. In particular $C_s(Q)\le C_{f,Q}$ on each fixed bounded box for $0<s<1$.
+
+\begin{lemma}\label{lem:loss}
+For every such box,
+$\displaystyle\lim_{s\downarrow0}\EE\int_Q S_{s,1}\dd C_s=0$.
+\end{lemma}
+\begin{proof}
+Write $L=\log(1/s)$. By \eqref{eq:potential-time}, $\mu\ge1$ and $U_1^*\ge\La_1$,
+\[
+ \log S_{s,1}\le -L+|\La_s|+N_s B_s+|\La_1|+|\ph_{s,1}|
+ \qquad C_s\text{-a.e.}
+\]
+The expected integral of the four positive terms on $Q$ against $C_s$ is $O_{f,Q}(1+\sqrt L)$. Indeed, cover $Q$ by $O_Q(s^{-2})$ cubes of side $\sqrt s$. The uniform expected supremum of $|\La_s|$ per such cube and \eqref{eq:cell} give the first bound. For $|\La_1|$ use the whole box. On each small cube, $\ph_{s,1}$ has expected supremum in absolute value $O(1+\sqrt L)$. Its value at the center has variance at most $C L$ by heat convolution. After scaling the cube to unit size, each derivative of positive order $j$ has variance bounded by
+\[
+ C_j s^j\int_s^1\int_s^1 (u+v)^{-2-j}\dd u\dd v\le C_j .
+\]
+Apply the local Sobolev bound to the gradient and integrate along line segments.
+
+Finally let $Q^+$ be the closed unit enlargement of $Q$. By symmetry of $N_s$ and \eqref{eq:cell} the contribution of $B_s|_{Q^+}$ is bounded by $C_f s\EE B_s(Q^+)\le C_{f,Q}$. For the remainder use $C_s(Q)\le C_{f,Q}$ and
+\[
+ \frac{C}{s}\int_{(Q^+)^c}\sup_{x\in Q}N_s(x-y)\dd y
+       \le C_Q s^{-1}e^{-c/s}.
+\]
+On the set where the positive terms sum to at most $L/2$, use $S_{s,1}\le e^{-L/2}$. On the complement use $S_{s,1}\le 1$ and the integral bounds just proved divided by $L/2$.
+\end{proof}
+
+\subsection{Passing through the time interval}
+
+At each fixed pair $0<s<1$ equations \eqref{eq:exact} and \eqref{eq:potential-time} imply the measure identity
+\[
+ e^{-D_1^*+\tau N_1 f}B'_1
+     =S_{s,1}\,e^{-D_s^*+\tau N_s f}B'_s .
+\]
+Here $\ph'_{s,1}-\ph_{s,1}=\tau(N_1-N_s)f$, and the deterministic centering is the same for the two evaluations of the maps. The representatives in each comparison are legitimate since $B'_s\le B_s$ and \eqref{eq:shift} also holds at their finite heat limits. Subtract $B_1=S_{s,1}B_s$. The variation on $Q$ is at most
+\[
+ \int_Q S_{s,1}\dd C_s+
+       (e^{\tau s\|f\|_\infty}-1)B_1(Q).
+\]
+Its expectation tends to zero by Lemma~\ref{lem:loss}. The left hand difference is independent of $s$, so it vanishes almost surely. Multiplication now gives \eqref{eq:cm}. Applying a negative shift by inversion and then composing proves the signed case. The argument remains valid at $\tau=0$.
+
+\section{Integrability from finite Gaussian partitions}\label{sec:fkg}
+
+Equation \eqref{eq:cm} suggests an exponential of a Gaussian field whose variance is infinite at every point. We first have to justify that the mean measure on a box is finite. This is where the strict inequality $\kappa<2$ is used again.
+
+\subsection{A one-sided comparison after truncation}
+
+Use the closed unit cube $Q$. For $b\ge1$ define a finite measure on space and noise by
+\begin{equation}\label{eq:trunc}
+ \qq_b(\dd x,\dd\Wh)=\mathbf 1_Q(x)e^{\min(U_1^*(x),b)}B_1(\dd x)\PP(\dd\Wh)
+     =\mathbf 1_Q(x)e^{-(U_1^*(x)-b)_+}\Th_1(\dd x)\PP(\dd\Wh).
+\end{equation}
+Its spatial marginal is $q_b\mathbf 1_Q\dx$ by stationarity, with $0<q_b<\infty$. Take disjoint bounded cells of positive volume with normalized indicators $e_i$ in $L^2$, $1\le i\le d$. Put
+\[
+ z_i=\Wh(e_i),\quad H_i(x)=\tau N_1 e_i(x).
+\]
+Write $\varphi_d$ for the standard Gaussian density in $d$ dimensions.
+
+\begin{lemma}\label{lem:comparison}
+Under $\qq_b/q_b$, the conditional law of $z$ given $x$ dominates the Gaussian law of mean $-H(x)$ and identity covariance in coordinatewise stochastic order, for almost every $x\in Q$.
+\end{lemma}
+\begin{proof}
+Write $\lambda_x$ for this conditional law. For any fixed $a\in[0,\infty)^d$, translate the noise by $\sum a_i e_i$ and change variables in the Gaussian coordinates. The weight relative to $\Th_1$ in the second expression of \eqref{eq:trunc} increases under the translation, by \eqref{eq:shift}. The measure $\Th_1$ itself acquires the factor $e^{-a\cdot H(x)}$ by \eqref{eq:cm}. Thus for almost every $x$,
+\begin{equation}\label{eq:disintegration}
+ \lambda_x(\dd(z+a))\ \ge\
+ \frac{\varphi_d(z+a+H(x))}{\varphi_d(z+H(x))}\lambda_x(\dd z).
+\end{equation}
+Here the measure on the left assigns to $E$ the mass of $E+a$. One can test the inequality on a countable generating algebra before disintegrating. In particular it does not assume absolute continuity of the conditional law.
+
+The locally finite measure $\sigma_x(\dd z)=\lambda_x(\dd z)/\varphi_d(z+H(x))$ therefore satisfies $\sigma_x(E+a)\ge\sigma_x(E)$ simultaneously for all Borel $E$ and rational nonnegative vectors $a$, off one null set of $x$. Translation continuity on continuous compact tests extends this to every nonnegative vector. Integrate the inequality over $a$ in the unit cube. For Lebesgue null $E$ the integral on the left is zero by Tonelli. Thus $\sigma_x$ is absolutely continuous. Its convolution with a nonnegative smooth approximate identity is coordinatewise nondecreasing, so its density has a version with that order, for instance by taking the lower limit of these smoothings. Consequently $\lambda_x$ is the indicated Gaussian law weighted by a nondecreasing function of expectation one.
+
+Under independent coordinates any two bounded increasing functions have nonnegative covariance. This follows by integrating the product of their differences on two independent copies in one dimension, then conditioning successively in the other coordinates. Apply it with the weight truncated from above and pass to the limit. This gives the claimed order, including the reverse inequality for expectations of nonnegative decreasing functions.
+\end{proof}
+
+\subsection{Approximation on the product with a random measure}
+
+Fix $0<\eps<1/2$ and set $F_\eps(x,\Wh)=(T_\eps U_1(x))_+$. Use nested dyadic partitions of expanding boxes generating the noise, with orthogonal projections $P_n$ onto the normalized cell indicators and associated coordinate lists $z^{(n)}$. Under $\PP$ let $F_{\eps,n}$ be the conditional expectation of $F_\eps$ given these coordinates. For each $x$ it is decreasing in the coordinates, up to versions. Indeed the complementary Gaussian field is independent of them, and \eqref{eq:shift} gives the inequalities for all rational nonnegative translations almost everywhere in the coordinates. As in the proof of Lemma~\ref{lem:comparison} one can smooth to obtain an ordered version. Absolute continuity from that lemma ensures that a null set for $\dx\otimes\dd z$ has no effect. We obtain
+\begin{align}
+ \frac1{q_b}\int F_{\eps,n}\dd\qq_b
+ &\le\int_Q \EE F_\eps(x,\Wh-g_{x,n})\dx,\qquad
+ g_{x,n}=P_n[\tau N_1(x-\cdot)] .
+ \label{eq:grid}
+\end{align}
+Here the projection on $L^1$ means cell averages and zero outside the box. Indeed the expected conditional function on the shifted coordinates is precisely this expectation with a finite-dimensional shift.
+
+For fixed $\eps$, convergence of the conditional means holds in $L^2(\PP;C(Q))$. The function is measurable in the noise by [E], spatially continuous, and the supremum on $Q$ has finite second moment by heat smoothing and the local moment bounds. Approximate by finite sums of simple random coefficients times continuous functions and use scalar martingale convergence and Jensen's inequality. In particular the left side converges to the corresponding integral of $F_\eps$ by Cauchy--Schwarz with $e^b B_1(Q)$.
+
+On the right compare the shift with
+\[
+ h_{\eps,x}(y)=\tau\int_\eps^1 p_u(x-y)\dd u.
+\]
+We have $\|g_{x,n}-h_{\eps,x}\|_{L^1}\le \tau\eps+o_n(1)$ uniformly on $Q$, by compactness of the family of translates of the integrable kernel there. For any two shifts $g,g'$ in $L^1\cap L^2$, \eqref{eq:shift} yields
+\[
+ \left|F_\eps(x,\Wh-g)-F_\eps(x,\Wh-g')\right|
+  \le \tau\,T_\eps N_1|g-g'|(x)
+  \le C\eps^{-1}\|g-g'\|_{L^1}.
+\]
+To extend from bounded compact support use approximation in both norms. Evaluations of a measurable noise functional under converging $L^2$ shifts converge in probability by approximation by bounded continuous cylinders and the locally bounded second moments of the Gaussian likelihood ratios. Thus it remains to bound $\EE F_\eps(x,\Wh-h_{\eps,x})$ independently of $\eps$.
+
+\subsection{The cost of a singular shift}
+
+The first term of $\La_1$ in \eqref{eq:potential}, after smoothing by $T_\eps$, has bounded first absolute moment under the shift. Indeed for $0<u<1$ and terminal kernel $p_{1+\eps}(x-\cdot)$ the absolute Gaussian derivative at $y$ of the fast test at time $u$ is bounded by $C e^{-c|x-y|^2}$ by the switching displacement estimate, uniformly before taking limits. Centering, integrating and using Gaussian Poincar\'e gives the unshifted bound. The cost of translation is at most $C\|h_{\eps,x}\|_{L^1}\le C$. These estimates pass to the limit by truncating the lower time endpoint as in [U], Section 7.2, or by the common-noise convergence of [E]. Drop the nonpositive term $-T_\eps N_1 A_1$.
+
+For the remaining term define
+\[
+ \omega_\eps(x)=\exp\{-\Wh(h_{\eps,x})-\|h_{\eps,x}\|_{L^2}^2/2\}.
+\]
+By stationarity and heat convolution for $w=(v+\eps)/2$,
+\begin{equation}\label{eq:split}
+ \EE[\omega_\eps(x) T_{v+\eps}B_1(x)]
+       =\EE[T_w\omega_\eps(0)\, T_w B_1(0)] .
+\end{equation}
+We use, with probability norms and $1<p\le2$,
+\begin{equation}\label{eq:logmoment}
+ \|T_w\omega_\eps(0)\|_p\le C_p w^{-\kappa(p-1)/2},\qquad 0<w\le1 .
+\end{equation}
+
+Here are details preserving the coefficient of the exponent. For $\eps\ge w$ use Jensen and the variance $\kappa\log((1+\eps)^2/(4\eps))$. Otherwise put $h=h_{w,0}$, $d_y=h_{\eps,y}-h$, and factor out $\exp(-\Wh(h)-\|h\|_{L^2}^2/2)$. Its $p$-moment has the required bound to power $p$. Under the Gaussian law with mean $-p h$, the remaining integral has second moment
+\[
+ \int p_w(y)p_w(z)
+ \exp\{\langle d_y,d_z\rangle+
+        (p-1)\langle h,d_y+d_z\rangle\}\dd y\dd z .
+\]
+The covariance formula of [U], (16), gives
+\begin{align*}
+ \langle h,d_y\rangle&\le C,\\
+ \langle h,d_y\rangle&\ge-C-\kappa\log(1+|y|^2/w),\\
+ \langle h_{\eps,y},h_{\eps,z}\rangle
+    &\le \kappa\log(1/w)+\kappa\log_+(w/|y-z|^2)+C .
+\end{align*}
+For the first bound, the cross integral between $[w,1]$ and $[\eps,w]$ is bounded. For the second, the loss from the spatial displacement in $[w,1]^2$ is bounded by integrating $\kappa\min(1,|y|^2/r)\dd r/r$ from $2w$ to $2$. The third follows by integration in $r=u+v$ as in [U]. Subtracting $\|h\|_{L^2}^2=\kappa\log(1/w)+O(1)$ and the two cross terms in $\langle d_y,d_z\rangle$ cancels the common logarithm. On scaling $y,z$ by $\sqrt w$, the integral is bounded by a Gaussian integral with a polynomial factor and a diagonal singularity of order $2\kappa<4$. This proves \eqref{eq:logmoment}.
+
+By stationarity $\|T_w B_1(0)\|_1\le C$. For any finite $P>1$ we have $\|T_w B_1(0)\|_P\le C_P/w$, using $B_1\le B_w$ and summing the unit-cube estimates at scale $w$ against the heat kernel. Take $q>2$ large, $p=q/(q-1)$ and $P=q^2$. Interpolation gives
+\[
+ \|T_w B_1(0)\|_q\le C w^{-1+\alpha},\qquad
+ \alpha=\frac{1/q-1/P}{1-1/P}=\frac1{q+1}.
+\]
+Choose $q$ so that $\alpha>\kappa/(2(q-1))$. By H\"older in \eqref{eq:split} and integration over $0<v<1$,
+\begin{equation}\label{eq:cost}
+ \EE[\omega_\eps(x) T_\eps N_1 B_1(x)]\le
+ C\int_0^1 ((v+\eps)/2)^{-1+\alpha-\kappa/(2(q-1))}\dd v
+ \le C' .
+\end{equation}
+All choices are uniform under the fixed strict upper bound on $\tau$.
+
+\subsection{Removing the truncation}
+
+Combining \eqref{eq:grid}--\eqref{eq:cost} gives $\int F_\eps\dd\qq_b\le C_0 q_b$ with $C_0\ge1$ independent of $b,\eps$. By Fatou this also holds for $(U_1^*)_+$. At least half the mass of $\qq_b$ lies on $U_1^*\le 2C_0$. Thus $q_b\le2e^{2C_0}\mu(1)$, and monotone convergence yields
+\begin{equation}\label{eq:mass}
+ 0<c_-\le q(1):=\EE\Th_1(Q)\le c_+<\infty .
+\end{equation}
+For the lower bound use $U_1^*\ge\La_1$, the bounded second moments of $\sup_Q|\La_1|$ and $B_1(Q)$, and $\EE B_1(Q)\ge1$. Indeed the expected mass on $\sup_Q|\La_1|>R$ is at most $C/R$. The same bounds hold for $q(t)$ at every $t$, by rescaling $(A,B)$ to unit time and using spatial stationarity. In this rescaling the transformed $\Th$ is $t^{-2}\Th_t(\sqrt t\,\dd y)$.
+
+\section{The deterministic normalization}
+
+For $0<s<t$ use the Gaussian measures of [U], Section 5,
+\begin{equation}\label{eq:gmc}
+ R_{s,t}=(s/t)^{\kappa/2}e^{-\ph_{s,t}},\qquad
+ M_t=\lim_{s\downarrow0}R_{s,t}\dx,\qquad
+ \EE M_t=2^{-\kappa}\dx .
+\end{equation}
+Convergence on bounded compactly supported tests is in squared mean by the spatial bound $C_t(1+|x-y|^{-2\kappa})$ for the mixed second moments, locally integrable since $\kappa<2$. Use versions $M_t=R_{s,t}M_s$ at all positive times. At $\tau=0$ these measures are Lebesgue measure.
+
+\begin{prop}\label{prop:normal}
+Simultaneously for all positive $s<t$,
+\[
+ \Th_t=c(t)M_t,\qquad c(t)=2^\kappa q(t),\qquad
+ \log c(t)-\log c(s)=\int_s^t (m-\mu(u))\,\frac{\dd u}u .
+\]
+In particular $\log c$ is bounded on all positive times uniformly for the limit class.
+\end{prop}
+\begin{proof}
+At a fixed $t$ repeat the disintegration in Lemma~\ref{lem:comparison} with $\Th_t$ in place of the truncated measure, using \eqref{eq:mass}. In \eqref{eq:disintegration} there is now equality and $H_i(x)=\tau N_t e_i(x)$. The resulting locally finite $\sigma_x$ is translation invariant, so is a constant times Lebesgue measure. Normalization gives exactly the Gaussian law of mean $-H(x)$ and identity covariance. Thus the conditional mean measure given the grid has density
+\[
+       q(t)\exp\{-z\cdot H(x)-|H(x)|^2/2\}.
+\]
+By conditioning before the limit in \eqref{eq:gmc}, the conditional mean of $M_t$ has the same formula with $2^{-\kappa}$ in front. In fact the coordinates in the exponent before taking the limit are $\tau(N_t-N_s)e_i(x)$, and the unconditional mean density is $((1+s/t)/2)^\kappa$. Since both measures are measurable in the noise, martingale convergence on a countable determining family of tests proves the first assertion at fixed $t$.
+
+By \eqref{eq:exact} and \eqref{eq:potential-time} the exact measure identity is
+\begin{equation}\label{eq:cocycle}
+ \Th_t=\exp\left(\int_s^t(m-\mu(u))\frac{\dd u}u\right)
+           R_{s,t}\Th_s.
+\end{equation}
+Comparing at each specified pair and using the positive mean of $M_t$ yields the deterministic relation for $c$. To obtain simultaneous versions one can fix a rational $s$ before each strip. The heat potential identity is the time integral of locally bounded representatives on the strip, obtained first with final heat smoothing and then by dominated convergence as in [U], (13). The slow mass identity holds there for all $t$ by the same boundedness and vague continuity. Consequently \eqref{eq:cocycle} propagates the equality from $s$ to the whole strip. The bound on $\log c$ follows from \eqref{eq:mass}.
+\end{proof}
+
+Let $V_t=U_t-\log c(t)$. Proposition~\ref{prop:normal} makes the equations independent of the unknown scaled mean,
+\begin{equation}\label{eq:canon}
+ \partial_t V=A-m/t-\tau T_t\Wh,\qquad
+ (\partial_t-\Delta)V=B-m/t,\qquad
+ B_t=t^{-1}e^{-V_t^*}M_t .
+\end{equation}
+Each $B_t$ is equivalent to $M_t$. The additive constant of $V$ cannot be chosen freely, because of the last relation. The next argument excludes even time-dependent differences between solutions.
+
+\section{Uniqueness without a scaling assumption}\label{sec:uni}
+
+Take two limits with the same strength $\tau$ on the same noise. Write a superscript $\circ$ on the second. The deterministic maps have a jointly stationary coupling in space since each joint law with $\Wh$ is spatially stationary. Indeed each fixed translation intertwines the maps almost surely by uniqueness of the conditional point mass. We make no assumption on their joint law under dilations.
+
+Let $D=V-V^\circ$ and take a smooth nonnegative compactly supported $\chi$ of integral one. Write
+\[
+ e(t)=\EE\int\chi D_t^2\dx,\qquad
+ g(t)=\EE\int\chi|\nabla D_t|^2\dx,\qquad
+ b(t)=\EE\int\chi\, D_t^*(1-e^{-D_t^*})\dd B_t^\circ .
+\]
+In particular $b(t)\ge0$. All three averages are independent of the choice of $\chi$. The function $e$ is bounded on $(0,\infty)$ by Section~\ref{sec:inputs} at rescaled time one and Proposition~\ref{prop:normal}. The local energy identity gives
+\begin{equation}\label{eq:drop}
+ \frac12(e(t)-e(s))=-\int_s^t (g(u)+b(u))\dd u .
+\end{equation}
+Indeed $\partial_tD=\Delta D+B-B^\circ$ and $B=e^{-D^*}B^\circ$. Pair with $\chi D$, integrate by parts and take expectations. The term with $\Delta\chi$ vanishes by stationarity. All operations follow as in [U], Section 13, from the strip bounds on the local $H^1$ norms, the local $L^2$ time derivatives and the local $H^{-1}$ norms of the two measures. In particular pairing with a positive measure in local $H^{-1}$ agrees with integration of the heat limit when it exists. To see this, smooth with a spatial cutoff on a larger cube, use $H^1$ convergence and apply duality also to absolute differences, whose $H^1$ norms are bounded by those of the differences. The two representatives are defined almost everywhere for both measures by equivalence to $M_t$.
+
+\subsection{Small dissipation at early times}
+
+From \eqref{eq:drop} there are $t_i\downarrow0$ with
+$t_i(g(t_i)+b(t_i))\to0$. Indeed the integral of $u(g+b)$ against $\dd u/u$ on $(0,1)$ is finite. At the corresponding unit scales put
+\[
+ D_i(x)=D_{t_i}(\sqrt{t_i}\,x),\quad
+ B_i^\circ(\dd x)=t_i^{-1}B_{t_i}^\circ(\sqrt{t_i}\,\dd x),\quad
+ d_i=\log c^\circ(t_i)-\log c(t_i).
+\]
+Then $\EE D_i=d_i$ and
+\begin{equation}\label{eq:small}
+ \EE\int\chi|\nabla D_i|^2\dx+
+ \EE\int\chi\, D_i^*(1-e^{-D_i^*})\dd B_i^\circ
+        =t_i(g(t_i)+b(t_i))\longrightarrow0 .
+\end{equation}
+For $R\ge1$, stationarity and the spatial difference estimate give
+\[
+ \EE\int\chi |D_i-d_i|^2\dx
+   \le C R\,t_i g(t_i)+C R^{-2}.
+\]
+Indeed split at $T_R D_i$. For the difference, apply Jensen, integrate the gradient along the heat displacement and use its second moment $8R$. The remaining term follows from \eqref{eq:smooth} on the two centered potentials. Taking first $i\to\infty$ then $R\to\infty$ proves convergence of $D_i-d_i$ to zero in squared mean locally in $H^1$. By the uniform second moment bound on the local negative norms,
+\[
+       \EE\int\chi |D_i^*-d_i|\dd B_i^\circ\longrightarrow 0 .
+\]
+
+If $|d_i|\ge a>0$ on a subsequence, the expected $\chi B_i^\circ$ mass of $|D_i^*|\ge a/2$ is at least $1-o(1)$, since $\mu^\circ(t_i)\ge1$. There the integrand in the second term of \eqref{eq:small} is at least $(a/2)(1-e^{-a/2})$. This contradicts \eqref{eq:small}. Hence $d_i\to0$ and $e(t_i)\to0$. Equation \eqref{eq:drop} now forces $e(t)=0$ at every positive time. The potentials coincide as continuous distribution paths, and \eqref{eq:canon} gives both $A=A^\circ$ and $B=B^\circ$.
+
+\subsection{Identification of the law}
+
+For $0<\tau<4\sqrt2\,\pi$ the construction in \emph{Stationary-Entrance} and [U] gives one self-similar limit with the stated hypotheses. It is also a possible comparison in the preceding argument, with $\mu^\circ=m$. At zero strength take $V^\circ=0$, $A^\circ=1/t$ and $B_t^\circ=\dx/t$, which satisfy all the comparison bounds directly. Thus every subsequential limit has this canonical law and in particular $\mu(t)=m$ at every positive time. The normalization $c(t)$ is constant by Proposition~\ref{prop:normal}. The slow measure has exact local dimension $4-\kappa$ almost surely at almost every point for its own mass, simultaneously in $t$, by equivalence to $M_t$ and [U], Section 12.1.
+
+\section{From the strip to the particle observables}
+
+\subsection{The instantaneous product}
+
+Fix a positive strip $[l,L]$. Section 19 of [E] gives for every nonnegative compactly supported continuous $\phi$ and $0<h<l/4$, all sufficiently small $\beta$, and some $\gamma>0$,
+\begin{equation}\label{eq:lag}
+ \EE\sup_{l\le t\le L}
+ \int\phi\,\big(T_h a^\beta_{t-h}-a^\beta_t\big)b^\beta_t\dx
+       \le C_{\phi,l,L}h^{\gamma/2}.
+\end{equation}
+The bound uses the slow field at a common earlier time. In particular time integration of the product in the equation alone would give a weaker conclusion. The smoothed pairings converge for fixed $h$ in expected uniform norm by common-noise convergence, heat tails and the strip moment bounds. For a decreasing sequence of lags, the limiting fast tests decrease pointwise to $A^*$. Apply \eqref{eq:lag} to bound the uniform-norm difference between two smoothed pairings, then pass to the smaller lag limit. This gives the continuous version $\int\phi A^*(t,\cdot)\dd B_t$ and convergence in expected uniform norm. Signed tests follow by decomposition.
+
+For $\int\phi\dx=1$ the expectation of this limit is the instantaneous intensity by stationarity. It equals $m/t^2$ since the mean slow mass density is $m/t$, its distributional derivative is minus this intensity, and both functions are continuous on the strip. Thus $\nu(t)\to m$ along every sequence of maps with strengths tending to $\tau$, locally uniformly in positive time. In particular the corresponding scaled mean profiles converge locally in $C^1$ by $t\mu'(t)=\mu(t)-\nu(t)$.
+
+Every joint subsequential limit has now been identified on the same noise. Tightness and the graph property give \eqref{eq:paths} for the full sequence by [E]. To see \eqref{eq:uniform}, a failure would give a sequence of strengths, maps and times $r_K$ with a fixed positive discrepancy. Extract converging strengths and rescale each map at $r_K$ first. At time one the preceding identification and strip convergence contradict this discrepancy, since $m$ is continuous in the strength. This completes Theorem~\ref{th:limit}. It also gives $\sup_{t>0}|t\mu'(t)|\to0$.
+
+\subsection{Fixed-model extraction}
+
+For clarity write $\mathcal X^{\rm part}_t$ for the vector of random fields in (3) of \emph{Typical-Entrance} [T]. With $R_t=\sqrt{d_f t}$ and $w_t=k_*t/R_t^4$ its components are
+\[
+ \frac1{\sqrt v\,R_t^2}\sum_z (A_0-B_0)(z)\delta_{z/R_t},
+ \qquad w_t\sum_z i_{tu}(z)\delta_{z/R_t}\quad (i=A,B),
+ \qquad w_t\sum_{(s,z)\ {\rm reaction}}\delta_{(s/t,z/R_t)} .
+\]
+The initial field is tested on smooth compactly supported functions. Use continuous compact spatial tests for the two species at fixed relative times $u>0$, and continuous compact space-time tests away from time zero for reactions. In particular a time slice of the instantaneous \emph{continuum} intensity in \eqref{eq:paths} does not mean evaluating the atomic reaction measure on one time slice.
+
+Given any sequence $T\to\infty$ at fixed particle model, take the joint continuum subsequence from the manuscript's Critical limit theorem and [G], Section 11. In the original spatial units let the limiting densities be $a_0,b_0$. Set $a(u,x)=k_*a_0(u,\sqrt{d_f}\,x)$ and similarly for $b$. As in Section 12 of [T] this gives an entrance of Section 1 above with noise strength $\tau=k_*\sqrt v/d_f$. On the subsequence, the finite observations converge in law to the corresponding observations of
+\[
+             \mathcal X=(\Wh,a_u\dx,b_u\dx,a_u b_u\dx\dd u).
+\]
+For each $0<l<L<\infty$, the scalar conclusions of the manuscript including (P1) give, uniformly on $l\le u\le L$,
+\begin{align*}
+ k_*Tu\,\rho(Tu)&=\mu(u)+o(1),\\
+ k_*(Tu)^2 j(Tu)&=\nu(u)+o(1),\\
+ k_*^2(Tu)^2 C_{Tu}^{AB}(z)&=H(z)\nu(u)+o(1)
+                 \qquad(|z|\le r_K(T)).
+\end{align*}
+The same last assertion holds for the pair probabilities. At this step the microscopic parameters are fixed. Use $0\le H\le1$, then the supremum over all possible extracted maps at the indicated contrast. Theorem~\ref{th:limit} gives \eqref{eq:particle}, even with the joint supremum in $u$ on this fixed strip. The bounded continuous observations converge in the same successive limits in law to those of $\mathcal X^\dagger=(\Wh,A_u\dx,B_u,A^*B_u\dd u)$. This proves Corollary~\ref{cor:part}.
+
+For example at fixed fast rate, initial law and reaction rule, set
+\[
+ k_\infty=(\lambda^{-1}+G_4/d_f)^{-1},\quad
+ v_c=32\pi^2(d_f/\lambda+G_4)^2,\qquad
+ C_\infty=\frac1{k_\infty}+\frac{k_\infty v}{32\pi^2 d_f^2},
+\]
+where $G_4$ is the integrated return probability for rate one to each neighbor, and $\lambda^{-1}=0$ for instantaneous reaction. For $0<v<v_c$ we get
+\[
+ \lim_{d_s\downarrow0}\limsup_{T\to\infty}
+       \big(|T\rho(T)-C_\infty|+|T^2j(T)-C_\infty|\big)=0 .
+\]
+This uses $k_*\to k_\infty$ with both rates positive throughout the inner limit. The value at $v=v_c$ is outside the strict range of this argument.
+
+\section{Which time samples recover the law on one realization?}
+
+Here $\tau_K\to\tau<4\sqrt2\,\pi$. Even if the scalar intensities converge at every specified time, measurements of the random fields can still fluctuate. The following criterion describes precisely when all the joint observations average to deterministic answers.
+
+\begin{theorem}\label{th:sample}
+For every $K$ choose any deterministic probability $\lambda_K$ of compact support on the logarithmic time axis $\R$. The support can depend on $K$ with no uniform bound. For all tests $F$ of [T], Section 1.1, the conclusion
+\begin{equation}\label{eq:average}
+ \lim_{K\to\infty}\limsup_{T\to\infty}
+ \EE\left|\int F(\mathcal X^{\rm part}_{T e^s})\dd\lambda_K(s)
+                 -\EE F(\mathcal X^\dagger)\right|=0
+\end{equation}
+holds if and only if for every $R>0$
+\begin{equation}\label{eq:spread}
+ \sup_{x\in\R}\lambda_K([x-R,x+R])\longrightarrow0 .
+\end{equation}
+The tests consist of bounded continuous functions of finite observation vectors, and single linear species mass tests. Necessity refers to the whole family, including the initial charge tests.
+\end{theorem}
+
+Thus the uniform logarithmic window can have \emph{any} length tending to infinity. Equally weighted samples at $j=1,\ldots,n_K$ in logarithmic time also suffice whenever $n_K\to\infty$. More generally one can use nonuniform deterministic weights and gaps. There is no required relation of the window length to $\log K$.
+
+\begin{proof}
+For each fixed $K$ apply the extraction of Section 7.2. At reference $Te^s$ the limiting vector is $\mathcal S_{e^s}\mathcal X$, using the dilation in [T], Section 1.2. Joint convergence holds for any fixed finite tuple of $s$ by expressing all tests at reference $T$. For bounded $F$, convergence of each moment of the integral follows by Fubini and bounded convergence on the corresponding product of $\lambda_K$. Polynomial approximation on a fixed compact interval proves convergence of the expected absolute error. For a linear mass first take nonnegative spatial tests, truncate the observed masses and use the convergence of their first moments at each $s$ by the mean formula and the spatial Riemann sums. They are bounded on the fixed enlarged strip since the support is compact at fixed $K$. This gives convergence of the integrated truncation errors by dominated convergence, as in [T], Section 13.1. Use positive and negative parts to conclude.
+
+Let $\Psi$ be the limiting map giving $\mathcal X^\dagger$ from the noise, and put $G(\Wh)=F(\Psi(\Wh))$. For any continuum map in the extraction,
+\begin{equation}\label{eq:replace}
+ \sup_{s\in\R}\EE\big|F(\mathcal S_{e^s}\mathcal X)
+                         -G(\Wh^{[e^s]})\big|\longrightarrow0,
+ \qquad \Wh^{[r]}=r\Wh(\sqrt r\,\cdot).
+\end{equation}
+The convergence is uniform over the choices of maps. Otherwise choose a violating sequence, rescale each map first and use \eqref{eq:paths} at the finitely many indicated observations, with the uniform mass moments for the linear case. Thus the two-limit error in \eqref{eq:average} differs by a vanishing quantity from the error of the same average applied to $G(\Wh^{[e^s]})$. This comparison works in both directions since every fixed-model sequence has a subsequence admitting the extraction.
+
+The last process is stationary and has covariance $C(s)$ tending to zero at infinity. Indeed $G\in L^2$ and for compact smooth $\phi,\psi$ and $r\ge1$,
+\[
+ |\EE[\Wh^{[r]}(\phi)\Wh(\psi)]|
+       \le r^{-1}\|\phi\|_\infty\|\psi\|_{L^1}.
+\]
+Joint Gaussianity and approximation by bounded continuous cylinder functions give the covariance assertion. The variance of the average is
+$\int C(s-u)\dd\lambda_K(s)\dd\lambda_K(u)$. Its absolute value is at most
+\[
+ \|C\|_\infty\sup_x\lambda_K([x-R,x+R])+\sup_{|s|>R}|C(s)| .
+\]
+This proves sufficiency. For necessity take $G(\Wh)=\sin\Wh(\phi)$ with $\phi$ smooth, compactly supported, nonnegative and strictly positive near zero. This is one of the allowed observations. Its covariance is
+\[
+ C(s)=e^{-\|\phi\|_{L^2}^2}
+           \sinh\big(\EE[\Wh^{[e^s]}(\phi)\Wh(\phi)]\big).
+\]
+It is positive and continuous on the entire real line. Any interval of radius $R$ with mass at least $a>0$ therefore gives variance at least $a^2\min_{[-2R,2R]}C>0$. Since the observations are bounded, vanishing mean absolute error would force vanishing variance. This proves necessity.
+\end{proof}
+
+For a fixed finite number of observations at logarithmic offsets whose mutual distances tend to infinity, the same argument gives convergence to independent copies of the canonical vector in the two successive limits. Apply \eqref{eq:replace} to each coordinate of a product of bounded continuous tests. Approximate the corresponding finitely many functions of white noise by bounded Gaussian cylinders, then use the vanishing cross covariances between every pair of distinct cylinders. This is a statement about limiting joint laws and does not require independence at finite time or contrast.
+
+\subsection{Necessity using species mass measurements alone}
+
+If $\tau>0$, the same criterion is necessary even when only single linear species mass tests are allowed, without the initial noise in the observation vector. Indeed fix the same $\phi$ as in the necessity argument. By the limiting charge identity and the centered heat estimates,
+\[
+       \| (A_u-B_u)(\phi)-\tau\Wh(\phi)\|_{L^2(\PP)}
+                     \le C_\phi u,\qquad 0<u\le1 .
+\]
+The difference is $\int_0^u A_v(\Delta\phi)\dd v$ with zero mean. The uniform bound on the probability norm of its integrand follows by the displacement derivative estimate on $\Delta\phi$ and Gaussian Poincar\'e, as in [U], Section 3. If every linear mass test self-averages, use \eqref{eq:replace} for the two masses at any fixed $u$. The corresponding canonical average of their difference tends to zero in first absolute moment. The approximation above then bounds the limiting upper first absolute moment of the average of $\tau\Wh^{[e^s]}(\phi)$ by $C_\phi u$. Send $u$ to zero. These averages are centered Gaussian and their variance equals the integral of a continuous strictly positive covariance against $\lambda_K\otimes\lambda_K$, multiplied by $\tau^2$. Their mean absolute value is $\sqrt{2/\pi}$ times the standard deviation. The same interval argument as before proves \eqref{eq:spread}. When $\tau=0$ the limiting species masses are deterministic and the necessity for species alone indeed fails.
+
+\section{Scope and checks}
+
+The proof uses the strict inequality $\kappa<2$ in the hypotheses of [E], the diagonal integral in \eqref{eq:logmoment}, the choice following it, and the squared-mean construction in \eqref{eq:gmc}. It gives no rate of convergence in $K$. The identification uses noise measurability from [E] twice, to approximate the smoothed potential under a weighted measure and to recover the full surviving measure from all its finite projections. A convergence in distribution leaving additional randomness would require another argument.
+
+\head{Dependencies.}
+The four local companion drafts are \emph{Logarithmic-Freezing} [G], \emph{Unfrozen-Measure} [U], \emph{Typical-Entrance} [T] and \emph{Uniform-Energy} [E]. The recurrence argument in [T] is not a premise of this proof. Only the fixed-model extraction and observation conventions from that draft enter. The comparison with one self-similar law in Section 6 can also be replaced by applying uniqueness to every rescaling of one subsequential limit. This makes its law self-similar, so $q(t)$ is constant, and \eqref{eq:cocycle} gives $\mu=m$.
+
+\head{Finite checks.}
+The script \texttt{check\_deterministic.py} tests the change of Gaussian density, the survival and centering identities, finite product association after normalization, the integrability margins, and the covariance and mass conditions for finite weighted samples. The file \texttt{DeterministicEntrance.lean} checks scalar algebra and order implications. The tests do not verify the continuum estimates, Gaussian disintegrations, limiting arguments or application to the particle model. These require independent review.
+
+\end{document}

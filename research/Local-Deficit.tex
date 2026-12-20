@@ -1,0 +1,354 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Local inverse moments and critical entrance uniqueness},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\linespread{1.12}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Local inverse moments and critical entrance uniqueness}{title}
+\noindent{\color{navy}\LARGE\bfseries Local inverse moments and\\critical entrance uniqueness\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Two heat potentials compensate for low densities in four dimensions\par}
+\medskip
+\noindent The dissipative terms for the difference of two candidate solutions are weakest where a density is low. We bound the fraction of every heat average occupied by this set for almost every realization. A small heat potential of this set, added to each denominator in a pair of quotient energies, then compensates the loss exactly where it occurs.
+
+\head{Proposed theorem.}
+Take the subsequential particle limits of Theorems 7 and 9 of the main manuscript with the same diffusivities $d_f\ge d_s>0$, effective rate $k=k_*$, charge variance $v>0$ and fixed bias. Under the inputs below, the limits realized on the same initial noise agree almost surely whenever
+\begin{equation}
+ \boxed{\qquad 1\le d_f/d_s\le4/3,\qquad 0<\sigma_s=k\sqrt v/d_s<\infty.\qquad} \tag{1}
+\end{equation}
+Thus the paths and means converge as in Theorem 10. At balance $t\rho(t)\to c_4>1/k$ in original units. The contrast interval is uniform in the fluctuation strength. The general case and numerical radii for amplitude expansions remain open. The result concerns the particle limits with the stated estimates.
+
+\head{Proof map.}
+Sections 1--2 establish a pathwise inverse moment by a change of variables adapted to unequal diffusivities. Section 3 constructs the heat potentials. Sections 4--5 give a bound for the total-density difference in terms of the charge difference. Sections 6--7 establish the reverse estimate with a smaller factor by separating early and recent times.
+
+\head{Inputs.}
+We use the field equations and charge trace (32), (40), the common-noise realization of Theorem 9 and the positive-strip bounds (U5). The only spectral input needed in Section 6 is the time-averaged estimate (2) of \emph{A uniform spectral estimate for critical entrance uniqueness} (Uniform). Its proof uses the weak Gaussian derivative (U2), switching representation and weighted switching bound (7) in \emph{Critical entrance energies from relative locality} (the band note). No earlier uniqueness conclusion at unequal diffusivities enters.
+\head{Units.}
+Use $x=\sqrt{d_s}\,z$ and multiply densities by $k$. A spatial white noise in four dimensions rescales by $d_s^{-1}$. Use $x$ again for position, and order the faster species first. The new equations are
+\begin{equation}
+ a_t=(1+\delta)\Delta a-ab,\qquad b_t=\Delta b-ab,\qquad
+ \delta=d_f/d_s-1,\quad D=1+\delta/2,\quad r=\delta/(2+\delta).
+ \tag{2}
+\end{equation}
+At $\delta=0$ use Theorem 7. Henceforth $0<\delta\le1/3$, so $r\le1/7$. The bias may have either sign after reordering. Write
+$p_h(x)=(4\pi h)^{-2}e^{-|x|^2/(4h)}$ and $T_h f=p_h*f$.
+
+\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note and its inputs await independent mathematical review.}
+
+\parttitle{inverse}{1. A change of variables for the inverse moment}
+\noindent Write $n=a+b$ and $u=a-b$. Set $N=n+\epsilon$ with $\epsilon>0$, $z=u/N$, $H=Nh(z)$ and $Y=H^{-m}$, $m=96$. The diffusion matrix of $(N,u)$ is $D(I+rJ)$, where $J$ exchanges the coordinates. The source is $(-2ab,0)$. At $\epsilon=0$ extend $H$ continuously by zero when $n=0$.
+
+\head{Profile.}
+Parametrize $-1\le z\le1$ by $-1\le\alpha\le1$. Put
+\[
+ w=\sqrt2\arctan(\sqrt2\,\alpha),\quad C=\cosh w+\alpha\sinh w,
+\]\[
+ z=\frac{\alpha\cosh w+\sinh w}{C},\qquad
+ h(z)=\frac{\sqrt{1+2\alpha^2}}{C}.
+\]
+The parametrization is smooth and strictly increasing up to the endpoints since
+\[
+ 1-z^2=\frac{1-\alpha^2}{C^2},\qquad
+ \frac{\dd z}{\dd\alpha}=\frac3{(1+2\alpha^2)C^2}.
+\]
+Thus $h$ is smooth, even and positive. Differentiation gives
+\[
+ \alpha=z+(1-z^2)h'/h,\qquad
+ (1-z^2)\alpha'=(1-\alpha^2)(1+2\alpha^2)/3.
+\]
+The prime denotes differentiation in $z$. As $\alpha\le z$ on $[0,1]$, $h$ is nonincreasing there and $h\le1$. Write $l=H_N=h-zh'>0$, $j=H_u=h'$.
+
+\head{Reaction bound.}
+We need $h^2\ge(1-z^2)l=h(1-z\alpha)$. In fact
+\[
+ \frac h{1-z\alpha}=\frac{\sqrt{1+2\alpha^2}}{(1-\alpha^2)\cosh w}.
+\]
+On $0\le\alpha<1$ its logarithmic derivative in $\alpha$ is
+\[
+ \frac{2\alpha-2\tanh w}{1+2\alpha^2}
+       +\frac{2\alpha}{1-\alpha^2}\ge0
+\]
+because $\tanh w\le w\le2\alpha$. The ratio starts at one. By symmetry the desired inequality holds throughout. Since $4ab=n^2-u^2\le N^2-u^2$, the reaction contribution to $Y_t$ is at most
+\[
+ 2mab\,l H^{-m-1}\le (m/2)Y^{1-1/m}.
+\]
+Here only $N$ was shifted. The actual reaction is still $ab$.
+
+\head{Curvature identity.}
+Differentiating $\alpha$ in $z$ also gives $(1-z^2)\alpha'=1-\alpha^2+(1-z^2)^2 h''/h$. Consequently, with the continuous endpoint values,
+\[
+ \beta=\frac{(1-\alpha^2)h}{1-z^2}=\sqrt{1+2\alpha^2}\,C,\qquad
+ -hh''=\tfrac23\beta^2 .
+\]
+This relation keeps the diffusive cross term under control even near a pure species.
+
+\parttitle{pair}{2. The diffusive pairing}
+\noindent For a tangent vector $(v,w_1)$ put $X=lv+jw_1$, $Z=w_1-zv$. In this basis the quadratic form of the Hessian of $Y$ is $mY/H^2$ times
+\[
+ G(X,Z)=a_0 X^2+b_0 Z^2,\qquad a_0=m+1,\quad b_0=-hh''=\tfrac23\beta^2 .
+\]
+Indeed $\mathrm d^2H=(h''/N)(\mathrm du-z\,\mathrm dN)^2$. The change of basis transforms $J$ into
+\[
+ J'=\begin{pmatrix} \alpha & \beta\\ \gamma &-\alpha\end{pmatrix},
+ \qquad\alpha=(lz+j)/h,\quad \beta=(l^2-j^2)/h,\quad
+ \gamma=(1-z^2)/h .
+\]
+The formulas agree with those in Section 1 since $\alpha^2+\beta\gamma=1$ and all expressions are continuous.
+
+\head{Coercivity.}
+In the coordinates $(\sqrt{a_0} X,\sqrt{b_0}Z)$ the symmetric part of $J'$ has trace zero and squared operator norm
+\begin{align*}
+ \alpha^2+\frac{(a_0\beta+b_0\gamma)^2}{4a_0b_0}
+ &=1+\frac{(a_0\beta-b_0\gamma)^2}{4a_0b_0}
+ \le1+\frac{3a_0}{8}.
+\end{align*}
+Here $0\le b_0\gamma=(2/3)\beta(1-\alpha^2)\le a_0\beta$. Thus the Hessian applied to a vector and its image under $I+rJ$ is at least $mYG/(8H^2)$ because
+\[
+ r^2(1+3a_0/8)\le(1+3\cdot97/8)/49<(7/8)^2 .
+\]
+For the flux against a differentiated weight, use Cauchy--Schwarz to obtain
+\[
+ |\mathrm dH[J(v,w_1)]|^2=|\alpha X+\beta Z|^2
+ \le (\alpha^2/a_0+\beta^2/b_0)G\le \tfrac85 G .
+\]
+
+\head{A pathwise heat-average bound.}
+For every $t,h_0>0$ and $x\in\R^4$, at $\epsilon=0$ we claim
+\begin{equation}
+ T_{h_0}(H(t)^{-96})(x)\ \le\
+ \left(1+\frac{8Dt}{h_0}\right)^2(t/2)^{96}
+ \quad\text{almost surely}. \tag{3}
+\end{equation}
+In particular stationarity and $h_0\to\infty$ give $\EE[(2/(tH(t,0)))^{96}]\le1$.
+
+\parttitle{initial}{2.1. Initial term and weighted integration}
+\noindent For one candidate $n(s,0)\to\infty$ in probability as $s\downarrow0$. To see this, rescale by $s$ in time, $\sqrt s$ in space and multiply densities by $s$. Along each sequence, extract a further locally uniform limit on positive strips using (U5) and interior regularity, jointly with the rescaled trace on a countable determining family. The rescaled trace has unchanged positive variance and bias multiplied by $s$. The error bound (40) is invariant in form and passes by Fatou. In particular the limiting charge trace cannot vanish on an event of positive probability. Indeed test at one nonzero smooth compactly supported function and use the Gaussian law and convergence in probability to that trace.
+
+If the limiting total vanished at $(1,0)$, both nonnegative densities would vanish everywhere at all strictly earlier positive times. Each solves a heat equation with a locally bounded killing rate on positive strips. Comparison on balls by the Dirichlet heat kernel with constant upper killing rate gives this implication. The trace excludes this event, proving the divergence in probability by subsequence selection. For fixed $\epsilon>0$, $Y(s,0)\le (\epsilon h(1))^{-m}$ therefore has expectation tending to zero.
+
+\head{Weighted integration.}
+Fix $t,h_0,x$ and put $b(s)=h_0+8D(t-s)$, $w=p_{b(s)}(x-\cdot)$, $F(s)=\int wY(s)$. On positive strips the equations and spatial integration by parts give
+\[
+ F'\le\int (w_s+D\Delta w)Y
+ +D\int Y\left[-\frac{mG}{8H^2}w+\frac{rm}{H}\sqrt{8G/5}\,|\nabla w|\right]
+ +\frac m2 F^{1-1/m}.
+\]
+Here $G$ is summed over spatial derivatives, the common diffusion was integrated twice, and the last term uses Jensen. The strip bounds with Gaussian cutoffs justify the calculation for fixed $\epsilon$. Completing the square bounds the middle term by $7D\int Y|\nabla w|^2/w$, since $(16/5)mr^2\le7$. Thus $F'\le 14D F/b+(m/2)F^{1-1/m}$. Integrate the inequality for $F^{1/m}$ from $s$ to $t$. The multiplier is at most $(1+8Dt/h_0)^{7/(4m)}$. The initial term tends to zero in probability by stationarity and the preceding bound. Send $\epsilon\downarrow0$ by monotone convergence. This proves (3), with the exponent rounded up. A countable dense set and Fatou suffice for simultaneous parameters.
+
+Since $H\le n$, the same estimate holds for $n^{-96}$. In particular $n$ is positive everywhere at positive times almost surely. A zero of a nonnegative smooth function would make this spatial integral diverge near that point.
+
+\parttitle{shifts}{3. Heat potentials of the low-density set}
+\noindent Couple the candidates $a^i,b^i$ on the same white noise. Their joint fields are stationary in space as in Uniform. Let $n^i=a^i+b^i$, $\ell=\min(n^1,n^2)$ and
+\[
+ F_t=\{x:t\ell(t,x)<3/2\},\qquad F_t^+=\{x:t\ell(t,x)<151/100\}.
+\]
+Use a smooth function $0\le\chi\le1$ satisfying $\ind_{F_t}\le\chi(t)\le\ind_{F_t^+}$. For instance, let $\chi=1-\psi(tn^1)\psi(tn^2)$, where $\psi$ increases smoothly from zero at $3/2$ to one at $151/100$ and is constant outside this interval.
+
+For each species diffusivity $d\in\{1,1+\delta\}$ set
+\[
+ a_*=\frac65,\qquad q_*=\frac1{10^5},\qquad Q=\frac1{5000},\qquad
+ \phi_d(t)=\frac{q_*}t+
+  \int_0^t (s/t)^{a_*}T_{d(t-s)}\chi(s)\,\frac{\dd s}{s^2}.
+\]
+On positive strips these positive functions satisfy
+\begin{equation}
+ (\partial_t-d\Delta)\phi_d=-a_*\phi_d/t+[(a_*-1)q_*+\chi]/t^2,
+ \qquad q_*\le t\phi_d\le Q .
+ \tag{4}
+\end{equation}
+
+\head{Size of the potential.}
+For $x=s/t$ equation (3) for each candidate and $D\le7/6$ give
+\[
+ T_{d(t-s)}\chi(s)\le
+  2\left(1+\frac{8D s}{d(t-s)}\right)^2(151/200)^{96}
+ \le \frac{c_*^2}{(1-x)^2},\qquad c_*=15(151/200)^{48}.
+\]
+Consequently $t\phi_d(t)-q_*$ is bounded by
+\[
+ \int_0^1 x^{-4/5}\min\{1,c_*^2/(1-x)^2\}\dd x
+ \le20c_*^2+4c_*<Q-q_* .
+\]
+On $x\le1/2$ use $(1-x)^{-2}\le4$. On $x>1/2$ use $x^{-4/5}\le2$ and split at $1-c_*$. The equation in (4) follows by the heat formula on strips. The heat contribution from times below half the lower endpoint has bounded derivatives there by boundedness of $\chi$ and $a_*>1$. For later times use the smooth strip bounds on the candidates. In particular the spatial derivatives needed below have finite stationary moments on compact positive strips.
+
+\head{Why the source matters.}
+The product $t\phi_d$ is small everywhere, while $t^2(\partial_t-d\Delta)\phi_d$ is close to one on $F_t$. After differentiation of a quotient this term enters with the favorable sign. The two denominators use different heat kernels so no derivative of one candidate is compared to that of the other.
+
+\parttitle{quotient}{4. Two shifted quotient energies}
+\noindent Write $A=a^1-a^2$, $B=b^1-b^2$, $P=A-B$, $Y=A+B$ and $X=|A|+|B|$. Define
+\[
+ c=(a^1+a^2)/2,\quad e=(b^1+b^2)/2,\quad
+ m_*=(a^1 b^1+a^2 b^2)/2 .
+\]
+Use $\phi=\phi_{1+\delta}$, $\psi=\phi_1$, $g=c+\phi$, $j=e+\psi$, $h=A/g$, $l=B/j$ and $\mathcal H=\EE[A^2/g+B^2/j]$. The expectations are taken at the origin. Set
+\[
+ p=1+1/8192,\qquad \lambda_0=67/100,\qquad\eta=1/1000 .
+\]
+
+\head{Differentiation.}
+Write $L_f=\partial_t-(1+\delta)\Delta$. Then $L_f A=-eA-cB$ and $L_f g=-m_*+L_f\phi$. Stationary integration by parts gives
+\[
+ (\EE[A^2/g])'=-2(1+\delta)\EE[g|\nabla h|^2]
+       -\EE[(2ge-m_*+L_f\phi)h^2+2chB].
+\]
+All operations are on positive strips with $g,j\ge q_*/t$. Introduce the product mean after the shifts,
+\[
+ \widetilde m=m_*+\phi e+\psi g=gj+AB/4,\qquad
+ M=2gj-\widetilde m=gj-AB/4\ge0 .
+\]
+The positivity follows from $|A|\le2g$, $|B|\le2j$. Thus $2ge-m_*=M-\psi g+\phi e$. Use $ch=A-\phi h$ and $2\phi h B\le\eta B^2+\phi^2 h^2/\eta$. Add the corresponding slow inequality to obtain
+\begin{equation}
+ \mathcal H'+p\mathcal H/t
+ \le \eta\EE[A^2+B^2]-\EE[\mathcal D],\quad
+ \mathcal D=4AB+(M-R_f)h^2+(M-R_s)l^2,
+ \tag{5}
+\end{equation}
+\[
+ R_f=(p/t+\psi)g-\phi e-L_f\phi+\phi^2/\eta .
+\]
+Define $R_s$ by exchanging $c,e$ and $\phi,\psi$ and using the slow diffusivity.
+
+\head{Away from $F_t$.}
+Put $\widetilde\ell=\ell+\phi+\psi=g+j-|A+B|/2$. Then
+\[
+ R_f\le(p+Q)g/t+(a_*+Q/\eta-te)\phi/t
+       \le (p+2Q)g/t\le\lambda_0\widetilde\ell\,g .
+\]
+Indeed $c+e\ge\ell\ge3/(2t)$ and $a_*+Q/\eta\le3/2$, so the second term is at most $c\phi$. Likewise $R_s\le\lambda_0\widetilde\ell\,j$.
+
+\parttitle{algebra}{5. A common lower bound on the loss}
+\head{Inside $F_t$.}
+Here $\chi=1$. By (4),
+\[
+ t^2R_f\le(p+Q)tg +a_*Q+Q^2/\eta-1\le(2\lambda_0-1)(tg)^2 ,
+\]
+since $(p+Q)^2/[4(2\lambda_0-1)]+a_*Q+Q^2/\eta<1$. Similarly $R_s\le(2\lambda_0-1)j^2$. By $M\ge0$ and $A^2+B^2\ge2|AB|$ we obtain
+\begin{equation}
+ \mathcal D\ge 4AB-\lambda_0(A^2+B^2)+2(1-\lambda_0)|AB| .
+ \tag{6}
+\end{equation}
+
+\head{Proof of (6) away from $F_t$.}
+By Section 4 it suffices to show
+\begin{align*}
+ M(h^2+l^2)-\lambda_0\widetilde\ell\,(g h^2+j l^2)
+  +\lambda_0(A^2+B^2)\ \ge\ 2(1-\lambda_0)|AB|.
+\end{align*}
+If $AB\le0$, use $M\ge gj$, $\widetilde\ell\le g+j$ and $h^2+l^2\ge2|hl|$.
+
+For $AB>0$ put $u=|A|/(2g)$, $v=|B|/(2j)$ in $[0,1]$. Then $M=gj(1-uv)$ and $\widetilde\ell=g+j-gu-jv$. Divide the difference of the two sides by $4gj$. The result is
+\[
+ (1-\lambda_0)(u-v)^2+
+ \lambda_0(gu+jv)(u^2/j+v^2/g)-uv(u^2+v^2).
+\]
+Now $(gu+jv)(u^2/j+v^2/g)\ge vu^2+uv^2+2(uv)^{3/2}\ge uv(u+v)^2$. Substituting gives the nonnegative lower bound
+\[
+ (1-\lambda_0)(1-uv)(u-v)^2+(4\lambda_0-2)u^2v^2 .
+\]
+
+\head{Integrated estimate.}
+Replace $|AB|$ by $AB$ in (6). Then
+$\mathcal D\ge(3/2-\lambda_0)Y^2-3P^2/2$. Use $A^2+B^2=(Y^2+P^2)/2$. Multiply (5) by $t^p$ and integrate up to any $u>0$. The boundary term at zero vanishes by (U5) and $g,j\ge q_*/t$. Discard $u^p\mathcal H(u)\ge0$, and put $\|Z\|_{p,u}^2=\int_0^u t^p\EE|Z(t,0)|^2\dd t$. We have proved
+\begin{equation}
+ \|Y\|_{p,u}\le\sqrt{1.5005/.8295}\ \|P\|_{p,u}
+ \le 1.346\,\|P\|_{p,u}.
+ \tag{7}
+\end{equation}
+
+\parttitle{spectral}{6. The charge difference at early times}
+\noindent Work on $0<t\le T$ with $T$ small enough to keep the rescaled bias bounded as in Uniform. In the spatial stationary representation write $\Omega=-D\Delta$ and $\|Z(t)\|^2=\EE |Z(t,0)|^2$. The charge difference satisfies
+\begin{equation}
+ P_t=-\Omega(P+rY),\qquad
+ P(t)=-r\int_0^t \Omega e^{-(t-s)\Omega} Y(s)\dd s .
+ \tag{8}
+\end{equation}
+The common trace removes the initial term as on page 2 of the band note. Indeed the propagated difference at time $\epsilon$ has norm at most $C\epsilon(t-\epsilon)^{-2}$ by (40) applied to a heat kernel. The mean of $Y$ disappears under $\Omega$. The identity is first used on bounded frequency sets.
+
+Write $\mu_s$ for the spectral measure of $Y(s)-\EE Y(s)$ with convention $e^{i x\cdot\xi}$. From Uniform (2), for $\tau\le T$,
+\begin{equation}
+ \int_0^\tau\mu_s\dd s
+ \le K\tau B_2(\tau)^2\ddm,\quad K=3\cdot10^{53},\quad
+ B_2(\tau)^2=\sup_{0<v\le\tau}v\int_v^{2v}\|X(s)\|^2\dd s.
+ \tag{9}
+\end{equation}
+The left side is a nonnegative extended measure defined by monotone convergence from bounded frequency sets and times bounded away from zero. For $u\le T$ put
+\[
+ S(u)=\sup_{0<v\le u}v^{1-p}\|X\|_{p,v}^2,\qquad R(u)^2=u^{p-1}S(u).
+\]
+By (U5) these are finite. If $2\tau\le u$, then $B_2(\tau)^2\le2^{p-1}S(u)$.
+
+\head{Time cutoff.}
+Take $\lambda=(120/121)^{8192}$. Let $P_0$ denote the part of (8) with $s<\lambda t$. Project first onto bounded frequencies. By Cauchy--Schwarz in $s$ and (9) at $\tau=\lambda t$ with $2\lambda t\le u$, for $t\le u$,
+\begin{align*}
+ \|P_0(t)\|^2
+ &\le r^2\lambda t\int_{\R^4} D^2|\xi|^4 e^{-2(1-\lambda)tD|\xi|^2}
+           \int_0^{\lambda t}\dd\mu_s(\xi)\dd s\\
+ &\le\frac{r^2 K\,2^{p-1} S(u)(\lambda t)^2}{16\pi^2 D^2}
+       \int_0^\infty y^3e^{-2(1-\lambda)ty}\dd y .
+\end{align*}
+Here $y=D|\xi|^2$. Monotone convergence removes the projection. Integrating against $t^p$ gives
+\begin{equation}
+ \|P_0\|_{p,u}^2\le
+ \frac{6 r^2K\, 2^{p-1}\lambda^2}{16\pi^2 D^2(p-1)(2(1-\lambda))^4} R(u)^2
+ \le R(u)^2/600^2 .
+ \tag{10}
+\end{equation}
+Use $D\ge1$, $\pi^2>9$, $2^{p-1}<1.001$, $\lambda<3\cdot10^{-30}$.
+
+\parttitle{finish}{7. Recent times and contraction}
+\noindent At any spectral value $\omega$ of $\Omega$ write $f(s)$ for the corresponding coordinate of $s^{p/2}Y(s)$. In the weighted time integral in (8) the kernel for $s\ge\lambda t$ is
+\[
+ \ind_{\{\lambda t\le s<t\}}\omega e^{-(t-s)\omega}
+ \left[1+\big((t/s)^{p/2}-1\big)\right].
+\]
+The first part has $L^2(0,u)$ operator norm at most one. Take absolute values and use the time convolution with $\omega e^{-\omega t}$ on $t>0$. The zero frequency gives zero. For $\omega>0$, put $s=vt$ in the squared Hilbert--Schmidt norm of the second part. It is at most
+\begin{align*}
+ &\int_\lambda^1 (v^{-p/2}-1)^2\int_0^\infty
+    t\omega^2 e^{-2(1-v)t\omega}\dd t\dd v\\
+ &\qquad=\tfrac14\int_\lambda^1 v^{-p}
+    \left(\frac{1-v^{p/2}}{1-v}\right)^2\dd v\le \tfrac14 C_\lambda,\qquad
+ C_\lambda=\frac{\lambda^{1-p}-1}{p-1}=\frac{8192}{120}.
+\end{align*}
+We used $p\le2$. By the spectral theorem the bounds hold also for the field. As $r\le1/7$, (8) and (10) now give
+\[
+ \|P\|_{p,u}\le r(1+\sqrt{C_\lambda}/2)\|Y\|_{p,u}+R(u)/600
+ \le .734\,\|Y\|_{p,u}+R(u)/600 .
+\]
+Insert (7). Since $.734\cdot1.346<.99$, this yields $\|P\|_{p,u}\le R(u)/6$. Moreover $X=\max\{|Y|,|P|\}$. Hence
+\[
+ \|X\|_{p,u}\le(1+1.346)R(u)/6\le.4 R(u).
+\]
+
+Divide the squared estimate by $u^{p-1}$ and take the supremum through $T$. This gives $S(T)\le .16 S(T)$, so $S(T)=0$. Spatial stationarity and continuity on positive strips give coincidence through time $T$. Positive-strip uniqueness propagates equality to every positive time. The convergence of the paths and means and the strict excess at balance follow as in the manuscript.
+
+\head{What remains to check.}
+The arithmetic script verifies inequalities for the profile, the time cutoff and absorption. The Lean file checks selected scalar implications. The change of variables, integration on the full space, common-noise representation and the spectral estimate all need mathematical review. This criterion gives no obstruction to uniqueness beyond (1).
+
+\end{document}

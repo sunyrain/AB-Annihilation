@@ -1,0 +1,1114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A quartic expansion of the density amplitude},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimensions three and four\hfill\upshape The quartic term}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.41}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gc}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{O_{\log}}
+\newcommand{\Op}{O_*}
+\newcommand{\Oq}{O_{2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sn}{S_u}
+\newcommand{\ep}{\EE_\perp}
+\newcommand{\Pp}{\PP_\perp}
+\newcommand{\Y}{\widehat Y}
+\newcommand{\Bz}{B_0}
+\newcommand{\Po}{\Pi_0}
+\newcommand{\Vt}{V_2}
+\newcommand{\Vu}{V_3}
+\newcommand{\Vv}{V_4}
+\newcommand{\ph}{\phi_0}
+\newcommand{\bb}{\mathcal I}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\bs}{\mathcal S}
+\newcommand{\gd}{\mathcal D}
+\newcommand{\lp}{\ell}
+\newcommand{\lw}{\mathcal L}
+\newcommand{\Dzero}{D_0}
+\newcommand{\pp}{\varphi}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\hp}{\mathsf H}
+\pdfbookmark[0]{A quartic expansion of the density amplitude}{title}
+\noindent{\color{navy}\LARGE\bfseries A quartic expansion of the\\density amplitude\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A two-point cancellation for annihilation in dimensions three and four\par}
+\medskip
+\noindent Write $r=(d_A-d_B)/(d_A+d_B)$ at fixed arithmetic mean of diffusivities. In dimension three use the balanced particle limit of Theorem 14 of the manuscript. In dimension four take the particle limit first, then the large-strength limit of \emph{Strong-Curvature}. As in \emph{Layer-Cancellation} (Layer), $R(r)$ is the ratio to the corresponding amplitude at equal diffusivities.
+
+\head{Proposed theorem.}
+Under these hypotheses and the estimates of Layer, for $d=3,4$ there is a real $\gamma_d$ such that, with $\eta=1/16$,
+\[
+ \boxed{\begin{aligned}
+    R(r)&=1+\kappa_d r^2+\gamma_d r^4+O(|r|^{4+\eta}),\\
+    R'(r)&=2\kappa_d r+4\gamma_d r^3+O(|r|^{3+1/33}).
+ \end{aligned}}       \tag{1}
+\]
+The quadratic coefficients are unchanged. Section 2 gives a convergent formula for $\gamma_d$ using only Gaussian fields and heat operators. We do not determine its sign. These expansions at zero do not assert four classical derivatives on a neighborhood.
+
+\head{The difficulty.}
+A double change of sign introduces a heat integral with two small Gaussian coordinates. Bounding the contributions separately loses the scale of the leading term. In Section 13 we pair a forward integral with its adjoint and obtain an exact pointwise cancellation. At the common endpoint even the identity terms cancel. The remaining kernel is bounded in mean using the joint density and an increment of the first response.
+
+\head{The critical dimension.}
+We use a temporal cutoff throughout. In dimension four the variance of an adjoint field need not stay bounded as the cutoff is removed. A uniform estimate on overlapping ranges of cutoffs proves convergence of the combined coefficient, without a limit for each field.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the mathematics, code and typesetting. The analytic estimates and inputs from the companion drafts require review.}
+
+\parttitle{normalization}{1. Normalization and operators}
+\noindent Write $\alpha=d/4$, $P_t=e^{t\Delta}$ with heat kernel $p_t$. Use the white noise $\Wh$ and mean-zero charge $u_r$ of Layer, Section 1. Here all field inputs are normalized to scale exponent \emph{zero}. For the normalized Gaussian and charge fields write
+\[
+ X_t(y)=(8\pi t)^\alpha P_t\Wh(y),\quad
+ S_t(y)=\sgn X_t(y),\quad u_t(y)=t^\alpha u_r(t,y).
+\]
+Suppressed arguments refer to $(1,0)$, so $X$ is standard normal, $\mu=\EE|X|=\sqrt{2/\pi}$, and $\ph=\phi(0)=\mu/2$ for the standard normal density $\phi$. Use $\sgn(0)=0$.
+
+\head{Two time directions.}
+Assume $0<r\ll1$ and throughout take
+\[
+              r^{64}\le\lambda\le r^{32},\qquad L=1+|\log r| .
+\]
+At unit observation put
+\[
+ A^\pm f=f+\int_{I_\pm}\omega_\pm(t)
+             \int\Delta p_{|1-t|}(y)f_t(y)\dd y\dd t
+\]
+with $I_-=[\lambda,1]$, $\omega_-(t)=t^{-\alpha}$ and $I_+=[1,\lambda^{-1}]$, $\omega_+(t)=t^{\alpha-1}$. At $(s,z)$ the integrand uses $f_{st}(z+\sqrt s\,y)$ and the central term uses $f_s(z)$. Write
+\[
+                A=A^-,\quad T=A-I,\qquad A^*=A^+ .
+\]
+On jointly scaling stationary fields the last identification follows by the reciprocal change of time as in Layer, Section 3. Both operators have $L^2$ norm at most $CL$ by duality and Layer, Section 2. First truncate away from the common endpoint. The forward integrals converge in $L^2$, and the explicit adjoint integrals below converge by the sign estimates of Sections 4 and 7. For regressed inputs we use the same integral formulas, making no stationarity assumption on those inputs.
+
+\head{Error notation.}
+Write $\OO(a)$ for a bound $CaL^C$ with constants uniform on this cutoff range, $\Oq(a)$ for an error of $L^2$ norm $\OO(a)$, and $\Op(a)$ for a random variable with $p$-norm at most $Ca(p+L)^C$ for all $p\ge2$.
+
+\parttitle{coeff}{2. The Gaussian coefficient}
+\noindent We use four forward fields and two adjoints, with dependence on $r$ only through $\lambda$.
+\[
+\begin{array}{ll}
+ Z=A|X|,& \Vt=A(SZ)-TX,\\
+ \Vu=A(S\Vt)-TZ,& \Vv=A(S\Vu)-T\Vt,\\
+ J=A^*S,& J_2=A^*(SJ).
+\end{array}                                                       \tag{2}
+\]
+Use $F^g$ for the regressed field with the single coordinate $X=X_1(0)$ set equal to $g$ throughout. In particular
+\[
+ X_t^g(y)=X_t^0(y)+a_t(y)g,\qquad
+ a_t(y)=\left(\frac{2\sqrt t}{1+t}\right)^{d/2}
+                      e^{-|y|^2/(4(1+t))}.
+\]
+Each regressed field uses these coordinates in its defining formulas. In particular $S^g=\sgn X^g$ with midpoint value at a zero. With $M^g=A(aS^g)$ define at the observation
+\[
+\begin{array}{llll}
+ p=Z^0,& d_0=M^0,& w=\Vt^0,& v_3=\Vu^0,\\
+ j=J^0,& k=J_2^0,& \Bz=A(S^0M^0)-Ta,& P=w-pd_0 .
+\end{array}                                                       \tag{3}
+\]
+In (3), $p$ is a scalar variable distinct from the heat kernel $p_t$. Also $p=Y_0$ and $d_0=D_0$ of Layer. The mean $\ep$ below integrates the perpendicular noise.
+
+\head{The two-point term.}
+For $t<1$, $y\in\R^d$ put $a=a_t(y)$, $\sigma=\sqrt{1-a^2}$. Regress now on \emph{both} $X$ and $X_t(y)$ set equal to zero, and denote the resulting pair of values of $Z$ at $(1,0),(t,y)$ by $b,c$. Write $\EE_{00}$ for this law. Set
+\begin{align}
+ P_a(b,c)&=\tfrac23 a^2 b^3-2a b^2 c+2 b c^2-\tfrac23 a c^3,\notag\\
+ \bb_\lambda&=\int_\lambda^1 t^{-\alpha}\int
+       \Delta p_{1-t}(y)\frac{\ph^2}{\sigma}
+                                 \EE_{00}P_a(b,c)\dd y\dd t.    \tag{4}
+\end{align}
+Absolute convergence for fixed $\lambda$ follows in Section 15. The identity $P_1(b,c)=2(b-c)^3/3$ is a consequence of the cancellation.
+
+\parttitle{formula}{2.1. The limit formula and proof route}
+\noindent Use the following random variable and two deterministic coefficients.
+\[
+ \begin{aligned}
+ E_4={}&P^2-\frac{p^4}{12}+2p v_3-p^2\Bz
+                +j(2p w-p^2d_0)+kp^2,\\
+ \kappa_\lambda={}&\frac{\EE[S\Vt]+\ph\ep p^2}{\mu}-1,\\
+ \gamma_\lambda={}&\frac{\EE[S\Vv]+\ph\ep E_4+\bb_\lambda}{\mu}
+                                     -1-\kappa_\lambda .
+ \end{aligned}                                                    \tag{5}
+\]
+We will prove
+\[
+       \boxed{\qquad \gamma_d=\lim_{\lambda\downarrow0}\gamma_\lambda,
+            \qquad |\gamma_d-\gamma_\lambda|\le C\lambda^{\eta'}
+                     \quad\text{with }\eta'=1/512.\qquad}         \tag{6}
+\]
+In dimension four use the combined expression in (5) before taking the limit. Uniform boundedness of the separate terms is unnecessary.
+
+\head{Check of the quadratic term.}
+Write $Y=T|X|$, $W=A(SY)$ as in Layer, so $Z=|X|+Y$, $\Vt=X+W$. Then $\EE[S\Vt]=\mu+\EE[JSY]$. Layer (6) gives
+\[
+                |\kappa_\lambda-\kappa_d|\le C\lambda^{1/4} L^C.
+                                                                    \tag{7}
+\]
+The bound is uniform in our range since $|\log\lambda|\le64 L$.
+
+\head{Proof route.}
+Sections 3--5 handle regressions at a single coordinate. Sections 6--7 bound the adjoint of a thin layer. This gains a positive power in the error of a finite iteration. Sections 8--11 reduce the expansion to scalar pairings, retaining four terms with a common singular kernel. Sections 12--15 treat these four together, first at positive $r$ and then by Gaussian regression at two coordinates. Section 16 proves the cutoff limit for the value, using only the estimates and definitions through Section 10 of Layer. Sections 18--25 prove the slope expansion using smooth approximations and the estimate (21) of Layer. We will not differentiate a remainder bound.
+
+\parttitle{one}{3. Estimates from a single coordinate}
+\noindent Fix $B=rL^m$ with $m$ a sufficiently large integer. Write
+\[
+ \ell(x,v)=|x+v|-|x|-\sgn(x)v,\qquad
+               F_1=\ell(X,rZ),\qquad F_0=\ell(X,rp).
+\]
+The layer is $2$-Lipschitz in $v$, supported on $|x|\le|v|$ and bounded by $2|v|$. Lifting $F_1$ uses $X_t,Z_t$ at the input point. $F_0$ will only be used at the observation.
+
+\head{Conditional majorants.}
+With $\Pp$ the perpendicular probability, there is an event $\Gc$ of this noise with $\Pp(\Gc^c)\le r^{40}$ such that
+\begin{align}
+ \ep\one_\Gc\sup_{|g|\le B}|Z^g-p-gd_0|&=\OO(r^2),\notag\\
+ \ep\one_\Gc\sup_{|g|\le B}(|\Vt^g-w|+|J^g-j|)&=\OO(r),\notag\\
+ \ep\one_\Gc\sup_{|g|\le B}|(AF_1)^g|&=\OO(r^2).                 \tag{8}
+\end{align}
+These are Layer (14)--(16), with two details. The second bound uses $\Vt=X+W$. In the last bound use $Z$ in place of $Y$. The proof of Layer (16) uses only the shift and increment estimates of its Section 5 for the multiplier, which hold also for $Z=|X|+Y$ by Gaussian increments and $||x|-|y||\le|x-y|$. All constants are uniform here. Every early or late time integral used in those estimates costs at most $CL$. The larger exponent of the cutoff used for the contrast derivative in Layer (5) is unnecessary for (8).
+
+On $\Gc$ we can require $|p|,|d_0|,|w|,|j|$ bounded by fixed powers of $L$, and $\sup_{|g|\le B}|Z^g-p|\le rL^C$ by Layer, Section 5. The first powers can be chosen before increasing $m$.
+
+\head{Use of moments.}
+A finite composition of $A,T$, products, multiplication by $S$ and absolute values applied to $X$ has size $\Op(1)$ by the spatial increment estimate of Layer, Section 4. That argument also preserves a smaller size $\Op(r^i)$ through $T$ for fixed $i$. As there, factors $\Op(1)$ cost at most logarithmic powers in first-moment bounds of polynomial order, by truncation outside probability $r^{40}$ and Cauchy--Schwarz.
+
+\parttitle{regular}{4. Regularity of regressed tests}
+\noindent We need several higher compositions at $X=0$. Here are details of their meaning and continuity. Call a regressed family $f^g_s(z)$ regular in this section if for every \emph{fixed} $q\ge2$ its perpendicular $L^q$ norm is at most
+\[
+         C_q L^{C_q}(1+|g|)^{C_q},
+\]
+and its increments for $\delta=|g-g'|+|s-s'|/s+|z-z'|/\sqrt s\le1/4$ are bounded by this expression times $\delta^{\beta_q}$ for some $\beta_q>0$. Use the same definition for finitely many parameters in place of $g$. Both $X^g$ and $a$ are regular by the covariance formula. Products, sums and absolute values preserve the property.
+
+\head{Heat operators with a sign.}
+If $f$ is regular, then $A^\pm f$ and $A^\pm(S^g f)$ are regular. The sign may also be $S^0$ or may involve a different regression parameter. We prove the assertion uniformly over the observation. Work in its rescaled coordinates. The fixed conditioning coordinate then corresponds to some $(t_*,y_*)$ with $t_*>0$. At time $t$ and position $y$ the remaining standard deviation $\sigma_*$ satisfies
+\[
+   \sigma_*^{-1}\le C(1+\sqrt t/|y-y_*|),\qquad
+   \int p_{2h}(y)\sigma_*^{-1}\dd y\le C(1+\sqrt{t/h}).         \tag{9}
+\]
+Indeed if $t_*/t\notin[1/2,2]$ there is a fixed gap to correlation one. Otherwise use the spatial Gaussian factor and integrate the locally integrable singularity, splitting at radius $\sqrt h$ from $y_*$.
+
+\head{A change of sign.}
+For $t=1\pm h$, $h\le1/4$, compare with time one at the same spatial point. A sign change requires the magnitude at time one at most $h^{15/16}$ or an increment at least that large. Integrating the probability against $p_{2h}$ gives
+\[
+ C h^{15/16}(1+h^{-1/2})+C(1+|g|)^8 h^{1/2}
+                       \le C(1+|g|)^8 h^{7/16}
+\]
+by (9) and the Gaussian time increment of order $h$ in $L^8$. Multiplication by a regular field and H\"older with exponents $2q,2q$ will therefore leave a power $7/(32q)$ at fixed $q$.
+
+\parttitle{regproof}{4.1. A truncated representation}
+\noindent Write $l=S^g f$ or $l=f$. In $A^\pm l$ replace the central term and the integral over $0<h=|1-t|<e$ by $P_e l_1$ for $0<e<1/4$. The error is the integral of
+\[
+          \Delta p_h(y)\big(\omega_\pm(t)l_t(y)-l_1(y)\big).
+\]
+Indeed $P_b l_1$ converges to the central value as $b\downarrow0$. For the sign this follows by continuity away from a zero. At the deterministic zero of a regressed Gaussian the spatial gradient is almost surely nonzero, so its smoothed sign tends to zero by the two half-spaces. For the multiplier use regularity, subtracting its central value. This argument also gives convergence in each fixed $L^q$.
+
+The $L^q$ cost of the error is at most $C_q L^{C_q}(1+|g|)^{C_q}e^{c_q}$ for $c_q=\min(\beta_q,7/(32q))$. Use $|\Delta p_h|\le Ch^{-1}p_{2h}$, the preceding sign probability raised to $1/(2q)$ by H\"older and Jensen, and the increments of $f$. Taking a fixed $e$ gives the moment bound. The same argument proves convergence of the original heat integrals.
+
+\head{Increments of the approximation.}
+Take $e=\delta^{7/8}$ for sufficiently small $\delta$. The cost is bounded, up to $C_q L^{C_q}(1+|g|)^{C_q}$, by
+\[
+ (1+|\log\delta|)\left(\delta^{\beta_q}+\delta^{1/(4q)}
+                                  +\delta/e\right).             \tag{10}
+\]
+For parameter changes use regularity of $f$ inside the integral. For the sign use (9) and the threshold $\delta^{15/16}$, with sign probability averaged against $p_{2h}$ at most
+\[
+ C\delta^{15/16}(1+\sqrt{t/h})+C(1+|g|)^8\delta^{1/2}
+                    \le C(1+|g|)^8\delta^{1/2}
+\]
+since $t/h\le C/e$. Apply H\"older with $2q,2q$. For $P_e l_1$ the same estimate applies to time changes by the Gaussian time increment at a fixed spatial point. Moving the averaging kernel through a distance $\delta$ costs $C\delta/\sqrt e$ in $L^1$. A relative change of its heat time by $O(\delta)$ costs $C\delta$.
+
+\parttitle{regtime}{4.2. Changing the observation time}
+\noindent To finish (10), use unscaled source time $v$ for the part with $h\ge e$. When the output is $(s,z)$ this part has kernel
+\[
+       \omega_\pm(v/s)\,\Delta p_{|s-v|}(x-z)
+                                  \qquad(\dd x\dd v).
+\]
+The Laplacian in the rescaled variable contributes a factor $s$, canceling the time Jacobian $1/s$. The two endpoints in $v$ are $s(1\pm e)$ and either $s\lambda$ or $s/\lambda$. For a relative change at most $\delta<e/2$, the integral over the symmetric difference of time intervals costs $C\delta/e$ times the uniform moment bound. Indeed the near endpoint moves by $O(s\delta)$ and the heat gap there is comparable to $se$. At the far endpoint the change costs $O(\delta\lambda^{1-\alpha})$ in either direction.
+
+On the overlap differentiate only the kernels and prefactors, at fixed $v,x$. The change of the heat gap contributes a relative $L^1$ bound $C\delta/e$ using $\|\Delta^2 p_b\|_1\le Cb^{-2}$. The center change costs $C\delta/\sqrt e$ in the same sense, using $\|\nabla\Delta p_b\|_1\le Cb^{-3/2}$. Integrate the absolute bound, which costs at most $C(L+|\log e|)$. These estimates prove (10). For $\delta$ bounded away from zero the separate moment bounds suffice.
+
+\head{Conclusion.}
+Because $\delta/e=\delta^{1/8}$, the exponents in (10) are strictly larger than $(7/8)c_q$ for $q\ge2$. The approximation error costs $e^{c_q}$. Thus one application, with or without a sign, preserves regularity with exponent
+\[
+          \beta_q^{\rm new}=\tfrac78\min(\beta_q,7/(32q)).
+\]
+In this estimate only the increments of the multiplier in $L^q$ are used. Its $2q$ moment is required where the sign changes, without an increment at that exponent.
+
+\head{Which fields are covered?}
+In particular $Z^g,\Vt^g,\Vu^g,J^g,J_2^g,M^g$ are regular. This gives arbitrarily high fixed moments at $g=0$ and convergence to that value with a power rate in mean square. All evaluations at random $g=X$ agree with the original integral formulas by regression and convergence of truncations. The longest chain used for a conditional increment in (2)--(3), (11)--(12) has three applications, starting with Lipschitz increments for $X^g$ or $a$. At $q=2$ the retained exponent is at least
+\[
+        \beta_*=(7/8)^3(7/64)=2401/32768>1/16.
+\]
+Averages in an auxiliary parameter obey the same estimates by integration.
+
+\parttitle{smooth}{5. Separating the variation of the multiplier}
+\noindent Write $X^0$ for the entire regressed field and $S^0=\sgn X^0$. The variation $Z^g-Z^0$ has a convenient linear part with continuous derivative. At every output, in fixed $L^q$,
+\[
+ Z^g-Z^0=\int_0^g M^b\dd b,\qquad M^b=A(a S^b).               \tag{11}
+\]
+Indeed integrate the elementary derivative of $|X^0+a b|$ in $b$, first with a gap cutoff on the heat integral. The sign integrals converge at each fixed $b$ by Section 4.1. Their truncated versions have a common polynomial moment bound because the smoothed central term is bounded in $L^q$. Thus dominated convergence removes the cutoff after integration in $b$. Uniform convergence of the unsmoothed sign at the observation is unnecessary. In particular $d_0=M^0$ at $(1,0)$.
+
+\head{The second field.}
+At the observation we obtain the exact splitting
+\begin{align}
+ \Vt^g-w&= A\big[(S^g-S^0) Z^g\big]+g B_g,\notag\\
+ B_g&=\int_0^1 A(S^0 M^{s g})\dd s-Ta.                         \tag{12}
+\end{align}
+This follows by substituting (11) into (2), keeping the multiplier at its new value in the term with the changing sign. The integrals with two parameters have the same regularity by Section 4. The notation at $g=0$ agrees with (3).
+
+\head{The first field.}
+By (11) or by direct subtraction,
+\[
+               Z^g-p-gd_0=A\big[\ell(X^0,ag)\big].             \tag{13}
+\]
+This identity uses the same shift $g$ in the entire input, with coefficient $a_t(y)$. The right side has a heat integral interpreted by subtraction of the three convergent terms on the left. Similarly
+\[
+                J^g-j=A^+(S^g-S^0).                           \tag{14}
+\]
+We will keep (13), the first term of (12) and (14) together until transposing the time direction in (14). Their individual remainders from (8) are insufficient to identify the fourth-order limit.
+
+\parttitle{two}{6. Conditioning on two coordinates}
+\noindent At two distinct points denote the normalized Gaussian values by $\xx,\yy$, with correlation $a$ and $\sigma=\sqrt{1-a^2}$. Write
+$\yy=a\xx+\sigma\xi$, so $(\xx,\xi)$ are independent standard normals. Conditioning on their values $(x,l)$ is an orthogonal projection followed by a deterministic shift. In particular every Gaussian input or increment has conditional $q$-norm bounded by $C(\sqrt q+|x|+|l|)$ times its unconditioned standard deviation.
+
+\head{Response bounds.}
+At either point or any other point, $Z$ has conditional $q$-norm at most $CL(\sqrt q+|x|+|l|)$. For $(1,0),(t,y)$ with $t=1-h$, $0<h\le1/4$, $|y|\le2$, we have
+\[
+ \|Z_t(y)-aZ\|_{q\mid x,l}
+  \le CL(\sqrt q+|x|+|l|)(1+|\log h|)(\sqrt h+|y|).            \tag{15}
+\]
+Both follow by the spatial subtraction and increment proof in Layer, Sections 5--5.1, since the projection inequality just given works for increments as well. The $|X|$ term in $Z$ has Gaussian increment bounds, and $1-a\le C(h+|y|^2)$. The proof applies uniformly for any choice of the two conditioning coordinates, even when they are close.
+
+If the two independent coordinates are varied from zero by a total of at most $b\le1/2$, the supremum of the change in $Z$ over these shifts has $q$-norm at most
+\[
+                         C(\sqrt q+L)^C b(1+|\log b|).           \tag{16}
+\]
+Use the deterministic shift bound $b$ for the normalized Gaussian and use spatial subtraction on the last gap $b^2$ as in Layer, Section 5. The same moment bound for the value of $Z$ applies with the recent interval cut out.
+
+\head{A useful density estimate.}
+For $c,e>0$, suppose $B_1\ge0$ has conditional moments of all fixed orders bounded by polynomials in $1+|x|+|l|$, times powers of $L$. Then for fixed $j\ge0$,
+\[
+  \EE[B_1^j\one_{\{|\xx|\le cB_1,\,|\xi|\le eB_1\}}]
+                                  \le C_j L^{C_j} ce .          \tag{17}
+\]
+For $B_1\le1$ use the bounded density. On $2^i<B_1\le2^{i+1}$ use moment $j+3$ against the Gaussian density and the area $O(2^{2i}ce)$, then sum. The same argument permits additional deterministic logarithmic factors in (15).
+
+\parttitle{thin}{7. A power gain for the adjoint of a thin layer}
+\noindent Put
+\[
+ \Pi=\sgn(X+rZ)-S,\qquad \Po=\sgn(X+rp)-S .
+\]
+These are functions of the noise at the unit observation. In an operator pairing they lift by translation and dilation of the whole function. By Section 3, $\|\Pi\|_2+\|\Po\|_2=\OO(r^{1/2})$ and
+\[
+       \|\Pi-\Po\|_2=\OO(r),\qquad \|A^*\Po\|_2=\OO(r^{3/5}). \tag{18}
+\]
+For the first estimate restrict to $|X|\le B$ and $\Gc$. Outside this set the difference vanishes up to probability $O(r^{40})$. Inside it can occur only for $|X+rp|\le r^2 L^C$, of probability $\OO(r^2)$ by independence. The second estimate needs a gain over the direct operator norm.
+
+\head{Truncate the shifted sign.}
+Let $Z^-$ omit the last gap $\rho=r^6$ in $Z$, and put $\Pi^-=\sgn(X+rZ^-)-S$. The functional $Z^-$ has Lipschitz constant at most $CL$ in the single coordinate $X$, for each fixed perpendicular noise. Integrate $C t^{-\alpha}/(1-t)$ on $[\lambda,1-\rho]$ and add the identity term. Hence $X+rZ^-$ has bounded density since its increments as a function of $X$ are at least half the corresponding increments of $X$. By spatial subtraction $\|Z-Z^-\|_4\le C\sqrt\rho$. Comparing at threshold $(r\sqrt\rho)^{4/5}$ gives
+\[
+             \|\Pi-\Pi^-\|_2\le C(r\sqrt\rho)^{2/5}.
+\]
+In general a variable of bounded density changes sign under an $L^4$ perturbation of size $s$ with probability at most $Cs^{4/5}$ by this threshold argument.
+
+\head{Time increments.}
+For $0<h\le1/4$, $\|Z^-_{1+h}-Z^-_1\|_4\le CL\sqrt h$. This is the time increment proof in Layer, Section 5.1. If $h\le\rho$, moving the upper cutoff by $O(h)$ costs $Ch/\sqrt\rho$ by subtraction, and the integrated change of the recent kernels costs the same. If $h>\rho$ compare directly to $Z$. Thus
+\[
+    \|\Pi^-_{1+h}-\Pi^-_1\|_2
+              \le CL^C(h^{2/5}+r^{2/5}h^{1/5}).                 \tag{19}
+\]
+
+\parttitle{thinproof}{7.1. Smoothing the layer in space}
+\noindent Put $e=r^{3/2}$. In $A^*\Pi^-$ replace the central term and the portion $0<h<e$ by $P_e\Pi^-_1$. As in Section 4.1 the error is an integral of differences from the field at time one. The initial smoothing converges by mean-square continuity in space, using the density estimate and the continuity of $Z^-$. By (19) the error has norm
+\[
+                  \OO(e^{2/5}+r^{2/5}e^{1/5}).
+\]
+
+\head{Two positions at time $t$.}
+The normalized Gaussian correlation at $y,z$ is $\exp(-|y-z|^2/(8t))$. Let $\sigma$ be the corresponding residual standard deviation. For the two signs to differ from their respective unshifted signs, both Gaussian magnitudes must be bounded by $r$ times the corresponding $|Z^-|$. Thus in (17) use $B_1=|Z^-_t(y)|+|Z^-_t(z)|$, $c=r$, $e=r/\sigma$ there. The joint probability is at most
+\[
+              CL^C r^2/\sigma\le CL^C r^2(1+\sqrt t/|y-z|).
+\]
+The diagonal is negligible in the spatial integral. Integrate this probability against $p_{2h}(y)p_{2h}(z)$ to obtain
+\[
+       \left\|\int p_{2h}(y)|\Pi^-_t(y)|\dd y\right\|_2
+                    \le CL^C r(1+(t/h)^{1/4}).
+\]
+This gives $\OO(re^{-1/4})$ for $P_e\Pi^-_1$. Integrating against $C t^{\alpha-1}/h$ for $t=1+h$ from $1+e$ to $1/\lambda$ gives the same order up to logarithms, by splitting at time two.
+
+\head{Conclusion.}
+Since $re^{-1/4}=r^{5/8}$, $e^{2/5}=r^{3/5}$ and $r^{2/5}e^{1/5}=r^{7/10}$, the asserted estimate follows for $\Pi^-$. Transfer it to $\Po$ by the two $L^2$ differences and $\|A^*\|\le CL$. This proves (18). Only an improvement over exponent $1/2$ is needed.
+
+\parttitle{iterate}{8. A normalized flux and finite iteration}
+\noindent Set
+\[
+ v=\frac{u+r|u|}{1-r^2},\qquad u=v-r|v|,\quad |u|=|v|-rv .
+\]
+Use $\EE u=0$ and Layer (4) to obtain
+\[
+       \mu R(r)=(1-r^2)\EE|v|,\qquad
+       v=X+rA|v|-r^2Tv+\rho_r,\quad \|\rho_r\|_2\le Cr^8.      \tag{20}
+\]
+We use (20) only at fixed $r$. Let $b_1=X+rZ$ and
+\[
+               b_{i+1}=X+rA|b_i|-r^2Tb_i .
+\]
+Here $b_i$ are fields distinct from the coefficient variables $b,c$ in (4). For $2\le i\le4$,
+\[
+        b_i-b_{i-1}=\Op(r^i),\qquad v-b_i=\Oq(r^{i+1}).
+\]
+Indeed $v-X=\Oq(r)$ by the bounded charge norm and (20), hence $v-b_1=\Oq(r^2)$. Iterate using $\|A\|+\|T\|\le CL$. For the first assertion use the small-size estimate of Section 3 on the input differences starting at $b_1-X=\Op(r)$. Since
+\[
+ b_2=X+rZ+r^2\Vt+rAF_1-r^3TZ,
+\]
+we have
+\[
+   v=X+rZ+r^2\Vt+rAF_1+\Op(r^3)+\Oq(r^5).                    \tag{21}
+\]
+
+\head{First approximations to the nonlinear layer.}
+Write $F=\ell(X,v-X)$. Then
+\[
+ \|F\|_2=\OO(r^{3/2}),\qquad
+             \|F-F_1\|_2+\|F-F_0\|_2=\OO(r^{5/2}).             \tag{22}
+\]
+First replace $v$ by $b_4$ using the Lipschitz bound. All three layers then vanish outside $|X|\le B$ up to probability $O(r^{40})$, increasing $m$ if necessary. Their sizes are at most $rL^C$ and displacement differences at most $r^2L^C$ on the interval, up to the same exceptional probability by Section 3 and $b_4-b_1=\Op(r^2)$. These estimates prove (22). Throughout, powers of $L$ in the observation width can be chosen after fixing the finitely many $\Op$ bounds for the fields.
+
+\parttitle{projected}{9. Expansion of the linear part}
+\noindent For multiplication by $S$ use the same symbol in operator products. On the scaling space put
+\[
+              \mathcal N=(I-rAS+r^2T)^{-1}.
+\]
+This is bounded by two for small $r$ by the Neumann series. The identity $|v|=Sv+F$ in (20) gives
+\[
+ v=\mathcal N X+r\mathcal N A F+\mathcal N\rho_r .
+\]
+By (2) the expansion of $\mathcal N X$ through degree four is
+\[
+     \mathcal N X=X+rZ+r^2\Vt+r^3\Vu+r^4\Vv+\Oq(r^5).
+\]
+This follows also by multiplying by the inverse operator and collecting the uncanceled terms. The fields $Z,\Vu$ are even under reflection of the full noise. For the layer term use
+$\mathcal N=I+rAS+O(r^2 L^C)$ in operator norm. Therefore
+\begin{align}
+ \EE|v|={}&\mu+r^2\EE[S\Vt]+r^4\EE[S\Vv]\notag\\
+          &+\EE F+r\EE[J F]+r^2\EE[J_2 F]+\OO(r^{9/2}).       \tag{23}
+\end{align}
+Indeed $\EE[S A S A F]=\EE[J_2 F]$ by two adjoint operations. The omitted term with $F$ costs $\OO(r^3)\|F\|_2$.
+
+\head{The last pairing.}
+Use (22) and $\|J_2\|_2\le CL^2$ to replace $F$ by $F_0$. Then
+\[
+ r^2\EE[J_2 F]=r^4\ph\ep[kp^2]+\OO(r^{4+\beta_*}).                 \tag{24}
+\]
+Here $\beta_*$ is as in Section 4.2. To see (24), on $|X|\le B$ replace $J_2^g$ by $k$ using Section 4 at $q=2$. Cauchy--Schwarz against $F_0\le 2r|p|$ and integration over $|g|\le B$ give a gain $B^{\beta_2}$ over order four up to logarithms. The tails are negligible. Finally use $\int\ell(g,rp)\dd g=r^2p^2$ and $\phi(g)-\ph=O(g^2)$. These replacements need only arbitrarily high fixed moments at the conditioned point, or the stronger bounds of Section 3 for $p$.
+
+\parttitle{moving}{10. A second displacement at the moving zero}
+\noindent Put $D=v-X-rp$, a scalar increment at the observation. Then
+\[
+   F=F_0+\Po\,D+\ell(X+rp,D).                    \tag{25}
+\]
+By (21),
+\begin{align*}
+ D&=rX d_0+r^2 w+H(X)+\Op(r^3)+\Oq(r^5),\\
+ H(g)&=r(Z^g-p-gd_0)+r^2(\Vt^g-w)+r(AF_1)^g .
+\end{align*}
+By (8) we have $\ep\one_\Gc\sup_{|g|\le B}|H(g)|=\OO(r^3)$. We claim
+\[
+          \EE\ell(X+rp,D)=r^4\ph\ep P^2+\OO(r^5).        \tag{26}
+\]
+
+\head{A layer of width $r^2$ up to logarithms.}
+First replace $v$ by $b_4$ at cost $\OO(r^5)$. Compare the resulting layer with $\ell(X+rp,r^2P)$, where $P=w-pd_0$. Both vanish outside
+\[
+              |X|\le B,\qquad |X+rp|\le r^2 L^C
+\]
+up to probability $O(r^{40})$. Indeed off the first interval the signs of $b_4,X+rp$ agree with $S$ up to that probability. Inside the first interval use $|Z^g-p|\le rL^C$ on $\Gc$ and $b_4-b_1=\Op(r^2)$. For the comparison layer use the moment bounds for $P$.
+
+The affine displacement varies across the second interval according to
+\[
+          rX d_0+r^2 w-r^2P=r(X+rp)d_0 .
+\]
+On these two intervals the displacement difference is bounded by
+$r|X+rp||d_0|+|H(X)|+r^3 L^C$ outside the usual exceptional sets. Integrate first in $X$ with bounded density. The second interval has length at most $2r^2 L^C$ for each perpendicular noise, so (8) gives total cost $\OO(r^5)$. Finally the integral of the comparison layer against constant density $\ph$ equals $r^4\ph P^2$. Replacing the normal density by that constant costs $\OO(r^6)$ by its quadratic variation at zero. This proves (26).
+
+\parttitle{dispatch}{10.1. Pairing with the first displacement}
+\noindent Normal integration gives
+\[
+ \EE F_0=\ph\left(r^2\ep p^2-\tfrac1{12}r^4\ep p^4\right)+\OO(r^6)
+\]
+by $\int g^2\ell(g,a)\dd g=a^4/6$ and $\phi(g)=\ph(1-g^2/2)+O(g^4)$. For the second term of (25), we claim
+\[
+        \EE[\Po\,D]=\EE[\Pi\,H(X)]
+                       +2r^4\ph\ep[pv_3]+\OO(r^{4+\beta_*}).       \tag{27}
+\]
+
+\head{Using the gain of Section 7.}
+In the expansion of $v$ from Section 9 keep the terms up to $r^3\Vu$ in $\mathcal N X$. The next terms have $L^2$ size $\OO(r^4)$ and hence cost $\OO(r^{9/2})$ paired with $\Po$. In the layer part keep only $rAF_1$. The two relevant error bounds, using (18) and (22), are
+\begin{align*}
+ r|\EE[\Po A(F-F_1)]|
+     &\le r\|A^*\Po\|_2\|F-F_1\|_2=\OO(r^{4+1/10}),\\
+ r^2|\EE[\Po A S A F]|
+     &\le r^2\|A^*\Po\|_2\|AF\|_2=\OO(r^{4+1/10}).
+\end{align*}
+For example the second bound costs $r^{2+3/5+3/2}$ up to logarithms. Without the gain in (18) it would be of order four, the order of the coefficient being sought. Higher terms already have $L^2$ norm $\OO(r^{9/2})$. This leaves $\Po$ paired with $rX d_0+r^2w+H(X)+r^3\Vu$.
+
+The first two terms vanish in expectation by perpendicular reflection since $p$ is even and $d_0,w$ are odd. In the term with $\Vu$, replace $\Vu^g$ by $v_3$ as in (24) and use $\int(\sgn(g+rp)-\sgn g)\dd g=2rp$. In the term with $H$ replace $\Po$ by $\Pi$ at cost $\OO(r^5)$ by (8), because the discrepancy is restricted to the same two intervals as in Section 10 up to negligible tails. This proves (27).
+
+\parttitle{jterm}{11. The adjoint pairing}
+\noindent We next show
+\begin{align}
+  r\EE[J F]={}&r\EE[(J-j)F_1]\notag\\
+    &+r^4\ph\ep[j(2p w-p^2d_0)]+\OO(r^{4+\beta_*}).              \tag{28}
+\end{align}
+Three replacements justify separating the term with $J-j$ in precisely this form.
+
+\head{First displacement.}
+The difference between $F_1$ and $F_0+\Po\, r(Z-p)$ is $\ell(X+rp,r(Z-p))$. It has first moment $\OO(r^4)$ by Section 3 on the two intervals in Section 10. Hence
+\[
+ r\EE[jF_1]=-r^4\ph\ep[jp^2d_0]+\OO(r^5).
+\]
+Indeed $\EE[jF_0]=0$ by perpendicular reflection. In the term with $\Po$ change $Z-p$ to $X d_0$ using (8). Use $\int g(\sgn(g+rp)-\sgn g)\dd g=-r^2p^2$ and the normal density estimate. All errors permit the multiplier $j$ by Section 3.
+
+\head{Second displacement.}
+Now $F-F_1=\Pi(v-X-rZ)+\ell(X+rZ,v-X-rZ)$. The layer in this expression also has first moment $\OO(r^4)$ with multiplier $|J|$. Indeed after the $b_4$ replacement the displacement is $\Op(r^2)$ and the support is again within the two intervals of Section 10 up to the stated tail. Therefore, by (21),
+\[
+                  r\EE[J(F-F_1)]=r^3\EE[J\Pi\Vt]+\OO(r^5).
+\]
+Here $r^2\EE[J\Pi AF_1]=\OO(r^5)$ by (8) integrated over $|X|\le B$. The error of size $\Op(r^3)$ in (21) costs $\OO(r^5)$ after multiplication by $rJ$ and localization by $\Pi$.
+
+\head{Changing the sign.}
+Replace $\Pi$ by $\Po$ in the last pairing by (18) and their discrepancy probability $\OO(r^2)$, using the moment bounds for $J,\Vt$. Change $J,\Vt$ to $j,w$ on the layer by Section 4 and integrate as in (27). This gives $2r^4\ph\ep[jp w]$ up to the stated error, completing (28).
+
+\parttitle{reduce}{12. Four remaining terms}
+\noindent By (12), the contribution of $r^2(\Vt-w)$ to $\EE[\Pi H(X)]$ contains the regular part
+\[
+        r^2\EE[\Pi X B_X]=-r^4\ph\ep[p^2\Bz]+\OO(r^{4+\beta_*}).
+\]
+To check this first restrict to $|X|\le B$. On the complement the moment bounds from Section 4 and the tail probability for $\Pi$ suffice. Change $B_X$ to $\Bz$ by Section 4, gaining a power, and $\Pi$ to $\Po$ using the discrepancy probability together with $|X|\le B$ and, for instance, the fourth moment of $\Bz$. Integrate the resulting sign as in Section 11.
+
+\head{A common integral.}
+The remaining terms in (27)--(28) are
+\[
+ \begin{aligned}
+ \mathcal D={}&r\EE[\Pi\, A\ell(X^0,aX)]
+       +r^2\EE[\Pi\, A((S-S^0)Z)]\\
+       &+r\EE[\Pi\, AF_1]+r\EE[(J-j)F_1].
+ \end{aligned}                                                    \tag{29}
+\]
+The shifts in (29) use the same value of the observation coordinate $X$ throughout the input. In particular $aX$ denotes the field $a_t(y)X$. Combining (23)--(28) gives, with $E_4$ from (5),
+\begin{align}
+ \EE|v|={}&\mu+r^2(\EE[S\Vt]+\ph\ep p^2)\notag\\
+      &+r^4(\EE[S\Vv]+\ph\ep E_4)+\mathcal D+\OO(r^{4+\beta_*}). \tag{30}
+\end{align}
+We will prove
+\[
+                  \mathcal D=r^4\bb_\lambda+\OO(r^{4+\beta_*}).    \tag{31}
+\]
+
+\head{Time cutoffs.}
+In (29) keep the forward times below $1-e$ and the adjoint times above $(1-e)^{-1}$, retaining the central values. Sections 4--5 justify the limit after these paired truncations. This allows a direct change of variables before any estimate on a joint density near coincident points.
+
+\parttitle{algebra}{13. An exact two-point cancellation}
+\noindent At $(1,0),(t,y)$ write $\xx=X,\ \yy=X_t(y)$ and $b=Z,\ c=Z_t(y)$, now at their actual random values. Set
+\[
+       D_r(\xx,b)=\sgn(\xx+rb)-\sgn\xx .
+\]
+In the last term of (29) substitute (14) and invert time. At the pair of points the adjoint sign difference becomes
+$\sgn\xx-\sgn(\xx-a\yy)$ and the multiplier becomes $\ell(\yy,rc)$. Indeed the substitution $s=1/t$, $z=-y/\sqrt t$ turns $s^{\alpha-1}\Delta p_{s-1}(z)\dd z\dd s$ into $t^{-\alpha}\Delta p_{1-t}(y)\dd y\dd t$ with reversed bounds. The normalized fields exchange their two points by scaling and translation, and the correlation $a$ is unchanged.
+
+\head{Adding the first three terms.}
+Use the exact equality
+\[
+ \ell(u,v)+w(\sgn(u+v)-\sgn u)+\ell(u+v,w)=\ell(u,v+w)
+\]
+at $u=\yy-a\xx,\ v=a\xx,\ w=rc$. Consequently the total input in (29), after factoring out $r$, is
+\begin{align}
+ H_r={}&D_r(\xx,b)\ell(\yy-a\xx,a\xx+rc)\notag\\
+       &+(\sgn\xx-\sgn(\xx-a\yy))\ell(\yy,rc).                 \tag{32}
+\end{align}
+This notation $H_r$ refers only to the pair and is distinct from $H(g)$ of Section 10.
+
+\head{The cancellation.}
+For arbitrary real $x,v,z$ with $x\ne0$,
+\[
+ (\sgn(x+z)-\sgn x)\ell(v-x,x+z)
+       +(\sgn x-\sgn(x-v))\ell(v,z)=0 .                       \tag{33}
+\]
+For $x>0$, both terms vanish if $x+z\ge0$. If $x+z<0$ they can contribute only for $x\le v<-z$, and there their magnitudes agree with opposite signs, including the midpoint at $v=x$. The case $x<0$ follows by reflection. In particular the central terms of (29) cancel, by $a=1$, $\xx=\yy$ and $b=c$.
+
+\parttitle{bound}{14. Localization in two independent directions}
+\noindent Subtract (33) with $x=a\xx$, $v=\yy$, $z=rc$ from (32). Almost surely
+\begin{align}
+ H_r={}&(\sgn(\xx+rb)-\sgn(a\xx+rc))
+                              \ell(\yy-a\xx,a\xx+rc)\notag\\
+       &+(\sgn(a\xx-\yy)-\sgn(\xx-a\yy))\ell(\yy,rc).           \tag{34}
+\end{align}
+Write $h=1-t$. For $h\le1/4,\ |y|\le2$ we claim
+\[
+ \EE|H_r|\le Cr^3 L^C(1+|\log h|)^C
+                 \left(\frac{(\sqrt h+|y|)^2}{\sigma}+\sigma\right).
+                                                                    \tag{35}
+\]
+Here $a$ is bounded below by a positive constant.
+
+\head{First term of (34).}
+A discrepancy between the signs implies
+$|a\xx+rc|\le r|c-ab|$ by multiplying the first sign argument by $a$. For the layer to be nonzero we also need $|\yy-a\xx|\le r|c-ab|$. Hence $|\xx|\le Cr(|b|+|c|)$. Put $l_h=\sqrt h+|y|$ and
+\[
+                  B_1=|b|+|c|+|c-ab|/l_h .
+\]
+With $\xi=(\yy-a\xx)/\sigma$, the absolute term is at most
+\[
+             Cr l_h B_1
+                \one_{\{|\xx|\le Cr B_1,\ |\xi|\le r l_h B_1/\sigma\}}.
+\]
+Use (15) and (17) to obtain the first bound in (35).
+
+\head{Second term of (34).}
+A discrepancy now requires $\xx$ between $a\yy$ and $\yy/a$. Thus $|\xx|\le C|\yy|$ and $|\yy-a\xx|\le \sigma^2|\yy|$. The layer requires $|\yy|\le r|c|$. Apply (17) with $B_1=|c|$, thresholds $Cr$ and $r\sigma$, and with size bound $Cr|c|$. This proves (35). For the second inequality one can also compare the two sign arguments $a\xx-\yy$ and $a(\xx-a\yy)$. Their difference is $-(1-a^2)\yy$. Opposite signs therefore give the required bound, including equality if one argument is zero.
+
+\parttitle{integrate}{14.1. Integrability of the transformed expression}
+\noindent On the rest of the integration region, $\sigma\ge c_*>0$. In the first term of the original expression (32) a nonzero contribution requires $|\xx|\le r|b|$ and $|\yy-a\xx|\le r(|b|+|c|)$. In the second term it requires $|\xx|\le|\yy|\le r|c|$. Apply (17) as before to obtain
+\[
+                      \EE|H_r|\le Cr^3 L^C .                   \tag{36}
+\]
+The constant does not involve $1/a$ here.
+
+\head{Integrate the absolute kernel.}
+On the local region $\sigma\asymp h+|y|$. Under $p_{2h}(y)\dd y$ the integral of
+$(\sqrt h+|y|)^2/\sigma+\sigma$ on that region is at most $C\sqrt h$. Indeed use
+\[
+  \int p_{2h}(y)\frac{h}{|y|}\dd y\le C\sqrt h,\qquad
+  \int p_{2h}(y)|y|\dd y\le C\sqrt h .
+\]
+On $|y|>2$ the kernel contributes an exponentially small mass as $h\downarrow0$. By (35)--(36) and $|\Delta p_h|\le Ch^{-1}p_{2h}$, we have proved the absolutely convergent identity
+\[
+    \mathcal D=r\int_\lambda^1 t^{-\alpha}\int
+                     \Delta p_{1-t}(y)\EE H_r\dd y\dd t .       \tag{37}
+\]
+In particular for $0<e\le1/4$ the portion with $0<h<e$ costs at most
+\[
+                C r^4 L^C\sqrt e\,(1+|\log e|)^C .             \tag{38}
+\]
+This argument justifies removal of the paired cutoff in Section 12. No absolute estimate of this order was used for the four original terms before combining them.
+
+\head{Next step.}
+We can now integrate the limiting two-variable profiles at separated points and control the near coincidence region with (38). The terms in (32) have simpler integrals, so we return to them for that computation. It is essential that the cancellation (33) holds for the layers at positive $r$ before taking a limit of the profiles at separated points. A bound on the collapsed polynomial alone would leave open a contribution supported at coincident times.
+
+\parttitle{profile}{15. Integrating the two-variable profile}
+\noindent For fixed $\lambda$, define
+\[
+          C_\lambda(t,y)=\frac{\ph^2}{\sigma}\EE_{00} P_a(b,c)
+\]
+as in (4), now with $b,c$ again regressed at the two zeros. This function obeys (35)--(36) with the factor $r^3$ removed. Indeed
+\[
+ |P_a(b,c)|\le C\big(|b-c|^3+(1-a)(|b|+|c|)^3\big)
+\]
+by the identity for $P_1$. Apply (15) at $x=l=0$, use $1-a\le\sigma^2$, and on the local region use $\sqrt h+|y|\le3$. The separated region uses only the moment bounds. This proves the absolute convergence in (4) and the analog of (38) there without $r^4$.
+
+\head{The profile.}
+Set $\xx=r z$, $\yy=r v$ in (32). Then $H_r/r$ becomes
+\[
+ \mathcal H_a(z,v;b,c)
+   =(\sgn(z+b)-\sgn z)\ell(v-az,az+c)
+       +(\sgn z-\sgn(z-av))\ell(v,c).
+\]
+For fixed $b,c$ the integral over $\R^2$ is exactly $P_a(b,c)$. Integrate first in $v$ for the first term, then in $z$ for the second term, to obtain
+\[
+    \int (\sgn(z+b)-\sgn z)(az+c)^2\dd z
+                            +2a\int v\ell(v,c)\dd v .
+\]
+Indeed the first layer has integral $(az+c)^2$ in $v$, and for the second term $\int(\sgn z-\sgn(z-av))\dd z=2av$. The first integral equals $2\int_{-b}^0(az+c)^2\dd z$ with orientation. The last integral before multiplication by $2a$ is $-c^3/3$. These are the four cubic terms in (4).
+
+\head{What remains to check.}
+The multiplier pair actually depends on $(z,v)$ through regression. The next estimates justify freezing it at two zeros and give a power rate uniform in the cutoff. Without a rate, a diverging late or early time integral could invalidate the passage to dimension four.
+
+\parttitle{error}{15.1. A uniform error away from coincidence}
+\noindent Take $e=r^{1/4}$ and $h\ge e$, so $\sigma\ge c_* r^{1/4}$ by the correlation formula. The change of variables in Section 15 gives
+\[
+ \frac{\EE H_r}{r^3}
+  =\int_{\R^2}\frac{\phi(rz)\phi(l)}{\sigma}\,
+       \EE_\perp^{(2)}\mathcal H_a(z,v;b_{z,v},c_{z,v})\dd z\dd v,
+        \qquad l=\frac{r(v-az)}{\sigma},                        \tag{39}
+\]
+where $b_{z,v},c_{z,v}$ use the independent coordinate values $(rz,l)$ and the expectation integrates the rest of the noise.
+
+\head{Truncate the coordinates.}
+Restrict to $|z|+|v|\le L^m$ for a sufficiently large fixed $m$, unrelated to the observation width. The original profile vanishes unless $|z|+|v|\le C(|b_{z,v}|+|c_{z,v}|)$, as in (36). Outside this interval its contribution to (39) is $O(r^{10})$ by the unconditional $\Op(1)$ bounds on $Z$ at the two points, even after division by $r^3$. The frozen profile with density $\ph^2/\sigma$ has the same tail estimate by its conditional moments at the two zeros, integrating over its random support of area at most $C(|b|+|c|)^2$.
+
+\head{Freeze the multipliers.}
+On the retained interval $|rz|+|l|\le Cr^{3/4}L^m$. By (16), except for perpendicular probability $O(r^{40})$,
+\[
+        |b_{z,v}-b|+|c_{z,v}-c|\le r^{3/4}L^C
+\]
+uniformly there, and all four values are at most $L^C$ in magnitude. The tail cost is negligible by the same moment bounds. Change the second arguments of $\ell$ by its Lipschitz bound. The only sign change remaining is confined to $|z+b|\le r^{3/4}L^C$, of length at most $2r^{3/4}L^C$ for each fixed residual noise. Finally the density change before division by $\sigma$ is $\OO(r^{3/2})$. Thus (39) differs from $C_\lambda(t,y)$ by $\OO(r^{1/2})$, paying at most $Cr^{-1/4}$ for the density denominator.
+
+\parttitle{conclusion}{16. Removing the cutoff}
+\noindent The error of Section 15.1 integrates for $h\ge r^{1/4}$ against $t^{-\alpha}|\Delta p_{1-t}|$ with a further factor at most $CL$. For smaller $h$ apply (38) and its analog from Section 15. Hence
+\[
+                  \mathcal D=r^4\bb_\lambda+\OO(r^{4+1/8}).
+\]
+This proves (31). By (20), (30) and (5), now taking $\eta=1/16$,
+\[
+       R(r)=1+\kappa_\lambda r^2+\gamma_\lambda r^4
+                                   +O(r^{4+\eta}).              \tag{40}
+\]
+Here logarithmic powers are absorbed since $\min(\beta_*,1/10,1/8)>1/16$. The bounds in (2)--(5) and Sections 4, 15 ensure $\gamma_\lambda=O(L^C)$ on the cutoff range, so the product with $-r^2$ at order six is harmless. By (7) we may use $\kappa_d$ in (40).
+
+\head{Overlapping ranges.}
+For any sufficiently small $\lambda$ and $\lambda^2\le\lambda'\le\lambda$, take $r=\lambda^{1/32}$. Equation (40) applies with both cutoffs to the same amplitude. Subtraction gives
+\[
+          |\gamma_\lambda-\gamma_{\lambda'}|
+                         \le C\lambda^{\eta/32}.
+\]
+For arbitrary $0<\lambda'<\lambda$, use the chain $\lambda,\lambda^2,\lambda^4,\ldots$ until the last step containing $\lambda'$. The sum of the powers is bounded by $2\lambda^{\eta/32}$ for sufficiently small $\lambda$. Thus $\gamma_\lambda$ is Cauchy with the rate in (6). Taking $\lambda=r^{32}$ in (40) and using symmetry proves the value expansion in (1). \hfill$\square$
+
+\head{Scope.}
+The proof uses the earlier limit and heat estimates but no numerical curvature bounds. It applies to the large-strength ratio in dimension four, with the order of limits in Section 1 of \emph{Strong-Curvature}. The slope requires additional uniform estimates. We supply them in Sections 18--25.
+
+\parttitle{checks}{17. Independent checks and review points}
+\noindent The proof uses only Gaussian and heat-kernel quantities after (20). To trace the coefficient, the following table gives the origin of the terms in (5). The entries refer to the fourth-order coefficient of $\EE|v|$ before multiplying by $(1-r^2)/\mu$.
+\[
+\begin{array}{ll}
+ \toprule
+ \text{Term}&\text{Source}\\ \midrule
+ \EE[S\Vv]&\text{Linear inverse in Section 9}\\
+ -\ph\ep p^4/12&\text{Normal density in Section 10.1}\\
+ \ph\ep P^2&\text{Second displacement in (26)}\\
+ 2\ph\ep[pv_3]&\text{First sign shift in (27)}\\
+ \ph\ep[j(2p w-p^2 d_0)]&\text{Adjoint pairing in (28)}\\
+ \ph\ep[kp^2]&\text{Second adjoint in (24)}\\
+ -\ph\ep[p^2\Bz]&\text{Regular part of (12)}\\
+ \bb_\lambda&\text{Joint changes in (29)}\\
+ \bottomrule
+\end{array}
+\]
+\head{Checks.}
+Run \texttt{python -B research/check\_quartic.py} from the repository root. It tests the cancellation at and away from jumps, the two localization inequalities, and the profile integrals with rational data. A separate three-site test is given below. The Lean companion \texttt{QuarticResponse.lean} covers selected scalar implications. None of these checks establishes the probabilistic estimates.
+
+\head{Points for review.}
+The uses of a single conditional coordinate in (8) and two independent ones in (17) have different roles. Equation (8) is used on a moving interval in the first coordinate, where a supremum is needed before integrating over the remaining noise. Equation (17) uses a joint density with both coordinates fixed and does not presume that either coefficient is independent of them. The paired cutoff in (29) and the joint cancellation in (34) precede the limit in (39).
+
+\parttitle{toy}{17.1. A finite Gaussian test of the full formula}
+\noindent As a separate algebraic test, take three centered standard Gaussian coordinates $X_i$, $i=0,1,2$, with common pair correlation $a\in(-1/2,1)$. Use indices modulo three and replace $A$ by the cyclic permutation $(Af)_i=f_{i+1}$, so $T=A-I$. The finite example has the equation
+\[
+                       u=X+rT|u|.
+\]
+For small $|r|$ this is a contraction. The script compares the quadratic and quartic coefficients of $\EE|u_0|/\mu$ obtained by solving the equation in each sign region with the result of substituting the cyclic operators in (2)--(5). This checks the algebra, including the transpose, without using the small-layer argument as a numerical solver.
+
+\head{Direct evaluation.}
+For each of the eight diagonal sign matrices $D$, the candidate vector $W=D u$ equals $(I-r D T)^{-1}D X$ when $W$ lies in the positive orthant. The boundaries have probability zero. If a centered Gaussian vector $W$ has covariance $C$, then
+\[
+ \EE[W_i\one_{\{W>0\}}]=\sum_{j=0}^2
+    \frac{C_{ij}\ph}{\sqrt{C_{jj}}}
+       \left(\frac14+\frac{\arcsin \rho_j}{2\pi}\right).
+\]
+Here $\rho_j$ is the correlation of the remaining two coordinates conditional on $W_j=0$. Gaussian integration by parts gives the boundary densities, and the two-dimensional angular measure gives the factor in parentheses. Thus a formal series through degree four for each matrix inverse, followed by the covariance formula, gives an independent result. The script uses 224-bit Arb series.
+
+\head{Linear terms in (5).}
+Use the same orthant formula at $r=0$ for the unconditional terms $\EE[S\Vt]$ and $\EE[S\Vv]$. At fixed signs all the fields in the first two rows of (2) are linear in the original three coordinates. The remaining terms require one or two coordinates set equal to zero.
+
+\parttitle{toy2}{17.2. The conditioned terms in the finite test}
+\noindent With $X_0=0$ put $s=\sgn X_1$, $t=\sgn X_2$, $x=|X_1|$, $y=|X_2|$. Equations (2)--(3) give
+\[
+ \begin{array}{lll}
+ p=x,&d_0=as,&w=s(y-x),\\
+ v_3=2x-(1+st)y,&j=t,& k=st,\\
+ \Bz=1-a+ast,&P=s(y-(1+a)x).&
+ \end{array}
+\]
+The residual variances equal $V=1-a^2$. The term $p^4$ has expectation $3V^2$. For each sign pair the other terms of $E_4$ use only the second moments on that quadrant. With $q=st\,a/(1+a)$ and $b=\frac14+\arcsin(q)/(2\pi)$, their unnormalized integrals are
+\[
+    [x^2]=[y^2]=V\left(b+\frac{q\sqrt{1-q^2}}{2\pi}\right),
+       \qquad [xy]=V\left(qb+\frac{\sqrt{1-q^2}}{2\pi}\right).
+\]
+These follow by Gaussian integration by parts in the quadrant. For example, writing $\varrho$ for the normalized bivariate density, integrate $x\varrho=-V(\partial_x+q\partial_y)\varrho$ against $x$ and $y$ in the positive quadrant. Each first boundary moment is $\sqrt{1-q^2}/(2\pi)$. This yields the two expressions above.
+
+\head{The pair term.}
+For the pair $X_0=X_1=0$ the two values in (4) are $0,|X_2|$, and the residual variance is $D=1-2a^2/(1+a)$. The two-point contribution before division by $\mu$ is therefore
+\[
+           \frac{\ph^2}{\sqrt{1-a^2}}\left(-\frac{2a}3\right)
+                                        2\mu D^{3/2}.
+\]
+
+\head{Test results.}
+For $a=j/16$ with $-7\le j\le15$, the two independent evaluations of degrees zero through four have differences enclosed in intervals containing zero and lying in $(-10^{-50},10^{-50})$. Suppressing the two-point term is detected in each of the 22 cases with $a\ne0$. The continuum heat, conditioning and limit arguments remain separate from this finite check.
+
+
+\newcommand{\At}{\widetilde A}
+\newcommand{\Tt}{\widetilde T}
+\newcommand{\Zt}{\widetilde Z}
+\newcommand{\Wt}{\widetilde W}
+\newcommand{\Jt}{\widetilde J}
+\newcommand{\Rt}{\widetilde R}
+\newcommand{\dt}{\widetilde d}
+\newcommand{\pt}{\widetilde p}
+\newcommand{\jt}{\widetilde j}
+\newcommand{\wt}{\widetilde w}
+\newcommand{\sig}{\sigma_\delta}
+\newcommand{\dens}{\rho_\delta}
+\newcommand{\fd}{\Phi_\delta}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\sz}{s_0}
+\newcommand{\op}{\mathcal O}
+\newcommand{\ad}{\mathcal K}
+\newcommand{\rootq}{q_z}
+
+\parttitle{smoothratio}{18. From values to slopes}
+\noindent Fix a small $r>0$ and vary the contrast $\theta$ in $[r/2,3r/2]$. This part uses a different cutoff choice than Sections 1--16. For any sufficiently large fixed $N$ we construct a twice continuously differentiable function $\Rt$ on this interval such that
+\[
+ \sup_\theta|\Rt(\theta)-R(\theta)|\le C_N r^N,\qquad
+              \sup_\theta|\Rt''(\theta)-2\kappa_d|=\OO(r^2).   \tag{41}
+\]
+Together with the value expansion, these bounds imply the slope expansion by two difference quotients of different lengths. The second estimate controls only the approximations on their respective intervals. We use $N$ large enough for Sections 19 and 25. Its choice depends on the existing regularity exponent of $R$ but is independent of $r$.
+
+\head{The smoothing.}
+Set $\lambda=r^{4N}$ and $\eps=r^m$ for a sufficiently large fixed $m$ chosen below. Write $\delta=\eps^2$ and
+\[
+ \dens(x)=\delta^{-1}(1-|x|/\delta)_+,\qquad
+ \fd(x)=\int |x-z|\dens(z)\dd z,\qquad
+ \sig=\fd'.
+\]
+Then $0\le\fd(x)-|x|\le\delta$, $|\sig|\le1$, $\sig(x)=\sgn x$ for $|x|\ge\delta$ and $\fd''=2\dens$. Replace the central identity in $A$ by a short heat average and remove the corresponding gap to obtain
+\[
+ \At f=P_\eps f_1+\int_\lambda^{1-\eps}
+             t^{-\alpha}\Delta P_{1-t} f_t\dd t,\qquad \Tt=\At-I.
+\]
+The adjoint $\At^*$ has the same central average and future times from $(1-\eps)^{-1}$ to $1/\lambda$, with the weight of Section 1. All these operators have kernels of total variation at most $CL$, allowing the atom of $I$ in $\Tt$. Constants may depend on $N,m$.
+
+\head{Equation for the approximation.}
+In Sections 18--25 let $v$ denote the smoothed flux, given by
+\[
+ v=X+\theta\At\fd(v)-\theta^2\Tt v,\qquad
+       m_0(\theta)=\EE\fd(v),\qquad
+       \mu\Rt(\theta)=(1-\theta^2)m_0(\theta).                  \tag{42}
+\]
+All kernels and the smoothing of the absolute value stay fixed when $\theta$ varies.
+
+\parttitle{norm}{19. Increments of the smoothed field}
+\noindent For fields of exponent zero use the norm
+\[
+ N_p(f)=\sup_{s,z}\|f_s(z)\|_p+
+   \sup\frac{\|f_{s'}(z')-f_s(z)\|_p}
+               {|s'-s|/s+|z'-z|/\sqrt s}
+\]
+where the second supremum uses strictly positive denominators at most $1/4$. For $p\ge2$ we have
+\[
+ N_p(\At f)+N_p(\Tt f)\le CL N_p(f),\qquad
+                      N_p(\fd(f))\le N_p(f)+\delta.             \tag{43}
+\]
+
+\head{Proof of the operator bound.}
+On $t\in[1/2,1-\eps]$ in the rescaled integral of Section 1, change the output $(s,z)$ while keeping the input coordinate $(t,y)$ fixed in that formula. The relative time change at the actual input is $|s'-s|/s$, and the normalized distance between the spatial points is bounded by $C(1+|y|)$ times the displayed denominator. For changes above $1/4$ use the separate moment bounds. Integrate $1+|y|$ against $|\Delta p_{1-t}|$ and then in time for a cost at most $CL$. The same reasoning applies to $P_\eps$ at $t=1$.
+
+On $t\le1/2$ keep absolute source time fixed and differentiate the kernel as in Section 4.2. The gap is bounded below by a constant times $s$. There is no loss from small heat times. The lower endpoint moves by $\lambda|s'-s|$, costing at most $C\lambda^{1-\alpha}|s'-s|/s$ times the moment bound. Integrating $t^{-\alpha}$ gives at most $CL$. This proves (43).
+
+\head{Consequences.}
+Equation (42) is a contraction in the supremum of the pointwise $L^p$ norms with ratio at most $CrL<1/2$. The unique solution is stationary and jointly scaling with the noise, as follows by applying these symmetries to the iteration. The bound at each step of the iteration and (43) give
+\[
+       N_p(v)\le C\sqrt p,\qquad
+       N_p((v-X)/\theta)\le CL\sqrt p .                        \tag{44}
+\]
+We use (43) for a single solution. No Lipschitz estimate in the increment norm for differences of nonlinear compositions is required.
+
+\parttitle{close}{19.1. Accuracy and common-noise representatives}
+\noindent Write $v_{\rm ex}$ for the exact normalized flux at contrast $\theta$. The equation in (20) holds with $\|\rho_\theta\|_2\le C\lambda^{1/4}$ at our new cutoff. For inputs $f$ with $N_2(f)<\infty$, spatial subtraction near time one gives
+\[
+               \|(A-\At) f\|_2\le C\sqrt\eps\, N_2(f).
+\]
+Indeed the missing integral costs $C\int_0^\eps h^{-1/2}\dd h$ times the increment norm, and replacing the central value by $P_\eps$ costs the same order. Now compare (20) and (42), using the bound of Section 1 on the jointly scaling difference of the fluxes or their absolute values. This gives
+\[
+ \|v-v_{\rm ex}\|_2\le CrL\|v-v_{\rm ex}\|_2
+                   +C\big(\lambda^{1/4}+r\sqrt\eps+rL\delta\big).
+\]
+Take $m\ge 2N$ and absorb. After the scalar smoothing error this proves the first part of (41).
+
+\head{Regressed noise.}
+We will also use (42) with $X$ replaced everywhere by $X^g=X^0+ag$ as in Section 2. Pointwise versions in $g$ can be chosen on common full-measure sets at the observation and almost everywhere in the kernels. To see this, iterate first for each fixed rational $g$. The absolute kernel bound gives summable differences in each pointwise $L^p$ and hence almost surely. On every bounded interval of $g$, differences between two solutions, or their iterates, are bounded deterministically by $2|g-g'|$ at every step, since $|a|\le1$. Use a countable dense set and this uniform modulus. Fubini gives the same versions for iterated kernel integrals.
+
+In particular we may evaluate the solution at a random $g$ on the perpendicular noise. If $\|g\|_{p\mid\perp}\le C\sqrt p$, (44) holds in this law with $X^g$ in place of $X$. Indeed $X^0$ and $a$ have normalized Lipschitz increments in $L^p$ at cost $C\sqrt p$ and $C$ respectively. The argument for (44) now applies directly to the new input, with no independence assumption on $g$.
+
+\parttitle{tangent}{20. A formula for the second derivative}
+\noindent Put $s=\sig(v)$, $D=\partial_\theta v$ and
+\[
+ \Nn=(I-\theta\At s+\theta^2\Tt)^{-1},
+        \qquad K=1+\theta\At^*\Nn^*s ,
+\]
+where $s$ inside a product of operators denotes multiplication. The inverse and the transposed inverse are given by absolutely dominated Neumann series. We have
+\begin{align}
+ D&=\Nn(\At\fd(v)-2\theta\Tt v),\notag\\
+ \tfrac12 m_0''&=\mathcal B+\mathcal C,\notag\\
+ \mathcal B&=\EE\big[s\Nn\{\At(sD)-\Tt v-2\theta\Tt D\}\big],\notag\\
+ \mathcal C&=\EE\big[K\dens(v)D^2\big].                         \tag{45}
+\end{align}
+In particular $|K-1|\le CrL$ pointwise by the total variation bounds.
+
+\head{Differentiation.}
+For fixed cutoffs the first two derivatives of $\fd$ are bounded and Lipschitz, with bounds allowed to depend on $\delta$. The contraction estimate gives increments of size $O(|\Delta\theta|)$ in the supremum of pointwise $L^p$ norms for every finite $p\ge2$. Use Taylor's formula first at exponent $2p$ for increments and then at $p$ for the products. Dividing the difference of (42) by $\Delta\theta$ gives the first derivative in (45). Apply the same argument to this equation using the bounded Lipschitz derivative of $\sig$. It gives a continuous second derivative satisfying
+\[
+     \tfrac12 \partial_\theta^2 v
+       =\Nn\{\At(sD)-\Tt v-2\theta\Tt D+\theta\At(\dens(v)D^2)\}.
+\]
+Differentiating $m_0$ contributes an additional $\EE[\dens(v)D^2]$. Moving the operators in the term with $\theta\At$ to the adjoint gives (45) by stationarity and scaling.
+
+\head{Leading terms.}
+Set $\Zt=\At|X|$, $\Wt=\At(S\Zt)-\Tt X$, $\Jt=\At^*S$. The fields $\Zt,\Wt,\Jt$ have sizes $\Op(1)$. They have respectively even, odd and odd parity under full noise reflection.
+
+\parttitle{bulk}{21. The part without the density kernel}
+\noindent In this paragraph all single-point estimates hold uniformly at every input point by scaling. From (42), (44)--(45) and the kernel bounds,
+\[
+    v=X+\theta\Zt+\Op(r^2),\qquad D=\Zt+\Op(r).
+\]
+In fact $\|D\|_p\le CL\sqrt p$ directly from the Neumann series. Put $\Delta s=s-S$. Outside probability $O(r^{40})$, it is supported on $|X|\le B=rL^{m_1}$ with a sufficiently large observation-width exponent $m_1$, independent of the gap exponent in $\eps$. Its size is at most two. Consequently
+\[
+ \fd(v)=|X|+\theta S\Zt+E,\quad
+ D=\Zt+2\theta\Wt+E',\qquad
+                      \EE|E|+\EE|E'|=\OO(r^2).                 \tag{46}
+\]
+For the first estimate use the absolute-value remainder on $|X|\le |v-X|$ and $\|\fd-|\cdot|\|_\infty\le\delta$. For the second write
+$D=\At\fd(v)-2\theta\Tt v+\theta\At(sD)-\theta^2\Tt D$.
+In the term $\theta\At(sD)$, changing $D$ to $\Zt$ costs $\OO(r^2)$ and changing $s$ to $S$ costs the same in first moment by localization.
+
+\head{Expand the inverse once.}
+Using $\Nn=I+\theta\At s+O(r^2 L^C)$ on the first-moment space and (46) gives
+\begin{align}
+ \mathcal B={}&\EE[S\Wt]+\EE[\Delta s\,\Wt]
+                +\EE[\Jt\,\Delta s\,\Zt]\notag\\
+       &+\EE[\Delta s\,\At(\Delta s\,\Zt)]+\OO(r^2).            \tag{47}
+\end{align}
+Indeed in terms with an explicit factor $\theta$ each change from $s$ to $S$ costs $\OO(r^2)$ in total, using the absolute kernels and the moment bounds. These terms then sum to
+\[
+                 3\theta\,\EE[S\{\At(S\Wt)-\Tt\Zt\}]=0
+\]
+by parity. In the remaining term $\EE[s(\At(s\Zt)-\Tt X)]$, keep both changes of sign. The double change needs its own estimate.
+
+\parttitle{bulkpair}{22. The three sign corrections}
+\noindent Use $A,T,Z,\Vt,J$ from Sections 1--2 with the current cutoff $\lambda$. Then
+\[
+ \|\Zt-Z\|_2+\|\Wt-\Vt\|_2+\|\Jt-J\|_2\le C L^C\eps^{c}
+\]
+for some fixed $c>0$. For $Z$ use Section 19.1. For $\Vt,J$ use spatial subtraction for the sign increments in $L^2$, which cost $C|y|^{1/2}$ at unit time. Products with $Z$ use H\"older and the increments of Layer, Section 4. The missing adjoint gap has length $\eps/(1-\eps)$. Increase $m$ in $\eps=r^m$ so these errors are $O(r^{10})$.
+
+\head{Single sign changes.}
+The change $\Delta s$ differs from $\sgn(X+\theta p)-S$ only on an event of probability $\OO(r^2)$. Indeed on the layer in Section 21 replace $v$ by $X+\theta p$ at cost at most $r^2 L^C$ outside negligible tails by the first display of Section 21, Section 3 and the estimate for $\Zt-Z$. The smoothing of the sign itself uses width $\delta$. Integrate in $X$ using independence of $p$. Now in the two single corrections of (47) use (8) to replace $\Vt,J$ by $w,j$ and $Z$ by $p$ at first-moment cost $\OO(r^2)$ on the layer. Their leading pairings vanish by perpendicular reflection.
+
+\head{Two sign changes.}
+For clarity use the clipped sign difference $\Xi$ in Layer, Section 11, at contrast $\theta$ with our fixed $\lambda$. It also differs from $\sgn(X+\theta p)-S$ only with probability $\OO(r^2)$ by Layer (19)--(20). Thus
+\[
+             \EE|\Delta s\,\Zt-\Xi\,Y|=\OO(r^2),
+                       \qquad Y=T|X|.
+\]
+Here $Z-Y=|X|$ costs $\OO(r^2)$ in first moment on the layer. Use the absolute kernel of $\At$ for this replacement. In addition
+$\|(\At-A)(\Xi Y)\|_2\le CL^C r^{-C_0}\eps^{c_0}$
+with fixed $C_0,c_0>0$ by the spatial increments in Layer (8), including the polynomial clipping constant. Thus we can increase $m$ once and use Layer (21) for the remaining term.
+
+\parttitle{signsummary}{22.1. Uniform bounds for the bulk terms}
+\noindent The last step of Section 22 uses the following bound in the notation of Layer.
+\[
+       \EE\big[\one_{\{|X|\le B\}}|A(\Xi Y)|\big]=\OO(r^2).
+\]
+Here $\Xi=\max(-1,\min(1,v_2^{\rm old}/\theta^3))-S$ with
+$v_2^{\rm old}=X+\theta T|X+\theta Y|$. The estimate is uniform for $\theta$ in our interval. Indeed $\theta$ is comparable to $r$, the layer width may use any sufficiently large fixed power of $L$, and $1+|\log\lambda|\le C_N L$. For the clipped sign one may check the replacement directly. We have $v_2^{\rm old}=X+\theta Y+\Op(r^2)$ and on $|X|\le B$ also $|Y-p|\le rL^C$ except on the stated tails. The clipping width is $\theta^3$. The proof of Layer (21) uses just the Gaussian first response, these bounds for the clipped sign, and the logarithmic cutoff control. Multiplication by $\Delta s$ costs at most two on the layer. Outside, use Cauchy--Schwarz and the tail bound in Section 21.
+
+\head{Collecting the estimates.}
+All choices of the gap exponent $m$ above are possible with fixed $N$. In particular the bound on $(\At-A)(\Xi Y)$ concerns a field constructed independently of $\eps$. Once $m$ is fixed, the constants in the absolute kernel bounds may depend on it. We have proved
+\[
+                  \mathcal B=\EE[S\Vt]+\OO(r^2).               \tag{48}
+\]
+Also, by (46) and full reflection,
+\[
+       m_0=\mu+\OO(r^2),\qquad m_0'=\EE[sD]=\OO(r),
+                                                                    \tag{49}
+\]
+since $\EE[S\Zt]=0$. In the second bound, the difference $\Delta s$ is supported on a layer of probability $\OO(r)$ up to negligible tails.
+
+\head{The remaining contribution.}
+The factor $\dens(v)$ in $\mathcal C$ of (45) is of order $\delta^{-1}$ on a very narrow interval. We will use a different conditional variable at each level of $v$. This makes the contrast perturbation of the field vanish, up to the small level, at the same space-time point where the conditional variance degenerates.
+
+\parttitle{levels}{23. The change of variable on a narrow interval}
+\noindent Write $v^g$ for (42) on noise $X^g$. For fixed $\theta$ and cutoffs the derivative in $g$ is
+\[
+          G^g=\partial_g v^g
+             =(I-\theta\At s^g+\theta^2\Tt)^{-1}a,\qquad
+                        s^g=\sig(v^g).
+\]
+This is a bounded field, with $|G^g-a|\le CrL$ pointwise. Indeed differences of $v^g$ satisfy the deterministic Lipschitz estimate of Section 19.1. Taylor expansion of $\fd$ has remainder bounded by $C_\delta|g-g'|^2$ uniformly in the input. Inverting the contraction gives the same remainder bound up to constants for the derivative formula, with the full difference taken on the same perpendicular noise. Equivalently one can first take the two shifts rational, then pass to the Lipschitz versions. The inverse series also gives continuity of $G^g$ in $g$ since $\sig$ is Lipschitz.
+
+\head{Solve for a level.}
+At the observation $a=1$. Thus the map $g\mapsto v^g$ is increasing onto the real line, with derivative between $1/2$ and $2$. For each $|z|\le\delta$ let $\rootq$ be its unique preimage of $z$. This variable is measurable by comparison on the rationals. Since $X^0=0$ at the observation, (44) applied to the regressed input gives
+\[
+   |\rootq|\le2(|v^0|+\delta),\qquad
+                 \|\rootq\|_{p\mid\perp}\le CrL\sqrt p.           \tag{50}
+\]
+In particular (44) applies at this random shift, uniformly in $z$.
+
+\head{Integrate the density.}
+Regress first on $X$ in $\mathcal C$ and use this monotone change of variable for each perpendicular noise. We obtain
+\[
+    \mathcal C=\int_{-\delta}^{\delta}\dens(z)\,
+       \ep\left[\phi(\rootq)\,
+               \frac{K^{\rootq}(D^{\rootq})^2}{G^{\rootq}}\right]\dd z.
+                                                                    \tag{51}
+\]
+The superscripts on $K,D$ mean evaluation of their formulas in (45) on the shifted noise. These formulas use the same $g$ at every input point. They admit measurable versions from the absolutely dominated series. For $D$ the terms in the absolute majorant are bounded in each $L^p$ by a geometric sequence times $C_{p,L}(1+|g|)$, using the Lipschitz representative from Section 19.1. This also allows evaluation at $\rootq$ using (50). In particular $D^{\rootq}$ is evaluated after differentiation at fixed noise. The root itself is never differentiated in $\theta$ here.
+
+\parttitle{roots}{24. Comparing signs at a selected level}
+\noindent Fix $z$ and set $q=\rootq$. All moments in this section use the perpendicular law. Write
+\[
+          F^q=(v^q-X^q)/\theta=\At\fd(v^q)-\theta\Tt v^q.
+\]
+Since $q+\theta F^q=z$ at the observation, at \emph{every} input point we have
+\[
+              v_t^q(y)-X_t^0(y)=a_t(y)z+
+                      \theta\big(F_t^q(y)-a_t(y)F^q\big).       \tag{52}
+\]
+The difference in parentheses is bounded in $p$-norm by $CL\sqrt p\,\sigma$, where $\sigma=\sqrt{1-a_t(y)^2}$. For $|t-1|\le1/4,\ |y|\le2$, use (44), (50), $\sigma\asymp |t-1|+|y|$ and $1-a_t(y)\le\sigma^2$. Elsewhere use the two separate bounds and $\sigma\ge c>0$. The argument uses increments of the \emph{same shifted field} on both sides of (52). Bounding the two terms separately would discard the factor $\sigma$ and lose control close to the observation.
+
+\head{Conditional sign bound.}
+At a point of positive residual variance a discrepancy of $s_t^q(y)$ from $S_t^0(y)$ therefore requires
+\[
+        |X_t^0(y)|\le 2\delta+rL^C\sigma
+\]
+up to probability $O(r^{40})$ by (52) and Section 3. This uses no independence between $q$ and $X_t^0(y)$. The latter variable is centered normal of variance $\sigma^2$. Hence
+\[
+         \ep |s_t^q(y)-S_t^0(y)|
+                 \le C(r L^C+\delta/\sigma).                  \tag{53}
+\]
+Integrating against the absolute kernels of $\At$ or $\At^*$ costs $\OO(r)$. In the time integrals $\sigma\ge c\eps$ since $|t-1|\ge\eps$. In the spatial average at time one the single point $y=0$ has zero measure and $\int p_\eps/\sigma\le C/\sqrt\eps$ by (9). Recall $\delta=\eps^2$.
+
+An extra factor of size $\Op(1)$ under the perpendicular law costs only logarithmic powers by truncation. Thus (53) also holds in its integrated form against the multipliers below, even when they depend on the level.
+
+\parttitle{surface}{24.1. Expansion of the surface contribution}
+\noindent At the observation put
+\[
+ \pt=\Zt^0,\qquad \wt=\Wt^0,\qquad \jt=\Jt^0,\qquad
+                         \dt=\At(aS^0).
+\]
+The first variable is even and the last three are odd under perpendicular reflection. All have size $\Op(1)$. For this section let $E$ denote any error of first absolute moment $\OO(r^2)$ and size $\Op(1)$, uniformly over the chosen level. Products of $E$ with factors $\Op(1)$ still satisfy these two conditions.
+
+By (44), (50) and (42), $v^q-X^0=\Op(r)$ uniformly in the input point. Iterating the equation once gives
+\[
+        v^q=X^0+aq+\theta\Zt^0+\Op(r^2),
+                 \qquad q=-\theta\pt+\Op(r^2).
+\]
+The first-order expansion of $G,K$ at the observation is now
+\[
+            G^q=1+\theta\dt+E,\qquad K^q=1+\theta\jt+E .
+\]
+Indeed $G^q-a=O(rL)$ everywhere, and the transposed inverse in $K$ differs from the identity by $O(rL)$ in supremum norm. Apply (53) in the remaining single integrals.
+
+\head{The tangent at fixed noise.}
+At every input point $D^q=\Zt^0+\Op(r)$ by (45) and the moment bounds. Inside $\At$, replace $\fd(v^q)$ by $|X^0|+S^0(v^q-X^0)$ at cost $E$ after integration. The absolute error is at most
+\[
+       C\delta+2|v^q-X^0|\one_{\{|X^0|\le|v^q-X^0|\}}.
+\]
+The event has the same bound as in (53) by (52). Since the size of the difference is $\Op(r)$, this proves the stated cost. Use (53) also in $\theta\At(s^q D^q)$, and expand the linear terms of (45). At the observation
+\begin{align*}
+ D^q&=\pt+q\dt+2\theta\At(S^0\Zt^0)-2\theta\Tt X^0+E\\
+    &=\pt+\theta(2\wt-\pt\dt)+E .
+\end{align*}
+
+\parttitle{curves}{25. Controlling the slope of the ratio}
+\noindent Since $G^q\ge1/2$, $|G^q-1|\le CrL$ and $\phi(q)=\ph+\Op(r^2)$, the integrand in brackets in (51) equals
+\[
+   \ph\left(\pt^2+
+       \theta\{\jt\pt^2+4\pt\wt-3\pt^2\dt\}\right)+E .
+\]
+The coefficient of $\theta$ is odd under perpendicular reflection. Also $\|\pt-p\|_{2\mid\perp}\le C\sqrt\eps$ by spatial subtraction, valid at $X=0$ by Gaussian regression. Integrate in $z$ and use $\int\dens=1$ to obtain
+\[
+                    \mathcal C=\ph\ep p^2+\OO(r^2).
+\]
+Combining (45), (48)--(49) and (7) at the new cutoff,
+\[
+ \tfrac{\mu}2\Rt''=(1-\theta^2)(\mathcal B+\mathcal C)
+                        -2\theta m_0'-m_0
+               =\mu\kappa_d+\OO(r^2).
+\]
+This completes (41). In (7) only comparability of $|\log\lambda|$ with $L$ and the stated power in $\lambda$ are needed.
+
+\head{A short difference quotient.}
+The true ratio is $C^{1,\beta}$ near zero for some $\beta>0$ by the common-noise inputs in Layer, Section 1. Choose $b>4$ with $b\beta>4$ and take $N>b+4$ in (41). Comparing the two slopes at $r$ with the forward quotients of step $r^b$ gives
+\[
+         |R'(r)-\Rt'(r)|\le C(r^{b\beta}+r^b+r^{N-b})=O(r^4).
+\]
+
+\head{A longer difference quotient.}
+Set $h=r^{1+1/32}$. The derivative of $\Rt(\theta)-\kappa_d\theta^2$ varies by $\OO(r^2h)$ over $[r,r+h]$. In its forward quotient, replace the two values by those of the true function and use the first line of (1). It follows that
+\[
+ R'(r)-2\kappa_d r=4\gamma_d r^3+
+       O(r^{4+1/16}/h)+\OO(r^2h)+O(r^4).
+\]
+The errors are $\OO(r^{3+1/32})$, hence $O(r^{3+1/33})$ for small $r$. Evenness proves the slope assertion of (1) for negative contrasts as well. \hfill$\square$
+
+\parttitle{rankone}{26. A check with a scalar averaging operator}
+\noindent There is a simple check of the sign and factor of the density term in (45). For a single standard Gaussian $X$ replace $\At$ by the operator taking expectation, $\Tt=\At-I$, and use the true absolute value. Set
+\[
+ F(x)=\EE|X+x|=2\phi(x)+x G(x),\qquad
+ G(x)=\EE\sgn(X+x),\qquad b=1-\theta^2 .
+\]
+For this scalar example the normalized equation gives
+\[
+ v=(X+x)/b,\qquad x=\theta F(x),\qquad \mu R=F(x).
+\]
+Direct differentiation with $d=1-\theta G(x)$ gives
+\[
+             x'=F(x)/d,\qquad
+             \tfrac{\mu}2 R''=
+                 \frac{\phi(x)(x')^2+G(x)^2 x'}{d}.
+\]
+
+\head{Using the decomposition into two terms.}
+Write $s=\sgn(X+x)$ and $m_0=F(x)/b$. Here
+\[
+ \EE[s\Nn f]=
+       \frac{\EE[s f]-\theta^2G(x)\EE f}{bd},\qquad K=1/d .
+\]
+This follows by solving the equation for $\Nn f$ with the expectation operator. For $f=\At(sD)-\Tt v-2\theta\Tt D$,
+\begin{align*}
+ \EE f&=m_0',\\
+ \EE[s f]&=G(x)m_0'+m_0-\theta G(x)m_0\\
+         &\hspace{1.2em}+2\theta\big(m_0'-G(x)(m_0+\theta m_0')\big).
+\end{align*}
+The level $v=0$ occurs at $X=-x$, with $\partial_X v=1/b$ and $D=x'/b$ there. Its contribution is $\mathcal C=\phi(x)(x')^2/(bd)$, either by the density change of variable or directly by the jump in the sign.
+
+\head{Test.}
+The script compares $b(\mathcal B+\mathcal C)-2\theta m_0'-m_0$ with the direct expression at 25 rational choices of $x$. All detect omission of the density contribution. It also checks the independent formal expansions of $R$ and $R'$ through degrees four and three, respectively, with quartic coefficient $11\mu^4/24$ for this example only.
+\end{document}

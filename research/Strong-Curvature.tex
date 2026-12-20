@@ -1,0 +1,775 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Curvature of the four-dimensional strong-noise amplitude},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Response to unequal diffusivities}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.213}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\absn}[1]{\left\|#1\right\|}
+
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\Delta}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Tcut}{T_*}
+\newcommand{\kp}{\kappa_4}
+\pdfbookmark[0]{Curvature of the four-dimensional strong-noise amplitude}{title}
+\noindent{\color{navy}\LARGE\bfseries Curvature of the four-dimensional\\strong-noise amplitude\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A quadratic expansion and a comparison with one Gaussian heat step\par}
+\medskip
+\noindent We study four-dimensional balanced particle limits in the regime of the companion note \emph{A four-dimensional two-phase limit at large charge variance} (Strong). Keep the order of limits there. First take the particle limit at fixed positive fluctuation strength $\sigma=k_*\sqrt v/d_s$, then send $\sigma$ to infinity. Set
+\[
+ r=\frac{d_A-d_B}{d_A+d_B},\qquad
+ K=\frac{1+|r|}{1-|r|},\qquad
+ R(r)=\frac{C_\infty(K)}{(1-|r|)C_\infty(1)},\qquad
+ C_\infty(K)=\lim_{\sigma\to\infty}\frac{k_*c_4}{\sigma}.
+\]
+Here $d_s=\min(d_A,d_B)$. The factor $1-|r|$ fixes the mean diffusivity.
+
+\head{Proposed theorem.}
+Under the hypotheses and conclusions of Strong, near $r=0$,
+\begin{equation}
+ \boxed{\quad R(r)=1+\kp r^2+O\!\left(|r|^3(1+|\log |r||)\right),
+       \qquad .2509<\kp<.2742 .\quad} \tag{1}
+\end{equation}
+The one-step Gaussian ratio $G_{\rm step}$ in Section 1 satisfies
+\begin{equation}
+ R(r)-G_{\rm step}(r)>\frac{r^2}{5000},\qquad
+ G_{\rm step}(r)=\sqrt{\frac{-\log(1-r^2)}{r^2}},
+ \qquad 0<|r|\le10^{-6}. \tag{2}
+\end{equation}
+The limiting charge is non-Gaussian throughout this punctured interval.
+
+\head{Reading route.}
+Sections 1--5 prove the expansion and identify $\kp$ using the qualitative bound of Section 11, without numerical integration. Sections 6--15 bound the two terms by Gaussian projections and interval arithmetic. Sections 16--18 use a separate one-sided estimate for (2). We compare with the single heat-step operation itself. No four-dimensional prediction from a field theory is assumed.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the mathematics, code and typesetting. The analytic steps and the inputs from the companion drafts require review.}
+
+\parttitle{scaling}{1. Scaling the limiting charge}
+\noindent Write $P_t=e^{t\D}$ on $\R^4$, with kernel $p_t(x)=(4\pi t)^{-2} e^{-|x|^2/(4t)}$. Work with $0\le r\le1/5$. Interchange of species and noise reflection give negative contrasts. With $U_K$ from Strong on a common standard white noise $\Wh$ put
+\[
+ u_r(t,x)=8\pi U_K((1-r)t,x),\quad G_t=8\pi P_t\Wh,\quad
+ R_t=tG_t,\quad S_t=\sgn R_t .
+\]
+Time rescaling gives $\partial_t u_r=\D(u_r+r|u_r|)$ with trace $8\pi\Wh$. All fields are jointly stationary in space and scale jointly, by the measurable common-noise construction. When the arguments are suppressed they are $(1,0)$. Write
+\[
+ X=G_1(0),\quad S=\sgn X,\quad \mu=\EE|X|=\sqrt{2/\pi}.
+\]
+Each $R_t(x)$ is standard normal. Strong gives $\EE u_r=0$ and $\EE|u_r|=\mu R(r)$.
+
+\head{One heat step.}
+The ratio for a Gaussian step is the standard deviation of the average of $G_s(0)$ for $1-r<s<1+r$. Its square is
+\[
+ \frac1{4r^2}\int_{1-r}^{1+r}\!\int_{1-r}^{1+r}
+       \frac4{(s+t)^2}\dd s\dd t=-\frac{\log(1-r^2)}{r^2}.
+\]
+Equivalently the numerator before averaging is the difference of two heat evolutions of the charge potential. This difference is defined by the integral even if no potential has been chosen. The ratio equals one at zero.
+
+\head{Inputs for the critical heat integral.}
+A field $f$ of the charge scaling has $f_s(\sqrt s\,\cdot)$ distributed as $s^{-1}f_1$. Put $M(f)=\|f_1(0)\|_2$ for the mean-square norm. We use the same notation for the norm at a fixed output. In $[1,2]\times[-1/2,1/2]^4$, resampling the white noise outside the radius-$L$ ball changes $u_r$ or $G$ in joint space-time and probability $L^2$ by at most
+\begin{equation}
+                 10^5 e^{-L^2/320},\qquad L\ge8.                  \tag{3}
+\end{equation}
+Indeed Strong, Section 3, gives the constant $2000$ for the charges at finite strength on a larger strip. Pass to the limit on both noises and multiply by $8\pi/\sqrt{1-r}$. The inclusion of $r=0$ gives the assertion for $G$. We will use no estimate on a derivative of the scalar diffusion in the contrast.
+
+\parttitle{heat}{2. Two bounds for the critical heat integral}
+\noindent At the unit output time write
+\[
+ T_I f=\int_I\D P_{1-s}f_s\dd s,\qquad
+ T_\lambda=T_{[\lambda,1]},\quad T=T_{(0,1)},\quad
+ L_\lambda^2=2+.37\log(1/\lambda).
+\]
+For other times scale $I$ by the output time. For $0<\lambda<1/2$ we claim
+\begin{equation}
+ M(T_\lambda f)\le L_\lambda M(f),\qquad
+ M(T_{(0,\lambda)}f)\le 10^9\lambda(1+M(f)).                 \tag{4}
+\end{equation}
+The second estimate is used for $|u_r|,|G|$ and uses (3). The first holds for any stationary field of the charge scaling with finite $M(f)$.
+
+\head{Recent times.}
+Set $\cE_f(v)=\|\nabla P_{v/2} f\|_2^2$ at a fixed time. Pair the integral on $I\subset[\lambda,1)$ with a stationary test $g$ at the observation, split the heat kernel in half and apply Cauchy--Schwarz. The square of the pairing is at most
+\[
+ \int_\lambda^1 s^{-1}\cE_g(1-s)\dd s
+ \int_I s\,\cE_{f_s}(1-s)\dd s .
+\]
+The second factor equals $\int_{I^{-1}-1}\cE_{f_1}(v)\dd v\le M(f)^2$ by scaling and $v=1/s-1$. This also proves convergence at the upper end by testing with the integral on a shrinking interval. In the first factor the multiplier at $\omega=|\xi|^2$ is bounded by
+\[
+ \omega e^{-\omega}\left(\log(1/\lambda)+
+ \sum_{j\ge1}\frac{\omega^j}{j!\,j}\right)\le L_\lambda^2
+\]
+using $1/j\le2/(j+1)$. Stationarity justifies these pairings by the spatial spectral theorem.
+
+\head{Early times.}
+On $[b,2b]\subset(0,\lambda)$ split space into $\sqrt b Q_j$ with unit cubes centered at $j\in\mathbb Z^4$. The kernel is bounded by $w_j=e^{-b|j|^2/16}$. Center $f$ at each time. Each block integral has norm at most $b^2 M(f) w_j$. For $|j-k|\ge24$ replace both by conditional means on disjoint noise balls of scaled radius $|j-k|/3$. By (3) and Cauchy--Schwarz the absolute covariance, also including the closer pairs, is at most
+\[
+ 10^6(1+M(f))^2 b^4 w_j w_k e^{-|j-k|^2/3000}.
+\]
+Sum using $\sum_j w_j\le10^4 b^{-2}$ and $\sum_j e^{-|j|^2/3000}\le10^8$. The block norm is at most $10^9b(1+M(f))$. Sum in dyadic $b$. All estimates permit smaller time intervals within the blocks.
+
+\parttitle{response}{3. The first response and conditioning}
+\noindent On a positive strip the heat equation for $u_r$ gives Duhamel's formula after spatial smoothing. The trace estimate (6) of Strong holds also for Schwartz tests by approximation in the norms there. Hence the heat evolution of the time-$b$ field to time one converges to $G_1$ as $b\downarrow0$. The bounds (4) remove the cutoffs on the integral, also after smoothing. Removing the spatial smoothing in mean square gives
+\begin{equation}
+ u_r=G+rT|u_r|,\qquad Y=T|G|,\qquad
+ d=u_r-G,\quad e=d-rY=rT H,\quad H=|u_r|-|G|.          \tag{5}
+\end{equation}
+The mean of $Y$ vanishes and $Y$ is invariant under noise reflection. In particular $\EE SY=0$. With $\lambda=10^{-18}r$ and $L=L_\lambda$, (4) gives
+\[
+ M(e)\le r\left(L M(d)+10^9\lambda(3+M(u_r))\right),
+ \qquad M(d)\le rM(Y)+M(e).
+\]
+Thus $M(d)=O(r)$ and $M(e)=O(r^2 L)$.
+
+\head{Integrability of $Y$.}
+Let $g_0$ be standard normal. At $s\le1/2$, $\D P_{1-s}|G_s|$ at zero is a centered Gaussian functional of Cameron--Martin Lipschitz constant at most $8\pi\|\D p_{1-s}\|_2=\sqrt{3/2}(1-s)^{-2}$. Use the heat contraction on shifts of the noise. Gaussian rotation bounds the $p$-norm by $\tfrac\pi2\|g_0\|_p$ times this constant, for $p\ge2$. This follows first for smooth finite Gaussian averages by integrating along a quarter-circle to an independent copy, then by conditional projection and approximation. At later times subtract the spatial value at zero. Use
+\[
+ \|G_s(y)-G_s(0)\|_2\le\frac{|y|}{2s^{3/2}},\qquad
+ \|\D p_h\|_1=\frac{8e^{-2}}h,\qquad
+ \int |y||\D p_h(y)|\dd y\le\frac4{\sqrt h}.
+\]
+The heat bounds follow from $h\D p_h/p_h=q-2$ with $q=|y|^2/(4h)$ of law $\Gamma(2,1)$. Integration gives $\|Y\|_p\le6\|g_0\|_p$ for $p\ge2$.
+
+\head{Regression.}
+Write $G_s(y)=V_s(y)+\beta_s(y)X$, where $V$ is independent of $X$ and $\beta_s(y)=4(1+s)^{-2}e^{-|y|^2/(4(1+s))}$. Denote the response at $X=g$ by $Y(g)$. For $|g|\le1$,
+\[
+ \|Y(g)-Y(0)\|_6\le C |g|\,(1+|\log |g||),\qquad
+ \|Y(g)\|_6\le C(1+|g|)\quad(g\in\R).
+\]
+Indeed the shift costs at most $4|g|\|\D p_{1-s}\|_1$. For $1-s<g^2$ use spatial increments instead when $|g|\le1/2$. Their conditional sixth norms cost at most $(2+|g|)$ times the unconditioned standard deviations. For existence at $s\le1/2$ first replace $X$ by zero using the shift bound.
+
+\parttitle{adjoint}{4. The adjoint and its large-time end}
+\noindent For a field $\zeta_s$ of scale exponent zero put
+\[
+ D_\zeta(A)=\int_1^A \D P_{s-1}\zeta_s(0)\dd s,\qquad
+ L_A=S+D_S(A).
+\]
+For the sign fields used below these integrals converge in $L^2$ for finite $A$. Near one the spatial sign increments for $S_s$ have norm at most $C|y|^{1/2}$ by the angle formula for Gaussian signs. Thus the integral up to $1+h$ costs $O(h^{1/4})$. Stationarity, scaling and the change of variables $s=1/t$, $x=-z/\sqrt t$ give
+\[
+ \EE[\zeta\, T_{1/A} f]=\EE[D_\zeta(A) f].
+\]
+Indeed the original $f$ contributes $t^{-1}$ and the Laplacian contributes a second $t^{-1}$, canceling the Jacobian. First use cutoffs away from time one, then (4). We need the mixed scalar
+\begin{equation}
+ B=\lim_{A\to\infty}\mu^{-1}\EE[L_A S Y]
+   =\lim_{\lambda\downarrow0}\mu^{-1}\EE[S\,T_\lambda(SY)].
+                                                               \tag{6}
+\end{equation}
+The added $S$ contributes $\EE Y=0$. We take the limit of the pairing. The adjoint field itself can have divergent variance.
+
+\head{A quantitative truncation.}
+For $s\ge10^{14}$ and each $z$, replace $R_s(z)$ by an independent standard normal, keeping all perpendicular coordinates. Denote resampled quantities by primes. The new $S'Y'$ is independent of $R_s(z)$. For $0<u<1$,
+\[
+ |\EE[R_s(z)G_u(y)]|\le4/s.
+\]
+Thus $\PP(S\ne S')\le4/s$ by the angle formula, since $\EE XX'=1-(\EE X R_s(z))^2$. The cost in $Y$ at time $u$ is at most $8/[s(1-u)]$ in $L^2$. On $1-u<s^{-2}$ the sum of the two spatial increment estimates instead integrates to at most $16/s$. We obtain
+\[
+ \EE|SY-S'Y'|
+ \le16(1+\log s)/s+24/\sqrt s\le25/\sqrt s .
+\]
+Consequently (6) exists and
+\begin{equation}
+ |B-\mu^{-1}\EE[L_A S Y]|\le100/\sqrt A,\quad A\ge10^{14}.       \tag{7}
+\end{equation}
+This follows by integrating $25\sqrt2/[(s-1)\sqrt s]$ and dividing by $\mu$. We use $\Tcut=10^{14}$ in the projection calculation.
+
+\parttitle{expansion}{5. Expansion through the sign change}
+\noindent Write $a=1+|\log r|$, $\ell(x,b)=|x+b|-|x|-\sgn(x)b$. This function is nonnegative, is $2$-Lipschitz in $b$, vanishes for $|x|>|b|$ and has integral $b^2$ in $x$. Regression gives
+\[
+ \PP(|X|\le r|Y|)=O(r),\quad \|\ell(X,rY)\|_2=O(r^{3/2}),\qquad
+ \EE\ell(X,rY)=\frac{\mu}2 r^2\EE Y(0)^2+O(r^3 a).
+\]
+Here $Y(0)$ denotes conditioning on $X=0$. For details set $X=rz$ and use the normal density $\phi$. For powers $j=0,2$, the truncated $j$th moment of $|Y(g)|$ above $|z|$, multiplied by $\phi(g)$, is at most $C(1+|z|)^{j-6}$. For the mean, after dividing by $r^2$ the integrand is $\phi(rz)\EE\ell(z,Y(rz))$. Comparing with $g=0$ by Cauchy--Schwarz on the union of the two exceptional sets, the bound in Section 3 gives an error at most
+\[
+ C r |z|(a+|\log |z||)(1+|z|)^{-3}.
+\]
+For $|rz|>1$ use the linear moment bound and the normal density. The error is integrable with the stated order.
+
+\head{Replacing the heat input.}
+Now use $\lambda=r^2$. The change from $\ell(X,rY)$ to $\ell(X,d)$ is bounded by $2|e|$ on the union $E$ of $\{|X|\le2r|Y|\}$, $\{|X|\le r\}$ and $\{|e|\ge r/2\}$. This event has probability $O(r)$. Thus by Cauchy--Schwarz and the Lipschitz bound
+\[
+ \EE\ell(X,d)=O(r^2),\quad \|\ell(X,d)\|_2=O(r^{3/2}),\quad
+ M(H-rSY)=O(r^{3/2}).
+\]
+Indeed $H=rSY+Se+\ell(X,d)$ at the observation. We obtain
+\[
+ r\EE[S T H]=\mu B r^2+O(r^3 a).
+\]
+The early part of $T H$ costs $O(\lambda)$ by (4). In $T_\lambda$ use (7) on the leading term and (4) on $S e$. For $\ell$ the adjoint in Section 4 restricted to $s\ge1+r^4$ is bounded pointwise by $C a$. The rest has norm $O(r)$ and pairs with $\ell$ in mean square.
+
+\head{Replacing the displacement.}
+Also by (4), $M(e-r^2 T_\lambda(SY))=O(r^{5/2}\sqrt a)$. It remains to estimate the leading term on $E$.
+
+\parttitle{finish}{5.1. The remainder on a rare event}
+\noindent We claim $\EE[\one_E |T_\lambda(SY)|]\le Cr a$. In fact
+\[
+                   \EE[\one_E|Y_s(y)|]\le C r/s .
+\]
+For $\{|e|\ge r/2\}$ this follows by H\"older with the fourth moment of $sY_s(y)$ and the probability bound $O(r^2a)$. For $|X|>1$ and $|X|\le2r|Y|$ the probability is $O(r^6)$. On $|X|\le1$, apply (14) from Section 11 to $sY_s(y)$ with the Gaussian coordinate corresponding to $X$ after scaling. Only a finite constant is needed, supplied by $\sum i w_i J_i<\infty$ using $J_i\le1+2/i$ for even $i$. Conditional Cauchy--Schwarz bounds the remaining expectation by
+\[
+ \frac C s\int_{-1}^1\left(\one_{\{|g|\le r\}}
+         +\min(1,(r/|g|)^3)\right)\dd g
+\]
+using the sixth moment of $Y(g)$. Integration over $\lambda<s<1-r^4$ costs a further factor $C a$.
+
+For later times we use the mean-square spatial increments of $S_sY_s$. At unit time, the portion of $Y$ from $u\le1/2$ has increments of norm $O(|y|)$ by the same Gaussian Lipschitz argument applied to the kernel difference. For $u>1/2$ the integrand of the increment costs at most
+\[
+ C\min\left((1-u)^{-1/2},\,|y|/(1-u)\right)
+\]
+by spatial increments of $G_u$. Thus the full increment has norm $O(|y|(1+|\log|y||))$ for $0<|y|\le1/2$. The sign changes with probability $O(|y|)$ and $Y$ has a fourth moment, so the product has increment norm at most $C|y|^{1/4}$. The same bound holds uniformly after scaling to $s\ge1/2$ near the observation. Subtract the value at zero in the spatial convolution. The integral from $1-r^4$ to one has norm $O(r^{1/2})$ and its mean on $E$ is $O(r)$.
+
+Combining the estimates by Cauchy--Schwarz on $E$ gives $\EE[\one_E|e|]=O(r^3 a)$. Finally
+\[
+ \mu(R(r)-1)=r\EE[S T H]+\EE\ell(X,d),\qquad
+ \boxed{\quad\kp=A+B,\qquad A=\tfrac12\EE Y(0)^2.\quad}       \tag{8}
+\]
+This proves the expansion in (1). The same response will test non-Gaussianity in Section 18.
+
+\head{Numerical targets.}
+The remaining argument will give a trial value $\Gamma$ and a mixed term with
+\[
+ .30339<\Gamma\le A<.31944,\qquad -.05245<B<-.0453 .
+\]
+The trial is needed again for the comparison at nonzero contrast. The cutoffs in the projection are unrelated to the contrasts in that comparison.
+
+\parttitle{norms}{6. Hermite norms at finite adjoint time}
+\noindent We give details of the changes to Appendices A--C of the manuscript. Let $\Pi_n$ project onto Gaussian chaos of degree $n$ and $\cP$ onto functions of $X$. Put $h_n=\mathrm{He}_n/\sqrt{n!}$ using probabilists' Hermite polynomials, and
+\[
+ b_j=4^{-j}\binom{2j}j,\qquad
+ a_{2j+1}=(-1)^j\mu\sqrt{\frac{b_j}{2j+1}},\quad
+ a_{2j+2}=\frac{a_{2j+1}}{\sqrt{2j+2}},\qquad w_n=a_n^2 .
+\]
+At positive degrees these are the respective coefficients of the sign and absolute value, by integration by parts against $\phi$. Use $F_n=\Pi_n L_{\Tcut}$ for odd $n$ and $F_n=\Pi_nY$ for even $n\ge2$. The constant modes vanish. In formulas involving $F_n$, let $\epsilon_n$ be one for odd $n$ and zero otherwise. Set
+\[
+ g_n(v)=(1+nv)^{-2},\quad f_n(v)=(1+v)(1-v^2)^{n-1},\quad
+ \psi_n(v)=-g_n'(v) f_n(v),\quad x_*=\frac{\Tcut-1}{\Tcut+1}.
+\]
+Let $I_n=\int_0^{x_*}\psi_n$ in the odd case and $I_n=\int_0^1\psi_n$ otherwise. Write $F_n=a_n(\epsilon_n h_n(X)+V_n)$ and $J_n=\EE V_n^2$. Then
+\begin{equation}
+ \cP F_n=c_n h_n(X),\quad c_n=a_n(\epsilon_n-I_n),\qquad
+ v_n=\|(1-\cP)F_n\|_2^2=w_n(J_n-I_n^2).                    \tag{9}
+\end{equation}
+
+\head{One convolution.}
+The covariance between the normalized heat fields at times $s,t$ with displacement $y$ is
+\[
+ \left(\frac{2\sqrt{st}}{s+t}\right)^2 e^{-|y|^2/(4(s+t))}.
+\]
+The covariance of their Hermites of order $n$ is its $n$th power. Convolving the exponential at zero for duration $b$ gives $g_n(b/(s+t))$. Take $t=1$, differentiate once in $b$ and set $b=|s-1|$. Using $v=|s-1|/(1+s)$ gives $\EE V_n h_n(X)=-I_n$. The time weights are $1$ above one and $1/s$ below. In particular $\EE X^2Y=-\mu I_2$.
+
+\parttitle{double}{6.1. Two convolutions}
+\noindent Take $b=|s+t-2|$ and differentiate twice. Put $v=|s-t|/(s+t)$, $u=b/(s+t)$. Combining both orders of the two times gives for even $n$
+\[
+ J_n=\int_0^\infty (1+u) g_n''(u)
+                \int_0^{\min(u,1)} (1-v^2)^{n-1}\dd v\dd u
+     =\int_0^1\psi_n(v)\left(1+\frac{1+nv}{2n(1+v)}\right)\dd v.
+\]
+Reverse the positive integrals and integrate in $u$. For odd $n$ the upper bound on both times matters. We get
+\[
+ J_n=\int_0^{1-1/\Tcut}\frac{g_n''(u)}{1-u}
+       \int_0^{\min(u,\Tcut(1-u)-1)}(1-v^2)^n\dd v\dd u.
+\]
+These integrals follow first with time cutoffs and then by monotone convergence of the positive integrands. The underlying field integrals converge in $L^2$ by Sections 3--4.
+
+\head{A polynomial bound for the odd second moment.}
+Drop the inner restriction $\Tcut(1-u)-1$ and reverse the order. With $a=(1+nv)/(1+n)$ and $c=n/[(1+n)\Tcut]$ the inner integral in $u$ becomes
+\[
+ \frac{6n^2}{(1+n)^4}\int_a^{1-c}\frac{\dd w}{w^4(1-w)}.
+\]
+Here $v\le1-1/\Tcut$. An antiderivative is
+$\log(w/(1-w))-\sum_{j=1}^3w^{-j}/j$. Combining the logarithms costs at most $\log((n+1)\Tcut)$ since $(1-a)/a\le n$. It follows, extending the positive majorant to $v=1$, that
+\begin{align*}
+ J_n&\le\int_0^1\psi_n(v) (1-a)
+     \left[1+\frac32 a+3a^2+3a^3\left(\log((n+1)\Tcut)-\frac{11}6\right)\right]\dd v .
+\end{align*}
+For odd $n$ we allow error $10/(\Tcut n^2)$ for the missing upper end of the full $I_n$ integral, by the elementary bound on $\psi_n$ there. The cutoff is essential. Taking infinite time in the integral for $J_1$ gives a logarithmic divergence at $u=1$.
+
+\parttitle{tails}{7. High orders and finite sums}
+\noindent For $n>R_0=2048$ we use
+\begin{equation}
+ (1-I_n)^2\le .35^2/n,\qquad
+ J_n-I_n^2\le .35/\sqrt n+c/n,\qquad
+ c=\begin{cases}2,&n\text{ odd},\\1,&n\text{ even}.\end{cases}           \tag{10}
+\end{equation}
+Indeed the density $-g_n'$ on $[0,\infty)$ has mean $1/n$, so $I_n\le1+1/n$. Using $f_n(v)\ge(1-v^2)^{n-1}$ and integrating by parts,
+\[
+ 1-I_n\le\frac{10}{\Tcut n^2}+
+             \int_0^1\frac{2nv}{(1+nv)^2}\dd v
+ \le\frac{10}{\Tcut n^2}+\frac{2\log(n+1)}n\le\frac{.35}{\sqrt n}.
+\]
+In the even case $J_n-I_n\le1/n$ for every $n\ge2$. In the odd case use $f_n\le e^{1/[4(n-1)]}$ and bound the polynomial multiplier minus one above by $a/2+3a^2/2+3a^3\log((n+1)\Tcut)$. Thus
+\[
+ n(J_n-I_n)\le\frac{10}{\Tcut n}
+ + e^{1/[4(n-1)]}\left(1+\frac{3\log(n+1)+6\log((n+1)\Tcut)}n\right)<2.
+\]
+The right side decreases in this range. Now use $I_n-I_n^2\le .35/\sqrt n$.
+
+\head{Summation.}
+By Wallis, $b_j\le1/\sqrt{\pi j}$ for $j>0$, so above $R_0$ we have $w_n\le .51 n^{-3/2}$ for odd $n$ and $w_n\le .52 n^{-5/2}$ for even $n$. On one parity, convexity bounds the tail of $n^{-p}$ by $R_0^{1-p}/[2(p-1)]$. These estimates and the integrals through $R_0$ give
+\begin{equation}
+ I_2>.94,\quad M(Y)<.66,\quad
+ \sum_{i\ge2} i w_iJ_i<1.15,\qquad \sum_{i\ge2} i v_i<.25633,            \tag{11}
+\end{equation}
+where $i$ in these sums is even. For the full weighted norm use $J_i\le1+2/i$ on the tail. The one-variable quadrature is justified in Section 15.
+
+\parttitle{trial}{8. Quadratic tests on the slice}
+\noindent Write $\EE_0$ for conditioning on $X=0$. The test below uses only Gaussian coordinates perpendicular to $X$. For orders $\ell=1,2,3,4$, choose an orthonormal basis $T_{\ell j}$ of symmetric trace-free tensors of order $\ell$ in four dimensions, with the Euclidean tensor inner product. Their number is $d_\ell=(\ell+1)^2$, by subtracting the dimension of symmetric tensors of order $\ell-2$. The trace is onto since its adjoint is multiplication of homogeneous polynomials by a positive multiple of $|x|^2$, hence injective. Put
+\[
+ W_{\ell j,\lambda}=\frac{(2\sqrt\lambda)^\ell}{\sqrt{\ell!}}\,
+       T_{\ell j}\cdot\nabla^\ell R_\lambda(0),\qquad
+ \lambda\in\{1/4,1/2,1,2\}.
+\]
+Use one more coordinate $W_{01}=R_{1/2}(0)-(8/9)X$ and $d_0=1$. The columns $W_{\ell j}$ are independent over $\ell,j$ and independent of $X$. Their covariance matrices are
+\[
+ (S_\ell)_{\lambda\nu}
+ =\left(\frac{2\sqrt{\lambda\nu}}{\lambda+\nu}\right)^{\ell+2}
+ \quad(\ell\ge1),\qquad S_0=1-(8/9)^2 .
+\]
+Differentiate the covariance of Section 6. Trace-freeness kills all pairings within either tensor and the $\ell!$ cross pairings give the normalization.
+
+\head{Trial and gain.}
+Write
+\[
+ J=\EE_0Y/\mu,\qquad E_\ell=\EE_0[Y(W_{\ell j}W_{\ell j}^{\top}-S_\ell)]/\mu .
+\]
+The entries are independent of $j$ by the next calculation. For symmetric $C_\ell$ and $j_0=.9463$ put
+\[
+ Z=\mu\left(j_0+\tfrac12\sum_{\ell,j}
+       (W_{\ell j}^{\top}C_\ell W_{\ell j}-\tr(C_\ell S_\ell))\right).
+\]
+By the second moment of a Gaussian quadratic,
+\begin{align*}
+ \Gamma&=\EE[Z Y(0)]-\tfrac12\EE Z^2\\
+ &=\frac{2j_0J-j_0^2}{\pi}+
+  \sum_{\ell=0}^4\frac{d_\ell}{2\pi}
+   \tr\left(2C_\ell E_\ell-C_\ell S_\ell C_\ell S_\ell\right)\le A .
+\end{align*}
+The last inequality drops $\tfrac12\EE(Y(0)-Z)^2$.
+
+\parttitle{entries}{9. Entries of the projection matrices}
+\noindent Put $z=(1-s)/(1+s)$, $U=1-z^2$ and
+\[
+ B_\lambda=\frac{2}{1+\lambda+(\lambda-1)z},\qquad H_\lambda=\sqrt\lambda B_\lambda,\qquad
+ q=\frac{|y|^2}{4(1-s)}.
+\]
+Thus $q$ has density $q e^{-q}$ under $p_{1-s}(y)\dd y$. Write
+\[
+ a_\lambda(y)=\EE[R_s(y)R_\lambda(0)]
+      =U H_\lambda^2 e^{-B_\lambda zq},\qquad h=\sqrt{1-a_1(y)^2}.
+\]
+Here the subscript of $a_\lambda(y)$ denotes time. The $a_n$ without a spatial argument are Hermite coefficients. The conditional mean of $|R_s(y)|$ is $\mu h$. Expansion of $1-h$ gives
+\[
+ J=\sum_{n\ge0}\frac{b_n}{2n+2} I_{2n+2}.
+\]
+Indeed a single Laplacian paired with $a_1^{2n+2}$ gives $-I_{2n+2}$ after time integration. First cut off both time endpoints. The integrated summands are then positive and increase to the displayed values.
+
+\head{Matrix entries.}
+If $c=\EE[R_s(y)W_{\ell j}]$, regression gives
+$\EE_0[|R_s(y)|(W_{\ell j}W_{\ell j}^\top-S_\ell)]=\mu cc^\top/h$. For positive $\ell$,
+\[
+ c_\lambda=a_\lambda(y)\left(\frac{\sqrt\lambda}{s+\lambda}\right)^\ell
+       \frac{T_{\ell j}\cdot y^{\otimes\ell}}{\sqrt{\ell!}}.
+\]
+In the squared tensor contraction the spherical average is $\ell! |y|^{2\ell}/[2^\ell(\ell+1)!]$, by Gaussian pairings and the radial moment. Expand $1/h=\sum_{n\ge0} b_n a_1^{2n}$ and integrate in $q$. Set
+\[
+ L=z(2n+B_\lambda+B_\nu),\qquad
+ \Phi=(1+z)^{\ell+1}U^{2n+1}(H_\lambda H_\nu)^{\ell+2}.
+\]
+The entry of $E_\ell$ at $(\lambda,\nu)$ is the sum with weights $b_n$ of
+\begin{equation}
+ I_{\ell,\lambda\nu,n}=\int_0^1
+         \Phi\,z^{\ell-1}\frac{\ell-2L}{(1+L)^{\ell+3}}\dd z .      \tag{12}
+\end{equation}
+For $\ell=0$ use the combination from $c=a_{1/2}-(8/9)a_1$ before summing. Near $z=0$, $1/h\le C(1+(zq)^{-1/2})$ and this difference is $O(z(1+q))$. These bounds justify absolute integration of the series in the indicated combinations.
+
+\parttitle{projtail}{10. Matrix tails and the trial bounds}
+\noindent Take $N_0=1024$. For $n\ge N_0$, $\Phi\le1.1$ even after removing one factor $U$. Indeed $H_\lambda\le(1-.6z)^{-1}\le e^z$, so the exponent is at most $17z-2nz^2$. For $\ell\ge2$, (12) has magnitude at most
+\[
+ 1.1\ell\int_0^\infty\frac{z^{\ell-1}}{(1+2nz)^{\ell+2}}\dd z
+ =\frac{1.1}{(\ell+1)(2n)^\ell}.
+\]
+
+\head{First derivatives.}
+Write $B=B_\lambda+B_\nu$. The rational factor of (12) is $(z/(1+L)^3)'+3z^2B'/(1+L)^4$. Use $|B'|\le12$ and $|\Phi'|\le1.1(11+(4n+2)z)$. Integration by parts gives an absolute bound
+\[
+ \frac{1.1}{n^2}\left(\frac{11}8+.501\log(2n+1)+\frac{1.5}n\right).
+\]
+Here the logarithm bounds $\int_0^1 z^2(1+2nz)^{-3}\dd z$ after multiplication by $(2n)^3$.
+
+\head{Radial test.}
+In the combined integrand use
+\[
+ |H_{1/2}^2 e^{-B_{1/2}zq}-(8/9)e^{-zq}|
+ \le z(10+8q)/9
+\]
+by convexity of $H_{1/2}^2$ and $1\le B_{1/2}\le2$. The absolute bound is
+\[
+ \frac{1.1}{324n^2}\left(200\log(2n+1)+420+288+128\right).
+\]
+Indeed multiply $(q+2)(10+8q)^2$ by $z e^{-2nzq}$ and integrate against the gamma law, then in $z$. For all three tails replace $b_n$ by $b_{N_0}$, sum $n^{-2}$ by $1/(N_0-1)$ and for the logarithmic terms multiply this last bound by $\log(2N_0+1)+1$ using the decreasing integral.
+
+\head{Numerical test.}
+Apply the bounds on $I_n$ in Section 7 to the tail of $J$, using $\sum_{n\ge N_0}b_n/(2n+2)=b_{N_0}$. The check chooses rational matrices by rounding the midpoints of $S_\ell^{-1}E_\ell S_\ell^{-1}$ and tests them directly. It gives
+\begin{gather}
+ .94631<J<.94646,\quad \Gamma>.30339,\quad
+ \Var Z<.037,\quad \|Z\|_2<.8,\notag\\
+             \sum_{\ell=0}^4 d_\ell\sum_{ij}|(C_\ell)_{ij}|<100 . \tag{13}
+\end{gather}
+
+\parttitle{conditional}{11. An upper bound on the slice}
+\noindent For any standard Gaussian coordinate $X'$ of the noise, write
+\[
+ \Pi_i Y=\sum_{k=0}^i h_{i-k}(X') U_{ik}
+\]
+with $U_{ik}$ of degree $k$ in the perpendicular coordinates. For all real $g$,
+\[
+ |h_j(g)|^2\le e^{g^2} b_{\lfloor j/2\rfloor}.
+\]
+Indeed Fourier inversion of the Gaussian derivative gives $|\phi(g)h_j(g)|\le\phi(0)\EE|X|^j/\sqrt{j!}$. For even $j$ the square of the last moment ratio is $b_{j/2}$. For odd $j$ use Cauchy--Schwarz between the two adjacent absolute moments. In particular for every $k\ge0$
+\[
+ \sum_{\substack{i\ge\max(2,k)\\ i\ {\rm even}}}
+      \frac{h_{i-k}(g)^2}i\le e^{g^2}
+\]
+by $\sum b_j/(2j+2)=1$ and $\sum_{j\ge1} b_j/(2j)=\log2$ for $k=0$. Apply weighted Cauchy--Schwarz for each $k$ and orthogonality across $k$. The bound (11) gives
+\begin{equation}
+      \|\;Y\mid X'=g\;\|_2\le1.1 e^{g^2/2}.                         \tag{14}
+\end{equation}
+The conditional series converges in $L^2$ locally uniformly in $g$, by the same estimate on the tail of (11). At $X'=X$ it agrees at zero with the continuous regression in Section 3.
+
+\head{Removing the first perpendicular degree.}
+At $X=0$, only even $k$ contribute. For $k=0$ the conditional value is $\mu J$. At $k=1$ remove the projection onto $W_*=(R_{4/5}(0)-\gamma_* X)/\sqrt{1-\gamma_*^2}$, where $\gamma_*=80/81$. As in (9), with $B_0=10/(9-v)$ and $c=i-1+B_0$,
+\[
+ r_i=\EE[U_{i1}W_*]=
+ \frac{a_i\sqrt i}{\sqrt{1-\gamma_*^2}}\left(\gamma_* I_i-
+       \int_0^1\frac{2 f_i(v)(4/5)B_0^2 c}{(1+vc)^3}\dd v\right).
+\]
+Indeed one of the $i$ covariances with $X$ is replaced by that with $R_{4/5}(0)$. The check gives $\sum_{i\le128}i r_i^2>.18773$. Thus
+\[
+ A\le J^2/\pi+\tfrac12\left(\sum_i i v_i-\sum_{i\le128} i r_i^2\right)
+ <.31944
+\]
+by (11) and (13). As in (11), only positive even orders are used.
+
+\parttitle{sparse}{12. A finite set of mixed projections}
+\noindent In the mixed term (6) stop at $\Tcut$ using (7), then retain only the pairs $(m,n)$ in the following three rectangles. The row index $m$ is odd and the column index $n$ positive even. Denote the retained sum of $\mu^{-1}\EE[F_m S F_n]$ by $B_0$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & $n$ & Nodes per coordinate & Ellipse parameter\\
+\midrule
+$1$--$111$ & $2$--$28$ & 184 & $1.30$\\
+$113$--$255$ & $2$--$6$ & 148 & $1.25$\\
+$1$--$7$ & $30$--$224$ & 148 & $1.25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra rows and columns deal with the largest norms in the first few degrees. All sums are taken by orthogonal projection in one or both variables. No absolute convergence of the full double sum is needed.
+
+\head{A bound for the omitted pairs.}
+Split either field by $Q=\cP$ and $Q=1-\cP$. These projections commute with multiplication by $S$ and with each chaos projection. Let $b_j(Q)$ be the norm of the odd tail from $m\ge j$ of $Q L_{\Tcut}$ and $y_j(Q)$ the norm of the even tail from $n\ge j$ of $QY$. For a range $I$ of one parity put
+\[
+ d(I,h,Q)=\left\|\Pi_{>h}\left(S\sum_{i\in I}Q F_i\right)\right\|_2.
+\]
+Below suppress $Q$ in the summands and use steps of two. By Cauchy--Schwarz,
+\begin{align*}
+ |\mu^{-1}\EE[L_{\Tcut} S Y]-B_0|
+ &\le \mu^{-1}\sum_Q\big[
+ d([1,7],224)y_{226}+d([9,111],28)y_{30}\\
+ &\qquad +d([2,6],255)b_{257}+d([8,28],111)b_{113}
+       + b_{113} y_{30}\big].
+\end{align*}
+The last product covers the corner where both indices exceed the first rectangle. The other four terms each cover the missing part of a row or column strip. The numerical bound for this expression is $.00348$.
+
+\parttitle{losses}{13. Computing the omitted norms}
+\noindent The tail norms before multiplication by the sign use (9)--(10). For the remaining norms let $s_{ij}=\EE[h_i(X) S h_j(X)]$. It is zero for equal parities. For $i=2l+1$ and $j=2h$ it is
+\[
+ s_{ij}=s_{ji}=\mu\,\frac{(-1)^{l+h}\sqrt{i b_l b_h}}{i-j}.
+\]
+This follows by integrating the difference of the Hermite eigenvalue equations against $\phi$ on the positive half-line. The only boundary term after reflection is $2\phi(0)h_i'(0)h_j(0)$. For the scalar loss we have
+\[
+ d(I,h,\cP)^2=\sum_{i\in I}c_i^2-\sum_{j=0}^h\left(\sum_{i\in I}s_{ij}c_i\right)^2.
+\]
+
+\head{Perpendicular loss.}
+For each $k\ge1$ take $I_k=\{i\in I:i\ge k\}$ and define on $I_k$
+\[
+ G^k_{ij}=\one_{\{i=j\}}-\sum_{u=0}^{h-k}s_{i-k,u}s_{j-k,u}.
+\]
+An empty sum is zero. This is the Gram matrix for lost coordinates at perpendicular degree $k$. For even $I$ use the radial projection $r_i$ from Section 11 and for odd $I$ put $r_i=0$. Take positive $z_i$ with $z_i^2\ge v_i-r_i^2$. We use
+\begin{equation}
+ d(I,h,1-\cP)^2\le
+ \sum_{i,j\in I}r_i G^1_{ij} r_j+
+ \sum_{i\in I} z_i\max_{1\le k\le i}
+          \sum_{j\in I_k}|G^k_{ij}| z_j .                        \tag{15}
+\end{equation}
+Indeed the separated $W_*$ components stay orthogonal to the residuals after multiplying by the sign and projecting. If $x_{ik}$ denotes the residual norm in degree $k$, then $\sum_k x_{ik}^2\le z_i^2$. Use $2x_{ik}x_{jk}\le x_{ik}^2 z_j/z_i+x_{jk}^2 z_i/z_j$, then sum in $k$. For $k>h$ one may directly use the identity matrix. The script computes upper values of $z_i$ from (9). The scalar and perpendicular contributions to the cost in Section 12 are below $.000499$ and $.002981$ respectively. Their sum is checked before rounding.
+
+\parttitle{tensor}{14. The retained mixed term}
+\noindent For one retained pair take $0\le k\le\min(m,n)$ and put $i=m-k$, $j=n-k$. Define
+\[
+ C_{mnk}=\frac{(-1)^{k+1}(m-2)!!(n-3)!!(m+n-2k-2)!!}
+                            {k!\,i!\,j!},\qquad (-1)!!=1.
+\]
+In this section $Q=1+xy$, $U=(1-x)/Q$, $V=(1+y)/Q$. Write
+\[
+ \begin{aligned}
+ K_0&=ij+k(iU+jV), & H_0&=k^2 UV,\\
+ D&=(1+ix)(1+jy)+k[xV(1+jy)+yU(1+ix)],\\
+ W_{mnk}&=f_m(x)f_n(y)\,Q^{-2k}\frac{2}{D^3}(2K_0+3H_0/D).
+ \end{aligned}
+\]
+With $x_*$ from Section 6, the finite quantity of Section 12 is
+\begin{equation}
+ B_0=\frac2\pi\sum_{m,n,k} C_{mnk}
+       \int_0^{x_*}\!\!\int_0^1 W_{mnk}\dd y\dd x
+    +\mu^{-1}\sum_{m,n} a_m c_n s_{mn}.                        \tag{16}
+\end{equation}
+The last term comes from the shift by $S$ in $L_{\Tcut}$.
+
+\head{Verification.}
+In the convolution term take $1<s<\Tcut$, $0<t<1$ and respective spatial displacements $z,w$. Write $A'=R_s(z),\,C'=R_t(w)$. The expectation of $h_m(A')S h_n(C')$ uses $k$ pairings between $A',C'$, with $i,j$ remaining pairings to $X$. By the Hermite generating function the coefficient of $(\EE A'X)^i(\EE C'X)^j(\EE A'C')^k$ is $a_{i+j}\sqrt{m!n!(i+j)!}/(k!i!j!)$. Multiply by $a_m a_n/\mu$ to get $(2/\pi) C_{mnk}$.
+
+Set $x=(s-1)/(s+1)$ and $y=(1-t)/(1+t)$. The nonspatial factor becomes $(1-x^2)^m(1-y^2)^n Q^{-2k}$. Multiply the heat durations $s-1,1-t$ by $\alpha,\beta$. Integrating the Gaussian in $z,w$ gives the inverse square of
+\[
+ 1+\alpha x(i+kV)+\beta y(j+kU)+\alpha\beta xyK_0 .
+\]
+The squared cross entry is $\alpha\beta xyH_0$. Differentiate in both variables at one. The result is $2xy D^{-3}(2K_0+3H_0/D)$. Divide by $(s-1)(1-t)$ for the Laplacians and include $\dd s\,|\dd t|/t$ to obtain (16).
+
+\parttitle{numerics}{15. Certified integration}
+\noindent Use the Gauss--Legendre rule on $[0,1]$. If a transformed integrand is holomorphic within and on the Bernstein ellipse of parameter $\rho$ and bounded there by $M_0$, the error at $L$ nodes is at most
+\[
+          4M_0\rho^{-2L}/(1-\rho^{-1}).
+\]
+This follows by truncating the Chebyshev expansion at $2L-1$ using the Laurent coefficient bound on the ellipse and positivity of the rule. For the tensor rule telescope, complexifying one variable at a time, to get twice this bound.
+
+\head{One-variable integrals.}
+For (9)--(13) use $v=u^3$ (or $z=u^3$), $224$ nodes and $\rho=1.18$. To certify the geometric bounds in this section the script encloses
+\[
+ u=(2+\rho e^{i\theta}+\rho^{-1}e^{-i\theta})/4
+\]
+on $32768$ equal intervals of $[0,\pi]$, using conjugation for the rest. Boundary bounds extend inside by the maximum principle. On this ellipse $|u|,|1-u|<1.02$, $|v|<1.03$, $\Re v>-.0002$, $|1-v^2|<1.001$. The rational functions $B_\lambda$ have no poles there and $|B_\lambda|<5$, $|H_\lambda|<3$, $\Re(v B_\lambda)>-.002$ at the five scales used.
+
+Thus every denominator base $1+nv$, $1+L$ or $1+vc$ has real part above $.55$. For a summand in (12) first cancel $z^{-1}$ when $\ell=0$. Including the Jacobian a bound for its magnitude is
+\[
+       4(2.03)^5(1.001)^{2048}3^{12}(1.03)^3\,5000/(.55)^7<10^{15}.
+\]
+Here $5000$ covers the numerator after cancellation. For the norm and radial projection integrals the same bound suffices. Indeed the odd polynomial majorant has modulus below $300$ for $|a|<1.03$, the leading numerator $2n$ is at most $4096$ and the remaining powers have the displayed bounds. The error is less than $10^{-15}$ per integral. In (12) the sum of the first $1024$ weights is below $100$.
+
+\head{Precision.}
+The Python verification uses 120-bit Arb arithmetic for the one-variable integrals, the projections and all interval comparisons. The only floating-point rounding in the trial selection chooses an arbitrary rational matrix. Its gain is then checked with intervals.
+
+\parttitle{tensorbounds}{15.1. The three tensor rules}
+\noindent Use $x=x_* u^3(4-3u)$, $y=v^3(4-3v)$ with the orders in Section 12. For either transformed coordinate $a$ the interval check gives
+\[
+ |a|<1.013,\qquad |1-a^2|<1.008,\qquad \Re a>-\delta ,
+\]
+where $\delta=.004$ for the first rectangle and $.0018$ for the others. Either Jacobian has magnitude below $14$.
+
+\head{Denominator.}
+With $m_1,n_1$ the upper endpoints in a rectangle put $d_0=1-\delta\max(m_1,n_1)$ and $h=\min(m_1,n_1)$. The useful factorization is
+\[
+ \frac{QD}{(1+ix)(1+jy)}= Q+
+        \frac{k x(1+y)}{1+ix}+\frac{k y(1-x)}{1+jy}.
+\]
+Recall that $i,j$ are nonnegative integers. When $x$ is complex and $y$ real in $[0,1]$, $\Re(x/(1+ix))\ge-\delta/d_0$ and $\Re(1-x)>-.013$. For complex $y$ use the same lower bound on $\Re(y/(1+jy))$ while $\Re(1+y)>0$. Thus
+\[
+ |QD|\ge d_0[1-\delta-h(2\delta/d_0+.013)]>2.013/16.
+\]
+We have $.996<|Q|<2.013$, $|U|,|V|<2.03$, $|K_0|<40000$ and $|H_0|<3300$. Consequently the magnitude of $W_{mnk}$ including the Jacobians is at most
+\[
+ (2.013)^2(1.008)^{261}(.996)^{-56}14^2\cdot2\cdot16^3
+                  (2\cdot40000+3\cdot3300\cdot16)<10^{14}.
+\]
+
+\head{Intervals.}
+Exact summation gives $\sum |C_{mnk}|<5\cdot10^{17}$ in the first rectangle and below $10^5$ in each other rectangle. The sum of the three quadrature errors before $2/\pi$ is less than $2\cdot10^{-8}$. The ball sums before $2/\pi$ add to a value between $-.028582710$ and $-.028582709$. The shift is between $-.03072036$ and $-.03072035$. Thus
+\[
+ -.048917<B_0<-.048916,\qquad -.05245<B<-.0453
+\]
+by Sections 12--13 and (7). This finishes the coefficient enclosure in (1). We now establish a finite interval for the comparison.
+
+\parttitle{tilted}{16. A sign test on a finite contrast interval}
+\noindent In the rest of the proof $0<r\le10^{-6}$, $\lambda=10^{-18}r$ and $L=L_\lambda$. From (5) and (11),
+\begin{equation}
+                M(d)\le .67r,\qquad M(e)\le .68 L r^2 .               \tag{17}
+\end{equation}
+Indeed use $M(u_r)\le1+M(d)$ in Section 3 and absorb the factor $r L+10^9 r\lambda$. It is increasing throughout this range.
+
+\head{Trial moments.}
+Write $m=\mu j_0$ and $\nu=\Var Z$. The centered $Z$ is a linear combination of independent centered chi-squares of one degree of freedom. Thus
+\[
+ \EE(Z-m)^4\le15\nu^2,\qquad \EE(Z-m)^6\le755\nu^3,\qquad \|Z\|_6<2 .
+\]
+Indeed the absolute cumulant of order $p\ge2$ is bounded by $2^{p-1}(p-1)!(\nu/2)^{p/2}$ by the Gaussian integral. For the sixth moment the four terms are bounded by $(480+180+80+15)\nu^3$. Also
+\begin{align*}
+ I_Z&=\int_0^\infty\sqrt{\PP(|Z|\ge t)}\dd t\\
+ &\le m+\left[\frac{\pi}{10}
+        \left(\sqrt\nu+\frac{\sqrt{15\nu^3}}{.12}\right)\right]^{1/2}<1.2.
+\end{align*}
+Use the centered tail after $m$ and apply Cauchy--Schwarz with weight $1+25t^2$. Its weighted integral uses the first and third absolute moments.
+
+\head{Testing the crossing.}
+Write $\sigma=\sgn(X+r Z)$ here, $\delta S=\sigma-S$. Since $Z$ is independent of $X$, changing variables to $X=-rz Z$ on the crossing interval gives
+\begin{align*}
+ \frac{\EE[\delta S(X+rY)]}{\mu r^2}
+ &=\int_0^1\EE\!\left[Z\{Y(-rzZ)-z Z\} e^{-r^2 z^2 Z^2/2}\right]\dd z\\
+ &\ge\Gamma-r(20+4|\log r|).                                  \tag{18}
+\end{align*}
+For the replacement by $Y(0)$ up to time $1-r^2$ use $|\beta_s|\le4$ and $\|\D p_h\|_1<1.1/h$, costing at most $4.4r\EE Z^2|\log r|$. On the remaining interval subtract spatial constants as in Section 3. After multiplication by $|Z|$, the expected sum of the two increments is at most $(2\|Z\|_2+r\EE Z^2)|y|/(2 s^{3/2})<|y|$ for $y\ne0$, costing at most $8r$. Removing the exponential from $Z Y(0)$ costs at most $r^2\|Z\|_6^3\|Y(0)\|_2/6$.
+
+\parttitle{adjshift}{17. Controlling the changed sign}
+\noindent Define $Z_s(y)$ by carrying the trial to scale $s$ and location $y$. In particular use times $\lambda' s$ in its derivatives, with $\lambda'$ a test scale in Section 8, and the corresponding derivative normalizations. Put $\sigma_s(y)=\sgn(R_s(y)+r Z_s(y))$. For the adjoint on $1<s<1/\lambda$ write
+\[
+ \eps=10^{-42},\qquad H_0'=\log(1/(\lambda\eps)),\qquad
+ \gamma=1.1r H_0',\qquad \zeta=(1-\gamma)\sigma+\gamma S .
+\]
+We have $0<\gamma<1$ and $\|\zeta\|_\infty\le1$. On $s\ge1+\eps$ the adjoint for $\zeta$ is bounded by $1.1 H_0'$ pointwise.
+
+\head{A mean-square bound near one.}
+For either sign field the adjoint integral from $1$ to $1+\eps$ has norm bounded by $b_0=36\eps^{1/6}$. To see this, the field inside the sign has increments of norm at most $|y|$ relative to zero at fixed $s\ge1$. Indeed $\partial_e R_s$ has norm at most $1/2$ for any unit direction $e$. Each trial coordinate has norm at most one and derivative norm at most four. For order $\ell\ge1$ the squared gradient norm is $(2+\ell)/(2\lambda' s)$ by radial integration of the squared Fourier multiplier. For the scalar coordinate use the triangle inequality. Each product derivative thus costs at most $8\sqrt3$ by Gaussian fourth moments. Apply (13) and $r\le10^{-6}$.
+
+At a fixed point the field inside the sign has density at most $\phi(0)$ by independence of its trial and standard normal coordinate. For a change of sign the absolute value at zero is at most $|y|^{2/3}$ or the increment exceeds $|y|^{2/3}$. The probability is at most $2|y|^{2/3}$, so the sign increment has norm at most $3|y|^{1/3}$. Subtraction at zero under $\D p_{s-1}$ costs $6(s-1)^{-5/6}$ by Cauchy--Schwarz. Integration proves the bound and justifies the adjoint formula of Section 4.
+
+\head{Pairing with the first response.}
+At the observation $\delta S$ vanishes unless $|X|\le r|Z|$. Apply (14) to $sY_s(y)$ with the Gaussian coordinate corresponding to $X$ after scaling. Cauchy--Schwarz conditional on $X=g$ gives
+\[
+ \EE|\delta S\,Y_s(y)|
+ \le\frac{2\cdot1.1\phi(0)}s
+    \int_{\R}\!\sqrt{\PP(|Z|\ge |g|/r)}\dd g
+ \le\frac{2.2r}{s}.
+\]
+Here the growth in (14) cancels the normal density exactly.
+
+\parttitle{comparison}{18. The explicit comparison}
+\noindent Use the pairing estimate in Section 17 on the original time interval $\lambda\le s\le1/(1+\eps)$, then the near-one adjoint estimate on the remainder. As the integral of $1/[s(1-s)]$ on that first interval is at most $H_0'$,
+\[
+ |\EE\delta S T_\lambda(SY)|
+ \le 2.2\cdot1.1 rH_0'+2b_0 M(Y).
+\]
+Let $\ell=\ell(X,d)$ and use its corresponding field. Since $\ell\ge0$ and $\ell\ge\delta S\,u_r$, (5) gives
+\[
+ \mu(R(r)-1)\ge(1-\gamma)\EE[\delta S(X+rY)]
+        + r\EE[\zeta\, T H]+\gamma\EE\ell .
+\]
+Discard the early part of $T H$ at cost $5\cdot10^9r\lambda$ by (4). For the rest use $H=rSY+Se+\ell$. The adjoint for $\zeta$ from $1+\eps$ onward satisfies $\gamma+rD_{\zeta,\mathrm{far}}\ge0$. Hence
+\[
+ r\EE[\zeta\,T_\lambda\ell]+\gamma\EE\ell
+       \ge-rb_0 M(\ell)\ge-2rb_0 M(d).
+\]
+Use (4) and (17) on the $S e$ term, (7) on the $S$ pairing with $SY$, and (18) for the crossing. We obtain
+\[
+ \frac{R(r)-1}{r^2}\ge\Gamma+B-\mathcal E(r),
+\]
+where, using $\Gamma\le A<.32$,
+\[
+ \begin{aligned}
+ \mathcal E(r)={}&.32\gamma+r(20+4|\log r|)+100\sqrt\lambda
+                          +5\cdot10^9\lambda/(\mu r)\\
+  &+\big[2.2\cdot1.1 H_0'r+.68L^2r+2(.66+.67)b_0\big]/\mu .
+ \end{aligned}
+\]
+Each term is increasing or constant. The check at $10^{-6}$ gives $\mathcal E(r)<.00065$. Since $\Gamma+B>.2509$ and $G_{\rm step}(r)\le1+r^2/4+r^4$ by the logarithm series, (2) follows.
+
+\head{A test of non-Gaussianity.}
+At $\theta=1/4$,
+\[
+ \EE\cos(\theta X)Y\ge \theta^2\mu I_2/2-\theta^4\sqrt{105}\,M(Y)/24 .
+\]
+Use $\EE X^2Y=-\mu I_2$ from Section 6. Taylor's formula gives
+$\EE\sin(\theta u_r)\ge r\theta\EE\cos(\theta X)Y-\theta M(e)-\theta^2 M(d)^2/2>r/200$
+by (17). The mean is zero, which excludes Gaussianity. Reflection gives the opposite sign for negative contrast. \hfill$\square$
+
+
+\parttitle{three}{19. Consequence for dimension three}
+\noindent The same rare-event argument improves the asymptotic order in the manuscript's three-dimensional expansion. With $R_3$ the three-dimensional amplitude ratio of (48)--(52), it gives
+\[
+ R_3(r)=1+\kappa r^2+O\big(|r|^3(1+|\log|r||)\big).
+\]
+The coefficient and the certified comparison for $0<|r|\le10^{-3}$ remain exactly as in that argument. This asymptotic improvement carries no new explicit radius.
+
+\head{Details.}
+Use the three-dimensional normalization of the manuscript, $G_t=(8\pi)^{3/4}P_t\Wh$, $R_t=t^{3/4}G_t$. All fields in the mild equation (51) then have exponent $3/4$ and $M(Tf)\le\sqrt2 M(f)$ by its heat integral estimate. Thus $M(d)=O(r)$ and $M(e)=O(r^2)$. The regression in Section 3 of this note applies with the simpler bound $C s^{-3/4}(1+|g|)$ on the first half of the time interval. On the second half split again at $1-s=g^2$ to get the stated logarithmic modulus. The sign-change calculation in Section 5 gives the same boundary error and event $E$.
+
+For $r\EE[S T H]$ use the full operator on $rSY+S e$. The adjoint has the extra factor $s^{-1/4}$ by Appendix B.1 of the manuscript, so the integral from $1+r^4$ to infinity is bounded pointwise by $C(1+|\log r|)$. The near-one part again has norm $O(r)$. These estimates apply to the remaining input $\ell(X,d)$ as in Section 5, giving the required order.
+
+Finally $M(e-r^2T(SY))=O(r^{5/2})$. The conditional estimate of Section 11 holds with some finite constant for this $Y$ and every Gaussian coordinate $X'$. Indeed $\sum_{i\ge2,\ i\ {\rm even}} i w_i J_i<\infty$ by the bounded $J_i$ in Appendix B.2 and Wallis. Hence $\EE[\one_E |Y_s(y)|]\le Cr s^{-3/4}$ by Section 5.1. Integration from zero to $1-r^4$ costs at most $Cr(1+|\log r|)$. The remaining increment argument of Section 5.1 is unchanged, since the early increment kernel now costs at most $C|y|s^{-3/4}$ in mean square. This proves the improved asymptotic remainder for the same three-dimensional coefficient.
+
+\parttitle{review}{20. Reproduction and scope}
+\noindent The proof uses the same normalized Hermites and sign matrix as the three-dimensional calculation in the manuscript. In this dimension the early heat integral needs spatial averaging and the adjoint must be kept at finite time until after pairing. The main numerical inputs are as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Location & Enclosure used\\
+\midrule
+Full weighted norm & (11) & $<1.15$\\
+Conditional mean divided by $\mu$ & (13) & $(.94631,.94646)$\\
+Trial gain & (13) & $>.30339$\\
+Conditional contribution & Section 11 & $<.31944$\\
+Mixed projection error & Sections 12--13 & $<.00348$\\
+Retained projection & (16) & $(-.048917,-.048916)$\\
+Time truncation error & (7) & $\le10^{-5}$\\
+Finite-contrast error & Section 18 & $<.00065$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Commands.}
+From the repository root install the pinned Python requirements. Run the following with assertions enabled.
+\begin{verbatim}
+python -B research/check_curvature.py
+\end{verbatim}
+This recomputes the one-variable integrals, the analytic error checks and the scalar comparisons. It reads the stored three ball sums in \texttt{research/curvature/sum.txt}. To recompute those sums in a fresh file, use
+\begin{verbatim}
+python -B research/curvature/quadrature.py > mixed.txt
+python -B research/check_curvature.py --sum mixed.txt
+\end{verbatim}
+The quadrature also accepts \texttt{--cpp} for the C++17 implementation with the pinned macOS or Linux wheel. The two implementations use equivalent algebraic forms of $K_0,D$ with the same Arb library. In the C++ calculation use
+\[
+ K_0=mn+k(nyU-mxV)-k^2 QUV,\qquad
+ D=1+mx+ny+xy[K_0+k(U-V)] .
+\]
+The Lean companion checks selected identities and scalar implications.
+
+\head{Limitations.}
+The order of limits is essential to the argument as given. No uniform particle approximation as $\sigma$ grows is asserted. The comparison concerns the scalar limiting amplitude near equal diffusivities. It does not determine the sign at large contrast. The probabilistic limits, analytic estimates and correspondence between formulas and code require independent review.
+\end{document}

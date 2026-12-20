@@ -1,0 +1,516 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Two finite-strength corrections at equal diffusivities},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape The interface at equal diffusivities}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.312}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sW}{\mathcal W}
+\newcommand{\Cell}[1]{\mathcal Q_{#1}}
+\newcommand{\mth}{\mathfrak m}
+\pdfbookmark[0]{The interface at equal diffusivities}{title}
+\noindent{\color{navy}\LARGE\bfseries Two finite-strength corrections\\at equal diffusivities\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Interface profile, sharp moment rates and a second variation in dimension four\par}
+\medskip
+\noindent At equal diffusivities the signed density is an exact Gaussian heat field $G$. The sum of the densities exceeds $|G|$. We find the thin region where the excess is appreciable, its shape there, and its contribution to the balanced mean.
+
+\head{Proposed expansion.}
+Take the particle limit at each fixed strength $\sigma=k_*\sqrt v/d_s$ first, using the balanced, equal-rate inputs on page two. In the standard white-noise units of \emph{Large-Strength}, as $\sigma\to\infty$,
+\[
+ \boxed{\quad\frac{k_*c_4}{\sigma}=
+       \frac{1}{8\pi\sqrt{2\pi}}+A\,\sigma^{-2/3}
+               +B\,\sigma^{-4/3}+o(\sigma^{-4/3}).\quad}
+\]
+Two ordinary differential equations give the constants. The intervals from Section 10 are
+\[
+\begin{aligned}
+      0.12279695088324 &< A <0.12279695088325,\\
+      0.99934059186 &< B <0.99934059187 .
+\end{aligned}
+\]
+The second coefficient is close to one. The proof gives its strict positivity without numerical integration. An odd-order contribution vanishes on conditional averaging.
+
+\head{Field errors.}
+Write $M=|a_\sigma-G_+|+|b_\sigma-G_-|$. For every $1\le p<\infty$ we obtain a positive explicit $C_p$ with
+\[
+        t\|M(t,x)\|_{L^p(\PP)}
+            \sim C_p^{1/p}\,\sigma^{-(1+1/p)/3}.
+\]
+In particular $\sqrt{C_2}$ lies between $0.13422272052$ and $0.13422272053$. The square-root rate in the two-phase comparison is sharp in these units. At a fixed positive time the corresponding rescaled spatial measures concentrate on $\{G=0\}$, with a density determined by $|\nabla G|$.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, proofs, arithmetic checks and presentation.}
+
+\parttitle{inputs}{1. What is needed from the particle limit}
+\noindent Let $\sW$ be standard spatial white noise on $\R^4$ and set
+\[
+        G(t,x)=(p_t*\sW)(x),\qquad p_t(x)=(4\pi t)^{-2}e^{-|x|^2/(4t)} .
+\]
+Use the balanced particle-limit identification at $K=d_f/d_s=1$ from the manuscript, with the change of units in \emph{Large-Strength}, Section 1. We specify the entire input here. The nonnegative fields $a=a_\sigma,b=b_\sigma$ are smooth on positive strips and obey
+\[
+ a_t=\Delta a-\sigma ab,\qquad b_t=\Delta b-\sigma ab,\qquad a-b=G .
+ \tag{1}
+\]
+The law is spatially stationary and invariant under $f(t,x)\mapsto s f(st,\sqrt s\,x)$ for $s>0$. In particular $\EE a(1,0)=\EE b(1,0)=k_*c_4/\sigma$. The heat identity for the difference follows by subtraction, the white-noise trace and heat propagation. No estimates for unequal diffusivities enter the proof below.
+
+\head{The quantity that remains.}
+Writing $S=a+b$, we have
+\[
+ M=S-|G|=2\min(a,b),\qquad
+    (\partial_t-\Delta)S=-\tfrac{\sigma}{2}(S^2-G^2),\qquad S\ge |G|.
+ \tag{2}
+\]
+The covariance of $G$ at $(t,x),(s,z)$ is $p_{t+s}(x-z)$. Thus $G(1,0)$ has variance $\nu=(8\pi)^{-2}$ and density $f(y)=f_0 e^{-y^2/(2\nu)}$ with $f_0=(2\pi\nu)^{-1/2}$. Its gradient $g$ is independent of this value with law $N(0,(\nu/4)I_4)$. In particular
+\[
+ \frac{k_*c_4}{\sigma}=\frac{1}{8\pi\sqrt{2\pi}}+\tfrac12\EE M(1,0).
+\]
+
+\head{Scaling near a zero.}
+Write $\eps=\sigma^{-1/3}$. Near $(t,x)$ use
+\[
+   (V,T)(\tau,X)=\eps^{-1}(G,S)(t+\eps^2\tau,x+\eps X),\qquad
+   \sL=\partial_\tau-\Delta_X .
+\]
+On their domain these fields satisfy
+\[
+     \sL V=0,\qquad \sL T=-\tfrac12(T^2-V^2),\qquad T\ge|V|.
+ \tag{3}
+\]
+The affine approximation to $V$ is $y+g\cdot X$ with $y=G(t,x)/\eps$, $g=\nabla G(t,x)$. Its exact response in (3) will be the leading profile.
+
+\parttitle{profile}{2. Two one-dimensional profiles}
+\noindent There is a unique positive decaying solution on $x\ge0$ of
+\[
+          q''=xq+q^2/2,\qquad q'(0)=-1 .
+ \tag{4}
+\]
+Indeed minimize
+\[
+ \frac12\int_0^\infty((u')^2+x u^2+|u|^3/3)\dd x-u(0)
+\]
+in the energy space of the quadratic part. This norm controls $H^1$ by the bound outside $[0,1]$ and integration from $[1,2]$, hence it controls the trace. Coercivity, weak lower semicontinuity and strict convexity give a unique minimizer. Replacing it by its absolute value gives nonnegativity. Its Euler equation gives (4), including the boundary derivative. The $H^1$ bound gives decay, and uniqueness for the initial value problem gives strict positivity. The derivative increases to zero. The difference of any two positive decaying solutions has second derivative equal to a nonnegative coefficient times itself and derivative zero at zero, proving uniqueness.
+
+\head{Useful bounds.}
+Multiplication by $q'$ and integration give $\int_0^\infty q^2=1-q(0)^3/3$. For $x>0$, comparison on $[x,\infty)$ with $q(x)e^{-\sqrt x\,(z-x)}$ gives $-q'(x)\ge\sqrt{x}\,q(x)$. Thus
+\[
+    1\le q(0)\le 3^{1/3},\qquad q(x)\le q(0)e^{-2x^{3/2}/3}.
+ \tag{5}
+\]
+For the lower bound, $q/q(0)$ minimizes $\int((u')^2+(x+q/2)u^2)$ at unit trace, with value $1/q(0)$ by (4). The trial $e^{-x}$ gives at most $(3+q(0))/4$, as required. The integration by parts above can first be done on finite intervals, using the exponential bound for the endpoint.
+
+\head{Even extension.}
+On $\R$ put $H(x)=|x|+q(|x|)$ and $J(x)=H-xH'$. Then $H$ is smooth and even since $H'(0)=0$ and $2H''=H^2-x^2$. It satisfies $H\ge H(0)\ge1$. For the affine input $V_0=y+g\cdot X$, $g\ne0$, the stationary solution we use is
+\[
+                T_0=dH(V_0/d),\qquad d=|g|^{2/3}.
+\]
+Indeed $|\nabla V_0|^2=d^3$. Define
+\[
+             \sA=-\partial_x^2+H,\qquad D=\sA^{-1}J .
+ \tag{6}
+\]
+The inverse always means the decaying solution on the line.
+
+\parttitle{comparison}{2.1. Inversion and two comparison estimates}
+\noindent We use (6) for smooth exponentially decreasing sources with the same property for their derivatives. Coercivity gives the solution in the energy norm of $\sA$ and hence decay. Comparison with $Ce^{-c|x|}$ outside a large interval gives exponential decay with a possibly smaller exponent. Integration of the equation and differentiation give decay also for the derivatives used below. For (4), $-q'(x)\le q(x-1)$ for $x\ge1$ by convexity. This and (4) justify these decay assertions for $J$, $H''$ and their polynomial multiples.
+
+Since $J'=-xH''$, $0<J\le H$ and $\sA J=3H''$, we have
+\[
+               J/3\le D\le1. \tag{7}
+\]
+For the lower bound use $H''=(x+q/2)q\le J$ on $x\ge0$, by $J\ge(1+x^{3/2})q$, $q(0)/2<3/4$ and $x-x^{3/2}\le4/27$. Then apply comparison. The right side of (7) follows by comparing with one.
+
+\head{A bound independent of the initial state.}
+Use the closed backwards box $\Cell R=[-R^2,0]\times[-R,R]^4$ and translations of it. At its top center a solution of (3) satisfies
+\[
+                      T\le\sup_{\Cell R}|V|+98/R^2. \tag{8}
+\]
+Add to the supremum the function
+\[
+  w=\frac2{\tau+R^2}+12\sum_{i=1}^4\big[(R+X_i)^{-2}+(R-X_i)^{-2}\big].
+\]
+Each term satisfies $\sL w_i+w_i^2/2=0$, so their sum gives a supersolution diverging on the parabolic boundary. Comparison on slightly smaller boxes proves (8). For two nonnegative solutions with inputs $V,\bar V$, comparison with $\bar T+\sup|V-\bar V|+w$ also gives
+\[
+          |T-\bar T|(0,0)\le\sup_{\Cell R}|V-\bar V|+98/R^2. \tag{9}
+\]
+Here $\bar T\ge|\bar V|$ absorbs the cross term. Reverse the roles for the other sign.
+
+\head{Decay into the box.}
+If $|(\sL+\lambda)u|\le b$ and $\lambda\ge l>0$ on $\Cell R$ with boundary bound $B_0$, then on $\Cell{R/2}$
+\[
+       |u|\le b/l+B_0(e^{-3l R^2/4}+8e^{-\sqrt l R/2}).
+ \tag{10}
+\]
+Compare with $b/l$ plus $B_0$ times the sum of $e^{-l(\tau+R^2)}$ and the eight functions $e^{-\sqrt l(R\pm X_i)}$.
+
+\parttitle{spatial}{3. Concentration on the spatial interface}
+\noindent At any fixed $t>0$ and along any sequence $\sigma\to\infty$ coupled on $\sW$, almost surely the following limits hold on continuous compactly supported spatial tests:
+\begin{align}
+ \eps^{-p-1} M(t,x)^p\dd x
+ &\ \longrightarrow\ I_p|\nabla G|^{(2p-1)/3}\,
+                        \HH^3\!\restriction_{\{G(t,\cdot)=0\}}, \tag{11}\\
+ \sigma a(t,x)b(t,x)\dd x
+ &\ \longrightarrow\ |\nabla G|\,\HH^3\!\restriction_{\{G(t,\cdot)=0\}},
+       \qquad I_p=\int_{\R}q(|z|)^p\dd z. \tag{12}
+\end{align}
+Here $\HH^3$ denotes surface measure. Only (1) and smoothness of the charge are needed after excluding critical zeros.
+
+\head{Regular level sets.}
+On each compact set the field has no critical zero almost surely. Bound the first two derivatives on a larger compact by an integer $N$. At a grid of mesh $\eta$ a critical zero would force $|G|+|\nabla G|\le C N\eta$ at a grid point. The joint Gaussian density is bounded, so a union bound costs $C_N\eta^{5-4}$. Let $\eta$ decrease and then $N$ increase. Near the zero set in a fixed compact we can therefore use finitely many charts with one coordinate $u=G(t,x)$.
+
+\head{Uniform approximation.}
+Use (9) on a fixed box of radius $R$, comparing (3) with its affine solution. The error at the center is at most $C\eps R^2+98/R^2$ on the charts, by Taylor's theorem on a slightly larger compact. Taking $R=\eps^{-1/4}$ shows that
+\[
+       \eps^{-1}M=d\,q(|y|/d)+O(\eps^{1/2}),\qquad y=u/\eps.
+\]
+For a bound integrable in $y$ one uses (10) instead when $|y|$ is large. Throughout $\Cell1$ the input then has the sign $s$ of $y$ and magnitude at least $|y|/2$, by the compact derivative bound. The nonnegative excess $T-sV$ solves the equation with killing $(T+sV)/2\ge |y|/2$. At the boundary its size is $O(1+|y|)$ by (8) on translated boxes. At the center it is at most $C(1+|y|)e^{-c\sqrt{|y|}}$. This also disposes of the compact part away from the zero set.
+
+Integrate in the charts using $\dd u=\eps\dd y$, with the surface Jacobian $1/|\nabla G|$. Dominated convergence gives (11). For (12) use $(T^2-V^2)/4$ in place of $(T-|V|)^p$. The integral in $y$ is then $d^3\int H''/2=d^3$, giving the stated density.
+
+\parttitle{jets}{4. A local expansion with a nonzero gradient}
+\noindent To average to higher precision we keep the spatial variation of the normal derivative. In this section use the scaled variables in (3), based at $(1,0)$. Write
+\[
+ d_V=|\nabla V|^{2/3},\quad z=V/d_V,\quad
+ a_1=\frac{\nabla V\cdot\nabla d_V}{d_V^2},
+\]\[
+ b_2=\frac{\sL d_V}{d_V},\quad c_2=\frac{|\nabla d_V|^2}{d_V^2},
+ \quad e_2=\frac{\nabla V\cdot\nabla a_1}{d_V^2}.
+\]
+All gradients here are in $X$. For smooth macroscopic input with gradient bounded away from zero, a derivative of $V$ of parabolic order $j\ge1$ is $O(\eps^{j-1})$ on a sufficiently small macroscopic box. The subscripts on the four coefficients give their orders in $\eps$. Additional derivatives of parabolic order $k$ cost a further factor $\eps^k$ for these coefficients and for $d_V$.
+
+\head{First correction.}
+The identities
+\[
+ \sL z=-zb_2+2a_1-2zc_2,\qquad
+ |\nabla z|^2=d_V-2za_1+z^2c_2
+\]
+and the profile equation show that the residual
+$\sL U+(U^2-V^2)/2$ of $U=d_V H(z)$ equals
+\[
+                 d_V(b_2 J+2za_1H''-z^2 c_2 H'').
+\]
+The first order term is removed by adding $a_1\phi(z)$, where
+\[
+              \phi(z)=-\tfrac25 zJ(z),\qquad \sA\phi=-2zH'' .
+\]
+Indeed $\sA(zJ)=3zH''-2J'=5zH''$.
+
+\head{Second correction.}
+Define, for fixed coefficients at the point, the function
+\[
+ \Psi(z)=\sA^{-1}\left[-b_2 J+c_2 z^2H''
+ -\frac{a_1^2}{d_V}\big(2z\phi''+2\phi'+\phi^2/2\big)
+                    +2e_2\phi'\right](z). \tag{13}
+\]
+Thus inversion is performed on four fixed profiles, with the coefficients outside the inverse. The approximation to $T$ is
+\[
+                       U_*=d_V H(z)+a_1\phi(z)+\Psi(z).
+ \tag{14}
+\]
+
+\parttitle{justify}{4.1. Checking the expansion at the center}
+\noindent The order two terms contributed by $a_1\phi$ to the residual are
+\[
+           a_1^2(2z\phi''+2\phi'+\phi^2/2)-2d_V e_2\phi' .
+\]
+In particular the last term comes from differentiating the coefficient, via $-2\nabla a_1\cdot\nabla z$. At this order $\Psi$ contributes just $d_V\sA\Psi$. Together these cancel all order two terms in the preceding residual. Every remaining term has size $O(\eps^3)$ on the box. Indeed powers of $z$ multiplying the derivatives of $\phi$ or of the four inverse profiles are harmless by exponential decay. The term $d_V H(z)$ was differentiated exactly.
+
+\head{Why no unknown data enter this expansion.}
+For each fixed smooth family with bounded macroscopic derivatives through order five and a common gradient lower bound, work on $\Cell R$ with $R=(1+|\log\eps|)^2$, eventually contained in the macroscopic box. On it $U_*\ge d_V/2$ for small $\eps$, while $T\ge0$. Thus the equation for $T-U_*$ has killing bounded away from zero and forcing $O(\eps^3)$. The boundary bound costs at most $O(\eps^{-1})$ by (8) on a larger macroscopic box and the explicit approximation. By (10),
+\[
+                         T(0,0)=U_*(0,0)+O(\eps^3).
+ \tag{15}
+\]
+This local assertion permits constants depending on the gradient lower bound. Section 6 obtains separate estimates for averaging.
+
+\head{Evaluating the coefficients.}
+At the center put $g=\nabla G$, $r=|g|>0$, $d=r^{2/3}$. Use orthonormal coordinates with first axis $g/r$. Put $h_{ij}=\partial_{ij}G$, $k_{ijk}=\partial_{ijk}G$ in macroscopic variables, with $N=\sum_{ij} h_{ij}^2$, $P=\sum_i h_{1i}^2$. Then
+\begin{align}
+ a_1&=\tfrac23\eps d^{-1}h_{11},&
+ b_2&=\eps^2 r^{-2}(-2N/3+8P/9),\notag\\
+ c_2&=\tfrac49\eps^2r^{-2}P,&
+ e_2&=\eps^2\left(\frac{2 k_{111}}{3r}
+             +\frac{4P}{3r^2}-\frac{16 h_{11}^2}{9r^2}\right).
+ \tag{16}
+\end{align}
+For $b_2$ differentiate $d_V=(|\nabla V|^2)^{1/3}$ using $\sL\nabla V=0$. For $e_2$ the derivative of the unit gradient direction along itself has components $\eps h_{1i}/r$ for $i>1$ and zero first component. Its two occurrences in $h_{11}$ give the $P-h_{11}^2$ contribution.
+
+\parttitle{condition}{5. Conditioning on height and gradient}
+\noindent At the point $(1,0)$ condition on $G=\eps y$ and $\nabla G=g$. Set
+\[
+ C(t,x)=p_{t+1}(x)/\nu,\qquad C_i(t,x)=-4\partial_i C(t,x).
+\]
+A conditional realization of the entire input is
+\[
+                 G(t,x)=R(t,x)+\eps y C(t,x)+\sum_i g_i C_i(t,x).
+ \tag{17}
+\]
+Here $R$ is a centered Gaussian heat field independent of $y,g$ with zero value and gradient at the point. This follows by subtracting the Gaussian linear regression using the covariance on page two. All derivatives on compact positive strips have supremum norms with moments of every finite order. For instance all pointwise derivative variances there are bounded by the differentiated covariance. Integrate high derivative squares on a slightly larger box and use the ordinary Sobolev inequality and Gaussian moments.
+
+\head{The conditional jets.}
+In the coordinates of (16) write $h^0$ for the Hessian of $R$ at $(1,0)$, and put $\mu=\nu/16$. Differentiation of (17) and the covariance gives
+\begin{align}
+ h_{ij}&=h^0_{ij}-(\eps y/4)\delta_{ij},&
+ \EE h^0_{ij}h^0_{kl}&=\mu(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}),\notag\\
+ \EE[k_{111}\mid y,g]&=-3r/4 . \tag{18}
+\end{align}
+In particular $\EE (h^0_{11})^2=2\mu$, $\EE P^0=5\mu$ and $\EE N^0=20\mu$, where $P^0,N^0$ use $h^0$. The odd third derivatives of $C$ at the spatial origin vanish.
+
+\head{Formal coefficients, now at fixed $y,g,R$.}
+Let $\Psi_0$ denote (13) with coefficients divided by $\eps^2$ after taking the square in the $a_1$ term, and using $h^0$ in (16). At the center $z=y/d$. Equations (14)--(18) give
+\begin{align}
+ m_\eps&:=T(0,0)-|y|=m_0+\eps m_1+\eps^2 m_2+O_{y,g,R}(\eps^3),
+                                                          \tag{19}\\
+ m_0&=d q(|z|),\qquad m_1=\frac{2h^0_{11}}{3d}\phi(z),\qquad
+ m_2=\Psi_0(z)-\tfrac16 z\phi(z). \notag
+\end{align}
+The last subtraction comes from conditioning the Hessian. The centered first correction has zero mean given $y,g$.
+
+All conditional arguments may be taken along an arbitrary countable sequence $\eps\downarrow0$. Disintegrate (1) at each strength, using (17). Since the height density is positive, (3) holds for almost every common $(y,g,R)$ at every step. The local bounds apply regardless of any additional randomness in $T$.
+
+\parttitle{dominate}{6. Bounds uniform through small gradients}
+\noindent The pointwise expansion alone would not justify the second coefficient. We now control the error even near a critical zero. Write
+\[
+   M_* =1+|g|+\|R\|_{C^4([1/2,1]\times[-1,1]^4)},\quad
+   m_*=M_*+|y|,\quad P_*=1+|X|^2-\tau+200/d.
+\]
+Take the box $\Cell{1/(4\eps)}$ and sufficiently small $\eps$. Below $C$ denotes constants independent of $\eps,y,g,R$. Write $V_0=y+g\cdot X$, $T_0=dH(V_0/d)$, $v_*=V-V_0$ and $u_*=T-T_0$. The caloric polynomial of first order in $\eps$ is
+\[
+    V_1=\tfrac12 X^\top h^0 X+\tau\,\operatorname{tr}h^0 .
+\]
+The heat equation and Taylor's formula on the box give
+\[
+ |v_*|\le C\eps m_*P_*,\quad
+ |v_*-\eps V_1|\le C\eps^2 m_* P_*^{3/2},\quad
+ |V_0|\le C m_* P_*^{1/2}. \tag{20}
+\]
+The Hessian and time derivative from the conditioned height carry the extra factor $\eps y$. For the direct Taylor remainder use $|X|^3+|\tau||X|+\eps\tau^2\lesssim P_*^{3/2}$ on this box.
+
+\head{First variation throughout the box.}
+With $z_0=V_0/d$ define
+\[
+ T_1=H'(z_0)V_1+J(z_0)\tfrac23 r^{-1/3}\partial_1 V_1
+                       +\frac{2h^0_{11}}{3d}\phi(z_0).
+\]
+It satisfies $(\sL+T_0)T_1=V_0V_1$ and $|T_1|\le C M_* P_*$. Indeed differentiate (14) to first order at zero on fixed boxes for $V_0+\eps V_1$. The residual has zero first derivative, and (16) gives the last term. Use $r^{-1/3}|X|\le(d^{-1}+|X|^2)/2$. At the center $T_1=m_1$.
+
+\head{A bound on $u_*$.}
+For $\lambda=(T+T_0)/2\ge d/2$,
+\[
+          (\sL+\lambda)u_*=(V+V_0)v_*/2,\qquad
+          |(V+V_0)/2|\le\lambda .
+\]
+Since $\sL P_*=-9$, we have $(\sL+\lambda)P_*\ge\lambda P_*/2$. At the boundary $|u_*|\le C m_*/\eps$ by (8) on translated unit boxes. There $P_*\ge1/(16\eps^2)$. Comparison gives $|u_*|\le C\eps m_* P_*$.
+
+\parttitle{tails}{6.1. A second-order bound and integrable tails}
+\noindent Put $W=u_*-\eps T_1$. Then
+\[
+ (\sL+T_0)W=V_0(v_*-\eps V_1)+(v_*^2-u_*^2)/2. \tag{21}
+\]
+The right side is bounded by $C\eps^2 m_*^2 P_*^2$. Since
+$\sL(P_*^3)=-27P_*^2-24|X|^2 P_*$ and $T_0P_*\ge200$, comparison with a multiple of $\eps^2 m_*^2 P_*^3$ gives
+\[
+                         |W|\le C\eps^2 m_*^2P_*^3. \tag{22}
+\]
+The boundary comparison follows from $|W|\le C\eps m_*P_*$ and the lower bound there on $P_*$. At the center (22) costs at most $C\eps^2 m_*^2(1+d^{-3})$. The factor $d^{-3}=|g|^{-2}$ is integrable in dimension four.
+
+\head{Decay for large conditioned heights.}
+For $|y|\ge C_0 M_*$, $C_0$ sufficiently large and $\eps$ sufficiently small, $V,V_0$ have sign $s=\operatorname{sgn}y$ and magnitude at least $|y|/2$ on $\Cell8$. This uses (17), $C(1,0)=1$, and the bounded derivatives of the other terms. On this box the Taylor estimates (20) use $1+|X|^2-\tau$ in place of $P_*$. Three applications of (10) give, with some fixed $c>0$,
+\begin{align*}
+ \Cell4:\quad & |T-sV|+|T_0-sV_0|\le C m_* e^{-c\sqrt{|y|}},\\
+ \Cell2:\quad & |u_*-s v_*|\le C\eps m_*^2(1+d^{-1})e^{-c\sqrt{|y|}},\\
+ \Cell1:\quad & |W-s(v_*-\eps V_1)|
+          \le C\eps^2m_*^3(1+d^{-3})e^{-c\sqrt{|y|}} .
+\end{align*}
+For the first line argue as in Section 3. For the second the operator $\sL+\lambda$ has source $(V+V_0-sT-sT_0)v_*/2$ on this difference, since $v_*$ is caloric. For the last use (21), replacing $V_0$ by $V_0-sT_0$ and factoring $v_*^2-u_*^2$. Boundary estimates are (8), the bound on $u_*$ and (22) respectively. All killing terms are at least $|y|/2$.
+
+\head{At the center.}
+Both $v_*$ and $V_1$ vanish there. Thus the three bounds control $m_\eps+m_0$, $|m_\eps-m_0|$ and $|m_\eps-m_0-\eps m_1|$. Outside this large-height region the same bounds hold without the exponential factor by (8), Section 6 and (22).
+
+\parttitle{average}{7. From the conditional expansion to moments}
+\noindent At $(1,0)$, changing variables from the charge to $y$ gives
+\[
+  \eps^{-p-1}\EE M^p=\int_{\R} f(\eps y)\,\EE_{g,R} m_\eps^p\dd y .
+ \tag{23}
+\]
+Extra randomness in the conditional law, if any, is integrated as well. For every finite $p\ge1$, dominated convergence yields
+\[
+ C_p=f_0\EE d^{p+1}\, I_p
+       = f_0(\nu/2)^{(p+1)/3}\Gamma(2+(p+1)/3)\, I_p>0 . \tag{24}
+\]
+Here $|g|^2/(\nu/2)$ has gamma density $x e^{-x}$ on the positive axis. Use $y=dz$ with $d$ fixed in the conditional integral. Scaling gives the result on page one for all $t,x$ with the same error.
+
+\head{The next order.}
+For $p=1$ or $2\le p<\infty$ the left side of (23) equals
+\[
+                       C_p+\eps^2 D_p+o(\eps^2),
+\]
+where
+\[
+ D_p=f_0\int_{\R}\EE_{g,R}\left[
+    p m_0^{p-1}m_2+\tfrac{p(p-1)}2 m_0^{p-2}m_1^2
+                        -\frac{y^2}{2\nu}m_0^p\right]\dd y . \tag{25}
+\]
+Omit the middle term for $p=1$. To see this subtract $m_0^p+\eps p m_0^{p-1}m_1$ before dividing by $\eps^2$. The linear term averages to zero for every $y,g$, even with $f(\eps y)$ in place of $f_0$. For $p\ge2$ use the bound
+\[
+ |a^p-b^p-pb^{p-1}(a-b)|
+           \le C_p'(a+b)^{p-2}|a-b|^2,\qquad a,b\ge0.
+\]
+For $p=1$ there is no such remainder. Section 6.1 thus supplies a dominating function bounded by a fixed polynomial in $m_*$ times
+\[
+           (1+d^{-3})\big(\ind_{\{|y|\le C_0 M_*\}}+e^{-c\sqrt{|y|}}\big).
+\]
+It is integrable in $y,g,R$ by the Gaussian moments, independence of $R$ and $g$, and the inverse moment in (22). Finally $0\le f_0-f(\eps y)\le f_0\eps^2 y^2/(2\nu)$. This proves (25), including the order of the remainder, by (19).
+
+\parttitle{coefficient}{8. Computing the mean correction}
+\noindent We have $A=C_1/2$ and $B=D_1/2$. The latter simplifies to
+\[
+ \boxed{\quad B=\frac{f_0\EE d}{2}\left[
+    \frac{143}{140}\int_\R D(z)\dd z
+             -\frac{229}{700}\int_\R z^2q(|z|)\dd z\right].\quad} \tag{26}
+\]
+Here $\EE d=(\nu/2)^{1/3}\Gamma(7/3)$. We give the reduction since omitting either the local direction derivative or the conditioning in (18) changes this constant.
+
+\head{A weighted average.}
+After the substitution $y=dz$ in (25), use the average with weight $d/\EE d$. In this average $\mu r^{-2}$ has mean $3/32$ and $d^3/(2\nu)$ has mean $7/12$, by (24). Write $\overline\Psi$ for the resulting mean of $\Psi_0$. Before weighting, (16)--(18) give the conditional means of the coefficients at order two for fixed $g$:
+\[
+\begin{array}{c|cccc}
+ & b_2/\eps^2 & c_2/\eps^2 & a_1^2/(d\eps^2) & e_2/\eps^2\\ \hline
+ \text{limit} & -80u/9 & 20u/9 & 8u/9 & -1/2+28u/9
+\end{array}
+\qquad u=\mu/r^2 .
+\]
+Inserting these in (13) gives
+\[
+ \sA\overline\Psi=\tfrac56J+\tfrac5{24}z^2H''
+     -\tfrac1{12}(2z\phi''+2\phi'+\phi^2/2)-\tfrac5{12}\phi'.
+\]
+Substitute $\phi=-2zJ/5$, $J'=-zH''$ to find
+\[
+       \sA\overline\Psi=\tfrac{16}{15}J-\tfrac9{40}z^2H''
+                   -\tfrac1{15}z^3H'''-\tfrac1{150}z^2J^2 .
+\]
+The remaining contributions to the integrand of $2B/(f_0\EE d)$ are $-z\phi/6$ from (19) and $-7z^2 q(|z|)/12$ from the height density.
+
+\head{Two inverse identities.}
+Direct differentiation gives
+\[
+  \sA(z^2 J)=7z^2H''-2J,\qquad
+  \sA(z^3 J')=10z^3 H'''+10z^2H''+z^2J^2 .
+\]
+For the second use $\sA J'=3H'''-H'J$ and $HJ=2H''-zH'''$.
+
+\parttitle{positive}{9. Sign and consistency checks}
+\noindent By (6) and the two identities just proved,
+\[
+        \overline\Psi=\tfrac{143}{140}D-\tfrac{19}{840}z^2J
+                              -\tfrac1{150}z^3J'.
+\]
+Since $\int z^3J'=-3\int z^2J$ and $\int z^2J=4\int z^2q(|z|)$, the coefficient of the latter integral after including the other terms is
+\[
+       4\left(-\tfrac{19}{840}+\tfrac1{50}+\tfrac1{15}\right)
+                      -\tfrac7{12}=-\tfrac{229}{700}.
+\]
+This proves (26). All integral identities have vanishing boundary terms by (5) and Section 2.1.
+
+\head{A strictly positive second coefficient.}
+By (7), $\int_\R D\ge\frac13\int_\R J=\frac23 I_1$. On the half-line, using (4) and then convexity,
+\[
+ \int_0^\infty x^2 q\le \int_0^\infty x q''=q(0),\qquad
+ \int_0^\infty q\ge \int_0^{q(0)}(q(0)-x)\dd x=q(0)^2/2.
+\]
+Since $q(0)\ge1$, the weighted integral on the whole line is at most $2I_1$. The bracket in (26) is thus at least
+\[
+                 \left(\frac{143}{210}-\frac{229}{350}\right)I_1
+                          =\frac{2}{75}I_1>0 .
+\]
+This proves both signs independently of the numerical estimates.
+
+\head{Reaction normalization.}
+For a consistency check, (1) and scaling give $\sigma\EE ab=\EE a$ at time one, by testing the mean equation. On averaging the leading reaction profile of (12) one gets $f_0\EE d^3=f_0\nu=1/(8\pi\sqrt{2\pi})$, as required. The local profile has $\int_\R (H^2-z^2)=4$. Also $I_2=2(1-q(0)^3/3)$ by the half-line energy calculation. These identities check the factor two in $M$ and the scale of the normal derivative.
+
+\head{Scope.}
+The result concerns the macroscopic limit at each fixed strength followed by the strong-fluctuation limit. In the equal-diffusivity case the signed field is independent of the strength. Extending (19) to a moving interface of an unequal-rate solution or interchanging the particle and strength limits would require additional input.
+
+\parttitle{interval}{10. Validating the one-dimensional integrals}
+\noindent Run \texttt{python -B research/check\_interface.py} from the project root with the pinned Python--FLINT. The code uses 260-bit ball arithmetic. The justification of the discretization and boundary conditions follows.
+
+\head{Tail of $D$.}
+For $x\ge1$ convexity gives $-q'(x)\le\sqrt x\,q(x-1/\sqrt x)$. By (5) and the mean value theorem,
+\[
+ J(x)\le2(1+e x^{3/2})e^{-2x^{3/2}/3},\qquad
+ 0<D(x)\le200e^{-5x^{3/2}/8}.
+\]
+Indeed applying $\sA$ to the latter majorant gives at least $31x/256$ times itself. This dominates the bound on $J$ since $\sqrt x\,e^{-x^{3/2}/24}\le3$, and comparison at one follows from (7). Beyond $16$ the two exponential majorants for $q,D$ decay at rates at least $4,15/4$ respectively. The code integrates the corresponding exponential tails, including the weight $x^2$ for $q$.
+
+\head{Continuation from the origin.}
+On each step starting at $t\in[0,16]$ the absolute initial values and first derivatives are checked to be below two. On the complex disk of radius $1/8$ around $t$, $|q|\le3$, $|q'|\le9$, $|D|\le5$. To see this, solve each equation twice integrated along segments. For $q$ the map on the ball of radius three is bounded by
+\[
+       2+2/8+(17\cdot3+9/2)/128<3
+\]
+and has contraction factor at most $20/128$. Integrate once for the derivative. For $D''=(x+q)D-q+xq'$ the analogous bound is $2+2/8+(20\cdot5+3+17\cdot9)/128<5$, with the same contraction factor.
+
+Use Taylor series given by the equations, step $h=1/32$, retaining powers $0$ through $n-1$ with $n=96$, also for the differentiated series. By Cauchy's bound the value and derivative errors are at most $8\cdot4^{-n}$ and $128 n\,4^{-n}$ respectively. For example the derivative tail is at most $40\sum_{k\ge n}(k+1)4^{-k}$. For the integrals of $q,q^2,D$ the error per step is at most $12h\,4^{-n}$, and $1200h\,4^{-n}$ suffices for $x^2q$ using $17^2\cdot3$ on the disk.
+
+\parttitle{results}{10.1. Initial brackets and reported intervals}
+\noindent At $x=0$ use $q'(0)=-1$, $D'(0)=0$. The two starting values are enclosed successively by testing at the endpoints of the intervals
+\[
+\begin{aligned}
+ q(0)&\in 1.09070819368082089727950818380525598+[5,6]\,10^{-36},\\
+ D(0)&\in 0.6742348890351538980943343548369+[4,8]\,10^{-32}.
+\end{aligned}
+\]
+The intervals printed here are exact decimal inputs. The lower trial for $q$ gives a negative terminal value. If its initial value were at least the true value, its difference from $q$ would stay nonnegative, by (4) and zero initial derivative. For the upper trial, the terminal value exceeds $2e^{-128/3}$. To conclude that this is an upper trial one must also rule out a large negative excursion before time $16$. On $[0,1]$ the sum of the true and trial heights is positive, as detailed below. After one the difference equation has coefficient $x+(q+q_{\rm trial})/2>0$ by the continuation bounds detailed below. Thus starting below $q$ with the same derivative would keep the discrepancy negative and nonincreasing. In particular the terminal discrepancy could not be positive.
+
+\head{Bounds between nodes.}
+On each real step the height changes by at most $9/32$ by the disk estimate. The code checks that both trial heights at grid points are greater than $1/3$ through time one and greater than $-1$ throughout. For the upper terminal test one may use the uniform majorant $3^{1/3} e^{-128/3}$ from (5). The script uses the coarser $2e^{-128/3}$ for this test. Both inequalities are strict.
+
+The code now propagates the full initial interval for $q$ in both $D$ trials. The terminal values are below zero and above $200e^{-40}$ respectively. Increasing the initial value of $D$ increases its entire solution since the difference satisfies $w''=Hw$. This proves the second enclosure. Finally use both full initial intervals simultaneously. Rounded outwards, the integrals on the whole line obey
+\[
+\begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\\hline
+ I_1 &1.90250941404403&1.90250941404404\\
+ I_2 &1.13496342991870&1.13496342991871\\
+ \int D &2.3922489595303&2.3922489595305\\
+ \int z^2 q(|z|)&1.9368626432500&1.9368626432501
+\end{array}
+\]
+The script checks the constants on page one directly with unrounded balls. The Lean supplement treats selected identities and scalar inequalities only. The stochastic expansion and comparison arguments require mathematical review.
+\end{document}

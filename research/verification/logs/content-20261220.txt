@@ -1,0 +1,7 @@
+PASS 1440 exact two-point transform denominators
+PASS 1200 entrance covariances on dyadic rays (60 digits)
+PASS 5 radial integrals and 25 gamma small-height normalizations (60 digits)
+PASS 1341 scale and integrability balances
+PASS 10584 quadratic barriers and interior contractions
+PASS 7980 rescaled insertion bounds and cube totals
+PASS 6720 two shifted slice comparisons

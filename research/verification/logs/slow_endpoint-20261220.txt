@@ -1,0 +1,4 @@
+PASS 96 Gaussian covariances, density factor [0.663032619817592207971817755680522801504395505323995547179 +/- 9.59e-58] power [0.0324979167067308989696521635526564727088785782051378366920 +/- 4.95e-59]
+PASS three dimension balances, Dirichlet tail and 2080 kernel ratios
+PASS 13376 rounded terminal clocks
+PASS 1944 obstacle time slices including 996 central contacts

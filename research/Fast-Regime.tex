@@ -1,0 +1,1037 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An entrance theorem at large diffusivity ratios},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Heat averages along the slower motion}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.40}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\li}{\ell^1}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\HM}{\mathcal H}
+\newcommand{\normw}[1]{\|#1\|_{p,u}}
+\newcommand{\pair}[2]{\langle#1,#2\rangle_{p,u}}
+\newcommand{\slp}{\mathsf s}
+\newcommand{\cost}{\mathsf c}
+\newcommand{\risk}{\mathcal D}
+\newcommand{\hlow}{h_0}
+\newcommand{\af}{\mathfrak a}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\sig}{\sigma}
+\newcommand{\tr}{\tau}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\hs}{\mathcal S}
+\newcommand{\ts}{\mathcal P}
+\newcommand{\dff}{\mathcal D}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\nn}[2]{\left\|#1\right\|_{#2}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pap}{\mathrm{p}}
+\newcommand{\thn}{\vartheta}
+\newcommand{\markc}{\mathfrak c}
+\newcommand{\Br}{\mathfrak B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\pv}[1]{\mathsf P_{#1}}
+\pdfbookmark[0]{An entrance theorem at large diffusivity ratios}{title}
+\noindent{\color{navy}\LARGE\bfseries An entrance theorem at large\\diffusivity ratios\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Uniqueness, the density excess and two Gaussian scales in dimension four\par}
+\medskip
+
+\noindent In the critical two-species annihilation model, the faster species sees a wide region of the initial charge. The slower one can in principle retain high local peaks. We control the accumulated fast density along paths of the slower motion. This first bounds both means, then gives quantitative closeness to the homogeneous entrance.
+
+\head{Proposed results.}
+Write $K=d_f/d_s$ for the ratio of the faster diffusivity to the slower one, $k_*$ for the effective reaction rate and $v$ for the initial charge variance. Put $\sigma=k_*\sqrt v/d_s$. Under the particle-limit hypotheses detailed below, for every fixed $\varepsilon>0$ we obtain uniqueness when
+\[
+        \boxed{\qquad K\ge K_0(\varepsilon),\qquad
+                 0<\sigma\le K/(\log K)^{5+\varepsilon} .\qquad}    \tag{1}
+\]
+This includes every fixed positive strength at sufficiently large contrast. The threshold is qualitative. At balance the single-species density amplitude $c_4$ obeys
+\[
+           k_* c_4-1\ \sim\ \frac{\sigma^2}{32\pi^2 K^2}
+\]
+uniformly in this range as $K\to\infty$. After centering and rescaling, the two limiting species fields approach independent Gaussian families. The slower one has logarithmic spatial correlations across a range of scales.
+
+\head{Main estimates.}
+A heat bound for the accumulated loss uses the slower equation on time intervals chosen by Brownian exits. For differences we need localization with only polynomial dependence on $K$. An explicit linear response then permits a single argument for uniqueness and the expansion.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, checks and typesetting. The analytic and stochastic arguments need mathematical review.}
+
+\parttitle{statement}{1. Precise claims and normalization}
+\noindent Use Theorems 7 and 9 of the manuscript through their pre-uniqueness conclusions, in particular the measurable maps of the same initial white noise, joint stationarity, the charge trace (40), and the switching derivative (U2). These inputs, including fixed-model positive-strip bounds, are used for each finite $K$ as in \emph{Relative-Locality} [R]. No uniform estimates in $K$ from a uniqueness regime are assumed.
+
+Use coordinates $x_{\rm old}=\sqrt{d_s}\,x$ and multiply each density by $k_*$. With faster species first, the normalized equations and charge trace are
+\[
+     a_t=K\Delta a-ab,\qquad b_t=\Delta b-ab,\qquad
+                   (a-b)(0)=\sigma\Wh+\theta .                     \tag{2}
+\]
+Here $\Wh$ is standard spatial white noise on $\R^4$ and $\theta$ is the signed rescaled bias. Use natural logarithms and put
+\[
+                     L=\log K,\qquad \tau=\sigma/K.
+\]
+
+\head{Theorem A.}
+In (1), any two subsequential particle limits with the same parameters and noise coincide almost surely. A fixed bias is allowed. The path and mean conclusions of Theorem 10 of the manuscript follow. Section 13 also gives a single sufficient condition for all finite $K$. In particular at balance $t\rho(t)\to c_4>1/k_*$ in original units.
+
+\head{Theorem B.}
+At balance, let $\Th_h$ be heat flow of generator $\Delta$ at parameter $h$. For every fixed finite $p\ge2$, uniformly over (1), $t>0$ and $x\in\R^4$,
+\[
+ \binom{t a(t,x)-1}{t b(t,x)-1}=
+  \sigma t\int_0^1\binom{z}{-(1-z)}
+      (\Th_{t(1+(K-1)z)}\Wh)(x)\dd z
+                +O_{L^p(\PP)}(\tau^2 L^2).                         \tag{3}
+\]
+The mean satisfies the uniform estimate
+\[
+       k_* c_4-1=\frac{\tau^2}{32\pi^2}\left(1+
+                     O(L/K+\tau^2 L^4)\right).                  \tag{4}
+\]
+In (3)--(4), constants can depend on $\varepsilon$ and on the fixed moment where applicable. Equations (38)--(39) extend these estimates to every fixed order.
+
+\parttitle{limits}{1.1. Two fluctuation scales}
+\noindent Take finitely many fixed times $t_i>0$ and positions $x_i=x_i(K)$, writing $r_{ij}=|x_i-x_j|$. Suppose the following limits exist,
+\[
+   R_{ij}=\lim_{K\to\infty}r_{ij}/\sqrt K\in[0,\infty],\qquad
+   \alpha_{ij}=\lim_{K\to\infty}\min\!\left(1,\frac{\log(1+r_{ij}^2)}{\log K}\right).
+\]
+These conditions include positions fixed in either diffusion scale. At balance put
+\[
+      X_i=\frac{t_i a(t_i,x_i)-1}{\tau},\qquad
+      Y_i=\frac{t_i b(t_i,x_i)-1}{\tau\sqrt L}.
+\]
+
+\head{Corollary C.}
+Throughout (1), as $K\to\infty$ the two vectors converge jointly, in distribution and all polynomial moments, to independent centered Gaussian vectors $X^*,Y^*$. Their covariances are
+\[
+ \begin{aligned}
+ 16\pi^2\EE X_i^* X_j^*
+    &=t_i t_j \int_0^1\int_0^1
+         \frac{zw\,e^{-R_{ij}^2/(4(t_i z+t_j w))}}
+                         {(t_i z+t_j w)^2}\dd z\dd w ,\\
+ 16\pi^2\EE Y_i^* Y_j^*&=1-\alpha_{ij}.
+ \end{aligned}                                                       \tag{5}
+\]
+The exponential is zero at $R_{ij}=\infty$. In particular the diagonal entries on the right are $\log 2-1/2$ and $1$ respectively. At fixed positions and times the second vector consists of copies of one Gaussian random variable. At separations $K^{\beta/2}$ for $0<\beta<1$, the two slower-species variables have limiting correlation $1-\beta$.
+
+These statements concern large contrast in the continuum limits of (2). In the application one first takes the particle scaling limit at each fixed parameter choice. No assertion is made about a simultaneous limit in which the particle parameters depend on the microscopic scaling index.
+
+\parttitle{plan}{1.2. Proof structure}
+\head{One candidate.}
+Sections 2--6 control one particle limit without presuming it is unique. The first target is
+\[
+       \|ta(t,0)-1\|_p+\|tb(t,0)-1\|_p\le C_H L^{-5/4}
+                  \qquad(2\le p\le H L) .                         \tag{6}
+\]
+Here $H$ is any fixed finite constant. We work at times small enough to control the scaled bias. A heat average of $b$ with parameter $\ell$ can be bounded from an earlier time chosen as a function of $\ell$. This matters when $b$ is still allowed to have large peaks. To apply that estimate we integrate the loss $ab$ against fast heat kernels and use positivity in the slower equation. The resulting estimates on a Brownian path first bound the means without a smallness hypothesis on them.
+
+\head{Two candidates.}
+A bound on each candidate need not control their difference relative to its own size. Sections 7--10 give such a bound, with polynomial cost in $K$ for the fourth moment and for the radius needed to approximate the difference by a local function of the noise. Interpolation with the second moment costs only a constant at the exponent paired with $p$ of order $L$ in (6).
+
+\head{Removing the entrance.}
+In Sections 11--13 we use the exact response at rates $1/t$ to a forcing in both species. Early forcing is averaged over space, with a polynomial loss offset by moving the early cutoff to $K^{-C}$ times the observation time. From this cutoff up to the observation time the exact response costs only $O(L)$. Thus (6) gives a strict contraction at large $K$.
+
+\head{Balanced expansion.}
+Sections 14--16 apply the same response to one solution, with the initial charge retained. The nonlinear term is quadratic. Iterating the moment inequality from (6) gives a relative estimate even when $\sigma$ tends rapidly to zero. Direct heat integrals yield (4)--(5). Section 17 describes the checks and limitations.
+
+\parttitle{units}{2. Scales, means and Gaussian derivatives}
+\noindent Throughout let $K$ be sufficiently large and use (1). Put $Q=[-1/2,1/2]^4$, $Q_j=Q+j$, $j\in\bbZ^4$. Choose $T>0$ so that
+\[
+                2T |\theta|\le K^{-4}.
+\]
+For any $s\le2T$ and spatial center $z$ use scaled densities $s a(st,z+\sqrt s\,x)$, $s b(st,z+\sqrt s\,x)$. The equations retain their form, with the same strength, a rescaled standard white noise and bias $s\theta$. Suppress the change in notation. When $\theta=0$, $T$ is arbitrary. For each fixed translation the measurable maps commute almost surely with translation of the noise by joint stationarity. This also gives joint stationarity for a pair on the same noise.
+
+We write $\bar f(t)=\EE f(t,0)$, $f^\circ=f-\bar f$, and $\|\cdot\|_p$ for the probability norm, including any independent auxiliary path when indicated. Spatially constant means of the two species differ by the bias and are nonincreasing. In unscaled coordinates put
+\[
+       M=\max\left(1,\sup_{0<t\le2T} t\max(\bar a(t),\bar b(t))\right).
+\]
+Initially this is finite by the fixed-model estimates (U5). In every scaling above, for $0<t\le1$,
+\[
+  1/t-K^{-4}\le\bar a(t),\bar b(t)\le M/t,\qquad
+                     \bar a'(t)=\bar b'(t)=-\EE[ab](t).              \tag{7}
+\]
+Use (I2) for the smaller mean and $x/(e^x-1)\ge1-x$ for $x\ge0$, by continuity at zero. The identities use stationarity.
+
+\head{Constants.}
+Symbols $C,c>0$ can change. They are uniform over the parameters in (1), the chosen time and spatial center, unless dependence is indicated. Constants in asymptotic estimates may depend on the fixed $\varepsilon$. We always take $K$ large enough for the finitely many indicated fixed moment multipliers.
+
+\parttitle{derivative}{2.1. Two useful bounds}
+\noindent On a positive strip the derivative (U2) of $a,-b$ is obtained from the two state densities of a switching motion multiplied by $\sigma$, starting in the fast state from point $y$ at a time tending to zero. Use this statement weakly by testing against smooth functions and then taking limits. For the total density $P$ of the motion from time $s_0$ we use [R], (3),
+\[
+ \int_d^e\!\!\int e^{2\zeta\cdot(x-y)} P(t,x)^2\dx\dd t
+          \le\frac{\exp(4K(e-s_0)|\zeta|^2)}{4\pi^2(d-s_0)}
+                           \qquad(0<s_0<d<e).                      \tag{8}
+\]
+
+\head{Integrated variance.}
+In the scaled coordinates
+\[
+          \int_{1/2}^1 (\vr a+\vr b)(t)\dd t\le C\sigma^2 .        \tag{9}
+\]
+Indeed use the Gaussian Poincar\'e inequality in $L^2([1/2,1]\times Q)$ and (8) at zero tilt. In expectation, integrating the squared kernel in $y$ with terminal $x$ fixed equals integrating in $x$ with $y$ fixed, by stationarity. The bound passes to the derivative by weak compactness and (U2). More explicitly products of smooth terminal tests, smooth tests in $y$ and bounded Gaussian cylinder functions identify any weak limit in the product $L^2$ space. A countable basis gives the Hilbert-valued Poincar\'e bound.
+
+Consequently $M\le C(1+\sigma)\le CK$. Indeed (7) gives
+\[
+       2M\ge\int_{1/2}^1\EE ab
+         \ge \tfrac12\bar a(1)\bar b(1)-C\sigma^2 .
+\]
+Unless $M=1$, take scales approaching the defining supremum. The means at time one differ by at most $K^{-4}$. This bounds $M^2$ by $C(M+\sigma^2)$. At balance there is also the estimate
+\[
+                         0\le t\bar a(t)-1\le C\sigma^2.           \tag{10}
+\]
+Use $(t^2(\bar a-1/t))'\le t^2(\vr a+\vr b)/2$ in original coordinates and sum (9) on dyadic intervals down to zero.
+
+\parttitle{heat}{2.2. Heat averages at a chosen time}
+\noindent For $U=a$ or $b$, any $h,t>0$ and $p\ge2$, we have
+\[
+           \|\Th_h U(t,x)-\bar U(t)\|_p
+                  \le C\sqrt p\,\sigma\,\frac{h+Kt}{h^2}.           \tag{11}
+\]
+Indeed the derivative in (U2) as a function of $y$ is bounded in absolute value by
+\[
+         \sigma(4\pi h)^{-2}\exp\!\left(-\frac{|x-y|^2}{4(h+Kt)}\right).
+\]
+Test the switching motion at time $r\le t$ with the exponential having parameter $h+K(t-r)$. In each state its backward heat derivative is nonpositive since the diffusivity is at most $K$. This gives the claim at any starting time, and then in the weak limit. One can use increasing compact cutoffs on the terminal Gaussian first. Its spatial $L^2$ derivative norm in the noise variables is therefore at most $C\sigma(h+Kt)/h^2$. Gaussian concentration proves (11).
+
+\head{A Gaussian moment principle.}
+We also use the following Hilbert-valued version. If the Hilbert--Schmidt norm of the weak Gaussian derivative of a square-integrable Hilbert-valued functional is bounded almost surely by $D$, its centered probability $L^p$ norm is at most $C\sqrt p\,D$. The same holds for the difference under an independent replacement of a subspace if the derivative bound refers only to that subspace.
+
+For clarity, first condition on the complementary coordinates. Gaussian Poincar\'e bounds the conditional root mean square about the conditional mean by $D$. Apply scalar Gaussian concentration to the norm about that mean, whose derivative is bounded by $D$. The argument follows in infinite dimension by finite coordinate conditional expectations, approximation by smooth Gaussian convolutions and Fatou. Conditional expectations in the retained derivative coordinates preserve the bound by Jensen, as does Ornstein--Uhlenbeck smoothing. The conditional derivative assertion follows by testing with products in the two sets of coordinates. The triangle inequality gives the replacement bound.
+
+\parttitle{bheat}{3. Bounding a slower heat average}
+\noindent We work at unit final time. For $u\in[1/8,1]$, $\ell\ge0$ and $2\le p\le4L^2$, set
+\[
+                       B_*=K\sqrt{M\tau L}.
+\]
+We claim
+\[
+       \|\Th_\ell b(u,x)\|_p\le C\left(M+\frac{B_*}{1+\ell}\right),
+       \qquad \|a(u,x)\|_p\le C M.                                \tag{12}
+\]
+We use the identity operator at $\ell=0$. Since $a$ is a heat subsolution, the second bound follows from (11) starting at $u/2$ with parameter $Ku/2$, using $\tau L\le1$.
+
+For $0<s\le1/16$, use $b(u)\le\Th_{u-s}b(s)$ and (11). The resulting estimate is
+\[
+ \|\Th_\ell b(u,x)\|_p
+    \le C\left(\frac M s+\frac{\sigma L}{1+\ell}
+                                 +\frac{\sigma L K s}{(1+\ell)^2}\right).
+\]
+Take
+\[
+                s=\min\left(\frac1{16},
+                      (1+\ell)\sqrt{\frac M{\sigma L K}}\right).
+\]
+The first and third terms cost at most $C(M+B_* /(1+\ell))$ combined. The second uses $\sigma L\le B_*$ since $\tau L\le M$. This proves (12).
+
+\head{Role of the earlier time.}
+There is no initial pointwise bound on the slower density close to $1/u$ in this argument. The crude estimate (12) at zero heat lag can still grow as a power of $K$. The factor $(1+\ell)^{-1}$ will allow integration through the intermediate heat lags, with a prefactor $1/K$ from changing time to the fast heat parameter. The rough bound $M\le CK$ implies $B_*\le C K^{3/2}$. All moments in (12) therefore have at most polynomial cost.
+
+\parttitle{path}{4. Integrating on a path of the slower species}
+\noindent Let $Y$ be Brownian motion of generator $\Delta$, independent of the fields, starting at a deterministic point or an independent random point. Put
+\[
+       q=L^2,\qquad
+       \rho=(L\tau)^{1/3}+L^{3/2}\sqrt\tau+L^2/\sqrt K.
+\]
+The central estimate on the product probability space is
+\[
+ \boxed{\quad
+    \left\|\int_{1/2}^1 \big(a(u,Y_{1-u})-\bar a(u)\big)\dd u\right\|_q
+                          \le C M \rho .\quad}                       \tag{13}
+\]
+In particular, with $d_*=\min(1/3,\varepsilon/2)>0$, (1) gives
+\[
+                           L\rho\le C L^{-d_*}.                      \tag{14}
+\]
+
+\head{A short delay.}
+Set $\delta=(L\tau)^{1/3}+K^{-1}$, which is below $1/8$ for large $K$. With $x=Y_{1-u}$, write
+\[
+  a(u,x)=\Th_{K\delta}a(u-\delta,x)
+         -\frac1K\int_0^{K\delta}
+                  \Th_\ell(ab)(u-\ell/K,x)\dd\ell.
+\]
+The first term differs from $\bar a(u-\delta)$ by at most $CL\tau/\delta^2\le C\delta$ in $L^q$ by (11). The integrated difference of the two means at $u-\delta$ and $u$ costs at most $CM\delta$ by monotonicity and shifting the integration interval. It remains to bound the integral in $\ell$ of
+\[
+         D_\ell=\int_{1/2}^1\Th_\ell(ab)(u-\ell/K,Y_{1-u})\dd u .
+\]
+For $0<\ell<K^{-4}$ use (12) in moment $2q$ for the factors, stationarity and Minkowski to obtain $\|D_\ell\|_q\le C M(M+B_*)\le C K^3$. Including $1/K$ the contribution is at most $CK^{-2}$.
+
+\parttitle{exits}{4.1. Counting Brownian exits}
+\noindent For fixed $\ell>0$ divide the path on $[0,1/2]$ into intervals. Starting afresh at each division point, stop at the first displacement of length $\sqrt\ell$ from that point, or after time $\ell$, whichever comes first. Truncate the last interval at $1/2$ and let $N_\ell$ be the resulting number of intervals. We have
+\[
+             \|N_\ell\|_{q}\le C\big(1+\ell^{-1}+\sqrt{q/\ell}\big).
+                                                                       \tag{15}
+\]
+Indeed the untruncated durations have independent laws $\ell H$ by scaling and the strong Markov property, with $H$ the minimum of one and the first exit time of unit radius. For $0<h<1$ the usual coordinate reflection bound gives $\PP(H\le h)\le C e^{-c/h}$. By splitting at $h=\lambda^{-1/2}$ we get
+\[
+                   \EE e^{-\lambda H}\le C e^{-c\sqrt\lambda}
+                                  \qquad(\lambda\ge1).
+\]
+For $\lambda\ge1$ and integer $n\ge1$ this implies
+\[
+      \PP(N_\ell>n)\le\exp\!\left(\frac{\lambda}{2\ell}
+                              +n\log C-cn\sqrt\lambda\right).
+\]
+Take $\sqrt\lambda=c n\ell$ when $n\ge C_1(1+\ell^{-1})$, with $C_1$ large enough to ensure $\sqrt\lambda\ge1$ and absorb $n\log C$. The bound is then at most $e^{-c_1 n^2\ell}$. Integrating the tail proves (15). In particular the partition is finite almost surely.
+
+\head{Direction of the path.}
+The intervals are constructed in forward Brownian time, which is reversed relative to $u$ in (13). After conditioning on the entire auxiliary path, every such interval corresponds to an ordinary fixed interval of $u$. Throughout it the path stays within $\sqrt\ell$ of the chosen starting point in Brownian time. These times and positions are independent of all fields in (2).
+
+\parttitle{loss}{4.2. Paying for the loss by an earlier density}
+\noindent On a path interval written as $d\le u\le d+h$ with $h\le\ell$, let $x_0$ be the starting point in Brownian time. Throughout the interval
+\[
+ p_\ell(Y_{1-u}-z)\le C p_{2\ell+d+h-u}(x_0-z),
+\]
+where $p_\ell$ is the heat kernel. Indeed use $|Y_{1-u}-z|^2\ge |x_0-z|^2/2-\ell$, then compare parameters between $2\ell$ and $3\ell$.
+
+The slower equation gives the exact identity
+\[
+ \begin{aligned}
+ &\int_d^{d+h}\Th_{2\ell+d+h-u}(ab)(u-\ell/K)\dd u\\
+ &\qquad=\Th_{2\ell+h} b(d-\ell/K)-\Th_{2\ell} b(d+h-\ell/K).
+ \end{aligned}
+\]
+The contribution to $D_\ell$ is therefore bounded by a constant times the first heat average evaluated at $x_0$. The evaluation time $d-\ell/K$ is at least $3/8$. Condition on the path and use (12) and the triangle inequality. Then take the path norm and apply (15), obtaining
+\[
+ \|D_\ell\|_q\le C\left(1+\frac1\ell+\frac{L}{\sqrt\ell}\right)
+                     \left(M+\frac{B_*}{1+\ell}\right).
+\]
+Consequently
+\[
+ \begin{aligned}
+ \frac1K\int_{K^{-4}}^{K\delta}\|D_\ell\|_q\dd\ell
+   &\le C M\big(\delta+L/K+L/\sqrt K\big)+ C L B_* /K\\
+   &\le C M\rho .
+ \end{aligned}
+\]
+For the last term use $\int_0^\infty \ell^{-1/2}(1+\ell)^{-1}\dd\ell=\pi$ and bound both logarithmic integrals by $CL$. Since $M\ge1$, $L B_*/K\le M L^{3/2}\sqrt{\tau}$. This proves (13). The partition is used separately at each fixed $\ell$ to estimate a norm. Integration in $\ell$ uses the original measurable $D_\ell$.
+
+\parttitle{mean}{5. Ruling out large means}
+\noindent For any fixed $D>0$, (13) and Markov's inequality give
+\[
+  \PP\left(\left|\int_{1/2}^1 (a(u,Y_{1-u})-\bar a(u))\dd u\right|
+                     > C_D M\rho\right)\le e^{-D L^2}.             \tag{16}
+\]
+For instance multiply the constant in (13) by $e^D$. This estimate will be used with a fixed large $D$, chosen before increasing $K$.
+
+\head{Using the slower equation.}
+Start $Y$ at zero. For $0<s<1$ the killed heat representation gives
+\[
+ b(1,0)=\EE_Y\!\left[b(s,Y_{1-s})
+               \exp\left(-\int_s^1 a(u,Y_{1-u})\dd u\right)\right].
+                                                                       \tag{17}
+\]
+Here $\EE_Y$ integrates only over the auxiliary path. This holds at fixed positive $s$ by localization and the polynomial strip bounds. Apply (16) with $s=1/2$ in (17). On the exceptional set drop the exponential and use Cauchy--Schwarz, with (12) for $b(1/2)$ and stationarity. Taking the remaining expectation yields
+\[
+ \bar b(1)\le \bar b(1/2)
+       \exp\big(-\bar a(1)/2+C_D M\rho\big)+K^{-20}
+\]
+for all sufficiently large $K$, by monotonicity of $\bar a$.
+
+\head{A uniform upper bound.}
+If $M>1$, take scales approaching its supremum. The means at one then have lower limit at least $M-K^{-4}$, while $\bar b(1/2)\le2M$. It follows that
+\[
+         M-K^{-4}\le 2M e^{-(M-K^{-4})/2+C_D M\rho}+K^{-20}.
+\]
+Since $C_D\rho\to0$, this excludes $M\ge4$ for large $K$. Thus $M\le4$. The estimate only used the preliminary polynomial cost from (9) to control the exceptional term. This rules out a large branch of possible means directly from the equations.
+
+\parttitle{global}{5.1. Concentration on a longer interval}
+\noindent Set $s=2^{-n}$, choosing the smallest $n$ with $s\le K^{-2}$. For the path in (17) put
+\[
+        Z=\int_s^1 a(u,Y_{1-u})\dd u,\qquad Z_0=\int_s^1\bar a(u)\dd u.
+\]
+Apply (13) to each dyadic interval $[2^{-j-1},2^{-j}]$, $0\le j<n$. Writing $v=2^{-j}$, the rescaled path is $v^{-1/2}Y_{1-v+vr}$ for $0\le r\le1/2$. It starts at a random position independent of the environment, with Brownian increments independent of that position. The initial scale is reduced, so the same mean bound applies. The factor of time in the density scaling cancels the change of integration variable. Since $n\le C L$ and $M\le4$, the triangle inequality gives
+\[
+            \|Z-Z_0\|_q\le C L\rho ,
+\]
+with $q=L^2$ on the product space. Thus for every fixed $D>0$,
+\[
+              \PP(|Z-Z_0|> C_D L\rho)\le e^{-D L^2}.
+\]
+
+\head{From the path to the density.}
+Let $2\le p\le H L$ with $H\ge1$ fixed. By (14), off the exceptional set the difference of the two exponentials is at most $C_D L\rho\, e^{-Z_0}$. On the exceptional set use the bound one. From (17), Jensen and H\"older we get
+\[
+ \begin{aligned}
+ &\|b(1,0)-e^{-Z_0}\Th_{1-s}b(s,0)\|_p\\
+ &\qquad\le C_D L\rho\,e^{-Z_0}\|\Th_{1-s}b(s,0)\|_p
+                       +\|b(s,0)\|_{2p}e^{-D L^2/(2p)} .
+ \end{aligned}
+\]
+Take $D=100(H+1)$. The last term is at most $K^{-20}$ by (12) at scale $s$, since $1/s\le2K^2$ and $2p\le4L^2$ for large $K$. By (7), $e^{-Z_0}\le s e^{K^{-4}}$, while (11) bounds the fluctuation of $\Th_{1-s}b(s)$ by $C\sigma\sqrt p$. Hence
+\[
+                  \|b^\circ(1,0)\|_p\le C_H L\rho .                \tag{18}
+\]
+
+\parttitle{rough}{6. A first estimate near the homogeneous entrance}
+\noindent We will bootstrap (18) so that the error can pay for a logarithmic factor. For each fixed $H\ge1$, define, now in unscaled units of (2),
+\[
+ \begin{aligned}
+   D_p(a)&=\sup_{0<t\le2T}\|t a(t,0)-1\|_p,&
+   D_p^\circ(a)&=\sup_{0<t\le2T}t\|a^\circ(t,0)\|_p
+ \end{aligned}
+\]
+and similarly for $b$. All estimates with $2\le p\le H L$ allow a change to another fixed multiplier of $L$ by taking $K$ sufficiently large.
+
+\head{Means.}
+For either species, for example $a$, (7) gives
+\[
+   \big(t^2(\bar a-1/t)\big)'
+          \le t^2\big(|\theta|\bar a+|\cov(a,b)|\big).
+\]
+Use the lower bound of (7) as well. Integration from zero, using $M\le4$ and the choice of $T$, shows that
+\[
+   \sup_{t\le2T}(|t\bar a-1|+|t\bar b-1|)
+          \le C\big(K^{-4}+D_2^\circ(a)D_2^\circ(b)\big).           \tag{19}
+\]
+The right side is at most $C L\rho$ by (12) and (18). It follows that $D_p(b)\le C_H L\rho$.
+
+\head{Faster density.}
+At unit scale use the equation for $ra(r)$ on the last half of the interval,
+\[
+        a(1)=\tfrac12\Th_{K/2} a(1/2)
+           -\int_{1/2}^1\Th_{K(1-r)}\big((rb(r)-1)a(r)\big)\dd r . \tag{20}
+\]
+The initial term differs from one by at most $C_H(L\rho+\tau\sqrt L)$ in $L^p$ by (11) and (19). The integral costs $C_H L\rho$ by H\"older at $2p$, (12), and the bound just obtained for $b$. Thus
+\[
+                 D_p(a)+D_p(b)\le C_H L^{-d_*}.                    \tag{21}
+\]
+
+\parttitle{refine}{6.1. Improvement to the needed rate}
+\noindent Center (20). Split the integrand by
+\[
+   \big((rb-1)a\big)^\circ
+       = r\bar a\, b^\circ + (r\bar b-1)a^\circ
+                                +r(a^\circ b^\circ)^\circ .
+\]
+For the first term, (11) and (21) give
+\[
+ \|\Th_{K(1-r)} b^\circ(r,0)\|_p
+                 \le C_H\min\big(1,\tau\sqrt L/(1-r)^2\big).
+\]
+Integrate over $1/2\le r\le1$, splitting at $1-r=(\tau\sqrt L)^{1/2}$. For the last two terms use (21) and H\"older. For the initial term use (11). Hence
+\[
+       D_p^\circ(a)
+          \le C_H\big(\sqrt{\tau}\,L^{1/4}
+                              + L^{-d_*} D_{2p}^\circ(a)\big).
+\]
+Iterate a fixed integer number $m$ of times with $m d_*>3$. The largest moment multiplier required is finite for each fixed $H,\varepsilon$. By (1), $\sqrt{\tau}\,L^{1/4}\le L^{-9/4}$, so $D_p^\circ(a)\le C_H L^{-9/4}$. Equation (19) then gives $D_p(a)\le C_H L^{-9/4}$.
+
+\head{Longer propagation for the slower density.}
+At unit scale take $s=K^{-2}$ and use
+\[
+      b(1)=s\Th_{1-s} b(s)
+            -\int_s^1\Th_{1-r}\big((ra(r)-1)b(r)\big)\dd r .
+\]
+The initial term differs from one by at most $C_H(L^{-9/4}+s\sigma\sqrt L)$ by (11) and (19). The integral costs at most
+\[
+               C D_{2p}(a)(1+D_{2p}(b))\int_s^1\frac{\dd r}r
+                       \le C_H L^{-5/4}.
+\]
+Use (21) at the last step. This proves (6). The short estimate for the fast species followed by the longer one for the slow species allows the exponent $5+\varepsilon$ in (1).
+
+\parttitle{relative}{7. Quantitative localization of a pair}
+\noindent Work at scales $v\le T$, so that scaled time two is covered by Section 6. Write
+\[
+ \begin{gathered}
+   J=[1/32,2],\quad I=[1/32,1/16],\quad \lc=[1,2]\times Q,\\
+   A=a^1-a^2,\quad B=b^1-b^2,\quad Z=(A,-B),\quad X=|Z|_1,\\
+   c_0=(a^1+a^2)/2,\qquad e_0=(b^1+b^2)/2 .
+ \end{gathered}
+\]
+Primes denote replacement of the scaled noise outside the radius-$R$ ball by an independent sample, common to both candidates. Put $Y_0=Z-Z'$. Write $\|V\|_{p,r;G}$ for the $L^p(\PP)$ norm of $\|V\|_{L^r(G)}$, with $\ell^1$ on vectors. For $p\ge2$ let
+\[
+     B_p=\sup_{v,z}\|X\|_{p,2;\lc},\qquad
+     R_p(R)=\sup_{v,z}\|Y_0\|_{p,2;\lc}
+\]
+using all centers $z$ as well as scales $v$. The radius is taken about the scaled origin in each case.
+
+\head{Target.}
+In Sections 7--10, $C(Kp)^C$ denotes a polynomial upper bound with fixed exponents independent of $K,p$. We show
+\[
+ \begin{aligned}
+     B_p&\le C(Kp)^C B_2,\\
+     R_p(R)&\le C(Kp)^C e^{-c R^2/K} B_2
+                          \qquad(R\ge C(Kp)^C).
+ \end{aligned}                                                      \tag{22}
+\]
+The exponent $c>0$ in Gaussian tails is unrelated to $c_0$. The proof uses the averaging argument of \emph{Uniform-Entrance} [U] and [R] with several changes. Dependence on $\sigma$ through $\sigma\le K$ is harmless for polynomial bounds. This permits direct control of an absolute rate change by the Gaussian derivative. We keep a factor of $\sigma$ when needed later.
+
+\parttitle{absolute}{7.1. Absolute changes on fixed cylinders}
+\noindent Let $U=(a,b)$ be a single candidate. On fixed bounded spatial boxes and compact time intervals inside $(0,2]$, its local supremum has probability norm at most $C K^2\sqrt p$. Use the heat subsolution from an earlier fixed time below the interval. For $d=1,K$, the kernel from there, with terminal point in a fixed box, is bounded by $C d^{-2}e^{-c|y|^2/d}$ after centering. Minkowski and (11) at a still earlier time prove the assertion, using $M\le4$. Hence also $B_p\le CK^2\sqrt p$.
+
+For a fixed cylinder $G$ of this type with spatial center $j$, for $R$ above a fixed constant and $|j|\le R/4$, we have
+\[
+       \|U-U'\|_{p,2;G}
+           \le C \sigma K\sqrt p\,e^{-c R^2/K}.                    \tag{23}
+\]
+Indeed for $y$ outside the ball, optimize the tilt of (8) toward $j$ to bound the squared kernel integral on $G$ by $C e^{-c|y-j|^2/K}$. Integrating over such $y$ costs at most $C K^2 e^{-c R^2/K}$. The deterministic bound on the derivative Hilbert--Schmidt norm passes to the weak limit in (U2). The set of kernels satisfying the almost sure bound is convex and closed in product $L^2$, hence weakly closed. Apply Section 2.2. For a completely independent copy use the same estimate without the exponential, integrating over all $y$.
+
+\head{Enlarging the cylinder.}
+We may enlarge a fixed cylinder by fixed amounts in space and toward earlier times while remaining on a positive strip. In (23) and below, the lower constant on $R$ may be increased to account for these fixed boxes. For $X$ in any such cylinder the $L^p(\PP;L^2)$ norm is at most $C B_p$ by covering with a finite number of dyadic strips and cubes, all using subscales of $v$. For example the strip $[1/32,1/16]$ is covered by cubes of side $\sqrt{1/32}$ with the corresponding time scaling.
+
+\parttitle{interior}{7.2. An interior estimate}
+\noindent Suppose $Z_*$ solves a two-component linear system with diffusivities $K,1$ and a zero-order matrix of supremum norm $H$ on an enlarged cylinder $G^+$. For the inner cylinder $G$ (same upper time allowed),
+\[
+       \|Z_*\|_{L^\infty(G)}
+              \le C(K+H)^4\|Z_*\|_{L^2(G^+)}.                      \tag{24}
+\]
+Use four nested cutoffs, each vanishing below the earlier time and off the larger spatial region. For a component $u$ with $u_t-d\Delta u=f$, the equation after multiplying by $\chi$ has right side
+\[
+             \chi f+(\chi_t+d\Delta\chi)u-2d\nabla\cdot(u\nabla\chi).
+\]
+On the finite time horizon the heat kernel and its gradient have space-time $L^{8/7}$ norms bounded uniformly for $d\ge1$. Indeed their spatial norms at lag $h$ are $C(dh)^{-1/4}$ and $C(dh)^{-3/4}$ respectively. Young's inequality thus reduces the reciprocal exponent by $1/8$ per cutoff. Starting with $L^2$, the four steps give (24).
+
+\head{Consequences.}
+Both the pair difference $Z$ and the signed difference of one candidate from its own resampling satisfy such a system with arithmetic mean rates. By (23)--(24), Section 7.1 and H\"older,
+\[
+ \begin{aligned}
+    \|X\|_{p,\infty;G}&\le C(Kp)^C B_{2p},\\
+    \|U-U'\|_{p,\infty;G}
+                  &\le C (Kp)^C \sigma\,e^{-cR^2/K}
+                                  \quad (|j|\le R/4).
+ \end{aligned}                                                       \tag{25}
+\]
+Again the second estimate applies to a completely independent copy without the exponential. In particular at balance, by conditional Jensen and (10),
+\[
+          \|U-(1/t,1/t)\|_{p,\infty;G}\le C(Kp)^C \sigma .         \tag{26}
+\]
+Here $\sigma^2\le K\sigma$. The estimates apply with constants independent of any translation of the cylinders with the prescribed resampling geometry.
+
+\parttitle{comparison}{8. A comparison with a changed exterior}
+\noindent For $\risk=\operatorname{diag}(K,1)$ write
+\[
+        \Bk(c,e)z=(-ez_1+cz_2,ez_1-cz_2).
+\]
+Then $Z_t=\risk\Delta Z+\Bk(c_0,e_0)Z$ and
+\[
+ (Y_0)_t=\risk\Delta Y_0+\Bk(c_0,e_0)Y_0+\Bk(c_0-c_0',e_0-e_0')Z'.
+\]
+Put $\Lambda=|c_0-c_0'|+|e_0-e_0'|$. We claim the pathwise estimate
+\[
+ \begin{aligned}
+  \|Y_0\|_{L^2(\lc)}
+     \le C K^C\sum_j e^{-c|j|^2/K}\big(&\|Y_0\|_{L^2(I\times Q_j)}\\
+                            &+\|\Lambda X'\|_{L^2(J\times Q_j)}\big).
+ \end{aligned}                                                       \tag{27}
+\]
+
+\head{Positive majorant.}
+Start at any $s\in I$ with the absolute values of the two components and propagate by the positive switching system, adding the componentwise absolute values of the forcing. By the switching representation the total $V$ dominates $|Y_0|_1$ and has equation
+\[
+       V_t=\Delta(\gamma V)+G,\quad
+       1\le\gamma\le K,\quad 0\le G\le 2\Lambda X'.
+\]
+The process can be stopped on large balls and the stopping removed by the displacement bound and polynomial growth. For estimates, decompose the initial data and forcing by cubes, using the same fixed switching rates for every part. Each part has a total solving this displayed equation with its own ratio $\gamma$, and its own nonnegative data and source.
+
+The heat estimate below treats each part in $L^2$ from the start of the strip. This avoids applying a point-source bound right up to the observation time, where its constant would diverge.
+
+\parttitle{energy}{8.1. Weighted energy with a source}
+\noindent For one part put $W=e^{\zeta\cdot x} V$, $G_\zeta=e^{\zeta\cdot x}G$, $h=|\zeta|^2+1/K$, $J_h=(h-\Delta)^{-1}$, and $E=\langle W,J_h W\rangle$ in space. The calculation of [R], Section 2, gives
+\[
+ \begin{aligned}
+  E'/2={}&-\int\gamma W^2+
+     \int\gamma W\big((h+|\zeta|^2)J_h W+2\zeta\cdot\nabla J_h W\big)\\
+    &+\langle G_\zeta,J_h W\rangle .
+ \end{aligned}
+\]
+This can be done first with a nonnegative spatial mollifier on $W$ and on its flux. The new ratio is still in $[1,K]$. For one cube all the weighted measures have finite masses on the strip by bounded diffusivity. Thus the mollified identities pass by weak compactness in the resulting bounds. By Fourier transformation the squared norm inside the parentheses is at most $4h E$. Also $\|J_hW\|_2^2\le K E$. Weighted Young yields
+\[
+            E'\le-\|W\|_2^2+(4Kh+1)E+K\|G_\zeta\|_2^2.
+\]
+Use the integrating factor on $[s,2]$ and $E(s)\le K\|W(s)\|_2^2$ to get
+\[
+         \int_s^2\|W\|_2^2\dd t\le C K e^{CK|\zeta|^2}
+                 \left(\|W(s)\|_2^2+\int_s^2\|G_\zeta\|_2^2\dd t\right).
+\]
+For the part supported initially and forced in $Q_j$ take $\zeta=-c_1 j/K$ with $c_1>0$ sufficiently small. From the two cubes the squared weight cost is at most $e^{2\zeta\cdot j+4|\zeta|}$, giving Gaussian decay after the preceding loss. Sum the norms, then average $s$ over $I$. This proves (27), including the $L^2$ control at zero time lag.
+
+\parttitle{iterate}{8.2. Iteration in the radius}
+\noindent For $|j|\le R/4$, (25) gives
+\[
+           \|\Lambda X'\|_{p,2;J\times Q_j}
+              \le C (Kp)^C e^{-cR^2/K} B_{2p}.                    \tag{28}
+\]
+Use $\sigma\le K$. For the initial term cover $Q_j$ by a fixed number of cubes of side $\sqrt{1/32}$ with centers in $Q_j$. At each center the two noises coincide in a ball of radius $2R$ in the smaller scale since $R/4+1+2R/\sqrt{32}\le R$ for large $R$. Couple to a third noise retaining that ball and independent outside it. Each comparison has the common resampling law for a pair at scale $v/32$. Thus
+\[
+                    \|Y_0\|_{p,2; I\times Q_j}\le C R_p(2R).
+\]
+For $|j|>R/4$ both terms cost at most $C(Kp)^C B_{2p}$ by H\"older and Section 7.1. Retain half of the exterior exponential. Since $\sum_j e^{-c|j|^2/K}\le C K^2$, (27) implies
+\[
+           R_p(R)\le C(Kp)^C
+                    \left[R_p(2R)+e^{-cR^2/K}B_{2p}\right].
+\]
+For $R\ge C(Kp)^C$ after increasing constants, iteration gives
+\[
+                   R_p(R)\le C(Kp)^C e^{-cR^2/K}B_{2p}.            \tag{29}
+\]
+Indeed the successive ratios in the sum are bounded by a fixed polynomial times $e^{-3cR^2/K}$, which is below $1/2$. The terminal term vanishes by the absolute estimate (23). The next step removes the increase of moment order on the right side. Finiteness of $B_p$ alone would not suffice to replace $B_{2p}$ by a multiple of $B_2$ independent of the size of the difference.
+
+\parttitle{sum}{9. The cost of independence}
+\noindent We use the moment argument from [U], Sections 9--9.1. For clarity, if $V_i$ are independent centered variables with probability norms bounded by $b_2,b_p$ in orders $2,p$ for even $p\ge4$, and $0\le w_i\le1$, $\sum w_i\le N$, then
+\[
+                \left\|\sum_i w_i V_i\right\|_p
+                        \le p\big(\sqrt N b_2+N^{1/p} b_p\big).
+\]
+Expand a finite sum. Partitions with singletons vanish. Each block of size $k\ge2$ contributes at most $N b_2^{2(p-k)/(p-2)} b_p^{p(k-2)/(p-2)}$ after dropping distinctness constraints and interpolating. The product for $m$ blocks is bounded by the larger of the two endpoint products at $m=1,p/2$, since the logarithm of the bound is affine in $m$. There are at most $p^p$ partitions. This proves the estimate and extends by approximation.
+
+\head{Averaging from smaller boxes.}
+Take integers $J_0\ge1$ and $N_0\ge4$, and let $s=N_0^{-2}$. As in [U], propagate absolute data from times averaged over $[s,2s]$. By (8) the $L^2(\lc)$ norm of the kernel from $y$ at each starting time is bounded by $C e^{-c|y|^2/K}$. Tiling by $\sqrt{s}\,Q_i$ therefore gives
+\[
+ \begin{gathered}
+  \|X\|_{L^2(\lc)}
+    \le C N_0^{-2}\sum_{i\in\bbZ^4} w_i Y_i,\qquad
+      Y_i=s^{-1/2}\|X\|_{L^2([s,2s]\times\sqrt s\, Q_i)},\\
+    w_i=e^{-c|i|^2/(KN_0^2)},\qquad \sum_i w_i\le C K^2 N_0^4.
+ \end{gathered}
+\]
+For each box the time average has factor $1/s$ and Cauchy--Schwarz gives $s^{3/2}$ from its volume. The extra $\sqrt s$ in the definition of $Y_i$ gives the factor $s=N_0^{-2}$. At scale $sv$, $\|Y_i\|_p\le B_p$.
+
+\parttitle{moments}{9.1. Closing the moment estimate}
+\noindent Replace $Y_i$ by its conditional mean on the noise ball of radius $J_0\sqrt{s}$ around $\sqrt{s}\,i$. By Jensen and the reverse triangle inequality the replacement error per variable is at most $R_p(J_0)$. The expectations cost $B_2$ each. Center the conditional means and split by residues modulo $2J_0+1$ on each coordinate. In each of at most $81 J_0^4$ classes the balls are disjoint up to null sets. Apply Section 9 with $b_2=2B_2$, $b_p=2B_p$ and $N=C K^2 N_0^4$.
+
+Collecting the terms and using $4/p-2\le-1$ gives
+\[
+ \begin{aligned}
+ B_p\le C K^C\big[&(N_0^2+p J_0^4)B_2
+            +(pJ_0^4/N_0)B_p + N_0^2 R_p(J_0)\big].
+ \end{aligned}
+\]
+Take $J_0=\lceil(Kp)^d\rceil$ with a fixed $d$ large enough for (29), then $N_0=\lceil(Kp)^m\rceil$ with $m$ large enough to absorb the $B_p$ term. By (29) the coefficient left on $B_{2p}$ is at most a fixed polynomial times $e^{-c(Kp)^{2d}/K}$. Increasing the lower threshold on $K$ gives for some fixed $g\ge1$
+\[
+                 B_p\le C(Kp)^g B_2+2^{-2gp} B_{2p}.
+\]
+Iterate by doubling. The successive terms with $B_2$ have ratios at most $2^{g-2gp}$ and the terminal term vanishes by $B_p\le CK^2\sqrt p$. This proves the first line of (22) for even $p\ge4$, then for every $p\ge2$ by monotonicity. The second follows from (29).
+
+\head{A stronger local norm.}
+In particular the $L^4$ norm of $X$ on the product of the noise space with $\lc$ is at most $C K^C B_2$, by (25) and (22). This bound will be interpolated with the defining second moment.
+
+\parttitle{source}{10. Two forcings}
+\noindent We will use the same linear operator on a pair difference and on the deviation of one solution from $1/t$ at balance. In the two cases, respectively, set
+\[
+ \begin{aligned}
+        f_{\rm pair}&=(t e_0-1)A+(t c_0-1)B,\\
+        f_{\rm one}&=t(a-1/t)(b-1/t).
+ \end{aligned}
+\]
+Both transform like densities under the scaling in Section 2. We only use $f_{\rm one}$ when $\theta=0$. In the pair case (6) gives
+\[
+                     \|f_{\rm pair}\|_{2,2;\lc}
+                                     \le C L^{-5/4} B_2.           \tag{30}
+\]
+Indeed use H\"older on the product of space-time and probability with exponents $L$ and $q_1=2L/(L-2)$. The first factor costs $C L^{-5/4}$ by (6) at each point, then integration. The other factor is the product-space $L^{q_1}$ norm of $X$, at most $B_2^{1-4/L}(C K^C B_2)^{4/L}\le C B_2$ using Section 9.1.
+
+\head{Resampling.}
+Write $F$ for either forcing, with $S=B_2$ for $f_{\rm pair}$ and $S=\sigma^2$ for $f_{\rm one}$. In both cases
+\[
+ \begin{aligned}
+   \|F\|_{p,2;\lc}&\le C (Kp)^C S,\\
+   \|F-F'\|_{p,2;\lc}&\le C(Kp)^C e^{-cR^2/K} S
+                                 \qquad(R\ge C(Kp)^C).
+ \end{aligned}                                                        \tag{31}
+\]
+For the pair, use (25) for the change in rates multiplied by $X'$ and (22) on the vector change multiplied by the original rates, with probability moments $2p$. Use the absolute bounds in Section 7.1 and $\sigma\le K$. For one field use (25)--(26) on the products. Here retaining both factors of $\sigma$ matters when it is very small.
+
+\parttitle{average}{10.1. An estimate after heat averaging}
+\noindent Return temporarily to unscaled fields and let $v\le T$. For a deterministic measurable function $h$ on $[v,2v]$ with
+\[
+          h_*\le h(s)\le K h_*,\qquad h_*\ge v ,
+\]
+and any measurable deterministic coefficient $|\beta(s)|\le1$, (31) implies
+\[
+ \left\|\int_v^{2v}\beta(s)\Th_{h(s)} F^\circ(s,x)\dd s\right\|_p
+                        \le C(Kp)^C\,\frac v{h_*} S .              \tag{32}
+\]
+We give the proof because the range of $p$ and the polynomial cost will be used together.
+
+At scale $v$ centered at $x$, the time and density factors cancel. Put $H=h_*/v\ge1$. In each cube $Q_i$ the scaled kernel is bounded by $C H^{-2}w_i$ with $w_i=e^{-c|i|^2/(KH)}$, and $\sum_i w_i\le C K^2 H^2$. The centered contribution from this cube, divided by $H^{-2}w_i$, is a centered random variable of norm at most $C(Kp)^C S$ in probability order $p$, by (31). Its conditional projection error on the noise ball of radius $R$ centered at $i$ has the extra factor $e^{-cR^2/K}$ for $R\ge C(Kp)^C$ by Jensen applied to the resampling in (31).
+
+Take even $p\ge4$, rounding up if necessary. Start with conditional projections at $R_0=\lceil C(Kp)^C\rceil$ and sum the increments through radii $2^j R_0$. At radius $R$, split into residues modulo $2R+1$. With a common upper bound $b$ for the norms of the local variables, Section 9 bounds the weighted sum over the classes together by
+\[
+           C p R^4 K H b ,
+\]
+before multiplying by $H^{-2}$. For the initial projections take $b=C(Kp)^C S$, and for an increment ending at $R$ include $C e^{-cR^2/(4K)}$. The increment sum costs only a further polynomial. Convergence follows from the projection error, first on finite sets of cubes and then by the summable weights. This proves (32).
+
+\parttitle{response}{11. Exact response at the reference rates}
+\noindent Take $(U,V)=(A,B)$ for the pair, and $(U,V)=(a-1/t,b-1/t)$ at balance for one field. With $F$ the corresponding forcing from Section 10,
+\[
+ \begin{aligned}
+     U_t&=K\Delta U-(U+V)/t-F/t,\\
+     V_t&=\Delta V-(U+V)/t-F/t.
+ \end{aligned}                                                      \tag{33}
+\]
+In the first case expand the difference of products using $c_0,e_0$. In the second subtract the homogeneous solution. For $d=K,1$ and $0<s<t$ define
+\[
+  \mathcal C_d(t,s)=\Th_{d(t-s)}
+          -\frac1t \int_0^{t-s}\Th_{t-s+(K-1)r}\dd r .
+\]
+
+\head{Equal data at time $s$.}
+The solution of (33) with zero forcing and initial data $(h,h)$ at time $s$ is
+\[
+              \frac{s}{t}\binom{\mathcal C_K(t,s) h}
+                                      {\mathcal C_1(t,s) h}.         \tag{34}
+\]
+For instance in one Fourier mode of eigenvalue $\omega=|\xi|^2$ put $u=tU$, $v=tV$, $P=u-v$. Then
+\[
+   u'=-K\omega u-v/t,\qquad v'=-\omega v-u/t,\qquad
+    (\partial_t+\omega)(\partial_t+K\omega)P=0 .
+\]
+The last identity follows by differentiating $P'=-(K\omega)u+\omega v+P/t$. For equal data,
+\[
+         P=s\big(e^{-K\omega(t-s)}-e^{-\omega(t-s)}\big) h .
+\]
+Recover $u,v$ using the expression for $P'$ or substitute (34) directly. At zero frequency both outputs equal $(s/t)^2 h$. These identities extend to polynomially bounded data on strips by the heat formulas. Each $\mathcal C_d$ is a signed mixture of heat operators of total absolute weight at most two, and on constants acts by $s/t$.
+
+\parttitle{linear}{11.1. The incoming charge}
+\noindent For the pair put $U_0=V_0=0$. For one field at balance put
+\[
+        \binom{U_0(t)}{V_0(t)}=
+             \sigma\int_0^1\binom{z}{-(1-z)}
+                    \Th_{t(1+(K-1)z)}\Wh\dd z .
+\]
+This solves (33) with $F=0$ and has charge trace $\sigma\Wh$. For example
+\[
+ (\partial_t-K\Delta)U_0
+   =-\frac{\sigma}{t}\int_0^1 z(1-z)\partial_z
+                                     \Th_{t(1+(K-1)z)}\Wh\dd z
+   =-(U_0+V_0)/t
+\]
+by integration by parts. The slower equation gives the same right side.
+
+\head{The formula.}
+For either choice, in original coordinates,
+\[
+    \binom{U(t)}{V(t)}
+       =\binom{U_0(t)}{V_0(t)}
+          -\frac1t\int_0^t
+             \binom{\mathcal C_K(t,s) F(s)}
+                   {\mathcal C_1(t,s) F(s)}\dd s .                 \tag{35}
+\]
+To justify the entrance, first start at $s_0>0$ and subtract the incoming solution. Variation of constants and (34) give the integral from $s_0$. For the remaining initial data write
+\[
+        (U-U_0,V-V_0)=(P_*,0)+(H_*,H_*),\qquad
+        H_*=V-V_0,\quad P_*=U-V-U_0+V_0
+\]
+at time $s_0$. The signed-coordinate switching evolution at rates $1/t$ is a mixture of heat flows with lags in $[t-s_0,K(t-s_0)]$ and absolute weights bounded by one per component for data $(P_*,0)$. Indeed the state chain is independent of position and the heat lag is the time integral of the current diffusivity. The evolved charge part tends to zero in mean square by the common trace, as detailed next.
+
+\parttitle{entrance}{12. Justifying the limit at the entrance}
+\noindent For $t$ fixed and $s_0<t/2$, the heat tests for the term $P_*$ all have lag in $[t/2,Kt]$. The error in the charge trace after such a convolution is bounded in probability $L^2$ by $C_{t,K,{\rm model}}s_0$ by (40), as in \emph{Local-Deficit}, Section 6. The bound also holds for the explicit incoming charge by the heat kernel derivative bound in $L^2$. Thus the heat mixtures applied to $P_*$ vanish. There is no need for uniformity in $K$ in this step.
+
+For the other initial term use (34). Its mean is bounded in modulus after propagation by $C(s_0/t)^2/s_0$, which vanishes. Convolving the centered $H_*$ with any heat kernel in the same lag interval gives bounded probability $L^2$ norms as $s_0\downarrow0$ by (11) and the explicit Gaussian formula. The factor $s_0/t$ in (34) suffices here.
+
+\head{The improper integral.}
+Let $0<t\le2T$. Divide $(0,t]$ into strips $[v,2v]$ with $v=2^{-j}t$, $j\ge1$. Each uses an allowed scale. For $2v\le t/2$, (32) implies for both $d=K,1$
+\[
+  \left\|\int_v^{2v}\mathcal C_d(t,s) F^\circ(s,x)\dd s\right\|_p
+                             \le C(Kp)^C(v/t) S .                  \tag{36}
+\]
+In the second part of $\mathcal C_d$ set $r=z(t-s)$, $0\le z\le1$. Each lag is $b(t-s)$ with $b=d$ or $1+(K-1)z$. For fixed $b$, apply (32) with $h_*=bt/2$, since $h(s)\le 2h_*\le Kh_*$. Then integrate in $z$. The same estimate holds for any subinterval by the coefficient in (32). The mean part uses $\mathcal C_d(t,s)\bar F(s)=(s/t)\bar F(s)$ and (31), so has the same bound by Cauchy--Schwarz in scaled time. The estimates are summable. This proves (35) at each point in $L^2$, with the integral converging also in the higher moments used below.
+
+\parttitle{unique}{13. Contraction and uniqueness}
+\noindent Use $F=f_{\rm pair}$, $S=B_2$. Choose a fixed large $m>0$ and split (35) at $s_*=2^{-n}t$ with $n=\lceil m\log K/\log 2\rceil$. Below $s_*$ use (36) including the mean at $p=2$. Summing the geometric series and taking $m$ sufficiently large gives
+\[
+            \left\|\int_0^{s_*}\mathcal C_d(t,s)F(s,x)\dd s\right\|_2
+                         \le C K^{-2} B_2 .
+\]
+The estimate is on the integral before the prefactor $1/t$ in (35).
+
+On each of the remaining $n$ strips a heat operator is contractive in the probability norm at a point by stationarity and Jensen. Use the absolute weight bound two, Minkowski, and Cauchy--Schwarz on the strip after scaling by $v$. By (30),
+\[
+   \left\|\int_v^{2v}\mathcal C_d(t,s)F(s,x)\dd s\right\|_2
+                 \le 2\|f_{\rm pair}^{[v,x]}\|_{2,2;\lc}
+                 \le C L^{-5/4} B_2.
+\]
+The superscript denotes the rescaling of Section 2. Indeed, by stationarity integrating the scaled squared probability norm at zero over $[1,2]$ is the same as integrating over $\lc$.
+
+The incoming solution for the pair vanishes. Since $n\le C L$, we obtain
+\[
+                \|t X(t,x)\|_2\le C(K^{-2}+L^{-1/4})B_2
+                                      \qquad(0<t\le2T).
+\]
+By the definition of $B_2$, this forces $B_2=0$ for sufficiently large $K$, uniformly in (1). Vanishing throughout the strip follows from Fubini, stationarity and continuity, and propagates to all later times by positive-strip uniqueness. Theorem A follows by the same tightness and mean convergence argument as in the manuscript. \hfill$\square$
+
+\head{One condition for all ratios.}
+There is $c_\varepsilon>0$ giving uniqueness for every finite $K\ge1$ when
+\[
+                    0<\sigma\le\frac{c_\varepsilon K}
+                                          {(1+\log K)^{5+\varepsilon}} .
+\]
+Indeed take $c_\varepsilon\le1$ and apply (1) at large $K$. On the remaining compact interval take it small enough for the small-fluctuation theorem of the manuscript, where the strength is $2\sigma/(K+1)\le2c_\varepsilon$.
+
+\parttitle{expand}{14. A uniform first expansion at balance}
+\noindent We now take $\theta=0$, with $F=f_{\rm one}$, $S=\sigma^2$. All calculations are uniform in $T$. Denote the sum $D_p(a)+D_p(b)$ from Section 6 by $D_p$ and let
+\[
+   E_p=\sup_{0<t\le2T}\left(
+         \|t(a-1/t-U_0)(t,0)\|_p+\|t(b-1/t-V_0)(t,0)\|_p\right).
+\]
+The heat integrals of Section 11.1 have
+\[
+       \|t U_0(t,0)\|_p+\|t V_0(t,0)\|_p
+                                \le C\tau\sqrt{pL}\qquad(p\ge2).
+\]
+Indeed the variance of each is bounded by
+\[
+         \frac{\sigma^2}{16\pi^2}\int_0^1\int_0^1
+               \frac{\dd z\dd w}{(2+(K-1)(z+w))^2}
+                                \le C\tau^2 L ,
+\]
+and these variables are Gaussian.
+
+\head{Time split.}
+Use the cutoff of Section 13 with a larger fixed $m$. For $2\le p\le L$, the polynomial in (36) is bounded by a fixed power of $K$, so the early cost can be made at most $C K^{-10}\sigma^2$. For each later strip use $\|s F(s,0)\|_p\le D_{2p}^2$ by H\"older and the heat bound at a point. We obtain
+\[
+ \begin{aligned}
+     E_p&\le C L D_{2p}^2 + C K^{-10}\sigma^2,\\
+     D_p&\le C\tau\sqrt{pL}+ C L D_{2p}^2.
+ \end{aligned}                                                       \tag{37}
+\]
+In the second line $\sigma\le K$ absorbs the last error. These bounds use (35) with the actual charge, so there is no need to identify a limiting shape of the data separately at each frequency.
+
+\parttitle{dyadic}{14.1. Keeping the small strength factor}
+\noindent At any order $p$ with $2\le p\le L$, (6) and (26) imply both
+\[
+                   D_p\le C L^{-5/4},\qquad D_p\le C K^C\sigma .
+\]
+The second estimate is available at a point by continuity and the local supremum estimate. It is used only to retain a factor of $\sigma$ when this parameter is arbitrarily small.
+
+Fix $p\ge2$. Let $p_j=2^j p$, $0\le j\le n$, with $L/2<p_n\le L$ for large $K$. Choose $C\ge1$ valid for (37) and put
+\[
+          y_j=2C L D_{p_j},\qquad
+          r_j=2C^2\tau L^{3/2}\sqrt{p_j}.
+\]
+Then $y_j\le r_j+y_{j+1}^2/2$ for $j<n$. Since $r_j\le 2C^2\tau L^2=o(1)$, we have $4r_{j+1}^2\le r_j$. By backward induction,
+\[
+                    y_j\le2r_j+y_n^{2^{n-j}} .
+\]
+In fact $(2r+w)^2/2\le4r^2+w^2$. The last power in the estimate at $j=0$ satisfies, for every fixed $N$ and large enough $K$ depending on $N,p$,
+\[
+             y_n^{2^n}\le C K^C\sigma
+                    \big(C L^{-1/4}\big)^{L/(2p)-1}\le K^{-N}\sigma .
+\]
+Here both bounds at the top of the page were used. This proves
+\[
+                      D_p\le C_p\tau\sqrt L
+\]
+for each fixed $p$. Apply it at $2p$ in the first line of (37) to get $E_p\le C_p\tau^2 L^2$, which proves (3). All moment bounds in the iteration hold for the original solution, independently of the higher moments of any proposed approximation.
+
+
+\parttitle{bilinear}{14.2. Higher orders with explicit logarithmic costs}
+\noindent We give a uniform refinement to every fixed order. Write $H=(ta-1,tb-1)$ and $H_1=t(U_0,V_0)/\tau$ at balance. For dimensionless two-component fields $F,G$ define
+\[
+ \mathcal Q(F,G)(t)=
+      -\int_0^t\binom{\mathcal C_K(t,s)}{\mathcal C_1(t,s)}
+                    \big(F_A(s)G_B(s)\big)\frac{\dd s}{s} .
+\]
+Subscripts $A,B$ select components. Equation (35) reads $H=\tau H_1+\mathcal Q(H,H)$. As in the weak-strength expansion of the manuscript, let
+\[
+             H_n=\sum_{\substack{i+j=n\\ i,j\ge1}}\mathcal Q(H_i,H_j),
+                             \qquad n\ge2.
+\]
+Use pointwise probability norms uniformly in $t>0,x$. For each fixed $m\ge1$ and moment $p\ge2$ we will obtain
+\[
+ \begin{aligned}
+     \|H_m\|_p&\le C_{m,p} L^{(3m-2)/2},\\
+     \left\|H-\sum_{j=1}^m\tau^j H_j\right\|_p
+                &\le C_{m,p}\tau^{m+1} L^{(3m+1)/2}.
+ \end{aligned}                                                       \tag{38}
+\]
+These are finite-order estimates as $K$ tends to infinity. The coefficients depend on $K$ and on the common noise, without dependence on $\sigma$.
+
+\head{A useful bound.}
+For a positive number $W$ depending on the parameters, say that a dimensionless field has bounds at size $W$ if its pointwise norms for every fixed $p\ge2$ are at most $C_p W$ and the resampling errors at $(t,x)$ outside $B(x,R\sqrt t)$ satisfy
+\[
+               \|F-F'\|_p\le C_p K^{C_p} W e^{-c_p R^2/K}
+                                \quad(R\ge C_p K^{C_p}).
+\]
+The fields are spatially stationary measurable maps of the noise commuting with translations. The constants throughout this argument can also depend on the fixed order.
+
+\parttitle{resamp2}{14.3. Bilinear estimate}
+\noindent If $F,G$ have bounds at sizes $W_1,W_2$, then $\mathcal Q(F,G)$ has bounds at size $L W_1W_2$. To prove this put $D=F_A G_B$, $W=W_1W_2$. H\"older gives the input bounds for $D$ at size $W$. The density $D(s)/s$ therefore satisfies (31) with $S=W$ for each fixed moment and polynomial constants allowed to depend on it. Indeed for a cylinder at scale $v$, each point with $v\le s\le2v$ has a noise ball of radius $(R/4)\sqrt{s}$ inside the retained ball of radius $R\sqrt v$ when $R$ is large. Use the third-noise comparison of Section 8.2. Minkowski gives the mixed norm.
+
+By (32) and the mean factor in $\mathcal C_d$, the contribution of $[v,2v]$ to $\mathcal Q$ for $2v\le t/2$ has probability norm at most $C_p K^{C_p}(v/t)W$. This proof of (32) needs just one fixed even order at least $p$. The ordinary bound on every strip is $C_p W$. Summation split at $K^{-m}t$ for a sufficiently large fixed $m$ costs $C_p L W$.
+
+\head{Resampling the output.}
+For a replacement outside $B(x,R\sqrt t)$, split each heat average into space points at distance at most $R\sqrt t/2$ from $x$ and their complement. In the first part use the third-noise comparison again with a retained radius of at least $R/2$ in the units of $s$. In the second use the heat tail with parameter at most $Kt$. This gives the strip bound $C_p K^{C_p} W e^{-c_p R^2/K}$ for the output change. On early strips also use twice the bound with $v/t$ just proved. The geometric mean of the two is summable and retains Gaussian decay. This proves the bilinear estimate.
+
+One can take the integrals first away from the entrance, with convergence in local product spaces and at each fixed point in probability norms. Measurable versions follow by approximation using the strip sums. Translations commute with every integral for each fixed translation and pass to the limits.
+
+\parttitle{series}{14.4. Inductive expansion and parity}
+\noindent The field $H_1$ has bounds at size $\sqrt L$ by the heat formula, including a Gaussian resampling tail with polynomial cost from the white noise kernels. The full field $H$ has bounds at size $\tau\sqrt L$ by Section 14.1 and (25), since $\sigma=K\tau$. Write $\lambda_j=(3j-2)/2$. As $\lambda_i+\lambda_j+1=\lambda_{i+j}$, Section 14.3 gives the first line of (38), including resampling at the stated size.
+
+\head{Remainder.}
+Put $S_m=\sum_{j=1}^m\tau^j H_j$, $S_0=0$, $R_m=H-S_m$. Starting at $R_0=H$, use
+\[
+ \begin{aligned}
+ R_m={}&\mathcal Q(R_{m-1},H)+\mathcal Q(S_{m-1},R_{m-1})\\
+      &+\sum_{\substack{1\le i,j<m\\i+j>m}}
+                                  \tau^{i+j}\mathcal Q(H_i,H_j) .
+ \end{aligned}
+\]
+Since $\tau L^{3/2}\le1$, every $S_j$ for fixed $j$ has bounds at size $\tau\sqrt L$. By induction the displayed terms have bounds at size $\tau^{m+1} L^{\lambda_{m+1}}$, proving the second line of (38).
+
+\head{Amplitude expansion.}
+Under $\Wh\mapsto-\Wh$, $H_n$ has parity $(-1)^n$ by the recursion. Using $k_*c_4-1=-\EE H_A H_B$ as verified in Section 15, for each fixed $m\ge1$ we get
+\[
+ \begin{aligned}
+  k_* c_4-1&=\sum_{n=1}^m a_{2n}(K)\tau^{2n}
+                          +O_m(\tau^{2m+2} L^{3m+1}),\\
+  a_{2n}(K)&=-\!\!\sum_{\substack{i+j=2n\\i,j\ge1}}
+                         \EE[(H_i)_A(H_j)_B](1,0).
+ \end{aligned}                                                       \tag{39}
+\]
+Indeed expand each factor through order $2m$. Products of total odd order vanish in expectation. A remainder times a full factor costs the stated error by (38). The other discarded terms have total order at least $2m+2$ and obey the same bound.
+\parttitle{amp}{15. Density excess}
+\noindent At balance the particle limits have the same law under the scaling of Section 2 by uniqueness. Indeed every fixed time rescaling is obtained by changing the microscopic scaling index by the corresponding square root factor, with rounding negligible by tightness and continuity. Therefore $t\bar a=t\bar b=m_*=k_* c_4$ and the reaction equation gives $\EE[t^2ab]=m_*$. In particular
+\[
+                m_*-1=-\EE[(ta-1)(tb-1)] .
+\]
+Use (39) at $m=1$ and the formula for $H_1$. The heat kernel product integrates to the kernel at the sum of the two heat lags. We obtain
+\[
+ \begin{aligned}
+       m_*-1&=\frac{\tau^2}{16\pi^2}\,J_K+O(\tau^4L^4),\\
+       J_K&=\int_0^1\!\int_0^1
+             \frac{z(1-w) K^2}{(2+(K-1)(z+w))^2}\dd z\dd w .
+ \end{aligned}
+\]
+Then $J_K=J_\infty+O(L/K)$, with $J_\infty$ obtained by replacing the ratio $K^2/(2+(K-1)(z+w))^2$ by $(z+w)^{-2}$. To see the error write $r=z+w$. For $r\le 1/K$ the limiting integral over the triangle is $O(1/K)$. Above that cutoff the change in the ratio is at most $C/(K r^3)$, and $z(1-w)\le r$. Integration gives the stated bound.
+
+Two integrals suffice,
+\[
+ \int_{[0,1]^2}\frac{z}{(z+w)^2}\dd z\dd w=\log 2,\qquad
+ \int_{[0,1]^2}\frac{zw}{(z+w)^2}\dd z\dd w
+     =\int_0^1\frac{r}{(1+r)^2}\dd r=\log 2-\tfrac12 .
+\]
+For the second, use the two triangles and $w=rz$ on $w\le z$. Thus $J_\infty=1/2$ and (4) follows. \hfill$\square$
+
+\parttitle{closed}{15.1. Exact coefficient and comparison of units}
+\noindent The finite-$K$ coefficient can be given in closed form. For $a=2/(K-1)>0$, let
+\[
+       I_{ij}=\int_{[0,1]^2}\frac{z^i w^j}{(a+z+w)^2}\dd z\dd w ,
+                  \qquad \ell_j=\log(a+j).
+\]
+Integration first in $w$ gives
+\[
+ \begin{aligned}
+  I_{00}&=2\ell_1-\ell_0-\ell_2,\\
+  I_{10}&=a\ell_0-(1+2a)\ell_1+(1+a)\ell_2,\\
+  I_{11}&=-a^2\ell_0/2+(a^2-1)\ell_1+(1-a^2/2)\ell_2-1/2.
+ \end{aligned}
+\]
+Thus $I_{10}-I_{11}=1/2-a(1+a/2)I_{00}$ and
+\[
+   J_K=\frac{K^2}{(K-1)^2}
+       \left[\frac12-\frac{2K}{(K-1)^2}
+                        \log\left(\frac{(K+1)^2}{4K}\right)\right].
+\]
+For fixed $\sigma$, expanding this expression in (39) gives one more term,
+\[
+    k_* c_4-1=\frac{\sigma^2}{32\pi^2 K^2}
+        \left[1+\frac{2+4\log4-4\log K}{K}
+                         +O_\sigma\left(\frac{L^4}{K^2}\right)\right].
+\]
+The integral in Section 15 is strictly increasing in $K$, since the derivative of $K/(2+(K-1)r)$ is positive for $0<r<2$. Its continuous value at $K=1$ is $1/16$ and it increases to $1/2$.
+
+\head{Comparison to the fixed-contrast expansion.}
+In (W1) of the manuscript use $\sigma_D=2\sigma/(K+1)$ and $r=(K-1)/(K+1)$. Summation by the power series for the logarithm gives
+\[
+    \Phi(r)=\frac{2}{r^4}\big(r^2+(1-r^2)\log(1-r^2)\big).
+\]
+The coefficient $\tau^2 J_K/(16\pi^2)$ equals $\sigma_D^2\Phi(r)/(4(8\pi)^2)$. This checks the units against (W2). Equations (38)--(39) give a range and error bounds that persist as $r$ tends to one. In particular, the first coefficient in (39) is bounded, even though individual slower-species fluctuations have growing variance when divided by $\tau$.
+
+\parttitle{gauss}{16. Joint Gaussian limits}
+\noindent In the normalization of Section 1.1 the errors in (3) tend to zero in every fixed finite moment, since $\tau L^2\to0$. The remaining vectors are centered Gaussian for every $K$. To compute their covariances put
+\[
+       d=t_i+t_j,\qquad S=t_i z+t_j w,\qquad
+       h_K=d+(K-1)S .
+\]
+For $X_i,X_j$ the covariance of the leading terms, multiplied by $16\pi^2$, is
+\[
+           t_i t_j\int_{[0,1]^2}
+               zw\,\frac{K^2}{h_K^2}\,e^{-r_{ij}^2/(4h_K)}\dd z\dd w .
+\]
+Use $zw/S^2$ for domination up to a fixed factor. This gives the first line of (5), with the same diagonal integral as in Section 15. The mixed covariance has integrand with $-z(1-w)/\sqrt L$ replacing $zw$. The function $z/S^2$ is integrable on the square, so the limit is zero.
+
+\head{The slower covariance.}
+For $Y_i,Y_j$ use $(1-z)(1-w)/L$ in place of $zw$. Replacing $(1-z)(1-w)$ by one costs $O(1/L)$ by the same integrability argument. Change to $u=t_i z$, $v=t_j w$. The area element on the triangle $u+v\le b=\min(t_i,t_j)$ integrates functions of $s=u+v$ against $s\dd s$. Above this triangle the contribution is $O(1/L)$. We are left with
+\[
+          \frac1L\int_0^b
+               \frac{K^2 s}{(d+(K-1)s)^2}
+                   e^{-r_{ij}^2/(4(d+(K-1)s))}\dd s .
+\]
+Put $h=d+(K-1)s$ and $H=d+(K-1)b$. The measure becomes $(K/(K-1))^2(1-d/h)\dd h/h$ before division by $L$. Dropping the $d/h$ term costs $O(1/L)$, uniformly in the distances.
+
+\parttitle{log}{16.1. The logarithmic range}
+\noindent For $H\ge d>0$ and $R\ge0$ we have
+\[
+      \int_d^H e^{-R^2/(4h)}\,\frac{\dd h}{h}
+            =\left(\log\frac{H}{\max(d,R^2)}\right)_+ +O(1).
+\]
+On the part $h\ge R^2$ use $1-e^{-x}\le x$. The integrated error is at most $1/4$. On $h\le R^2$ the substitution $v=R^2/(4h)$ bounds the remaining integral by $\int_{1/4}^\infty e^{-v}\dd v/v$. The case $R=0$ follows directly.
+
+Here $\log H=L+O(1)$ and
+\[
+                 \log\max(d,r_{ij}^2)=\log(1+r_{ij}^2)+O(1)
+\]
+with constants depending on the two fixed times. Thus the limit of the slower covariance after multiplication by $16\pi^2$ is $1-\alpha_{ij}$. This proves the second line of (5), including distances beyond the fast length.
+
+The covariance limits determine convergence of the centered Gaussian vectors, including singular limiting covariance matrices. Their moments of every fixed order are bounded, and the errors from (3) vanish in those moments. This proves joint convergence in law and convergence of all polynomial moments in Corollary C. \hfill$\square$
+
+\head{Interpretation.}
+On the spatial scale of the slower species, the dominant fluctuation of its density is shared by any fixed finite set of points. Moving the points apart through powers of $K$ reveals the different correlations in (5). The faster species retains a heat integral with finite variance at the faster spatial scale. Its covariance with the slower species is smaller than the product of their standard deviations. The same covariance before normalization gives the leading density excess in Section 15.
+
+\parttitle{scope}{17. Verification and remaining questions}
+\noindent The argument is asymptotic. Its constants were chosen to make the dependence on the diffusivity ratio and the strength visible. The following are the main points for review.
+
+\begin{itemize}
+\item The derivatives in Sections 2 and 7 use the pre-uniqueness limit and weak closedness of the deterministic kernel estimates. Only (8) at zero tilt is needed for the initial polynomial bound on $M$.
+\item The Brownian motion in Section 4 is independent of the solution maps. Its stopping intervals are conditioned on before applying the slower equation. The cost in (15) is important for the logarithmic exponent.
+\item Section 5 first controls the means, then uses a much smaller exceptional probability than required for expectations alone. The high moment order $L^2$ there permits taking norms of order $H L$ later.
+\item Sections 7--10 compare differences on a common noise. Only the relative bounds allow (30) to imply uniqueness. The exact neutral response (34) and the extra mean factor at zero frequency are both used.
+\item At balance, the very small $\sigma$ range in Section 14 uses the two factors of $\sigma$ in (31) and the terminal estimate of Section 14.1.
+\end{itemize}
+
+\head{Companion checks.}
+Run \texttt{python -B research/check\_fast.py} using the repository requirements. It verifies the Fourier response symbolically and compares two evaluations of the square integrals at 112 diffusivity ratios by real-ball arithmetic. The scalar and heat-integral checks complement the algebra in \texttt{FastRegime.lean}. These checks do not certify the probabilistic arguments, analytic estimates or the value of an asymptotic threshold.
+
+\head{Scope.}
+Theorem A allows a fixed bias and any fixed positive strength at sufficiently large $K$. It also allows strengths growing as in (1). It leaves open whether the logarithmic loss can be removed and whether uniqueness holds across the remaining intermediate parameters. The finite-dimensional limits in (5) do not assert path-space convergence as the contrast tends to infinity.
+\end{document}

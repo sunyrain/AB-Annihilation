@@ -1,0 +1,483 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A uniform spectral estimate for critical entrance uniqueness},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Uniformity in the fluctuations}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.125}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A uniform spectral estimate for critical entrance uniqueness}{title}
+\noindent{\color{navy}\LARGE\bfseries A uniform spectral estimate for\\critical entrance uniqueness\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries How distant initial data affect a difference of two candidate limits\par}
+\medskip
+\noindent A large initial charge raises local particle densities and can make their sensitivity to changes of the noise large. We work with the change in the switching rates \emph{divided by the local total rate}. This requires a lower-tail estimate for the total rate and an adjoint estimate that can use the rate as a weight.
+
+\head{Proposed theorem.}
+In the setting of Theorems 7 and 9 of the main manuscript, write $d_f\ge d_s$ for the two positive diffusivities. For two particle limits on the same initial noise with the same parameters, the averaged spectral estimate (2) holds for
+\begin{equation}
+ \boxed{\qquad 1\le d_f/d_s\le 4/3,\qquad 0<\sigma_s=k_*\sqrt v/d_s<\infty.\qquad}
+ \tag{1}
+\end{equation}
+It bounds the spatial variance of a tested difference by a multiple of the mean square difference itself, with a constant independent of the fluctuation strength. The time average on the left allows spectral measures whose total mass need not be integrable down to zero.
+
+\head{Proof map.}
+The companion \emph{Local inverse moments and critical entrance uniqueness} uses the estimate below for the charge generated at very early times. The present proof is independent of the companion's contraction argument.
+\begin{itemize}
+\item Sections 2--3 control small values of the charge in units of $\sigma_s$ using a directional derivative in the initial noise. In particular they control small total densities in the same units.
+\item Sections 4--5 compare the two candidates and their resampled copies. A correction to the four-field average produces a dissipative estimate for the adjoint.
+\item Sections 6--7 give a local integrability gain for differences. Sections 8--9 pass from one probability moment to the next and back, keeping constants independent of $\sigma_s$.
+\item Section 10 uses integrable covariances of modulated local averages to deduce the spectral estimate.
+\end{itemize}
+\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. The argument and its manuscript inputs require independent review.}
+
+\parttitle{inputs}{1. Normalization, inputs and the target estimate}
+\noindent As in the companion use units $d_s=k=1$, set $\delta=d_f/d_s-1$, $D=1+\delta/2$, $r=\delta/(2+\delta)$, and write $\sigma=\sigma_s$. We prove the spectral bound for $0<\delta\le1/3$, so $r\le1/7$. The equal case is Theorem 7. Each candidate $U=(a,b)$ solves
+\[
+ a_t=(1+\delta)\Delta a-ab,\qquad b_t=\Delta b-ab
+\]
+with white noise charge trace of amplitude $\sigma$ plus a fixed constant. Use Theorems 7 and 9, including their switching representation and common-noise realization, the weak Gaussian derivative (U2), the strip estimates (U4)--(U5), and the weighted switching bound (7) of the band note \emph{Critical entrance energies from relative locality}. These results precede any assumption of uniqueness. In particular they apply to fields jointly realized by their own measurable maps on one noise. Stationarity of these maps with the noise gives joint stationarity.
+
+Write $A=a^1-a^2$, $B=b^1-b^2$, $Z=(A,-B)$ and $X=|Z|_1=|A|+|B|$. For any $T>0$ small enough to keep the rescaled bias bounded, use all scales $0<v\le T$ and centers $y\in\R^4$. A field $U$ at unit scale means
+\[
+ U_v(q,x)=vU(vq,y+\sqrt{v}\,x).
+\]
+The equations and $\sigma$ are unchanged. Usually suppress $v,y$. Put $Q_j=j+[-1/2,1/2]^4$, $Q=Q_0$, $J=[1/32,2]$ and $C=[1,2]\times Q$. For $p\ge2$ write
+\[
+ B_p(T)=\sup_{v,y}\Ln{\|X_v\|_{L^2(C)}}{L^p(\PP)} .
+\]
+For $p=2$ this is exactly $B_2(T)$ in the companion. For every fixed model $B_p(T)\le C_{\rm model}\sqrt p$. Indeed the conditional Gaussian rotation proof of (U4) with no retained noise gives this bound for the centered fields since the standard Gaussian $L^p$ norm is at most $2\sqrt p$. The means obey (U5). We will use this nonuniform bound only to discard a terminal term.
+
+\head{Target.} For any fixed $Y=\theta_1 A+\theta_2 B$ with $|\theta_i|\le1$, let $\mu_s$ denote the spatial spectral measure of $Y(s)-\EE Y(s)$ in the convention $e^{i x\cdot\xi}$. For $0<\tau\le T$ we will show
+\begin{equation}
+ \int_0^\tau\mu_s\dd s\ \le\ 3\cdot10^{53}\,\tau B_2(\tau)^2\,\ddm .
+ \tag{2}
+\end{equation}
+The bound will follow from integrable spatial covariances of modulated local averages, integrated over one time strip at a time.
+
+\parttitle{tilt}{2. A lower tail for a directional derivative}
+\noindent Work at unit scale, initially with one candidate. Fix a cube $Q_j$. Let $p_h(x)=(4\pi h)^{-2}e^{-|x|^2/(4h)}$. At $0<s<1/128$ start a switching process from density $g=p_4(\cdot-j)$ in the faster state. Write $P$ for the sum and $W$ for the difference of its two state densities. Then
+\[
+ P_t=D\Delta(P+rW),\qquad |W|\le P .
+\]
+We use nonnegative switching rates that are smooth on compact positive strips, as supplied by the candidate fields. We need a bound on how much of a cylinder can have very small $P$.
+
+\head{A logarithmic derivative of the heat average.}
+For $x\in Q_j$ put $F(h,t,x)=(p_h*P(t))(x)$ and $L=h\partial_h\log F$. For $h>0$ we claim
+\begin{equation}
+ -2\le L\le1,\qquad |\nabla_x\log F|\le\sqrt{3/h},
+ \qquad |\partial_t\log F|\le3/h.
+ \tag{3}
+\end{equation}
+Use expectation $\langle\cdot\rangle$ with respect to $p_h(x-y)P(t,y)\dd y/F$. Set $z=|y-x|^2/(4h)$ and $X_0=z-2$. Then $L=\langle X_0\rangle$,
+\[
+ h\partial_h L=\operatorname{Var}(z)-\langle z\rangle,\qquad
+ \frac hD\partial_t L=h\partial_h L-L
+   + r\left\langle \frac WP\left(X_0^2-(1+L)X_0-z\right)\right\rangle .
+\]
+The ratio can be set to zero at zero density. These identities follow by differentiating the heat kernel in the weak equation, using $h\Delta p_h=X_0p_h$. Initially $F=p_{4+h}(x-j)$ so $L\le0$. At a first contact with $1$ at a maximum over $h$, $\langle z\rangle=\operatorname{Var}(z)=3$. The polynomial inside the last expectation then equals $(X_0-1)^2-(X_0-1)-4$. Write $w=X_0-1\ge-3$. This polynomial $w^2-w-4$ has mean $-1$, and its positive part has mean strictly below $\langle w^2\rangle=3$. Indeed $-w-4\le-1$. Thus the mean of its absolute value is strictly below seven. Even at $r=1/7$ we obtain $\partial_t L<0$, a contradiction.
+
+On each fixed strip $[s,2]$, $L$ tends uniformly in time to zero at $h\downarrow0$ and to $-2$ at $h\to\infty$. Use smooth positive initial data and positivity by retaining paths without switches in a ball for the first limit, and the displacement bound for the second. First contact thus takes place at an interior $h$. Finally $\langle z\rangle\le3$ gives the spatial bound by Cauchy--Schwarz, and
+$h|\partial_t\log F|\le D(|L|+r(L+4))\le D(2+2r)<3$.
+
+\parttitle{boxes}{2.1. Comparisons on parabolic boxes}
+\noindent Use $\tau=1/128$ and $H=3/16$. Tile $J\times Q_j$ by root boxes with spatial side one and time length $\tau$. Repeatedly bisect each spatial side and divide time in four. For a box $D_0=[a,a+\tau l^2]\times(x+lQ)$ write
+\[
+ F_0=F(Hl^2,a-\tau l^2,x).
+\]
+The earlier time exceeds $s$ even for a root. We claim
+\begin{equation}
+ \frac{F_0}{2000}\le \avg{D_0}{P}
+ \le\big(\avg{D_0}{P^2}\big)^{1/2}\le900 F_0 .
+ \tag{4}
+\end{equation}
+
+\head{Lower bound.}
+At each $t$ in the box use (3) first in time at heat parameter $Hl^2$, then in the heat parameter at time $t$. With $h=1/64$,
+\[
+ F(hl^2,t,x)\ge(h/H)e^{-6\tau/H}F_0 .
+\]
+The fraction of this heat average outside $x+lQ$ is at most $48h$ by $\langle z\rangle\le3$ and $z\ge 1/(16h)$ there. Use the maximum of the heat kernel inside. The spatial average of $P$ is therefore at least
+\[
+ (4\pi h)^2(1-48h)(h/H)e^{-6\tau/H} F_0 \ge F_0/2000 .
+\]
+
+\head{Upper bound.}
+Start at $a-\tau l^2$ and use units $l,l^2$ centered at $x$. Apply the band note (7) with $\ind_Q\le e^{1/(4c)}e^{-|\cdot|^2/(4c)}$, $c=1/16$. From initial position $y$ in either state the $L^2([\tau,2\tau]\times Q)$ norm of the kernel is bounded by
+\[
+ \frac{e^{1/(8c)}}{2\pi\sqrt\tau}\exp(-|y|^2/(4H)),\qquad H=2c+8\tau.
+\]
+By Minkowski and scaling back, the square root in (4) is at most $(4\pi H)^2e^2 F_0/(2\pi\tau)=36\pi e^2 F_0<900F_0$.
+
+\head{Root and child averages.}
+On a root $F_0\ge H e^{-6}p_5(x-j)>10^{-9}$ by first comparing at heat parameter one. For a child the center moves by at most $l/2$ and the earlier time moves by at most $2\tau l^2$. At the same heat parameter these changes cost at most $e^{2+6\tau/H}<e^3$ by (3). Decreasing the heat parameter by four costs at most another factor four. By (4), the root averages of $P$ are at least $10^{-13}$ and each child average is at least $10^{-9}$ times its parent average.
+
+\parttitle{antismall}{3. Small total density in units of the noise}
+\head{Stopping on a drop in average.}
+In each box stop at maximal strict descendants with average below half the average of the starting box. They take at most half the mass. By (4) the complement has relative volume at least $1/(4(2\cdot10^6)^2)$ by Cauchy--Schwarz. Every stopped average is at least $10^{-10}$ times the preceding one by the child estimate. Iterate inside the stopped boxes. Differentiation along the subdivisions gives, for each integer $j_0\ge0$,
+\[
+ \frac{|\{P<10^{-14-10j_0}\}\cap(J\times Q_j)|}{|J\times Q_j|}
+ \le e^{-10^{-14}j_0}.
+\]
+Indeed outside the $j_0$th generation a point has passed fewer than $j_0$ stops and further averages stay above half the last stopped average. The case $j_0=0$ is trivial. Thus, for $0<\lambda\le1$, the fraction with $P<\lambda$ is at most $2\lambda^{10^{-16}}$, by taking the integer part of $(\log_{10}(1/\lambda)-14)/10$ when nonnegative.
+
+\head{Recover the Gaussian derivative.}
+The densities $P=P_s$ just used are bounded in $L^2(\PP\times J\times Q_j)$ uniformly as $s\downarrow0$ by the weighted kernel estimate and Minkowski applied to the fixed initial mass. A weak limit $P_0$ is the Gaussian derivative of $(a-b)/\sigma$ in direction $g$. Indeed (U2) applied to the difference of the two species gives both terminal payoffs with the same sign. Pairing the initial adjoint with $g$ is exactly integration against $P_s$. The $L^2$ convergence of the adjoints tested against smooth space-time functions identifies the limit. Density of products of such tests with Gaussian cylinder functions gives the weak derivative identity on the whole cylinder.
+
+For $0<\epsilon\le1$, apply Gaussian integration by parts to a smooth primitive with derivative between zero and one, equal to one on $[-\epsilon,\epsilon]$ and zero outside $[-2\epsilon,2\epsilon]$, with primitive zero at the origin. The chain rule follows by conditioning on the one Gaussian coordinate along $g$ and using the one-variable Sobolev chain rule. Since $\|g\|_2\le1$ and $P_0\ge0$, this gives
+\[
+ \EE\left[\avg{J\times Q_j}{\ind_{\{|a-b|\le\epsilon\sigma\}}P_0}\right]\le 2\epsilon .
+\]
+For clarity, put $E=\{|a-b|\le\epsilon\sigma\}$. The test $\ind_E$ is fixed in $L^2(\PP\times J\times Q_j)$ as $s\downarrow0$. The weak convergence therefore gives
+\[
+ \EE[\avg{J\times Q_j}{\ind_E P_s}]\ \longrightarrow\
+ \EE[\avg{J\times Q_j}{\ind_E P_0}]\le 2\epsilon.
+\]
+Before the limit, the left side is at least
+$\sqrt\epsilon\big(\EE[\avg{J\times Q_j}{\ind_E}]-2(\sqrt\epsilon)^{10^{-16}}\big)$
+by the small-set estimate for $P_s$. This gives
+\begin{equation}
+ \EE\left[\avg{J\times Q_j}{\ind_{\{|a-b|\le\epsilon\sigma\}}}\right]
+ \le4\epsilon^{10^{-17}} .
+ \tag{5}
+\end{equation}
+This bounds the fraction of $\{a+b\le\epsilon\sigma\}$ by inclusion, and of $\{|a-b-w|\le\epsilon\sigma\}$ with any fixed $w$ by translating the primitive.
+
+\parttitle{rates}{4. A corrected average of four environments}
+\noindent Replace the white noise outside the ball of radius $L$ about the origin by an independent sample, using the same new noise for both candidates. Denote the new fields by primes. In original coordinates the ball is $B(y,L\sqrt v)$. Put
+\[
+ c=(a^1+a^2)/2,\quad e=(b^1+b^2)/2, \]\[
+ c_0=(c+c')/2,\quad e_0=(e+e')/2,\quad n=c_0+e_0,\quad u=c_0-e_0 .
+\]
+Let $m$ be the average of the four products $ab$. Define
+\[
+ \rho=\frac{|c-c'|+|e-e'|}{2n}\le1,\qquad
+ l=\frac{(c+e-c'-e')^2}{4n}\le n\rho,
+\]\[
+ (\tb c,\tb e)=(1+l/n)(c_0,e_0),\quad \tb n=n+l .
+\]
+Set ratios to zero at a vanishing total. In fact positivity holds on positive strips by Section 2 of the companion. We have
+\begin{equation}
+ n_t=D\Delta(n+ru)-2m,\quad
+ m\le \frac{(c+e)^2+(c'+e')^2}4=n\tb n/2,\qquad
+ n\tb n-m\ge n\tb n/2 .
+ \tag{6}
+\end{equation}
+Indeed each product $ab$ is bounded by $(a+b)^2/4$. Without the correction $l$, a single large pair among the four could use up the entire square $n^2$.
+
+\head{The forcing.}
+Let $\mathcal B(c,e)z=(-ez_1+cz_2,ez_1-cz_2)$. In signed coordinates $Z$ evolves with diffusion $\mathcal D=\operatorname{diag}(1+\delta,1)$ and reaction $\mathcal B(c,e)Z$. Subtract the primed equation, put $Y=Z-Z'$, and use bilinearity. Then
+\begin{equation}
+ Y_t=\mathcal D\Delta Y+\mathcal B(\tb c,\tb e)Y+(f_0,-f_0),\qquad
+ |f_0|\le 2n\rho(X+X').
+ \tag{7}
+\end{equation}
+The forcing comes from $\mathcal B(c-c',e-e')(Z+Z')/2$ and $-(l/n)\mathcal B(c_0,e_0)Y$. Their first entries are bounded by $n\rho(X+X')$ and $l(X+X')$.
+
+\head{A small factor in the forcing.}
+For $|j|\le L/2$, the noise change is outside distance $L/2$ from $j$. We will use
+\begin{equation}
+ \EE\int_{J\times Q_j}\rho\ \le\ 10^6\exp(-L^2/10^{20}).
+ \tag{8}
+\end{equation}
+The constant here and the lower-tail exponent in (5) are deliberately loose.
+
+\parttitle{adjoint}{5. An estimate for the adjoint}
+\noindent To prove (8), the exterior derivative estimate (8) of the band note with weight $\ind_{Q_j}$ and the conditional Gaussian Poincar\'e inequality give, for each $i$,
+\begin{align*}
+ \EE\int_{J\times Q_j}|U^i-(U^i)'|^2
+ &\le 2\sigma^2 \frac{32 e^{1/4}}{4\pi^2}
+    \int_{|z|\ge L/2}e^{-|z|^2/20}\dd z
+ \le 10^6\sigma^2 e^{-L^2/160}.
+\end{align*}
+For the last bound keep half the exponent in the integral. If $a^1+b^1>\epsilon\sigma$, then $n>\epsilon\sigma/4$. Use Cauchy--Schwarz on this set and (5) on its complement. The left side of (8) is at most $10^5\epsilon^{-1}e^{-L^2/320}+8\epsilon^{10^{-17}}$. Choose $\epsilon=e^{-L^2/640}$.
+
+\head{Backward problem.}
+For a smooth vector test $f$ supported in $C$, solve
+\[
+ -\partial_t H=\mathcal D\Delta H+\mathcal B(\tb c,\tb e)^{\mathsf T}H+f,\qquad H(2)=0 .
+\]
+Write $h=H_1-H_2$. We claim, with the norms on $J\times Q_j$ on the left,
+\begin{equation}
+ \|H\|_2+\|nh\|_2\ \le\ 300\,e^{-|j|^2/512}\|f\|_{L^2(C)} .
+ \tag{9}
+\end{equation}
+All estimates are pathwise. The linear equation has the switching representation of Section 7.6 of the manuscript with the corrected rates. Those rates are nonnegative, locally smooth and of polynomial growth on strips. Smooth compact tests give Gaussian spatial tails for $H$ by the displacement estimate, since a visit to the support is necessary. The products of the rates with $H$ therefore have finite exponentially weighted $L^2$ norms. The heat formula gives the spatial and temporal derivatives used below, first in $L^2$ with any fixed exponential weight. Thus spatial cutoffs can be removed in the integrations with $n,u$ and their derivatives, which have polynomial growth by the strip bounds. Equivalently use local smoothness and pass to the limit in those weighted estimates.
+
+\head{Tilt.}
+For $\zeta\in\R^4$ set $w=\exp(\zeta\cdot x+32|\zeta|^2(t-2))$, $G=wH$, $g=G_1-G_2$, $F=wf$, and $N=\|\sqrt{n\tb n}\,g\|_2$. Use global space-time $L^2$ norms on $J\times\R^4$ until the end of the calculation. We obtain
+\[
+ -G_t=\mathcal D(\Delta-2\zeta\cdot\nabla+|\zeta|^2)G
+      -32|\zeta|^2G+(-\tb e,\tb c)g+F.
+\]
+
+\parttitle{dual}{5.1. The density as a weight}
+\noindent Put $M=\sqrt2 N+\|F\|_2$. Since $n\le\tb n\le2n$, the last two terms together have norm at most $M$. For each Fourier mode the time convolution has $L^1$ norm at most $\min(2,(|\xi|^2+30|\zeta|^2)^{-1})$. Put $S=G_1+G_2$ and $\Delta_\zeta=\Delta-2\zeta\cdot\nabla+|\zeta|^2$. Then
+\[
+ \|G\|_2\le2M,\qquad
+ \|\Delta_\zeta S\|_2^2+\|\Delta g\|_2^2\le 2M^2 .
+\]
+Indeed both multipliers have magnitude at most $|\xi|^2+|\zeta|^2$, and the sum and difference are orthogonal rows of norm $\sqrt2$.
+
+Subtract the equations, multiply by $ng$ and use (6). All integrals in the next display are spatial.
+\begin{align*}
+ -\tfrac12\frac{\dd}{\dd t}\int ng^2
+ ={}&-D\int(n+ru)|\nabla g|^2-2D\int ng\,\zeta\cdot\nabla g
+          -(32-D)|\zeta|^2\int ng^2\\
+   &-\int(n\tb n-m)g^2+rD\int g(n\Delta_\zeta S-u\Delta g)
+            +\int ng(F_1-F_2).
+\end{align*}
+The terms with derivatives of the density cancel by forward and backward integration by parts. The first line is nonpositive since $D(1-r)=1$ and $32-D>D^2$. Also
+\[
+ \|\Delta_\zeta S-(u/n)\Delta g\|_2
+ \le \sqrt{2(\|\Delta_\zeta S\|_2^2+\|\Delta g\|_2^2)}\le2M .
+\]
+Integrate using zero terminal data and $\|ng\|_2\le N$. Then
+\[
+ \tfrac12N^2\le2rD\, NM+\sqrt2\,N\|F\|_2,\qquad
+ N\le63\|F\|_2,\quad\|G\|_2\le181\|F\|_2 ,
+\]
+since $2rD=\delta\le1/3$ and $\sqrt2\le17/12$. On $C$, $w\le e^{|\zeta|}$. On $J\times Q_j$ the inverse weight is at most $\exp(-\zeta\cdot j+|\zeta|+64|\zeta|^2)$. Taking $\zeta=j/128$ gives (9), since
+$-|j|^2/256+|j|/64\le-|j|^2/512+1/32$.
+
+\head{Consequence by duality.}
+Test (7) from $s\in I=[1/32,1/16]$ and average over $s$. With $|Y|=|Y|_1$ hereafter, (9) and Cauchy--Schwarz give
+\begin{equation}
+ \|Y\|_{L^2(C)}\le 20000\sum_{j\in\mathbb Z^4} e^{-|j|^2/512}
+ \big(\|Y\|_{L^2(I\times Q_j)}+\|\rho(X+X')\|_{L^2(J\times Q_j)}\big).
+ \tag{10}
+\end{equation}
+This allows the factor $32$ from averaging and the factor $\sqrt2$ from vector norms.
+
+\parttitle{CZ}{6. A heat estimate above exponent two}
+\noindent We record constants for a small integrability gain used to multiply by $\rho$. Put $q_*=48/23$, so $1/2=1/q_*+1/48$. On all space-time set
+\[
+ \cR f(t)=\int_{-\infty}^t D\Delta (p_{D(t-s)}*f(s))\dd s.
+\]
+Interpret this initially by the $L^2$ Fourier multiplier, whose norm is at most one. We will use
+\begin{equation}
+ \|\cR f\|_{q_*}\le4\|f\|_{q_*}.
+ \tag{11}
+\end{equation}
+
+\head{Kernel bounds.}
+Away from the origin the kernel for $t>0$ is $K(t,x)=t^{-1}p_{Dt}(x)\,(z-2)$ with $z=|x|^2/(4Dt)$. It is zero for $t\le0$. Under $p_{Dt}(x)\dd x$, $\EE z=2$ and $\EE z^2=6$. Differentiation and Cauchy--Schwarz give
+\[
+ \|\nabla_x K(t)\|_1\le 10t^{-3/2},\qquad \|\partial_t K(t)\|_1\le24t^{-2}.
+\]
+Indeed the respective absolute factors after removing the powers of $t$ are bounded by $\sqrt z\,|3-z|$ and $|z^2-6z+6|$.
+
+For a parabolic box of spatial side $l$, time length $l^2$ and center zero, enlarge to $D^*=\{|x|_\infty\le4l,\,|t|\le16l^2\}$. For every $(s,y)$ in the original box,
+\[
+ \int_{(D^*)^c}|K(t-s,x-y)-K(t,x)|\dd x\dd t\le200 .
+\]
+At $t\ge4l^2$ use the derivative bounds along the segment, with time at least $t-l^2$, $|y|\le l$. At earlier times each nonzero contribution outside the enlarged box instead uses
+\[
+ \int_0^{5l^2}\!\!\int_{|x|\ge3l}|K|
+ \le\int_0^{5l^2}\frac{8\EE[z(z+2)]}{9l^2}\dd t <45 .
+\]
+Here the kernel origin may have been translated.
+
+\head{Weak estimate.}
+For an $L^1\cap L^2$ function split at maximal parabolic dyadic boxes with average absolute value above $\lambda>0$. Replace by the average on each such box. The result has squared norm at most $64\lambda\|f\|_1$, because each spatial side splits in two and time in four. Each remainder has zero integral and the sum of their $L^1$ norms is at most $2\|f\|_1$.
+
+\parttitle{gain}{7. A local estimate for a signed difference}
+\noindent The enlarged boxes have total volume at most $2^{17}\|f\|_1/\lambda$. Off them the kernel difference bounds the $L^1$ norm of the transformed remainders by $400\|f\|_1$. The integral representation off each support follows by truncating the time convolution and passing in $L^2$. One can take finite sums first, then use $L^2$ convergence and Fatou. Chebyshev at $\lambda/2$ for the two terms gives
+\[
+ |\{|\cR f|>\lambda\}|\le 2^{18}\|f\|_1/\lambda .
+\]
+Integrate the distribution bound with $(3/2)\lambda^{1/2}\dd\lambda$, using the weak estimate at $\lambda/2$ on $\{|f|>\lambda\}$ and the $L^2$ estimate at $\lambda/2$ on its complement. The resulting $3/2$-power is bounded by $(6\cdot2^{18}+12)\|f\|_{3/2}^{3/2}$. The adjoint is the same operator after time reversal. Duality gives the $L^3$ bound $2^{15}$, and interpolation with $L^2$ at parameter $1/8$ gives (11).
+
+\head{Positive majorant.}
+For each $j$ and $p\ge2$ we claim
+\begin{equation}
+ \Ln{\|X\|_{L^{q_*}(J\times Q_j)}}{L^p(\PP)}
+ \le10^{24} B_p(T).
+ \tag{12}
+\end{equation}
+Center at $j=0$ by stationarity. At $s\in I_0=[1/512,1/256]$ propagate the absolute data of $Z$ by the positive switching evolution in $(c,e)$. Average these evolutions uniformly over $I_0$, writing $P$ for the total and $W$ for the difference. For $1/64\le t\le2$, $P\ge X$, $|W|\le P$ and $P_t=D\Delta(P+rW)$.
+
+On $K_0=[1/64,2]\times B(0,4)$ equation (7) of the band note bounds the $L^2$ norm of the kernel from $(s,y)$ by $20e^{-|y|^2/40}$, using $\ind_{B(0,4)}\le e^4 e^{-|\cdot|^2/4}$. Thus
+\[
+ \|P\|_{L^2(K_0)}
+ \le 20\cdot512\int_{I_0}\int e^{-|y|^2/40} X(s,y)\dd y\dd s .
+\]
+For any $0<b\le1$ and unit cube $Q_j$, cover it by at most $16b^{-2}$ cubes of side $\sqrt b$. By the unit scaling and Minkowski on squared norms,
+\begin{equation}
+ \Ln{\|X\|_{L^2([b,2b]\times Q_j)}}{L^p(\PP)}\le4 b^{-1/2} B_p(T).
+ \tag{13}
+\end{equation}
+The maximal original scale used is $T$, since these are subscales of the unit rescaling.
+
+\parttitle{product}{7.1. Passing to the product with the rate change}
+\noindent Sum (13) at $b=1/512$, using Cauchy--Schwarz in each box of volume $1/512$. The Gaussian weight on $Q_j$ is at most $2e^{-|j|^2/80}$. The sum of these bounds is at most $2(1+\sqrt{80\pi})^4$. Consequently
+$\Ln{\|P\|_{L^2(K_0)}}{L^p(\PP)}\le10^{12}B_p(T)$.
+
+\head{Cut off the equation.}
+Take $0\le\chi\le1$ equal to one on $J\times Q$, vanishing outside $K_0$ up to time two, with $|\chi_t|+|\nabla\chi|+|\Delta\chi|\le10^4$. For example use a cubic $3x^2-2x^3$ transition on $[1/64,1/32]$ and a reversed transition in the spatial radius from 1 to 3. These piecewise smooth cutoffs have the required weak derivatives. Up to time two one has
+\begin{align*}
+ (\partial_t-D\Delta)(\chi P)={}&rD\Delta(\chi W)+\chi_t P
+    -2D\nabla\cdot((P+rW)\nabla\chi)+D(P+rW)\Delta\chi .
+\end{align*}
+Thus $\chi P=r\cR(\chi W)+L_0$ where $L_0$ is the heat response to the last three terms. Restrict the operator to the interval ending at two by extending inputs by zero. Young's inequality gives
+$\|L_0\|_{q_*}\le10^8\|P\|_{L^2(K_0)}$. Indeed the space-time $L^{48/47}$ norms of $p_{Dt}$ and its gradient on $0<t<2$ are each below 100. For the latter interpolate the spatial bounds $2/\sqrt t$ in $L^1$ and $2/t^{5/2}$ in $L^\infty$, then integrate. For the former use $1$ and $1/t^2$.
+
+Write $\chi W=(W/P)\chi P$, setting the ratio to zero on zeros. The operator $r\cR(W/P\,\cdot)$ has norm at most $4r\le4/7$ on both $L^2$ and $L^{q_*}$ by (11). The Neumann series converges in both spaces to the same function, so $\|\chi P\|_{q_*}\le3\cdot10^8\|P\|_{L^2(K_0)}$. This proves (12).
+
+\head{Product estimate.}
+Since $\rho\le1$ and the cylinder volume is below two, (8) gives, for $|j|\le L/2$,
+\[
+ \Ln{\|\rho\|_{L^{48}(J\times Q_j)}}{L^{2p}(\PP)}
+ \le10^7 e^{-L^2/(10^{22}p)} .
+\]
+Use Jensen if $2p\le48$ and boundedness otherwise. Apply H\"older with (12) in space-time and probability. The $L^p(\PP)$ norm of the second cylinder norm in (10) is at most $10^{32}e^{-L^2/(10^{22}p)} B_{2p}(T)$ on these cubes.
+
+\parttitle{relative}{8. Local dependence relative to the next moment}
+\noindent Write $B_p=B_p(T)$ and define
+\[
+ R_p(L)=\sup_{v,y}\Ln{\|Z_v-Z'_v\|_{L^2(C)}}{L^p(\PP)}
+\]
+with $\ell^1$ norm on each vector and the same common resampling as before. We claim
+\begin{equation}
+ R_p(L)\le10^{51}\,e^{-L^2/(10^{22}p)} B_{2p},
+ \qquad p\ge2,\quad L\ge3\cdot10^{12}\sqrt p .
+ \tag{14}
+\end{equation}
+
+\head{The initial strip of (10).}
+Take $L\ge8$ and $|j|\le L/2$. In the covering used in (13) at $b=1/32$, the centers of the small cubes can be taken in $Q_j$. Each center has distance at most $L/2+1$ from the origin. The original and resampled noises therefore agree on the ball of radius $2L\sqrt b$ about each center. To compare them on this subscale, introduce a third noise retaining only the common part on that ball, independent outside it. Each comparison with the third has the joint law of the resampling at radius $2L$ in scaled coordinates. The triangle inequality then gives, just as in (13),
+\[
+ \Ln{\|Y\|_{L^2(I\times Q_j)}}{L^p(\PP)}
+ \le 8\sqrt{32}\,R_p(2L).
+\]
+For $|j|>L/2$ simply use $|Y|_1\le X+X'$ and $\rho\le1$ for both terms of (10). The two norms together cost at most $200B_p$ in $L^p(\PP)$ by summing (13) on six dyadic strips, using Minkowski for the squares.
+
+\head{Recursion.}
+Use the product estimate of Section 7.1 and
+\[
+ \sum_{j\in\mathbb Z^4}e^{-|j|^2/1024}\le(1+\sqrt{1024\pi})^4<10^8 .
+\]
+In the outer sum retain half of the exponent to gain $e^{-L^2/4096}$. Inequality (10) implies
+\[
+ R_p(L)\le10^{50}\left[R_p(2L)+e^{-L^2/(10^{22}p)} B_{2p}\right].
+\]
+The terminal term in this iteration vanishes. Indeed (U4) for each candidate separately gives $R_p(L)\le C_{\rm model,p}e^{-c L}$ for $L\ge8$. The constant need not be uniform in the fluctuations. In the indicated range the first exponent $L^2/(10^{22}p)$ is at least $900$, and consecutive terms of the remaining sum have ratio at most $10^{50}e^{-2700}<1/2$. This proves (14).
+
+\parttitle{moments}{9. Bringing the fourth moment back to the second}
+\noindent We now prove the uniform estimate
+\begin{equation}
+ B_4\le10^{250}B_2 .
+ \tag{15}
+\end{equation}
+The cost of using the next moment in (14) is paid by an average over many small cubes.
+
+\head{Propagate from a small scale.}
+For even $p\ge4$ take integers $J_0\ge1$ and $L\ge4$ to be specified, and $s=L^{-2}$. Propagate absolute data from a time averaged on $[s,2s]$. The band note (7) with $a=1$, $b=2$, $\ind_Q\le e^{1/4}e^{-|\cdot|^2/4}$ and start no later than $1/8$ bounds the $L^2(C)$ norm of the kernel from $y$ by $e^{-|y|^2/40}$. Tile by cubes $\sqrt s\, Q_i$ and put
+\[
+ Y_i=s^{-1/2}\|X\|_{L^2([s,2s]\times\sqrt s Q_i)},\qquad
+ w_i=e^{-|i|^2/(80L^2)} .
+\]
+Then $\|Y_i\|_{L^p(\PP)}\le B_p$. Cauchy--Schwarz on each box of volume $s^3$ gives
+\begin{equation}
+ \|X\|_{L^2(C)}\le2L^{-2}\sum_i w_i Y_i,\qquad
+ \sum_i w_i\le10^5 L^4 .
+ \tag{16}
+\end{equation}
+Indeed the factor from averaging is $1/s$ and the Gaussian bound on the $i$th box is $2w_i$.
+
+Replace $Y_i$ by its conditional mean given the noise in the ball of radius $J_0\sqrt s$ about $\sqrt s\,i$. Jensen and the reverse triangle inequality give a cost at most $R_p(J_0)$ in $L^p(\PP)$ for each replacement. The unconditional means are at most $B_2$. Center the conditional means, calling the results $V_i$. Split the lattice by residues modulo $2J_0+1$ on each coordinate. There are at most $81J_0^4$ classes. Within each class the $V_i$ are independent, by disjointness of the noise regions.
+
+\head{An elementary moment count.}
+Let $M=10^5 L^4$. Within one class we have
+\[
+ \left\|\sum w_i V_i\right\|_{L^p(\PP)}
+ \le2p\left(M^{1/2}B_2+M^{1/p}B_p\right).
+\]
+To see this, expand the even power, first for a finite sum. Partitions of the $p$ positions with a singleton contribute zero.
+
+\parttitle{iteration}{9.1. The cross-moment iteration}
+\noindent For any block of size $k\ge2$ use
+\[
+ \sum_i w_i^k \EE|V_i|^k
+ \le 2^k M\,B_2^{2(p-k)/(p-2)}B_p^{p(k-2)/(p-2)}
+\]
+by interpolation. A partition with $m$ blocks thus costs at most
+\[
+ 2^p(M^{p/2}B_2^p)^{2(m-1)/(p-2)}
+     (M B_p^p)^{(p-2m)/(p-2)} .
+\]
+Here we dropped the distinct-index constraint after taking absolute values. The two exponents add to one. There are at most $p^p$ partitions, which proves the claimed estimate by taking roots and then passing to the limit.
+
+\head{Choose scales.}
+Combine (16), the replacement cost, means and classes. Since $4/p-2\le-1$, we have
+\[
+ B_p\le10^{11}\left[(L^2+pJ_0^4)B_2
+   +\frac{pJ_0^4}{L}B_p +L^2 R_p(J_0)\right].
+\]
+Take $J_0=10^{21}p$ and $L=10^{110}p^6$. The term in $B_p$ costs at most $10^{-15}B_p$. By (14), $R_p(J_0)\le10^{51} e^{-10^7p} B_{2p}$. In particular
+\begin{equation}
+ B_p\ \le\ 10^{240}p^{12}B_2+2^{-20p} B_{2p}.
+ \tag{17}
+\end{equation}
+For the last term, $2\cdot10^{282}p^{12}e^{-10^7p}\le2^{-20p}$ follows by taking logarithms and using $\log p\le p$.
+
+Iterate (17) at $p=4,8,16,\ldots$. The successive coefficients of $B_2$ have ratio at most $2^{12-80}$. Their sum is bounded by $2\cdot10^{240}4^{12}<10^{250}$. The terminal term vanishes by $B_p\le C_{\rm model}\sqrt p$ from Section 1. This proves (15). The dependence of the preliminary bound on the particular model disappears in the limit. From (14) at $p=2$ we now have
+\begin{equation}
+ R_2(L)\le e^{-L^2/10^{23}} B_2,\qquad L\ge5\cdot10^{12}.
+ \tag{18}
+\end{equation}
+In this last step $L^2/(2\cdot10^{22})-L^2/10^{23}\ge1000$, which covers the prefactor $10^{301}$.
+
+\parttitle{spec}{10. From local dependence to the spectral estimate}
+\noindent At any unit scale use the modulated average
+\[
+ F_\xi(q,y)=\int_{Q+y} e^{-i\xi\cdot(x-y)}Y(q,x)\dd x .
+\]
+Its $L^2(\PP\times[1,2])$ norm is at most $B_2$, uniformly in $\xi,y$. Write $C_\xi(y)$ for the covariance with the conjugate of the average at zero, integrated over $1\le q\le2$. Then $|C_\xi(y)|\le B_2^2$. For $|y|=3L\ge15\cdot10^{12}$ replace the two averages by their conditional means on the radius-$L$ noise balls about their centers. They now have zero covariance. Each replacement costs at most $R_2(L)$ in $L^2(\PP\times[1,2])$ by conditional Jensen. Thus
+\[
+ |C_\xi(y)|\le 2e^{-|y|^2/(9\cdot10^{23})} B_2^2,\qquad
+ \int_{\R^4}|C_\xi(y)|\dd y\le3\cdot10^{53} B_2^2 .
+\]
+The inner volume and the integral of the Gaussian on all of space together give
+\[
+ \pi^2 (15\cdot10^{12})^4/2 + 2\pi^2(9\cdot10^{23})^2<3\cdot10^{53}.
+\]
+
+By Fourier inversion the integrated spectral measure multiplied by $|\widehat{\ind_Q}(\omega-\xi)|^2$ has density at most $3\cdot10^{53} B_2^2$ relative to $\dd\omega/(2\pi)^4$. The underlying measure is finite on this strip. On a countable dense family of $\xi$ the multipliers have supremum one at each $\omega$, by continuity and $|Q|=1$. This first gives absolute continuity of the underlying measure and then the same density bound.
+
+Apply the result with terminal scale $\tau\le T$. In the change from $Y(vq,y+\sqrt v\,x)$ to $v Y(vq,y+\sqrt v\,x)$ the squared factor $v^2$ cancels the frequency Jacobian in dimension four. Thus on $[v,2v]$ the integrated spectral measure is bounded by $3\cdot10^{53}v B_2(\tau)^2\ddm$ for $v\le\tau$. Sum over $v=\tau/2,\tau/4,\ldots$ using monotone convergence. This proves (2).
+
+\head{Scope.}
+We integrated nonnegative spectral measures over time, starting on strips bounded away from zero. The limit can have infinite total mass. Its restriction to each bounded frequency set is finite by (2). In the proof of uniqueness the companion uses $Y=A+B$, and the alternative signed time estimate uses $Y=A$. Both are covered by $|Y|\le X$ and the same bound on resampled differences. The letter $Y$ in Sections 4--8 denoted a vector increment local to that argument.
+
+The script \texttt{check\_uniform.py} verifies scalar inequalities only. The absolute constants above are conservative, and the analytical estimates and their particle inputs require independent review.
+\end{document}

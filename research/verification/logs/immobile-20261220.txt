@@ -1,0 +1,4 @@
+PASS 3 dimensions, current, interpolation, clusters and excess powers
+PASS 7936 quantile cuts including split atoms
+PASS 3240 reflected steps and 4963 active source sites
+PASS 1920 marked walks over 12 exact laws, including (41)

@@ -1,0 +1,537 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The strength dependence at equal diffusivities},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape The strength dependence at equal rates}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\C}{\mathbb C}
+\pdfbookmark[0]{Strength dependence at equal rates}{title}
+\noindent{\color{navy}\LARGE\bfseries The strength dependence at equal\\diffusivities in dimension four\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A Stieltjes representation, divergent expansion and recovery from weak data\par}
+\medskip
+\noindent For balanced annihilation in the critical dimension, write $k=k_*$ for the effective pair rate, $D$ for the common diffusivity and $v$ for the initial charge variance. Use the equal-rate particle limit in the manuscript at each fixed strength. Define
+\[
+ \sigma=\frac{k\sqrt v}{D},\qquad
+ z=\frac{\sigma^2}{256\pi^2},\qquad
+ \A(z)=k c_4,\qquad \A(0)=1 .
+\]
+The amplitude refers to the mean density of one species. The only random input in our formulas is the standard white-noise charge.
+
+\head{Proposed theorem.}
+There is a probability measure $\mu$ on $(0,\infty)$, with an exponential moment and unbounded support, such that
+\[
+ \boxed{\quad\A(z)=1+\int\frac{z}{1+zu}\,\mu(\dd u),\qquad z>0 .\quad} \tag{1}
+\]
+Thus $\A$ is a complete Bernstein function. It increases strictly and is strictly concave. All derivatives alternate in sign, starting with a positive first derivative. The mean in white-noise units $\A/\sigma$ decreases strictly.
+
+\head{The weak expansion.}
+For $z\downarrow0$ we find
+\[
+ \A(z)=1+z-m_1 z^2+m_2 z^3+O(z^4),\qquad
+ m_1=\frac{504\log 3-768\log 2}{5}-3 ,
+\]
+with $1.27271176373<m_1<1.27271176374$ and
+$3.2422124526<m_2<3.2422124528$. The full expansion has zero radius. Nevertheless its coefficients determine $\A$ at every positive strength. We give finite upper and lower bounds and a convergent procedure with a quantitative truncation error.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivations, checks and presentation.}
+
+\parttitle{input}{1. The scalar equation and its normalization}
+\noindent Write $P_t$ for the heat semigroup with generator $\Delta$ on $\R^4$, and $G=P_t\W$ for the heat flow of standard spatial white noise. We use the equal-rate result in the manuscript (subsection on the charge trace and the equal-rate entrance), in the units of \emph{Equal-Interface}, Section 1. The input is
+\[
+ S=a+b,\qquad a-b=G,\qquad
+ (\partial_t-\Delta) S=-\tfrac{\sigma}{2}(S^2-G^2),
+ \qquad S\ge\max(|G|,2/(\sigma t)).
+\]
+Here $a,b$ are the two nonnegative limiting densities, smooth on positive strips with polynomial spatial growth there. Their joint law with $G$ is spatially stationary and invariant under $f(t,x)\mapsto s f(st,\sqrt s\,x)$. We use $\EE S(1,0)=2k c_4/\sigma$ and finite second moments. The lower barrier $2/(\sigma t)$ follows from the scalar entrance comparison in the manuscript. We will use no estimates for unequal rates.
+
+\head{Dimensionless fields.} Set
+\[
+ g(t,x)=8\pi t G(t,x),\qquad X(t,x)=\sigma t S(t,x)/2-1\ge0 .
+\]
+At any point $g$ is standard normal. Direct substitution gives
+\[
+ t(\partial_t-\Delta)X=z g^2-X-X^2,\qquad
+ \A(z)=1+\EE X(1,0).
+\]
+For suitable fields put
+\[
+  \Th f(t,x)=\frac1t\int_0^t P_{t-s}f(s,\cdot)(x)\dd s.
+\]
+The mild equation for $tX$ gives
+\[
+        X=z\Th(g^2)-\Th(X^2),\qquad 0\le X\le z\Th(g^2). \tag{2}
+\]
+Indeed the term from time $a>0$ has $L^1$ norm at most $a\EE X(1,0)/t$ and tends to zero. In the norm $\|f\|_p=\sup_{t,x}\|f(t,x)\|_{L^p(\PP)}$, $\Th$ is contractive for $1\le p<\infty$. In particular $X$ has moments of all orders. Taking expectations in (2) gives
+\[
+       \A-1+\EE X(1,0)^2=z,\qquad
+       1\le\A\le\tfrac12(1+\sqrt{1+4z}).
+ \tag{3}
+\]
+The last bound is the Jensen bound in the manuscript.
+
+\parttitle{closure}{2. A class closed under heat and damping}
+\noindent For $M\ge0$ consider the class of functions
+\[
+           f(z)=\int_{[0,\infty)}\frac{z}{1+zu}\,\eta(\dd u),
+                    \qquad \eta\ge0,\quad \|\eta\|\le M .
+\]
+Here mass at zero gives a linear term. The class is convex and compact for pointwise convergence on $z>0$. Indeed use weak compactness on $[0,\infty]$, assigning the kernel value zero at infinity, and discard any mass there. The total mass is $\lim_{z\downarrow0} f(z)/z$. For a finite positive linear combination, the mass bounds combine with the same coefficients.
+
+\head{Averaging.}
+One may also take an expectation, including integration against a heat kernel, using an integrable random mass bound and measurable evaluations. For any finite set of arguments, approximate the vector of evaluations and mass bound in mean by finite averages with nonnegative weights summing to one. Partition a large bounded box into small cubes, taking one sample from each occupied cube and replacing the small tail by zero. Use an increasing countable dense set of arguments and compactness. Continuity at other arguments follows by domination. This proof avoids choosing the representing measures measurably.
+
+\head{Damping.}
+For $0<c<1$ the map $f\mapsto cf/(1+(1-c)f)$ preserves the class with bound $cM$. By approximation it suffices to take a finite atomic measure. For nonzero $f$, the rational function satisfies
+\[
+ \Im f(z)=(\Im z)\int|1+zu|^{-2}\eta(\dd u),\qquad f'(x)>0
+\]
+on the upper half-plane and on the real line off the poles, respectively. Thus the new poles are simple, negative and have strictly negative residues. Old poles are removable for the new function. Its value at infinity is finite since $f$ either diverges linearly there or tends to a positive limit. Partial fractions and the zero at the origin give the stated representation, with mass equal to the slope there. The zero function is immediate.
+
+\head{Interpretation.} This map gives the exact evolution from time $s$ to time $t$ of $t\partial_t X=-X-X^2$ for $c=s/t$. Between two such maps one can add a nonnegative multiple of $z$ and apply heat averaging.
+
+\parttitle{limit}{3. Recovering the entrance by splitting}
+\noindent On $[a,1]$ with $a>0$ use a uniform grid. Start with $Y_a=0$. On each step $s\to t=s+\delta$ put $c=s/t$ and set
+\[
+ Y_t=P_\delta\left(\frac{cY_s}{1+(1-c)Y_s}
+                       +(1-c)z g_s^2\right). \tag{4}
+\]
+All evaluations use the same Gaussian field for every $z$. The random mass bound evolves from zero by $M_t=P_\delta(cM_s+(1-c)g_s^2)$ and has mean $1-a/t$ at every point. Thus $\EE Y_1(0)$ belongs to the class with bound one. Polynomial growth on positive strips justifies the averages.
+
+\head{Consistency for fixed $z>0$.}
+Apply one step to $X_s$. The difference of the damping term from $cX_s-(1-c)X_s^2$ is
+\[
+          \frac{(1-c)^2 X_s^2(1+X_s)}{1+(1-c)X_s}.
+\]
+Its $L^1$ norm is $O_{a,z}(\delta^2)$. In the exact step the source is
+\[
+       \frac1t\int_s^t P_{t-v}(z g_v^2-X_v^2)\dd v .
+\]
+Replacing this by $(1-c)P_\delta(zg_s^2-X_s^2)$ costs $o_{a,z}(\delta)$ in $L^1$ uniformly in $s,x$. Indeed continuity and the higher moment bounds after (2) give mean continuity uniformly on a compact strip at bounded locations. Use stationarity for all centers and split the Gaussian increments into a small neighborhood and its complement.
+
+\head{Contraction and removal of the cutoff.}
+The Lipschitz constant on nonnegative data is at most $c$ in the supremum over space of the $L^1$ norms. Hence the local errors sum to $o_{a,z}(1)$ and the initial discrepancy at time one costs at most $a\EE X(1,0)$. First send the mesh to zero and then $a$ to zero. For any finite set of arguments, these choices can be made simultaneously. Compactness therefore gives a common representation on the whole positive axis by the finite intersection property. In particular no continuity of the original particle construction in its parameters is required.
+
+By (2), $\EE X=z+O(z^2)$ near zero. The mass in (1) is therefore exactly one. Equation (3) excludes an atom at zero by taking $z\to\infty$.
+
+\parttitle{signs}{4. Two strict signs at every strength}
+\noindent In (1) the right hand side extends holomorphically to $\C\setminus(-\infty,0]$ by domination on compact subsets. For $z>0$ and $j\ge1$,
+\[
+         (-1)^{j-1}\A^{(j)}(z)
+          =j!\int\frac{u^{j-1}}{(1+zu)^{j+1}}\mu(\dd u)>0 .
+ \tag{5}
+\]
+In combination with the scalar reaction equation the representation gives a further restriction
+\[
+                     0<2z\A'(z)<\A(z). \tag{6}
+\]
+Thus the slope of $\log(k c_4)$ against $\log\sigma$ stays strictly between zero and one.
+
+\head{Proof of the upper inequality.}
+For $0<\sigma_1<\sigma_2$ couple the two solutions on the same charge using the manuscript's equal-rate result. Their difference $V=S_1-S_2$ obeys
+\[
+ (\partial_t-\Delta+q)V
+   =\tfrac12(\sigma_2-\sigma_1)(S_1^2-G^2),\qquad
+ q=\tfrac12\sigma_2(S_1+S_2)\ge2/t .
+\]
+On a strip from time $a>0$ compare the negative part with the killed heat flow. Its mean at time $t>a$ is bounded by $(a/t)^2\EE|V(a,0)|=O_t(a)$. Thus $S_2\le S_1$ almost surely, first at rational points, then everywhere by continuity.
+
+For $\sigma_1<\sigma_2\le2\sigma_1$ we can now increase $q$ on the left to $2\sigma_1 S_1$ and obtain a supersolution. Compare $V/(\sigma_2-\sigma_1)$ on $[1/2,1]\times B(0,1)$ with the solution having zero initial and boundary data, this larger potential and source $(S_1^2-G^2)/2$. Its value at $(1,0)$ depends only on the first field and is nonnegative, strictly positive on the positive-probability event $|G(1,0)|<2/\sigma_1$ by continuity and heat comparison. Its mean is finite by comparison with any one of the difference quotients. This supplies a strictly positive lower bound uniform as $\sigma_2\downarrow\sigma_1$.
+
+Finally $\EE S(1,0)=2\A(z)/\sigma$ is differentiable by (5). The lower bound just proved forces its derivative to be strictly negative, giving (6).
+
+\parttitle{tree}{5. The coefficients as positive trees}
+\noindent The manuscript proves finite-order expansions for more general diffusivities. Here positivity of the equal-rate recursion will give bounds uniform in the order. Write
+\[
+ U_1=\Th(g^2),\qquad U_n=\sum_{j=1}^{n-1}\Th(U_j U_{n-j})
+        \quad(n\ge2),\qquad m_{n-1}=\EE U_n(1,0).
+ \tag{7}
+\]
+For each $N$ and finite $p\ge1$,
+\[
+        X=\sum_{n=1}^N(-1)^{n-1}z^n U_n+O_{N,p}(z^{N+1})
+                        \quad\text{in }\|\cdot\|_p .
+\]
+This follows by induction in (2) from $X=O_p(z)$ for every $p$. Use the induction hypothesis at $2p$ when squaring. Thus $m_0=1$, and all the coefficients are finite and positive.
+
+\head{Identification as moments.}
+In fact $m_j=\int u^j\mu(\dd u)$. Given this through $j=N-1$, geometric division in (1) gives
+\[
+ \frac{(-1)^N}{z^{N+1}}\left(\A(z)-1-
+      \sum_{j=0}^{N-1}(-1)^jm_jz^{j+1}\right)
+     =\int\frac{u^N}{1+zu}\mu(\dd u).
+ \tag{8}
+\]
+Let $z\downarrow0$ and use monotone convergence and (7). This proves the next moment identity and bounds the right side by $m_N$ at every positive $z$.
+
+\head{Binary trees.}
+Each term of $U_n$ is an ordered full binary tree with $n$ leaves and $2n-1$ vertices. Enter at time one and location zero. At each vertex, independently choose a fraction uniform in $(0,1)$, multiply the incoming time by this fraction and take a spatial heat increment of the corresponding elapsed time. Both children start from this same new point, using independent increments after the split. At each leaf evaluate $g^2$.
+
+Each tree contributes the expectation of the product of these $n$ squares, with the heat integrations independent of the common Gaussian field. For any leaf locations, H\"older gives the upper bound $(2n-1)!!$. The number of trees is $\binom{2n-2}{n-1}/n$, by solving the generating identity $T=x+T^2$. In particular
+\[
+               m_{n-1}\le 4^{n-1}(2n-1)!!\le8^{n-1} n!.
+ \tag{9}
+\]
+
+\parttitle{lower}{6. A factorial lower bound}
+\noindent For fixed leaf times $s_i$ and locations $Y_i$, the covariance of leaves $i,j$ is
+\[
+ R_{ij}=\frac{4s_i s_j}{(s_i+s_j)^2}
+              \exp\left(-\frac{|Y_i-Y_j|^2}{4(s_i+s_j)}\right).
+ \tag{10}
+\]
+By Gaussian pairing, each of the $(2n-1)!!$ pairings of the $2n$ factors gives a product of $n$ such covariances. We lower bound its spatial integral without restricting the separation of the leaves.
+
+\head{Determinant comparison.}
+For a pair let $t_{ij}$ be the time of the last common vertex, taking $t_{ii}=s_i$. In one coordinate $Y_i-Y_j$ has variance $2(2t_{ij}-s_i-s_j)$. Normalize each difference by $\sqrt{2(s_i+s_j)}$ and let $C$ be the covariance matrix of the resulting $n$ differences in one coordinate, conditional on the times. It may be singular. The four coordinates are independent. Integration of the product of exponentials gives
+\[
+       \det(I+C)^{-2}\ge
+          \prod_{\text{pairs }ij}
+          \left(\frac{s_i+s_j}{2t_{ij}}\right)^2
+\]
+by the diagonal bound on a positive determinant. With the prefactors in (10), this is at least $\prod_i s_i^2$ since $t_{ij}\le1$ and every leaf occurs twice.
+
+\head{Time costs.}
+In that product the uniform fraction at a vertex with $l$ descendant leaves occurs to the power $2l$, at cost $1/(2l+1)$, including leaves themselves. Summing over trees gives
+\[
+ b_1=\tfrac13,\qquad b_n=\frac1{2n+1}\sum_{i=1}^{n-1} b_i b_{n-i},
+ \qquad m_{n-1}\ge(2n-1)!!\, b_n . \tag{11}
+\]
+Using $(n-1)/(2n+1)\ge1/5$ for $n\ge2$ gives
+$b_n\ge5\cdot15^{-n}$. Thus $m_{n-1}\ge5\cdot15^{-n}n!$. With (9), this proves two-sided factorial growth up to exponential factors. In particular $\mu$ has unbounded support and the smooth right expansion at zero has radius zero. The alternating remainder estimate (8) holds regardless of this divergence.
+
+\parttitle{borel}{7. Borel summation and the first singularity}
+\noindent The exponential moment $\int e^{a u}\mu(\dd u)$ is at most $(1-8a)^{-2}$ for $0<a<1/8$ by (9). Let $a_*$ be the supremum of its finite positive arguments. The Borel transform of the expansion of $(\A(z)-1)/z$ is
+\[
+     \B(t)=\sum_{j\ge0}\frac{(-1)^j m_j t^j}{j!}
+            =\int e^{-tu}\mu(\dd u),
+                     \qquad |t|<a_* .
+ \tag{12}
+\]
+The integral continues the series to $\Re t>-a_*$. There is genuine divergence on the negative axis beyond the endpoint. More precisely,
+\[
+     1/8\le a_*\le\pi^2/2,\qquad -a_* \text{ is a singularity.}
+\]
+Indeed (11) gives $b(x)=\sum b_n x^n$ satisfying $2xb'+b=x+b^2$ with $b(0)=0$. Its unique formal solution is
+$1-\sqrt{x}\cot\sqrt{x}$ by direct substitution near zero. This even expression in $\sqrt{x}$ is meromorphic in $x$ with first pole at $\pi^2$. The $n$th root of $(2n-1)!!/(n-1)!$ tends to two by the central binomial coefficient. Thus (11) bounds the radius of (12) from above, and monotone convergence of the positive series at $t<0$ identifies the radius with $a_*$. If $\B$ extended holomorphically at $-a_*$, all derivatives there would be the signed tilted moments by monotone convergence. Summing the Taylor series slightly further to the left would give a finite exponential moment beyond $a_*$.
+
+\head{Recovery from the coefficients.}
+For every $z>0$,
+\[
+        \A(z)=1+\int_0^\infty e^{-t/z}\B(t)\dd t . \tag{13}
+\]
+This is immediate from (1) and Tonelli. It is a Borel sum along the positive axis. In particular knowledge of the entire sequence of weak coefficients fixes every positive-strength amplitude. The measure is unique too. Equality on an interval of Laplace arguments gives equality at all positive integers by analytic continuation. Pushing forward by $u\mapsto e^{-u}$ then gives equal polynomial moments on $[0,1]$, which determine a finite measure there.
+
+\parttitle{recovery}{8. A convergent formula with finite data}
+\noindent Put $a=1/16$. The function $\B$ has modulus at most four for $\Re t\ge-a$. The change of variables $w=t/(t+2a)$ sends the open half-plane to the unit disk. Write
+\[
+ \B\!\left(\frac{2aw}{1-w}\right)=\sum_{j\ge0} d_j w^j,\qquad
+ d_0=1,\quad
+ d_j=\sum_{k=1}^j\binom{j-1}{k-1}\frac{(-2a)^k m_k}{k!}.
+\]
+These formulas follow by Taylor expansion at zero, and Cauchy's estimate gives $|d_j|\le4$ for every $j$. With $N\ge1$ set
+\[
+ A_N(z)=1+\sum_{j=0}^{N-1}d_j
+      \int_0^\infty e^{-t/z}\left(\frac t{t+2a}\right)^j\dd t .
+\]
+There is no analytic continuation to compute numerically. Only the first $N$ moments are used. An error bound for exact coefficients is
+\[
+ \boxed{\quad |\A(z)-A_N(z)|
+    \le 8(z+z^2/a)\exp\!\left(a/z-2\sqrt{aN/z}\right).\quad} \tag{14}
+\]
+Indeed for $t\ge0$ the geometric tail in $\B$ is at most
+\[
+        \frac4{1-w}\exp\left(-\frac{2aN}{t+2a}\right).
+\]
+In (13) reserve the factor $e^{-t/(2z)}$ and use
+\[
+          \frac{t+2a}{2z}+\frac{2aN}{t+2a}\ge2\sqrt{aN/z}.
+\]
+Integrating $(1+t/(2a))e^{-t/(2z)}$ gives (14). This convergence is uniform on compact positive intervals. With inexact moments one must also account for the error of the finite linear combination. Each integral multiplying $d_j$ is at most $z$.
+
+\head{Two other bounds.}
+Writing $f(z)=(\A(z)-1)/z$, Jensen on $\mu$ and then on $u\mu/m_1$ gives
+\[
+           \frac1{1+zm_1}< f(z)
+             < 1-\frac{z m_1^2}{m_1+z m_2}.
+ \tag{15}
+\]
+For the upper bound use $1-f=z\int u/(1+zu)\mu(\dd u)$. Strictness follows from unbounded support. These bounds use only the two numbers computed below.
+
+\parttitle{pade}{9. Monotone rational brackets}
+\noindent For $N\ge1$ and $\eta=\mu$ or $u\mu$, let $Q_N^\eta$ be the $N$-point Gaussian quadrature for $\eta$. Then for $h_z(u)=(1+zu)^{-1}$,
+\[
+    Q_N^\mu(h_z) < f(z) <
+                      1-z Q_N^{u\mu}(h_z),\qquad z>0 . \tag{16}
+\]
+The bounds are nested as $N$ increases and converge for every fixed $z$. This gives another recovery by rational functions of $z$. We include a proof to avoid any determinacy condition implicit in an approximation theorem.
+
+\head{Construction.}
+Both measures have all moments and infinite positive support. The monic polynomial of degree $N$ orthogonal to lower powers exists by positivity of the moment matrix. It has $N$ simple positive roots. Otherwise multiplying by the polynomial of its sign changes on the open half-line would contradict orthogonality. Integrate the Lagrange interpolant on these roots. The rule is exact to degree $2N-1$ by division by the orthogonal polynomial. Its weights are positive by testing the squares of the Lagrange basis polynomials.
+
+\head{Variational identity.}
+For a polynomial $p$ of degree $<N$, completing the square gives
+\[
+    h_z-(2p-(1+zu)p^2)=(1+zu)(p-h_z)^2.
+\]
+Consequently the maximum of $\int(2p-(1+zu)p^2)\dd\eta$ over those polynomials equals $Q_N^\eta(h_z)$. Indeed the integrand is integrated exactly, and the interpolant of $h_z$ attains equality at all nodes. This gives nested lower bounds, strictly below the integral by infinite support. Use $f=1-z\int h_z u\,\dd\mu$ for the other side.
+
+\head{Convergence.}
+As measures the rules have constant mass and uniformly bounded first moment, hence are tight. Each subsequential limit has every moment of the original measure, since the next higher moment is eventually fixed. Both target measures have an exponential moment. The limit inherits one by Taylor summation with nonnegative terms and is therefore identical by the uniqueness argument on page 8. This proves convergence in (16) by bounded continuity. At $N=1$ the bounds reduce to (15).
+
+\parttitle{moments}{10. The first two nontrivial moments}
+\noindent For siblings entering at a common point at time one with final times $s,t$, the mean of the squared covariance (10) over heat increments is
+\[
+       H(s,t)=\frac{16s^2t^2}{(s+t)^2(4-s-t)^2}.
+\]
+Indeed the variance of each difference coordinate is $2(2-s-t)$ and the covariance exponential is squared. By scaling, stationarity and pairing,
+\[
+     m_1=\EE U_1(1,0)^2=1+2\int_{[0,1]^2}H(s,t)\dd s\dd t .
+\]
+For transparency, the density of the integral of $2H$ at $w=s+t$ is
+\[
+ \begin{cases}
+  16 w^3/(15(4-w)^2),&0<w<1,\\
+  16(2-w)(w^4+2w^3+4w^2-12w+6)/(15w^2(4-w)^2),
+                  &1<w<2 .
+ \end{cases}
+\]
+These give $664/45+(256/5)\log(3/4)$ and
+$-844/45+(248\log3-256\log2)/5$, respectively, proving the expression on page one.
+
+\head{The third tree order.}
+Now $m_2=2\EE[U_1(1,0) U_2(1,0)]$, where the expectation is taken at $(1,0)$. One leaf ends at time $s$ and two have a common parent at time $r$ with final times $t=rx$, $u=ry$. Here $s,r,x,y$ are independent uniforms. For three standard normal values the moment of the product of their squares is
+\[
+      1+2(R_{12}^2+R_{13}^2+R_{23}^2)+8R_{12}R_{13}R_{23}.
+\]
+The sibling contribution with the constant gives $m_1$ by scaling. The other pair terms have a common integral $I=\int_{[0,1]^3} H(s,rx)\dd s\dd r\dd x$. With $J$ the integrated triangle product we get
+\[
+                        m_2=2(m_1+4I+8J). \tag{17}
+\]
+We describe a ball computation of $I,J$. Boundary singularities are removed before applying polynomial quadrature.
+
+\parttitle{triangle}{11. Triangle covariance and five cube integrals}
+\noindent For the differences in order $12,13,32$ write $C_0$ for their one-coordinate covariance divided by two. With $D_0=\operatorname{diag}(s+t,s+u,t+u)$,
+\[
+ D_0+C_0=\begin{pmatrix}
+ 2&2-s-r&r-t\\
+ 2-s-r&2&u-r\\
+ r-t&u-r&2r
+ \end{pmatrix}.
+\]
+For example the third difference is the first minus the second. The shared displacement from time one down to $r$ contributes to both of the first two differences. Gaussian integration as on page 7 gives the spatial average of the triangle as
+\[
+ \begin{aligned}
+ \frac{64s^2t^2u^2}{\det(D_0+C_0)^2}
+ &=\frac{16s^2r^2x^2y^2}
+ {[(4-r-s)(s+r c)+r(r+s)p-r c^2]^2},\\[-2pt]
+ &\hspace{18mm} c=x+y,\qquad p=xy .
+ \end{aligned}
+ \tag{18}
+\]
+The factors $\det D_0$ cancel those in the covariance prefactors. Integrate (18) over the four independent uniforms to obtain $J$.
+
+\head{Cube substitutions.}
+For $I$ partition by the order of $s,r,rx$. For $J$ first separate $s\ge r$. Otherwise split by the largest of $s/r,x,y$ and use symmetry to combine the last two choices. In the table the new variables run over a unit cube, reusing $s,r,x,y$. The integrand is $N/D^2$ including the Jacobian, with omitted variables integrating to one.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+& Old variables & $N$ & $D$\\
+\midrule
+$I$ & $(s,sx,y)$ & $16s^3p^2$ & $(1+p)(4-s(1+p))$\\
+& $(rs,r,sx)$ and $(rsx,r,s)$ & $32r^3s^3x^2$ & $(1+x)(4-rs(1+x))$\\
+\midrule
+$J$ & $(s,rs,x,y)$ & $16s^3r^2p^2$ & $(4-s-rs)(1+rc)+sr(1+r)p-rc^2$\\
+& $(rs,r,sx,sy)$ & $16r^3s^6p^2$ & $(4-r-rs)(1+c)+r(1+s)sp-sc^2$\\
+& $(rsx,r,x,xy)$, twice & $32r^3s^2x^6y^2$ & $(4-r-rsx)(s+1+y)+r(1+sx)p-x(1+y)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two substitutions in the second row contribute equally because $H$ is symmetric. For the last row the second substitution interchanges the last two old variables.
+
+\parttitle{arith}{12. Enclosing the cubic coefficient}
+\noindent Each denominator polynomial $D$ in the table has degree at most two in each variable. Its tensor Bernstein coefficients at degree two are in the following intervals, in row order:
+\[
+                 [3,8],\ [3,8],\ [2,8],\ [2,12],\ [2,12].
+\]
+These are finite rational statements. Evaluate on $\{0,1/2,1\}$ in every coordinate and replace each middle entry in turn along each axis by twice that entry minus half the sum of the two ends. This is the coefficient conversion used by the accompanying script.
+
+\head{A complex estimate.}
+Keep all variables but one real in $[0,1]$. In the remaining variable $\xi$, $D-7$ has Bernstein coefficients of modulus at most five by convexity. On and inside the ellipse of parameter $\rho=7/4$ with foci $0,1$,
+\[
+ |\xi|+|1-\xi|\le b=(\rho+1/\rho)/2,\qquad
+       \Re D\ge7-5b^2>1/4 .
+\]
+Indeed the sum of the absolute values of the three basis polynomials is at most $b^2$. The numerator has modulus at most $32((1+b)/2)^6$, so each integrand is analytic and bounded by $1024$ there.
+
+\head{Error of the product rule.}
+For the $n$-point Gauss--Legendre rule the one-coordinate error is at most
+\[
+           e_n=4096\,\rho^{-2n}/(1-\rho^{-1}).
+\]
+To see this, expand on the circle via $\xi=(2+w+w^{-1})/4$. Laurent coefficients of index $\pm k$ are at most $1024\rho^{-k}$ for $k\ge0$. Pair the indices to get a polynomial through degree $2n-1$. The tail costs at most $2\cdot1024\rho^{-2n}/(1-\rho^{-1})$ in uniform norm, and both integration and the rule have norm one. Telescope the axes keeping the other arguments real throughout.
+
+With $n=36$ and $104$-bit ball arithmetic, add radii $6e_n$ to $I$ and $12e_n$ to $J$. The results give $|I-0.053507391950|<10^{-12}$ and $|J-0.016795611854|<10^{-12}$. The script uses the unrounded balls in (17) to check the stated interval.
+
+\parttitle{sharp}{13. A direct bound on the large-strength correction}
+\noindent We give a short independent proof of the sharp order of the first correction. This proof gives neither its exact constant nor the second correction. It needs only the input on page two. With $c=\sqrt{2/\pi}$ we obtain for $z\ge1$, $T=(3z/2)^{1/3}$,
+\[
+ \boxed{\quad
+  \frac{z^{1/6}}{25}<\A(z)-c\sqrt z
+       \le\frac{(3/2)c\sqrt z}{2T-1} .\quad} \tag{19}
+\]
+The upper constant for the limit superior after division by $z^{1/6}$ is $c(3/2)^{2/3}/2$.
+
+\head{Upper bound from a Gaussian obstacle.}
+Write $Y=\sigma S/2$, $D(t,x)=\sqrt z\,|g(t,x)|/t$ in this section, so $Y\ge D$. At $(1,0)$ we have
+\[
+ \EE D=c\sqrt z,\qquad \EE D^2=z,\qquad
+ \EE Y=\A(z),\qquad \EE Y^2=z+\A(z)
+\]
+by (3). At a number $T>1/2$ the pointwise inequality
+\[
+ Y^2-2TY\ge D^2-2TD-(T-D)_+^2
+\]
+is the minimum of the quadratic over $[D,\infty)$. The density of $D$ is bounded by $c/\sqrt z$ on the positive axis. Hence
+\[
+ (2T-1)(\A-c\sqrt z)
+    \le c\sqrt z+\EE(T-D)_+^2
+    \le c\sqrt z+cT^3/(3\sqrt z).
+\]
+Taking the stated $T$ gives (19) on the upper side.
+
+\head{Lower bound from one earlier time.}
+Put $\ell=z^{-1/3}/3$ and $a=1-\ell$. We have
+\[
+  (\partial_t-\Delta)Y=-Y^2+D^2,\qquad
+  Y(1,0)\ge P_\ell\!\left[\frac{D(a,\cdot)}{1+\ell D(a,\cdot)}\right](0).
+ \tag{20}
+\]
+Indeed replace $\ell$ on the right by $t-a$ and use the spatially varying version. The heat operator on this trial is the negative heat average of the squared fraction. It is at most the negative square of the average, giving a subsolution with initial data $D(a,\cdot)$. Positive-strip comparison proves (20).
+
+\parttitle{conditional}{14. A conditional Gaussian lower bound}
+\noindent Take an independent standard four-dimensional normal $Z$. Condition on $g(1,0)=x$ and include the heat integration by putting $W=D(a,\sqrt{2\ell}\,Z)$. At fixed $Z$ the earlier standardized value has conditional mean $\rho x$ and variance $1-\rho^2$, where
+\[
+       \rho=\frac{4a}{(2-\ell)^2}
+                    \exp\left(-\frac{\ell |Z|^2}{2(2-\ell)}\right).
+\]
+Use the notation $\EE_x$ for all expectations with that conditioning. Put $L=\sqrt{z\ell}/a$ and $d=3/(2\sqrt{2+4\ell})$. For $|x|\le(3/5)\sqrt\ell$ we claim
+\[
+        \EE_x W\ge Ld,\qquad \EE_x W^2\le L^2(2+9/25).
+\]
+For the first, a normal variable has least mean absolute value at zero shift. Since $1-e^{-v}\ge v/(1+v)$ for $v\ge0$,
+\[
+ \EE\sqrt{1-\rho^2}\ge
+   \sqrt\ell\,\EE\frac{|Z|}{\sqrt{2-\ell+\ell|Z|^2}}
+       \ge\frac{\sqrt\ell\,\EE |Z|}{\sqrt{2+4\ell}} .
+\]
+Use Jensen with weight $|Z|$, $\EE|Z|^3=5\EE|Z|$ and $c\EE|Z|=3/2$. For the second estimate use
+$\EE\rho^2=16a^2/(4-\ell^2)^2\ge a^2$ and $1-a^2\le2\ell$.
+
+By (20) and Cauchy--Schwarz,
+\[
+ \frac{\EE_x Y(1,0)}{\sqrt{z\ell}}\ge
+ \frac{(\EE_x W)^2}{\sqrt{z\ell}(\EE_x W+\ell\EE_x W^2)}
+ \ge\frac1{a/d+(2+9/25)/(3\sqrt3\, d^2)}>\frac35 .
+\]
+Indeed $a^2(2+4\ell)\le2$ and $d^2\ge27/40$. Outside this range use $Y\ge D$. Integrate the triangular gain $\sqrt z((3/5)\sqrt\ell-|x|)_+$ against the normal density, at least $e^{-3/50}/\sqrt{2\pi}$ on its support. This gives $(3/25)e^{-3/50}z^{1/6}/\sqrt{2\pi}>z^{1/6}/25$, as claimed.
+
+\parttitle{tail}{15. Small spectral variables at large strength}
+\noindent The lower barrier $S\ge |G|$ gives
+$\A(z)\ge c\sqrt z$ with $c=\sqrt{2/\pi}$. In fact a leading equivalent follows without the interface expansion. Put $M=S-|G|$. By (3),
+\[
+ \EE M(1,0)^2\le\EE(S^2-G^2)(1,0)=4\A(z)/\sigma^2 .
+\]
+Indeed $\EE(1+X)^2=\A+z$. Thus $\A(z)=c\sqrt z+O(z^{1/4})$ for $z\ge1$. We obtain
+\[
+       \mu([0,u])\sim\frac{2c}{\pi}\sqrt u\quad (u\downarrow0),
+       \qquad \B(t)\sim\frac{c}{\sqrt{\pi t}}\quad(t\to\infty).
+ \tag{21}
+\]
+
+\head{Proof by rescaling.}
+Let $\nu_R$ be the push-forward of $\sqrt R\,\mu$ by $u\mapsto v=Ru$. For each $q>0$,
+\[
+        \int\frac{\nu_R(\dd v)}{q+v}
+              =\frac{\A(R/q)-1}{\sqrt R}\longrightarrow\frac c{\sqrt q}.
+\]
+The last expression is the integral against $\nu(\dd v)=c\,\dd v/(\pi\sqrt v)$ by elementary integration. Divide all measures by $1+v$ and work on $[0,\infty]$. The resulting measures have bounded mass as $R\to\infty$. The functions $(1+v)/(q+v)$ determine them uniquely. Indeed with $y=(1+v)^{-1}$ these become $(1+(q-1)y)^{-1}$ and expansion around $q=1$ determines all polynomial moments. Hence the weighted measures converge weakly to the weighted $\nu$, with no boundary atoms. Test on $[0,1]$ after restoring $1+v$ to prove the first equivalent, and against $(1+v)e^{-v}$ for the second.
+
+The same argument with $(1+v)v^j e^{-v}$ yields
+\[
+        (-1)^j t^{j+1/2}\B^{(j)}(t)
+               \longrightarrow c\,\Gamma(j+\tfrac12)/\pi,\qquad j\ge0.
+\]
+In particular no finite sum of damped terms in (1) with a fixed discrete set of positive spectral variables can reproduce the large-strength growth.
+
+\parttitle{deriv}{16. The first correction in all fixed derivatives}
+\noindent This section alone uses the two-term refinement in \emph{Equal-Interface}. With $A,B$ as there, set $a_1=(16\pi)^{1/3}A$ and
+$a_2=(16\pi)^{-1/3}B$. The proposed expansion in that draft is
+\[
+        \A(z)=c z^{1/2}+a_1 z^{1/6}+a_2 z^{-1/6}+o(z^{-1/6}).
+\]
+For every fixed $j\ge1$ and $\eps>0$ this implies, with (1),
+\[
+ z^j\A^{(j)}(z)=
+        c(1/2)_{\underline j} z^{1/2}
+        +a_1(1/6)_{\underline j} z^{1/6}
+        +o_{j,\eps}(z^{-1/6+\eps}). \tag{22}
+\]
+Here $(p)_{\underline j}$ is the falling factorial. In particular
+\[
+      \frac{2z\A'(z)}{\A(z)}
+        =1-\frac{2a_1}{3c}z^{-1/3}+o(z^{-1/3}).
+\]
+This complements the strict inequality (6).
+
+\head{Why the differentiation is legitimate.}
+For $1/2\le x\le2$, subtract the three powers from $\A(zx)$ and call the remainder $E_z(x)$. Its supremum is $o(z^{-1/6})$. Its derivative of any fixed order $m$ is $O_m(\sqrt z)$ by (3), (5) and the analogous power estimates. Indeed the integrand of $(zx)^m|\A^{(m)}(zx)|$ is at most $m!$ times the kernel in (1). Choose $m>j$ with $2j/(3m)<\eps$ and let $h=z^{-2/(3m)}$. Interpolate at $1,1+h,\ldots,1+(m-1)h$. Applying the fixed polynomial differentiation weights to Taylor's formula bounds $|E_z^{(j)}(1)|$ by
+\[
+         C_m(h^{-j}\|E_z\|_\infty+
+                   h^{m-j}\|E_z^{(m)}\|_\infty).
+\]
+This proves (22). It does not identify the coefficient of order $z^{-1/6}$ in the derivatives.
+
+\head{Scope.} The new arithmetic checks and Lean file cover the stated finite calculations and selected scalar inferences. They leave the stochastic limit, positive-measure argument and interface estimates for mathematical review. The two-sided bounds concern balanced equal diffusivities.
+\end{document}

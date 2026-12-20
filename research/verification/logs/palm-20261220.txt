@@ -1,0 +1,4 @@
+PASS two-shift correction, heat comparison, Newton kernel, log cutoff
+PASS exact charge covariance and 16384 Gaussian enclosures
+PASS 3270 exact periodic Palm and inverse-mass calculations
+PASS 3969 rational mass, charge-scale and species-ratio exponents

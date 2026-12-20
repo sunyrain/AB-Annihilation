@@ -1,0 +1,614 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Local counts around a surviving slow particle},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Palm geometry at high contrast}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{7pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.45}
+\begin{document}
+\setlength{\abovedisplayskip}{14pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{14pt plus 2pt minus 2pt}
+\newcommand{\dx}{\,\mathrm dx}
+
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\be}{\beta}
+\newcommand{\wu}{\mathcal M}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Sd}{\mathsf D}
+\newcommand{\ph}{\Phi}
+\newcommand{\sgr}{\preccurlyeq}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Ce}{\mathcal E}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\Hr}{\mathcal H}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Eo}{\mathbb E_{\circ}}
+\newcommand{\Qq}{\mathbb Q}
+
+\newcommand{\Zz}{\mathbb Z}
+\newcommand{\kk}{k_*}
+\newcommand{\Pf}{\mathfrak p}
+\newcommand{\pa}{\mathbb P^{\rm slow}}
+\newcommand{\Ea}{\mathbb E^{\rm slow}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\Gd}{\mathcal G}
+\pdfbookmark[0]{Local counts around a surviving slow particle}{title}
+\noindent{\color{navy}\LARGE\bfseries Local counts around\\a surviving slow particle\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A change of spatial scaling at the four-dimensional freezing threshold\par}
+\medskip
+
+\noindent In the balanced annihilation model put $K=d_f/d_s$, the ratio of the faster to slower diffusivity. Let $\tau=k_*\sqrt v/d_f$ be the incoming strength in the faster units and put
+\[
+                  h_*=\min\left(1,\frac{\tau^2}{32\pi^2}\right).
+\]
+Observe the system at large time $T$ from a typical surviving particle of the slower species. In units of the fast diffusion length $\sqrt{d_f T}$, count slow particles in a ball of radius $K^{-\theta/2}$. Normalize by the expected count in a unit cube in these coordinates. We obtain the logarithmic profile
+\[
+             \boxed{\displaystyle
+                    -2\theta+h_*\min(\theta,1),\qquad \theta\ge0 .}  \tag{1}
+\]
+The microscopic large-time limit precedes the limit $K\to\infty$. Between the two diffusion lengths the power of the radius is $4-2h_*$. It reaches two at $\tau=4\sqrt2\pi$ and remains there. Below the slow diffusion length the power is four.
+
+The argument does not require uniqueness of the particle scaling limit or self-similarity of the limiting equations. The main step is an estimate of the entropy of the white noise seen from the slow species at a fixed terminal scale. We use the survival laws of \emph{Logarithmic-Freezing}, then translate to the position of the surviving particle.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivation, checks and typesetting. The probabilistic and analytic arguments require mathematical review.}
+
+\parttitle{model}{1. A particle observation at a single time}
+\noindent In dimension four use the balanced particle model of the manuscript, with i.i.d.\ sites, finite second count moment, positive charge variance $v$ and reaction rate $0<\lambda\le\infty$. Denote the slow species by $B$ and put $\rho(T)=\EE B_T(0)$. For each fixed set of model parameters consider the probability
+\[
+             \frac{\dd\pa_T}{\dd\PP}=\frac{B_T(0)}{\rho(T)} .
+\]
+This is the Palm law for the slow particle count on the lattice. It weights each configuration by the number of possible observed slow particles at the origin. Set $L=\log K$ and define
+\[
+       M_{T,K}(\theta)=
+       \frac{\displaystyle\sum_{|z|\le\sqrt{d_f T}\,K^{-\theta/2}}
+                      B_T(z)}
+            {(d_f T)^2\rho(T)} .
+\]
+We include the observed particle itself. The denominator is the mean count per unit volume in the rescaled coordinates, using the lattice cell volume. It is asymptotic to the expected count in a unit cube at fixed model as $T\to\infty$.
+
+\head{Theorem.}
+For any fixed $A>0$, $1\le p<\infty$, if $0<\tau\le\tau_0<\infty$ with $\tau_0$ fixed, then
+\[
+   \lim_{K\to\infty}\limsup_{T\to\infty}\Ea_T
+       \left[\sup_{0\le\theta\le A}
+        \left|\frac{\log M_{T,K}(\theta)}L+
+                        2\theta-h_*\min(\theta,1)\right|^p\right]=0. \tag{2}
+\]
+The microscopic law and rates can vary between the different values of $K$. The supremum refers to all radii in the given range at the same observation time. In particular no averaging in the observation time appears in (2). The result concerns logarithms at prescribed families of scales. It does not by itself identify an exact Hausdorff dimension for a limiting random measure.
+
+\parttitle{fields}{1.1. Continuum variables and a change of law}
+\noindent We use \emph{Logarithmic-Freezing} [G], including Sections 10.1--10.8. Write $\be=1/K$, and take any continuum map in Section 1 of [G]. Thus $a,b$ satisfy
+\[
+            a_t=\Delta a-ab,\qquad b_t=\be\Delta b-ab,\qquad
+                         (a-b)(0)=\tau\Wh ,
+\]
+with $\Wh$ standard spatial white noise on $\R^4$ and the signed switching derivative of \emph{Stationary-Entrance}. Their scaled means are $\mu(t)=t\EE a(t,0)=t\EE b(t,0)\ge1$. We use joint stationarity in space with the white noise, the positive-strip growth and moment bounds of [G], and the fixed-model finiteness of $\sup_t\mu(t)$.
+
+At time $t$ write
+\[
+       w_t(x)=\frac{t b(t,\sqrt t\,x)}{\mu(t)},\qquad
+         \nu_t(\dd x)=w_t(x)\dd x,\qquad
+                   \frac{\dd\pa_t}{\dd\PP}=w_t(0).
+\]
+Here $\PP$ is the Gaussian law. The last formula is the Palm law of the random density, on the underlying noise. Rescaling by $t$ preserves the full class of maps and takes the noise to $t\Wh(\sqrt t\,\cdot)$. We can therefore work at $t=1$ with estimates uniform over the maps. Abbreviate $w=w_1$, $\nu=\nu_1$. Almost surely $w$ is continuous and strictly positive by the heat evolution and positivity argument of \emph{Stationary-Entrance}, Section 11.
+
+\head{Continuum conclusion.}
+With $M_{T,K}(\theta)$ replaced by $\nu_t(B(0,K^{-\theta/2}))$, the expectation in (2) under the continuum Palm law tends to zero as $K\to\infty$, uniformly over maps and $t>0$. We first prove an entropy assertion that also identifies the typical logarithm of the point value $w(0)$ under this law.
+
+\parttitle{reference}{1.2. The Gaussian reference measure}
+\noindent For $0<r\le1$ let $T_r$ be heat flow of generator $\Delta$ with kernel $p_r$. Put
+\[
+ \begin{aligned}
+    \alpha_*&=\min(\tau,4\sqrt2\pi),\qquad c_*=\tau/\alpha_*,\\
+    g_r^x(y)&=\alpha_*\int_r^1 p_{(1+\be)u}(x-y)\dd u,\qquad
+    V_r=\|g_r^0\|_2^2,\\
+    \omega_r(x)&=\exp\big(-\Wh(g_r^x)-V_r/2\big),\qquad
+               \frac{\dd\Rr_r}{\dd\PP}=\omega_r(0).
+ \end{aligned}
+\]
+The notation $V_r$ includes the square of the tilt coefficient. For $r=1$ the shift vanishes. Direct integration gives
+\[
+         V_r=\frac{\alpha_*^2}{16\pi^2(1+\be)^2}
+                         \left[\log(1/r)+2\log((1+r)/2)\right].
+\]
+Thus $V_\be/2=h_* L+O(1)$ uniformly in the strength range under consideration.
+
+For $0\le h\le1$, write $\PP_h$ for the law of the white noise weighted by $T_h w(0)$, with $T_0$ the identity. In particular $\PP_0=\pa_1$. We will prove the following uniform relative entropy bound,
+\[
+             \sup_{0\le h\le1} H(\PP_h\mid\Rr_{\max(h,\be)})
+                                                =o(L).               \tag{3}
+\]
+It applies also to $h$ depending arbitrarily on $K$. At $h=0$ this identifies the leading entropy of the typical slow particle relative to the original white noise. At larger lags it tracks how much of that entropy is retained by averaging the density in space. The error is small on the scale $L$ and we do not claim vanishing total variation distance for these full measures.
+
+\parttitle{input}{2. An earlier time for a fixed terminal observation}
+\noindent Denote by $\mathbf P$ the product of the noise and a Brownian path $Y$ of generator $\be\Delta$ from zero. Fix an integer $J\ge2$ and $0<\epsilon<1/2$. Set
+\[
+           n=\left\lceil(2J+4)L/\log2\right\rceil\log2,\qquad s=e^{-n}.
+\]
+Let $\mathbf Q$ be the survival law to time one and $\mathbf P^r$ that to time $r\in(s,1)$, with
+\[
+  \frac{\dd\mathbf Q}{\dd\mathbf P}
+     =\frac{b(s,Y_s)e^{-\int_s^1 a(u,Y_u)\dd u}}{\mu(1)},\qquad
+  \frac{\dd\mathbf P^r}{\dd\mathbf P}
+     =\frac{r\, b(s,Y_s)e^{-\int_s^r a(u,Y_u)\dd u}}{\mu(r)} .
+\]
+The path and field variables remain defined through time one in both laws. Define the shifted reference law
+\[
+    \frac{\dd\mathbf S^r}{\dd\mathbf P^r}
+        =\frac{\omega_r(Y_r)}{Z_r},\qquad
+                              Z_r=\EE_{\mathbf P^r}\omega_r(Y_r).
+\]
+We claim there is a deterministic $r$ with $s\le\be r$ and $r\le\be$ such that
+\[
+        H(\mathbf Q\mid\mathbf S^r)
+                     \le [C_{\tau_0}(J^{-1/4}+\epsilon)+o(1)]L .    \tag{4}
+\]
+The little-oh here and until otherwise stated is for $K\to\infty$ at fixed $J,\epsilon$. All constants indicated by a strength bound can be chosen independently of these two parameters.
+
+The estimate uses the two endpoint arguments of [G]. That note could choose a convenient terminal time because its main observable was a time average. Here the observation time is fixed. The uniform improvement $\sup_t\mu(t)=o(L)$ proved at the end of Section 10.8 of [G] will handle this issue.
+
+\parttitle{choice}{2.1. The selected earlier endpoint}
+\noindent Write $F_t=T_{\be t}\Lc(t,0)$ for the smoothed potential of [G], Section 2.3. In Sections 10.2--10.5 there, take the $J$ candidate intervals of times
+\[
+                 [e^{-2jL},e^{-(2j-1)L}],\qquad 1\le j\le J.
+\]
+These correspond to the choice $a_0=1$ in the formulas for the candidates. They have the same required disjointness of their spatial annuli and $s\le\be r$ throughout. The proof of (36b) in [G] holds unchanged, using (9) there at the two endpoints. The late-time choice of a small mean was not used in (36b). The argument for (36c) uses the already uniform bounds on length-$L$ averages of $\mu$. Thus (36e) there gives some $r$ in the stated intervals with
+\[
+             \EE_{\mathbf Q} F_r
+                            \le[C_{\tau_0}(J^{-1/4}+\epsilon)+o(1)]L .
+\]
+As in [G] the lower bound at the other endpoint is
+\[
+        \EE_{\mathbf Q} F_1\ge-C_{\tau_0}(1+\mu(1/2)+\sqrt n)
+                                              =-o(L).
+\]
+For clarity, the first integral in $\Lc$ has bounded concentration scale. The negative fast term in the second integral is controlled by heat domination from time $1/2$ and the smoothed derivative estimate (5) in [G]. The entropy $H(\mathbf Q\mid\mathbf P)$ is $O_{\tau_0}(n)$, and now $\mu(1/2)=o(L)$ uniformly.
+
+Write $G_r(x)=\Wh(g_r^x)/\alpha_*$. By the proof of (36g)--(36h) in [G],
+\[
+       \log Z_r\le o(L),\qquad
+            \EE_{\mathbf Q}|G_r(Y_r)-G_r(0)|=o(L).
+\]
+The latter difference has scale $O(\sqrt\be)$ in the exponential moment bound there. We also have $Z_r\ge1$ by the monotonicity argument in Section 3 below.
+
+\parttitle{identity}{2.2. Entropy of the last part of the path}
+\noindent Let $l=\log(1/r)$ and $Z=\int_r^1a(u,Y_u)\dd u$. Integrate (14) of [G] over this last interval and apply its positive-part comparison (36) on the longer window. Its cost is $o(L)$ for fixed $J$. As in [G], Section 10.8, the preceding bounds give
+\[
+    \int_r^1\mu(u)\frac{\dd u}u
+       \le\EE_{\mathbf Q} Z-\tau\EE_{\mathbf Q} G_r(0)
+                        +[C_{\tau_0}(J^{-1/4}+\epsilon)+o(1)]L .     \tag{5}
+\]
+Keeping the entropy relative to the shifted law gives the exact identity
+\[
+ \begin{aligned}
+ H(\mathbf Q\mid\mathbf S^r)
+    ={}&l+\log\frac{\mu(r)}{\mu(1)}-\EE_{\mathbf Q}Z\\
+       &+\alpha_*\EE_{\mathbf Q}G_r(Y_r)+V_r/2+\log Z_r .
+ \end{aligned}
+\]
+Multiply by $c_*\ge1$. By (5) and the variance formula,
+\[
+ \begin{aligned}
+ c_* H(\mathbf Q\mid\mathbf S^r)
+   \le{}&\left(c_*+\frac{\tau\alpha_*}{32\pi^2}\right)l
+                    -\int_r^1\mu(u)\frac{\dd u}u\\
+       &+(1-c_*)\EE_{\mathbf Q} Z
+                     +[C_{\tau_0}(J^{-1/4}+\epsilon)+o(1)]L .
+ \end{aligned}
+\]
+We used $1\le\mu\le C_{\tau_0} L$ on the ratio of means. The expected loss has a nonpositive coefficient and the first line is $o(L)$ by [G], (2), since $L\le l\le n$ and the pressure is $\Pf(\tau)=c_*+\tau\alpha_* /(32\pi^2)$. This proves (4). We have used a uniform length estimate in a proof about a single observation time. The law $\mathbf Q$ itself has that exact time as terminal time for all $K$.
+
+\parttitle{translate}{3. Translating the noise to the endpoint}
+\noindent For $x\in\R^4$ write $(\theta_x\Wh)(y)=\Wh(x+y)$ in distributional notation. Under $\mathbf Q$ the law of $\theta_{Y_1}\Wh$ is exactly $\PP_0$ of Section 1.2. Indeed condition under $\mathbf P$ on the path and translate the fields and noise by its terminal point in a bounded test. By stationarity their law is unchanged. Reverse the increments and integrate the path factor by the killed heat formula. This gives the density $w(0)$.
+
+Under $\mathbf P^r$ the analogous translation by $Y_r$ gives density
+\[
+           U_r(0),\qquad U_r(x)=r b(r,x)/\mu(r)=w_r(x/\sqrt r).
+\]
+The increments after $r$ remain independent. Hence $Z_r=\EE[U_r(0)\omega_r(0)]$. This is at least one because the deterministic shift $-g_r^0$ increases the slow field in the monotonicity order. Use the nonnegative derivative of $-b$ on nonnegative spatial tests, then remove smoothing by continuity and moments at a fixed model as in Section 3 of \emph{Freezing-Law}.
+
+Under $\mathbf S^r$ the translation by $Y_1$ gives a law $\Pi_r$ with density
+\[
+            \frac{\dd\Pi_r}{\dd\PP}
+                      =\frac{T_d(U_r\omega_r)(0)}{Z_r},
+                              \qquad d=\be(1-r).                   \tag{6}
+\]
+This follows by averaging the extra independent displacement from $r$ to one using stationarity and heat kernel symmetry. Data processing for the same measurable translation in (4) now shows
+\[
+       H(\PP_0\mid\Pi_r)\le [C_{\tau_0}(J^{-1/4}+\epsilon)+o(1)]L .
+\]
+The remaining question is whether replacing the mixture (6) by the Gaussian law $\Rr_\be$ costs additional entropy of order $L$. The shift can reach the strength where the spatial second moment has a logarithmic divergence. We keep its finite cutoff explicitly.
+
+\parttitle{second}{4. The second moment of the mixture}
+\noindent For $0<r\le h\le1$ and $h/2\le d\le h$ we will show
+\[
+   \EE_\PP\left[\frac{(T_d(U_r\omega_r)(0))^2}{\omega_h(0)}\right]
+                          \le C_{\tau_0}(1+\log(h/r)).              \tag{7}
+\]
+This holds also with $U_r$ replaced by one. In that case, for $r=h$ the same bound holds for all $0\le d\le h$. The estimate is uniform in $\be$ for the fixed strength range. For (6) we will take $h=\be$, so $d\in[h/2,h]$ when $K\ge2$.
+
+\head{A local average of the slow field.}
+Write
+\[
+    D_r(x)=\sup_{|z-x|\le\sqrt r}|\Wh(g_r^z-g_r^x)|,\qquad
+                 J_r(x)=T_r U_r(x)\exp(D_r(x)).
+\]
+If $h/2\le d\le h$, the following deterministic inequality holds almost surely,
+\[
+             T_d(U_r\omega_r)(0)
+                     \le C\int p_{2d}(x) \omega_r(x) J_r(x)\dd x .  \tag{8}
+\]
+Indeed, for each point $z$ in the original convolution insert the normalized average over $|x-z|\le\sqrt r$. On this set $p_d(z)\le C p_{2d}(x)$ since $r\le2d$, and $\omega_r(z)\le e^{D_r(x)}\omega_r(x)$. Reverse the integrations and dominate the ball average of $U_r$ by $C T_r U_r(x)$. This proves (8). The point of first averaging is that $T_r U_r(x)$ has moments under deterministic Gaussian translations that can be bounded without any control on point values of $U_r$. If $U_r$ is replaced by one, we can omit (8), retain $p_d$ and take $J_r=1$.
+
+\parttitle{tiltmoment}{4.1. Gaussian translations in the second moment}
+\noindent For the two spatial variables $x,y$ put $g=g_r^x+g_r^y-g_h^0$. For any nonnegative functional $F$ one has
+\[
+  \EE\left[\frac{\omega_r(x)\omega_r(y)}{\omega_h(0)} F(\Wh)\right]
+       =\exp\big(\langle g_r^x-g_h^0,g_r^y-g_h^0\rangle\big)
+                      \EE[F(\Wh-g)] .                             \tag{9}
+\]
+Expand the square of $g$ in the Gaussian translation formula. We claim
+\[
+                   \EE[J_r(x;\Wh-g)J_r(y;\Wh-g)]\le C_{\tau_0}.    \tag{10}
+\]
+The normalized heat average $T_r U_r(x)$ has unshifted mean one. Its derivative in absolute value is bounded by
+$C_{\tau_0} r^{-1}\exp(-c|x-z|^2/r)$ at noise point $z$, by (5) of [G] and $\mu(r)\ge1$. The squared norm in $z$ is bounded. Also $\|g\|_\infty\le C/r$ because every lower heat cutoff in $g$ is at least $r$. Thus the directional derivative along $g$ is at most a constant. The translated heat average has bounded fourth moment by Gaussian concentration and this shift estimate. To justify the shift estimate for weak derivatives, integrate the directional derivative on Gaussian lines parallel to $g$, using the one-dimensional Sobolev representative. Each fixed translation of a Gaussian null set is still null.
+
+For the increments in $D_r$ we use two bounds. First, $\|D_r(x)\|_p\le C\sqrt p$ for $p\ge2$ by the calculation of [G], Section 10.7. On the ball scaled by $\sqrt r$ each spatial derivative of order $k\ge1$ has standard deviation bounded by $C_k r^{k/2}\int_r^1 u^{-1-k/2}\dd u\le C'_k$. Apply Sobolev embedding to the first derivative on a slightly larger ball and use the line segment formula. In particular the exponential has bounded fourth moment.
+
+\parttitle{kernel}{4.2. The interaction of two translated kernels}
+\noindent Second, the translation in (9) changes $D_r(x)$ by at most a fixed constant. In fact for any $l\ge r$,
+\[
+ \sup_{x,z}|\nabla_x\langle g_r^x,g_l^z\rangle|
+          \le C\int_r^1\int_r^1 (u+v)^{-5/2}\dd u\dd v
+          \le C' r^{-1/2}.
+\]
+Use heat convolution and the supremum bound on its gradient. Multiply by the distance $\sqrt r$ in the definition of the increments. Together with Section 4.1 this proves (10) by H\"older.
+
+It remains to control the exponential in (9). With
+$k=\alpha_*^2/(16\pi^2(1+\be)^2)\le2$, put $X=x/\sqrt h$ and $Y=y/\sqrt h$. We have
+\[
+ \begin{aligned}
+   \langle g_r^x-g_h^0,g_r^y-g_h^0\rangle
+        \le{}& k\log_+\frac1{r/h+|X-Y|^2}\\
+              &+C\big(1+\log(2+|X|)+\log(2+|Y|)\big).
+ \end{aligned}                                                       \tag{11}
+\]
+Indeed split $g_r^x-g_h^0$ into the integral on $[r,h]$ and the increment $g_h^x-g_h^0$, and likewise at $y$. Every pairing between intervals $I,J$ uses the kernel
+\[
+      k\int_I\int_J (u+v)^{-2}
+             \exp\left(-\frac{|z-z'|^2}{4(1+\be)(u+v)}\right)
+                                          \dd u\dd v .
+\]
+The mixed pairings of a lower and upper interval are uniformly bounded since $\int_0^h\int_h^\infty (u+v)^{-2}\dd v\dd u=\log2$. For the squared norm of an upper increment at $x$ use the bound $C\min(1,|x|^2/w)$ on the loss of the exponential with $w=u+v$. Integration against $\dd w/w$ from $2h$ up gives $C\log(2+|X|)$. Cauchy--Schwarz treats the two upper increments.
+
+\parttitle{integrability}{4.3. Retaining the cutoff at the transition}
+\noindent For the remaining pairing on $[r,h]^2$, the length of the range of $u$ at fixed $w=u+v$ is bounded above by $w$. Therefore we can use
+\[
+                  k\int_{2r}^{2h} e^{-c|x-y|^2/w}\frac{\dd w}w .
+\]
+The part below $|x-y|^2$ is bounded by a fixed constant by substitution. The rest is at most $k\log_+(2h/\max(2r,|x-y|^2))$. Replacing the maximum by $r+|x-y|^2$ up to a fixed factor proves (11), with no increase of the logarithmic coefficient.
+
+For $d$ between $h/2$ and $h$, use (8)--(11). After rescaling the spatial variables the second moment is bounded by a constant times
+\[
+   \int_{\R^4\times\R^4} e^{-c(|X|^2+|Y|^2)}
+         \left[1+\left(\frac rh+|X-Y|^2\right)^{-2}\right]\dd X\dd Y .
+\]
+We used $k\le2$ and absorbed fixed polynomial factors into the Gaussian. With $\delta=r/h$ the only nonuniform part is bounded by a multiple of
+\[
+                \int_0^1\frac{v^3}{(\delta+v^2)^2}\dd v
+                     \le C\big(1+\log(1/\delta)\big).
+\]
+This proves (7), including for the unweighted heat average of $\omega_r$. In the latter case when $r=h$, (11) has only the upper-scale increment term. The resulting polynomial is integrable uniformly against heat kernels of parameter $d/h\le1$, including the point mass at $d=0$.
+
+For $r$ selected as in Section 2, the bound in (7) grows at most linearly in $L$ at fixed $J$. Its logarithm is $o(L)$. This fact permits a single argument on both sides of the change of slope.
+
+\parttitle{transfer}{5. Entropy at all smoothing lags}
+\noindent For any probability measures $P,S,R$ with the indicated densities and finite right side, the elementary bound
+\[
+       H(P\mid R)\le 2H(P\mid S)+
+                            \log\EE_R\left(\frac{\dd S}{\dd R}\right)^2
+                                                                    \tag{12}
+\]
+follows by applying the entropy inequality relative to $S$ to half a bounded test function and using Cauchy--Schwarz to bound its exponential integral. Taking the supremum over bounded tests proves the assertion without assuming a priori finiteness on the left.
+
+Apply (12) with $P=\PP_0$, $S=\Pi_r$ of (6) and $R=\Rr_\be$. By (7) and $Z_r\ge1$ the last term is at most $\log(C_{\tau_0}(1+n))=o(L)$ at fixed $J$. Thus
+\[
+        \limsup_{K\to\infty}\frac1L H(\PP_0\mid\Rr_\be)
+                             \le C_{\tau_0}(J^{-1/4}+\epsilon).
+\]
+Send $J\to\infty$ and $\epsilon\downarrow0$.
+
+Next independently translate the noise in each of $\PP_0,\Rr_\be$ by a Brownian displacement with density $p_h$. By stationarity the output laws have densities $T_h w(0)$ and $T_h\omega_\be(0)$ relative to $\PP$. Their relative entropy is at most $H(\PP_0\mid\Rr_\be)=o(L)$ by data processing. Use (12) again with the two output laws in the roles of $P,S$, and take $R=\Rr_{\max(h,\be)}$. If $h\ge\be$, use the unweighted version of (7) with lower cutoff $\be$, upper cutoff $h$ and $d=h$. If $0<h<\be$, use equal cutoffs $\be$ and $d=h$. The second-moment term in (12) is uniformly $O_{\tau_0}(1+\log(1+L))$. This proves (3) for every lag with uniform error.
+
+\parttitle{loglaw}{5.1. Point values and spatial averages}
+\noindent For $0\le h\le1$ put $f_h=T_h w(0)$, $b_h=\max(h,\be)$ and $D_h=f_h/\omega_{b_h}(0)$. Under $\PP_h$ the expectation of the negative part of $\log D_h$ is at most $1/e$ since $-x\log x\le1/e$ on $(0,1]$. Thus (3) gives
+\[
+              \sup_h\EE_{\PP_h}|\log D_h|=o(L).
+\]
+Under $\Rr_{b_h}$ the variable $\log\omega_{b_h}(0)$ is Gaussian with mean $V_{b_h}/2$ and variance $V_{b_h}\le C L$. The entropy inequality and (3) give
+\[
+       \sup_h\EE_{\PP_h}
+            |\log\omega_{b_h}(0)-V_{b_h}/2|=o(L)
+\]
+by the bound $C\sqrt{L(1+H(\PP_h\mid\Rr_{b_h}))}$. The variance formula now yields
+\[
+      \sup_{0\le h\le1}\EE_{\PP_h}
+             |\log f_h-h_*\min(L,\log(1/h))|=o(L),                  \tag{13}
+\]
+where the minimum is taken to be $L$ for $h=0$.
+
+In particular the continuum one-point entropy at any fixed time, in the normalized units, satisfies
+\[
+           \EE_\PP[w(0)\log w(0)]=h_* L+o(L) .
+\]
+The entropy in (3) is relative to a shifted noise. This last entropy is relative to the original noise. The two statements have different leading terms.
+
+To control masses about a single observed particle we need heat averages centered at the origin under the same $\PP_0$ for all $h$. The weighting in (13) varies with $h$, and the next step removes this dependence.
+
+\parttitle{onecenter}{6. Heat averages about one observed point}
+\noindent If $Z$ has density $p_l$ independently of the noise under $\PP_0$, the law seen at $Z$ is $\PP_l$. Thus $T_l w(Z)$ has the law of $f_l$ under $\PP_l$. For $0<h\le1/2$ take displacements $Z_1,Z_2$ of heat lags $h/2$ and $2h$ respectively, independently of the noise. By comparison of heat kernels in dimension four,
+\[
+      \tfrac14 e^{-|Z_1|^2/(2h)} T_{h/2}w(Z_1)
+              \le T_h w(0)
+              \le 4 e^{|Z_2|^2/(4h)} T_{2h}w(Z_2).
+\]
+Indeed the ratio of the kernel of lag $l$ to the shifted one of lag $l'>l$ is at most $(l'/l)^2\exp(|z|^2/(4(l'-l)))$ for a center difference $z$. The logarithmic errors here have bounded first moments and the two truncations of $\log(1/h)$ in (13) change by at most $\log2$. Consequently
+\[
+         \sup_{0<h\le1/2}\EE_{\PP_0}
+              |\log f_h-h_*\min(L,\log(1/h))|=o(L).                 \tag{14}
+\]
+For $1/2\le h\le1$ we can use the lower comparison with $l=1/4$ and an independent displacement of that lag. For the upper bound observe that $\EE_{\PP_0}f_h=\EE_\PP[(T_{h/2}w(0))^2]\le C_{\tau_0}$ by stationarity and (5) of [G]. This bounds the positive log part in expectation. Hence (14) holds on the whole interval $0<h\le1$.
+
+These comparisons use the two translated laws only to bound the errors. The quantity in (14) is evaluated under one law at a single center.
+
+\parttitle{profile}{6.1. A profile uniform over radii}
+\noindent For any fixed $A>0$,
+\[
+        \EE_{\PP_0}\sup_{0\le\theta\le A}
+           \left|\frac{\log T_{K^{-\theta}} w(0)}L
+                                     -h_*\min(\theta,1)\right|
+                                     \longrightarrow0 .             \tag{15}
+\]
+Indeed $h^2 T_h w(0)$ is nondecreasing in $h$ by the explicit heat kernel. Thus after subtracting $2\theta$ the first term inside the absolute value is nonincreasing in $\theta$. The comparison function after the same subtraction is uniformly Lipschitz with constant two. On a fixed mesh (14) controls the expectation of the largest error by the sum over the finite mesh. Monotonicity between nodes costs at most twice the mesh size. Send $K\to\infty$ first and then refine the mesh.
+
+For $h=K^{-\theta}$ the ball mass has the bound
+\[
+                 \nu(B(0,\sqrt h))\le C h^2 T_h w(0).
+\]
+To obtain the lower bound let $l=h/L^2$. Separating the contribution from outside the ball gives
+\[
+       T_l w(0)
+       \le (4\pi l)^{-2}\nu(B(0,\sqrt h))
+                        +4 e^{-L^2/8} T_{2l} w(0).                 \tag{16}
+\]
+Apply (15) on the slightly larger interval $[0,A+1]$. With probability tending to one under $\PP_0$, simultaneously over these $\theta$ the logarithms at both $l$ and $2l$ have absolute values at most $C_A L$. Hence the last term of (16) is at most half the left side, uniformly. Since $\log(l/h)=-2\log L=o(L)$, the upper and lower bounds prove
+\[
+          \sup_{0\le\theta\le A}
+         \left|\frac{\log\nu(B(0,K^{-\theta/2}))}L
+                              +2\theta-h_*\min(\theta,1)\right|
+                               \longrightarrow0                    \tag{17}
+\]
+in probability under $\PP_0$. This proof also covers scales smaller than the slow diffusion length, by the truncation of the reference tilt at lag $\be$.
+
+\parttitle{packing}{7. Moment bounds for logarithms of counts}
+\noindent We establish uniform integrability in (17) by two bounds that will have lattice counterparts. For $0<r\le1$,
+\[
+          \EE_{\PP_0}\frac1{\nu(B(0,r))}\le C r^{-4},
+              \qquad \EE_{\PP_0}\nu(B(0,1))\le C_{\tau_0}.           \tag{18}
+\]
+Indeed by Palm integration, if $Q=[0,1)^4$,
+\[
+          \EE_{\PP_0}\frac1{\nu(B(0,r))}
+                 =\EE_\PP\int_Q\frac{\nu(\dd x)}{\nu(B(x,r))}.
+\]
+Use stationarity and the definition of the density weighting. Partition $Q$ into at most $C r^{-4}$ subcubes of diameter strictly smaller than $r$. For each $x$ in one subcube the denominator dominates the entire mass of that subcube. Its contribution is therefore at most one. For the second bound integrate $\nu(B(x,1))$ by the same Palm identity and dominate by the squared mass of a fixed larger cube under $\PP$. This has bounded mean since the mass is bounded by a constant times $T_1 w(0)$, using (5) of [G].
+
+The positive part of the largest logarithm in (17) is bounded by the positive log of $\nu(B(0,1))$. For the largest negative log use the radius $r=K^{-A/2}$ in (18). For $t\ge0$ this yields
+\[
+ \begin{aligned}
+    \PP_0\{\log \nu(B(0,1))>t L\}&\le C_{\tau_0}e^{-tL},\\
+    \PP_0\{-\log \nu(B(0,K^{-A/2}))>(2A+t)L\}
+                                      &\le C e^{-tL}.
+ \end{aligned}
+\]
+For $L\ge1$ these bounds give uniform integrability of every fixed power of the supremum in (17). We obtain the continuum conclusion, with uniformity in time by the rescaling of Section 1.1.
+
+\parttitle{transferp}{8. Lattice Palm observations}
+\noindent Fix a model at fixed $K>1$ and let $T\to\infty$. Write $R_T=\sqrt{d_f T}$, and let
+\[
+          \nu_T=\frac1{R_T^4\rho(T)}
+                         \sum_{z\in\Zz^4} B_T(z)\delta_{z/R_T}.
+\]
+Here $\delta_x$ denotes a unit point mass. For the observation use closed Euclidean balls so that $\nu_T(B(0,K^{-\theta/2}))=M_{T,K}(\theta)$ exactly. The packing argument does not depend on the boundary convention. For any sequence $T\to\infty$, the manuscript's Critical limit theorem and the transfer in [G], Section 11, give a subsequence under the original law with
+\[
+                         \nu_T\ \Rightarrow\ \nu
+\]
+in the vague topology for a solution in Section 1.1. Indeed use the scale parameter $\sqrt T$ in (10) of the manuscript. In its original spatial units $T\rho(T)$ converges to the limiting one-species mean. Changing to $z/R_T$ multiplies the volume by the factor $d_f^{-2}$ relative to the former coordinates. The same factor appears in the denominator of the rescaled measure, and the reaction factor cancels in the ratio. This gives exactly the unit-mean field $\nu$.
+
+For fixed $K$, the second moments of $\nu_T$ on bounded spatial boxes stay bounded along the subsequence. One can use the second moment bounds of the critical theorem or (P1) of the manuscript. In the latter case ordered distinct-label expectations are bounded by $C_K T^{-2}$ per ordered pair of sites on the rescaled bounded boxes by the fixed-model moments in the limit. The same-label contribution after normalization is at most a fixed multiple of $1/(R_T^4\rho(T))\to0$. Thus integrals against fixed bounded compactly supported weights are uniformly integrable. Constants in these fixed-model statements can depend on the entire microscopic law.
+
+\parttitle{translatep}{8.1. Passage of the size bias}
+\noindent For a measure $\eta$ write $(\theta_x\eta)(D)=\eta(x+D)$ for a translated observation. For a continuous compactly supported nonnegative $\chi$ of integral one and bounded continuous test $F$ of the measure, lattice stationarity gives
+\[
+    c_T\,\Ea_T F(\nu_T)
+           =\EE\int\chi(x)F(\theta_x\nu_T)\nu_T(\dd x),\qquad
+       c_T=R_T^{-4}\sum_{z\in\Zz^4}\chi(z/R_T)\longrightarrow1 .      \tag{19}
+\]
+The right side converges along the chosen subsequence by the preceding uniform integrability and continuity of the functional for vague convergence. To check continuity, translation is jointly continuous in $(x,\eta)$, by compactness of the translated supports of each test as $x$ ranges in the support of $\chi$. Thus along a convergent sequence the translated tests converge uniformly on that compact set. The masses on it are bounded. Apply vague convergence to the remaining fixed integrand.
+
+By stationarity of the limiting field the right side converges to
+$\EE_\PP[w(0)F(\nu)]$. Thus the convergence of measures holds also under the two Palm laws. This step avoids asserting that a count at a single lattice site converges to a continuum point value.
+
+At fixed $A,K$ the radii in (17) form a compact interval bounded away from zero. Almost surely the limiting measure has a strictly positive continuous density, giving zero mass to every sphere about zero and positive mass in the smallest ball. Vague convergence to such a measure implies uniform convergence of the ball masses on this interval, by monotonicity and a finite partition of radii. Their logarithms consequently converge uniformly as well. The continuous mapping argument yields convergence in law of the error supremum at each fixed model. The lattice supremum is measurable, for instance by the finitely many distinct distances in the largest ball.
+
+\parttitle{momentp}{8.2. Moment transfer and the order of limits}
+\noindent Formula (19) holds also for nonnegative measurable tests and for the indicator of the unit cube in place of $\chi$, with the corresponding normalization still tending to one. Partition this cube into pieces of diameter smaller than the smallest observation radius as in Section 7. Using the same comparison to the squared mass of a larger cube for the other tail gives
+\[
+    \Ea_T\big[\nu_T(B(0,K^{-A/2}))^{-1}\big]\le C K^{2A},\qquad
+                \Ea_T \nu_T(B(0,1))\le C_K
+\]
+for $T$ sufficiently large on the fixed-model subsequence. In the packing argument a subcube of zero mass has zero contribution. Under the Palm law the observed particle guarantees nonzero ball mass.
+
+These bounds give uniform integrability of the fixed powers of the logarithmic errors at fixed $K$. Hence along the subsequence the expectation in (2) converges to the analogous continuum Palm expectation. The continuum estimate of Section 7 was uniform in the entrance map. By extraction along any sequence, the limsup at each fixed $K$ is bounded above by the supremum over the continuum solutions of that model. Now let $K\to\infty$. This proves (2).
+
+\head{Scales in the result.}
+For $0<\theta\le1$, the logarithm of the radius relative to the fast diffusion length is $-\theta L/2$. The typical count on this scale, divided by $R_T^4\rho(T)$, has logarithm $-(2-h_*)\theta L+o(L)$ in the sense of (2). The ratio of the two logarithms therefore tends to $4-2h_*$ up to an error tending to zero, for fixed $\theta$. For any two fixed $\theta$ values above one, the ratio of the log count difference to the log radius difference tends to four. This last difference measures the slope below the slow diffusion length.
+
+\parttitle{charge}{9. Initial charge around a surviving particle}
+\noindent The entropy bound determines a second observable, defined directly from the initial charges. Assign positive sign to the faster species and set $\xi_0(z)=A_0(z)-B_0(z)$ in this labeling. With $R_T=\sqrt{d_f T}$ define the standardized initial noise and its integrated heat test by
+\[
+   \Wh_T=\frac1{\sqrt v R_T^2}\sum_{z\in\Zz^4}\xi_0(z)\delta_{z/R_T},
+             \qquad
+   C_{T,K}(\theta)=\int_{K^{-\theta}}^1 T_u\Wh_T(0)\dd u .
+\]
+Here $T_u$ denotes the continuum heat kernel applied to the rescaled initial measure. Only the size bias at time $T$ uses the surviving slow particles. For each fixed $\theta$ the displayed integral is well defined, and at a fixed model the tests have continuous versions on any bounded range of $\theta$.
+
+\head{Corollary.}
+Under the hypotheses of Section 1 and for each fixed $A>0$,
+\[
+     \lim_{K\to\infty}\limsup_{T\to\infty}
+     \Ea_T\sup_{0\le\theta\le A}
+       \left|\frac{C_{T,K}(\theta)}L+
+                           \frac{\alpha_*}{16\pi^2}\min(\theta,1)\right|=0 .
+                                                                    \tag{20}
+\]
+Thus in a neighborhood observed from a surviving slow particle, the leading integrated test of initial charge is negative. The magnitude of its slope reaches a finite maximum with the same strength cutoff as (1).
+
+In the continuum at unit time put
+\[
+          C_K(\theta)=\int_{K^{-\theta}}^1 T_u\Wh(0)\dd u .
+\]
+We first prove (20) for this test under $\PP_0$. Under the Gaussian reference $\Rr_\be$ the noise has mean $-g_\be^0$. The inner products with the heat test give the exact mean without any assumption about a limiting measure of slow particles.
+
+\parttitle{charge2}{9.1. Gaussian calculation}
+\noindent Set $s=K^{-\theta}$, $c=1+\be$. Then
+\[
+ \begin{aligned}
+      \EE_{\Rr_\be} C_K(\theta)
+       &=-\frac{\alpha_*}{16\pi^2}\int_s^1\int_\be^1
+                                          \frac{\dd u\dd w}{(w+c u)^2}\\
+       &=-\frac{\alpha_*}{16\pi^2 c}
+            \log\frac{(s+c)(1+c\be)}{(s+c\be)(1+c)}\\
+       &=-\frac{\alpha_*}{16\pi^2}\min(\theta,1)L+O(1).
+ \end{aligned}
+\]
+The last bound is uniform because $s+c\be$ is comparable to $\max(s,\be)$ and $\be L$ is bounded.
+
+For the centered Gaussian process $D(\theta)$ under this law we have $D(0)=0$ and
+\[
+             \EE_{\Rr_\be}|D(\theta)-D(\theta')|^2
+                             \le C L|\theta-\theta'|
+\]
+by the variance of an integrated heat kernel on the intervening interval as in Section 1.2. On a mesh of $2^j$ intervals in $[0,A]$ the expected largest absolute neighboring increment is at most $C_A\sqrt{L(1+j)2^{-j}}$ by a Gaussian union bound. Summing these estimates over successively refined meshes bounds the expectation of the supremum of $|D|$ by $C'_A\sqrt L$. Its Gaussian concentration scale is at most $C_A\sqrt L$, since each tested kernel has norm at most this large. One may first take finite meshes and then use continuity.
+
+By (3) and the entropy inequality the expectation under $\PP_0$ of the same supremum is at most
+\[
+               C_A\sqrt L\left(1+\sqrt{H(\PP_0\mid\Rr_\be)}\right)
+                                                       = o(L).
+\]
+This proves the continuum assertion.
+
+\parttitle{charge3}{9.2. Transferring the initial charge test}
+\noindent At fixed $K,A$ include the initial charge in the extraction of Section 8. The initial tests converge jointly with the particle measures as in the proof of the manuscript's Critical limit theorem. The normalization in Section 9 uses the same spatial dilation as in Section 8. In particular the limit of the noise on the present spatial scale has covariance equal to the $L^2(\dd x)$ inner product, since the cell volume is $R_T^{-4}$.
+
+For clarity consider the fields
+\[
+            C_{T,K}(\theta,x)=\int_{K^{-\theta}}^1 T_u\Wh_T(x)\dd u
+\]
+on a fixed compact $x$ box and $[0,A]$. For any fixed number of derivatives in $\theta,x$, the corresponding kernels and derivatives are bounded by $C e^{-c|y|^2}$ as functions of the noise variable $y$, with constants allowed to depend on $K,A$ and the box. The centered i.i.d.\ charges give the exact second-moment formula
+\[
+               \EE|\Wh_T(f)|^2=R_T^{-4}
+                                       \sum_{z\in\Zz^4}|f(z/R_T)|^2.
+\]
+This allows cutoff of noncompact kernels in squared mean for joint finite-dimensional convergence. Integrate the derivative bounds on slightly larger boxes and use Sobolev embedding in the five variables to obtain tightness in continuous functions on the compact sets and bounded second moments of their suprema. Hence the joint convergence extends to these fields locally uniformly in law. The limiting fields use the same $\Wh$ as the limiting particle densities.
+
+Apply (19) with the translated field included, first testing by bounded continuous functions of the observed charge profile. The translation in the integral simply evaluates the field at $x$ instead of zero. The same compactness and uniform integrability argument yields convergence in law of that profile under the two Palm measures. For passage of the expected absolute error we now check uniform integrability with the size bias.
+
+\parttitle{charge4}{9.3. Integrability after observing a particle}
+\noindent At fixed model the masses $\nu_T(\chi)$ of bounded, nonnegative compactly supported continuous weights have uniformly integrable squares along the extraction in Section 8. One justification is to use (P1) of the manuscript to obtain convergence of these second moments. Indeed sum the first line there for $i=j=B$ against $\chi(x/R_T)\chi(y/R_T)$ for pairs of lattice sites. The pair factor is one and the continuum product expectation is continuous on the fixed compact displacement range. The uniform error tends to zero in the normalized sums. The same-label contribution vanishes as in Section 8. The Riemann sums therefore converge to $\EE[\nu(\chi)^2]$. Together with convergence in law this proves the assertion.
+
+Let $Y_T$ be the supremum of $|C_{T,K}(\theta,x)|$ over $0\le\theta\le A$ and $x$ in the support of $\chi$ in (19). For $M>0$, by Section 9.2 and Cauchy--Schwarz,
+\[
+ \EE[\nu_T(\chi)Y_T \mathbf 1_{\{Y_T>M\}}]
+      \le \left(\EE[\nu_T(\chi)^2\mathbf 1_{\{Y_T>M\}}]\right)^{1/2}
+                                    (\EE Y_T^2)^{1/2}
+                \longrightarrow0
+\]
+uniformly on the subsequence as $M\to\infty$. Use (19) with truncations to transfer the first moment of the profile supremum and of its error. Now the continuum version of (20) and the arbitrary subsequence argument prove the claimed particle result.
+
+\head{Choice of sign.}
+If $\xi_0$ in the original labeling takes the slower species with positive sign, the observed initial charge in (20) must be multiplied by minus one to use the convention of Section 9. The count statement (2) does not depend on a sign convention.
+
+\parttitle{fast}{10. Comparison with the fast species}
+\noindent The mass exponent also distinguishes the two species in a neighborhood of a typical slow particle. Let $M_{T,K}^{\rm fast}(\theta)$ use the same definition as $M_{T,K}(\theta)$ with fast counts in the numerator. If the strength stays bounded above and away from zero, for $0<\theta_0<A$ and every $\delta>0$,
+\[
+ \lim_{K\to\infty}\limsup_{T\to\infty}
+ \pa_T\left\{
+    \sup_{\theta_0\le\theta\le A}
+       K^{h_*\min(\theta,1)-\delta}
+           \frac{M_{T,K}^{\rm fast}(\theta)}{M_{T,K}(\theta)}>1\right\}=0 .
+                                                                    \tag{21}
+\]
+Take $\delta$ less than the positive lower bound of $h_*\min(\theta_0,1)$ for a uniform decay estimate.
+
+Indeed, in the continuum units the fast density on the unit ball at time one is bounded by $C T_{C_1} a(1/2,0)$ by heat domination. The latter has original mean bounded by $C_{\tau_0} L$ and bounded Gaussian concentration scale by (5) and (31) of [G]. Under $\PP_0$ its mean is at most $C'_{\tau_0}L$ by the entropy estimate following (13). Thus with probability tending to one the fast supremum divided by $\mu(1)$ is at most $K^{\delta/4}$. The volume of the ball of observation is a constant times $K^{-2\theta}$. On the event in (17) with absolute error at most $\delta/4$, division by its slow mass proves the desired bound, with a remaining factor $C K^{-\delta/2}$.
+
+The two measures converge jointly in Section 8, also under the slow Palm law by (19). The same continuity argument applies to the supremum of their ratios on the fixed compact range of radii, with strictly positive limiting denominator. Pass by the closed-event bound at threshold one. The strict margin just obtained proves (21).
+
+\parttitle{local}{10.1. A local noise law on either side of the slow length}
+\noindent We give a further continuum interpretation of (3). Take a spatial annulus $D=\{x:a_0<|x|<b_0\}$ with $0<a_0<b_0<\infty$. Let $\theta$ be uniformly sampled from a fixed nondegenerate bounded interval $I\subset(0,1)$ or $I\subset(1,\infty)$, independently of everything else. At $u=K^{-\theta}$ consider
+\[
+                       \Wh_u(x)=u\Wh(\sqrt u\,x)
+\]
+restricted to $D$. The total variation distance averaged over $\theta$ tends to zero when comparing its law under $\PP_0$ to the respective Gaussian law
+\[
+            \begin{cases}
+                \text{white noise on }D\text{ with mean }-\alpha_* N,
+                         & I\subset(0,1),\\
+                \text{white noise on }D\text{ with zero mean},
+                         & I\subset(1,\infty),
+            \end{cases}
+                   \qquad N(x)=1/(4\pi^2|x|^2).
+\]
+If $\tau$ varies, the comparison uses its corresponding $\alpha_*$ at each $K$.
+
+To see this, under $\Rr_\be$ the mean in scaled coordinates is
+$-\alpha_*\int_{\be/u}^{1/u}p_{(1+\be)v}(x)\dd v$. It approaches the indicated mean in $L^2(D)$ at every interior value of $\theta$, by the full heat integral or its upper tail. Thus the Gaussian comparison under $\Rr_\be$ follows by Pinsker and bounded convergence. For the change to $\PP_0$, in the parameter $\theta L$ consider strings spaced by $d>2\log(b_0/a_0)$. Each string uses disjoint noise annuli, independent under $\Rr_\be$. As in \emph{Freezing-Law}, Section 13.2, sum the marginal entropies on each string and integrate the initial offset over a length $d$. The mean marginal entropy is at most $d H(\PP_0\mid\Rr_\be)/(L|I|)=o(1)$. Use Pinsker again. The assertion uses a randomized scale. The law exactly at $\theta=1$ remains undetermined here.
+
+\parttitle{checks}{11. Verification and scope}
+\noindent The key dependency is the proportional-window argument in Sections 10.1--10.8 of \emph{Logarithmic-Freezing}. Sections 2--3 here use it to compare the translated survival law at a single terminal time to the heat mixture (6). The second moment in (7) uses the cutoff in the Gaussian covariance and therefore includes the threshold itself. Sections 7--9 use the critical particle limit, its joint initial charge construction and the pair relation (P1) from the main manuscript.
+
+\head{Checks.}
+Run \texttt{python research/check\_palm.py} with the repository dependencies. It checks the two-shift Gaussian correction, heat comparison, the radial integral at the logarithmic cutoff, and the closed form for the initial charge covariance with 16,384 interval enclosures. It verifies the finite Palm and inverse-mass identities on 3,270 periodic configurations and checks 3,969 rational choices of scale and strength in the mass and species-ratio exponents. The 23 scalar statements of \texttt{PalmGeometry.lean} include the heat comparison, entropy sign, cutoff inequalities and the two powers of radius. These tests do not establish the probabilistic or analytic arguments.
+
+\head{What the profile measures.}
+Equation (2) describes a density-weighted observation at a single large time. The ball radius in physical units grows to infinity at fixed $K,\theta$ in the inner limit. The power in (1) is obtained only afterwards, by increasing $K$. This differs from taking radii to zero in a fixed limiting random measure. In particular (2) does not prove convergence of the full slow measure, a dimension theorem for such a limit at general strength, or the existence of a pointwise density amplitude in time for each fixed pair of diffusivities. The small-strength construction of \emph{Chaos-Limit} addresses a separate limiting-measure question.
+
+\end{document}

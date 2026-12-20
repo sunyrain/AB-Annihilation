@@ -1,0 +1,881 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Sharp probabilities and hitting capacity},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Hitting capacity}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\proj}{\Pi}
+\newcommand{\spc}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\upp}{\overline{\dim}_{\mathrm B}}
+\newcommand{\cl}{\overline}
+\newcommand{\sg}{\sigma}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\CG}{C_{\mathrm G}}
+\newcommand{\atan}{a_{\rm c}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\low}{p_a}
+\newcommand{\qm}{q_-}
+\newcommand{\qp}{q_+}
+\newcommand{\qa}{q(a)}
+\newcommand{\qb}{\mathfrak q}
+\newcommand{\Zt}{\Z_t(a)}
+\newcommand{\nA}{\mathsf N}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\WT}{\mathcal X}
+
+\newcommand{\bH}{\mathcal H}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dof}{\mathcal I}
+\renewcommand{\Cap}{\operatorname{Cap}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vzero}{V^{0}}
+\newcommand{\vz}{V^{0}}
+\newcommand{\vs}{V^{K}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\mT}{\mathsf T}
+\newcommand{\ga}{g}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\mD}{\mathcal D}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\mQ}{\mathcal Q}
+\newcommand{\diam}{\operatorname{diam}}
+\pdfbookmark[0]{Sharp probabilities and hitting capacity}{title}
+\noindent{\color{navy}\LARGE\bfseries Sharp probabilities and\\hitting capacity\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Negative moments, low values on arbitrary compact sets and the Hausdorff measure of contact\par}
+\medskip
+\noindent On standard spatial white noise in $\R^3$, use the nonnegative continuous solution of \emph{Critical-Geometry},
+\[
+   \partial_t U_a-\Delta U_a=\Wh+a U_a^{-3},\qquad U_a(0)=0 .
+\]
+Fix $a>0$, write $U=U_a(1,\cdot)$, $\Z=\{U=0\}$, and set
+\[
+    p(h)=\PP(U(0)\le h),\qquad
+       q=\limsup_{h\downarrow0}\frac{\log p(h)}{\log h},\qquad
+                            \alpha=q/2 .
+\]
+
+\head{Proposed result.}
+There are constants $0<c<C<\infty$ depending on $a$ such that
+\[
+              \boxed{\quad c h^q\le p(h)\le C h^q
+                                   \qquad(0<h\le1).\quad}          \tag{1}
+\]
+In particular the exponent is a limit, with two-sided control even at the endpoint. We obtain
+\[
+   \EE\big[(U(0)\vee h)^{-q}\big]\asymp 1+\log(1/h).
+\]
+Here $\asymp$ denotes bounds above and below by fixed positive multiples. This settles the endpoint moment left open in \emph{Critical-Threshold}. For (1) we use only that note's local comparison and full-noise association, without projected interior fields.
+
+We also give a two-sided capacity test for hitting a prescribed variable height on an arbitrary compact set. In the regime $\alpha<3$ the zero set has dimension $3-\alpha$ and its Hausdorff measure at that dimension is zero.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, checks and typesetting. The analytic and probability arguments require independent review.}
+
+\parttitle{joint}{1. Joint probabilities and a capacity formula}
+\noindent For any fixed $m\ge1$ and arbitrary points $x_1,\ldots,x_m$ order the thresholds as $0<h_1\le\cdots\le h_m\le1$. Let
+\[
+   d_1=1,\qquad d_i=1\wedge\min_{j<i}|x_i-x_j|\quad (i>1),\qquad
+   \Lambda=\prod_{i=1}^m
+           \frac{h_i^q}{(d_i\vee h_i^2)^\alpha}.
+\]
+With constants depending only on $a,m$,
+\[
+       \boxed{\quad \PP(U(x_i)\le h_i\text{ for all }i)
+                                                   \asymp\Lambda.\quad}    \tag{2}
+\]
+The order of the points matters in defining $d_i$. Any order within ties is allowed.
+
+\head{An arbitrary target.}
+Let $A\subset\R^3$ be nonempty compact, and let $h:A\to[0,1]$ be deterministic and upper semicontinuous. Define
+\[
+ \begin{aligned}
+      K_h(x,y)&=\big((1\wedge |x-y|)\vee h(x)^2\vee h(y)^2\big)^{-\alpha},\\
+      \Cap_h(A)&=\left(\inf_{\lambda\in\mathcal P(A)}
+                      \iint K_h(x,y)\dd\lambda(x)\dd\lambda(y)\right)^{-1}.
+ \end{aligned}
+\]
+Here $\mathcal P(A)$ denotes probability measures on $A$, and infinity has reciprocal zero. Then
+\[
+       \boxed{\quad\PP\big(\exists x\in A:\ U(x)\le h(x)\big)
+                                            \asymp\Cap_h(A).\quad} \tag{3}
+\]
+The constants depend only on $a$. In particular there is no diameter dependence. At $h=0$ this is a necessary and sufficient capacity condition for contact with a deterministic compact set with positive probability.
+
+\head{Other times.}
+At time $t>0$ apply the formulas to points $x/\sqrt t$ and heights $h/t^{1/4}$ in the indicated range. This follows from scaling of the entire field in \emph{Critical-Geometry}.
+
+\parttitle{outcomes}{2. Sharp consequences}
+\noindent For $0<r\le1$, $0<h\le\sqrt r$, let $P_r(h)$ denote the probability that $U$ is at most $h$ somewhere on a closed ball of radius $r$. Then
+\[
+      P_r(h)\asymp
+         \begin{cases}
+            r^\alpha,&\alpha<3,\\[2pt]
+            r^3/(1+\log(r/h^2)),&\alpha=3,\\[2pt]
+            r^3 h^{q-6},&\alpha>3 .
+         \end{cases}                                              \tag{4}
+\]
+For $\sqrt r\le h\le1$ it is comparable to $h^q$. Analogous statements hold on regular sets of other dimensions, with the transition at the dimension of the target.
+
+\head{Exact dimension.}
+When $\alpha<3$, write $d=3-\alpha$. We recover the global dimension $d$ at each time, and prove almost surely
+\[
+                    \boxed{\quad \HH^d(\Z)=0 .\quad}               \tag{5}
+\]
+Here $\HH^d$ is Hausdorff measure formed with the $d$-th powers of diameters. On the same noise one can construct a nonzero stationary random measure supported on $\Z$ with all positive integer moments on bounded sets and local dimension $d$ almost everywhere for that measure. We do not claim uniqueness of the measure. When $\alpha\ge3$, (4) also gives an independent proof of absence of contact.
+
+\head{Proof route.}
+Sections 3--8 prove (1) by comparing a zero-boundary elliptic field with the original field. Sections 9--12 give (2) by separating clusters at a scale with a fixed gap. For (3), only the two-point case is needed in the lower bound. The upper bound in Sections 13--17 instead uses a uniform local comparison on arbitrary target sets and a flow of mass through dyadic cubes. Sections 18 onward give the geometric and moment consequences.
+
+\parttitle{local}{3. Local fields, order and full noise}
+\noindent Write $B=B(0,1)$, $B_r(x)=B(x,r)$, $B_r=B_r(0)$ and $G(x)=1/(4\pi |x|)$. For $K\ge0$ let $V^K$ denote the solution on $B$ from Section 3 of \emph{Critical-Threshold} with boundary $K$ and full white noise in $B$. The superscript here denotes the boundary, including in $\vz$. In distributions,
+\[
+        V^K\ge0,\qquad -\Del V^K\ge\Wh+a(V^K)^{-3},
+\]
+with locally integrable inverse cube and equality on the positive set. The same construction works for any ball, with boundary $K\sqrt r$ on radius $r$. Rescaling space to the unit ball and dividing heights by $\sqrt r$ gives the unit law. For zero boundary the lower and upper barriers for the penalized equation in Section 3 of that note still apply, and the uniform limit is continuous up to the boundary.
+
+The solution increases with the boundary and with the forcing. If the forcing changes by $-\Del Y$ for a continuous potential $Y$, the change in uniform norm is at most $2\|Y\|_\infty$, by adding $Y+\|Y\|_\infty$ or its counterpart in the reverse comparison. A nonnegative subsolution on its positive set lies below the local solution if it does on the boundary. A supersolution satisfies its inequality throughout. These comparisons use subharmonicity on the set of positive difference.
+
+\head{Full-noise association.}
+All global and local low-value events are decreasing in the same spatial white noise. For finitely many such events, including events in overlapping or nested regions,
+\[
+                   \PP\Big(\bigcap_i E_i\Big)\ge\prod_i\PP(E_i).
+                                                                    \tag{6}
+\]
+This follows from Section 4 of \emph{Critical-Threshold}. Project onto independent Gaussian integrals over refining partitions by disjoint cubes. The conditional means are decreasing in these coordinates by comparison under nonnegative shifts. Apply the product inequality then take the limit. The proof also applies to nonnegative decreasing random variables by integration of level sets.
+
+\parttitle{exponent}{3.1. The single centered boundary}
+\noindent By (2) of \emph{Critical-Geometry} we have $q>3$. We recall the finite upper bound and the exact consequence of the $\limsup$ that we will use. For $0<r<1$ and any $K>0$,
+\[
+       \PP\Big(\sup_{\partial B_r} V^K\le K\sqrt r\Big)
+                                        \le r^\alpha .             \tag{7}
+\]
+Indeed let $M$ be the left side. Choose $t>0$ small with $\beta=\PP(\sup_{\partial B}U_a(t)\le K)>0$ by continuity at zero. Repeat the test for the local solutions on the successive balls of radii $1,r,\ldots,r^{n-1}$, each with the corresponding scaled boundary. On all these events and the initial global boundary test, comparison gives $U_a(t)\le K r^{n/2}$ on the final sphere. Here $U_a(t)$ is a subsolution for the local equation because the time derivative is nonnegative. By stationarity, scaling and (6),
+\[
+            p(K t^{-1/4} r^{n/2})\ge\beta M^n.
+\]
+The root probability is paid only once. Taking logarithms and interpolating by monotonicity gives (7) when $M>0$.
+
+\head{Finiteness.}
+For example fix $r=1/16$ and $K=1$. The function $b+|x|^2$ with $b=\sqrt r/4$ is a supersolution for constant forcing $-L$ if $L\ge6+ab^{-3}$. It meets the boundary test with a strict margin. A centered continuous Gaussian potential on a compact ball has positive small-ball probabilities, by subtracting two independent copies in the same small ball. Translation by $-L\ind_B$ is an equivalent Gaussian law. By stability, $M>0$ in this example. Thus $p(h)>0$ for all positive $h$ and $q<\infty$. This is the centered case of Section 5 of \emph{Critical-Threshold} and does not require existence of the exponent as a limit.
+
+\parttitle{weight}{4. A local Gaussian weight}
+\noindent For a measurable $D\subset B$ put
+\[
+  Y_D=G*(\Wh\ind_D),\qquad
+     I_D=\Wh(\ind_D),\qquad Z_D=\|Y_D\|_{L^\infty(\R^3)}+|I_D|.
+\]
+We use $Z=Z_B$. For absolute $\delta_*>0$,
+\[
+                   \sup_{D\subset B}\EE e^{\delta_* Z_D^2}<\infty .
+                                                                    \tag{8}
+\]
+Indeed on the ball of radius two the variances are bounded and the increment variances of the potentials are at most $C|x-y|$ by integration of the squared kernel difference. Nets of mesh $2^{-k}$ have at most $C2^{3k}$ points. Gaussian tails on predecessor increments at thresholds $t(1+k)2^{-k/2}$ give a uniform $C e^{-c t^2}$ bound for exceeding $C't$, $t\ge1$. Outside that ball use $x=y/|y|^2$ as in Section 23 of \emph{Critical-Threshold}. The kernel divided by $|y|$ is uniformly Lipschitz in $|y|\le1/2$, with its singularity removed, so the same argument applies.
+
+For a ball $B_r(x)\subset B$ denote the rescaled interior quantities by $X_i,Z_i$, where
+\[
+                   X=\vz(0),\qquad \ga(h)=\PP(X\le h).
+\]
+They have the unit law and are independent of the exterior in $B$. Write $Z_o=Z_{B\setminus B_r(x)}$. Scaling and comparison give
+\[
+             Z\le Z_o+\sqrt r\, Z_i,\qquad
+                \vz(x)\ge\sqrt r\, X_i.                           \tag{9}
+\]
+In the first inequality the scalar integral actually scales by $r^{3/2}$. If the interior forcing is deleted, the solution anywhere in $B$ changes by at most $2\sqrt r\, Z_i$. These properties also apply to a family of disjoint interiors by adding the respective bounds. For a constant shift by $u\ind_B$ the change in $Z$ is at most $C|u|$.
+
+\parttitle{tail}{4.1. Weighted control at low heights}
+\noindent Choose a fixed real $k>q$ and define for $h>0$
+\[
+        \mT(h)=\sup_{b\ge1}b^{-k}\ga(bh),\qquad
+                 H(h)=\EE[e^{\delta Z^2}\ind_{\{X\le h\}}],
+\]
+where $0<\delta\le\delta_*/8$. We have
+\[
+        \ga(h)\le \mT(h)\le1,\quad
+        \mT(bh)\le b^k\mT(h)\ (b\ge1),\quad
+        H(h)\le C\mT(h).                                         \tag{10}
+\]
+The last estimate is useful before any regularity of $\ga$ in $h$ is known.
+
+\head{Proof.}
+Use the interior ball of radius $1/16$ about zero. Split the expectation at $Z=M$. On the large part use $e^{\delta Z^2}\le e^{-\delta M^2}e^{2\delta Z^2}$. By (9),
+\[
+   2\delta Z^2\le4\delta Z_o^2+\delta Z_i^2/4,\qquad
+    \{X\le h\}\subset\{X_i\le4h\}.
+\]
+Thus by independence,
+\[
+            H(h)\le e^{\delta M^2}\ga(h)
+                            +C e^{-\delta M^2} H(4h).
+\]
+Choose $M$ with $C e^{-\delta M^2}4^k<1/2$ and iterate. The remainder vanishes by (8), and the sum of the other terms is bounded by $2 e^{\delta M^2}\mT(h)$.
+
+\head{Two elementary consequences.}
+For $0<h\le1$ we have $\mT(h)\ge c h^k$ by taking $b=b_0/h$ for a fixed $b_0\ge1$ with $\ga(b_0)>0$. For any fixed $l>0$,
+\[
+     \EE\big[(1+Z)^l\ind_{\{X\le h\}}\big]\le C_l\mT(h).
+\]
+We will use the exponential bound itself to deal with a random shift in the forcing.
+
+\parttitle{global}{5. Paying for the random time derivative}
+\noindent For the global time slice
+\[
+      -\Del U=\Wh+a U^{-3}-F,\qquad F\ge0,                         \tag{11}
+\]
+we need a local bound that allows us to shift the noise on small balls. Let $P_t$ be heat flow with generator $\Del$, $H_t=\int_0^t P_s\dd s$, and
+\[
+       N_x(\Wh)=\sup_{0\le t\le1,\ y\in\R^3}
+                \frac{|H_t\Wh(y)|}{1+|y-x|^6}.
+\]
+Sections 2 of \emph{Critical-Geometry} and 5--6 of \emph{Capacity-Limit} give an absolute Gaussian tail for $N_x$ and
+\[
+              \|F\|_{L^\infty(B_1(x))}
+                          \le C_a(1+N_x(\Wh)).
+\]
+Indeed the solution is Lipschitz in the weighted norm of the heat potential. Its nonnegative time increment from $1$ is at most the heat flow over $1-s$ of the increment from $s$ for $0\le s\le1/2$. Average in $s$, bound $P_{1-s}\le C P_1$ on nonnegative functions and divide by the increment length. The bound is $C P_1 U$ at the density level. The Gaussian estimate is also immediate from (5) of \emph{Slow-Endpoint}.
+
+Take $m$ disjoint balls $B_R(x_i)$ of the same radius $R<1$, and write $W_i$ for their rescaled white noises, with weights $Z_i$ in the unit variables. There is a random upper bound $\Gamma$ for $F$ on their union with
+\[
+     \Gamma\le D_o+C_a\sqrt R\sum_{i=1}^m Z_i,\qquad
+                  \PP(D_o>t)\le C_m e^{-c_m t^2},                 \tag{12}
+\]
+where $D_o$ depends only on the exterior. Indeed take $\Gamma=C_a(1+\max_i N_{x_i}(\Wh))$ and for $D_o$ use the same expression with the interiors deleted. A deleted heat potential equals $(I-P_t)$ of the corresponding Newtonian potential and costs at most $2\sqrt R Z_i$. Thus (8) gives the uniform tail for $D_o$.
+
+\parttitle{transfer}{5.1. A transfer bound on arbitrary events}
+\noindent For every $\eta>0$ and fixed $m$ there is $R_*>0$ such that for $R\le R_*$ the following rule holds. Suppose the event $E$ of interest on $j-1<\Gamma\le j$, $j=1,2,\ldots$, implies that the vector
+\[
+                      (W_i-R^{3/2}j\ind_B)_{i=1}^m
+\]
+belongs to a fixed measurable event $D$ on the $m$ unit noises. Then
+\[
+           \PP(E)\le C_{\eta,m}
+                  \EE\!\left[e^{\eta\sum_i Z_i^2}\ind_D\right].     \tag{13}
+\]
+The constants here and below may also depend on $a$. We always take $\Gamma>0$.
+
+\head{Proof.}
+For each $j$ set $u=R^{3/2}j$. Change variables to the shifted noises, again denoting their weights by $Z_i$. The Gaussian density relative to the centered law is at most $\exp(u\sum_i Z_i)$ since $|I_B|\le Z$. By (12) and the deterministic change of the weights, the condition on $\Gamma$ implies
+\[
+                   j-1<D_o+C_m\big(\textstyle\sum_i Z_i+u\big).
+\]
+Bound its indicator by the exponential of $\lambda$ times the difference of the squared right and left sides. Choose $\lambda>0$ small in terms of $\eta,m$ and the tail of $D_o$. By the quadratic inequality for sums and
+\[
+             u\sum_i Z_i\le(\eta/2)\sum_i Z_i^2+C_{\eta,m}u^2,
+\]
+integrating out the independent exterior costs a fixed constant and leaves at most
+\[
+        C e^{-\lambda(j-1)^2+C_{\eta,m}R^3j^2}
+                              \EE[e^{\eta\sum_i Z_i^2}\ind_D].
+\]
+Taking $R_*$ small and summing gives (13). No independence of $F$ and the interior noise has been assumed.
+
+\parttitle{replace}{6. Deleting and restoring a ball}
+\noindent On $j-1<\Gamma\le j$, the rescaled global field is a supersolution for the shifted local zero-boundary problem of Section 5.1, by (11). Thus for one fixed small $R$ and $\eta=\delta$,
+\[
+              p(h)\le C H(h/\sqrt R)\le C'\mT(h).                 \tag{14}
+\]
+For the reverse estimates we first compare the local solution with its version after an interior deletion.
+
+\head{Replacement.}
+Delete the white noise on $B_r$, $0<r<1$, and call the resulting zero-boundary solution $V_o$. It is independent of the rescaled interior quantities. For some fixed $M_0$ with $\PP(Z\le M_0)\ge1/2$,
+\[
+       \PP(V_o(0)\le u)\le 2\ga(u+2M_0\sqrt r).
+                                                                    \tag{15}
+\]
+Indeed restore an independent copy of the deleted noise restricted to the event $Z_i\le M_0$ and use stability. The probability on the left is for the exterior only.
+
+\head{A weighted version.}
+For $0<\eta\le\delta/2$ we likewise have
+\[
+ \EE[e^{\eta Z_o^2}\ind_{\{V_o(0)\le u\}}]
+                             \le C H(u+2M_0\sqrt r).
+\]
+On the same replacement event, $Z_o\le Z_{\rm new}+\sqrt r M_0$. More generally after deleting $l$ disjoint radius-$r$ balls anywhere in $B$ we get
+\[
+ \EE[e^{\eta Z_o^2}\ind_{\{V_o(0)\le u\}}]
+                  \le C_l H(u+2lM_0\sqrt r) .                      \tag{16}
+\]
+Now use independent replacements with all $l$ weights at most $M_0$. The replacement success probability is at least $2^{-l}$. The event $V_o(0)\le u$ still tests at the original center even when a deleted ball is not centered there.
+
+\parttitle{boundary}{6.1. A local height bound after deletion}
+\noindent If the forcing has been deleted on $B_r$, $V_o$ is superharmonic there. At any $y$ with $|y|\le r/8$,
+\[
+        \sup_{B_{r/2}}V_o\le C_a(V_o(y)+\sqrt r).                 \tag{17}
+\]
+Indeed the average on $B_{3r/4}(y)$ is at most $V_o(y)$. On $V_o>\sqrt r$, $-\Del V_o\le a r^{-3/2}$. Thus with $P(x)=a|x-y|^2/(6r^{3/2})$,
+\[
+            \big(V_o+P-\sup_{B_{3r/4}(y)}P-\sqrt r\big)_+
+\]
+is subharmonic on that ball, also at its zeros by the submean inequality. It is at most $V_o$. Every point of $B_{r/2}$ has a ball of radius $r/8$ about it in $B_{3r/4}(y)$. Averaging gives (17). This avoids any regularity assumption on the canceled noise.
+
+\head{At a single low point.}
+Set $r=h^2$ for $0<h<1/2$. On $\{X\le h\}$, $V_o(0)\le h+2h Z_i$ by deletion. Thus by (15) and independence of the deleted noise,
+\[
+ \begin{aligned}
+  \PP(X\le h,\ Z_i>M)
+      &\le 2\EE[\ind_{\{Z_i>M\}}\,\ga(h(1+2Z_i+2M_0))]\\
+      &\le 2\mT(h)\EE[\ind_{\{Z>M\}}(1+2Z+2M_0)^k].
+ \end{aligned}                                                     \tag{18}
+\]
+This is $o_M(1)\mT(h)$, uniformly in $h$. By (10) the same conclusion holds for the event $X\le h,\ Z>M$. On $\{X\le h,\ Z_i\le M\}$, use (17) and restore the actual interior. Then
+\[
+                      \sup_{B_{h^2/2}}\vz\le C_{a,M} h .           \tag{19}
+\]
+
+\parttitle{upper}{7. Absorbing the envelope}
+\noindent We will repeatedly use the following comparison. For fixed $K>0$ take a smooth $\psi\ge0$ zero on $B_{1/2}$ and equal to $K$ on $\partial B$, and put $L=\|\Del\psi\|_\infty$. Then $\vz+\psi$ is a supersolution with boundary $K$ and forcing $\Wh-L$ in $B$. In particular
+\[
+                V^K[\Wh-L]\le\vz[\Wh]\quad\text{on }B_{1/2},       \tag{20}
+\]
+where brackets denote the forcing. Translating an event on which $Z\le M$ by $-L\ind_B$ costs at most a fixed factor in its probability. Indeed the translated set has the integral over the original set of
+\[
+          \exp(L I_B-L^2 |B|/2)\ge \exp(-L M-L^2 |B|/2).
+\]
+
+\head{Application.}
+Choose $M$ so large that the two exceptions in (18) and immediately after it together have probability at most $\mT(h)/2$. Take $K\ge\sqrt2 C_{a,M}$ in (19). On translating the remaining event in $\{X\le h\}$ we obtain by (19)--(20)
+\[
+                     \sup_{\partial B_{h^2/2}}\vs\le K h/\sqrt2.
+\]
+Using (7) with radius $h^2/2$ therefore gives
+\[
+                   \ga(h)\le C h^q+\tfrac12\mT(h).
+\]
+By increasing $C$ this holds for all $h>0$. Apply it at $bh$, divide by $b^k$ and take the supremum over $b\ge1$. Since $k>q$ and $\mT(bh)\le b^k\mT(h)$, we conclude
+\[
+                \mT(h)\le C' h^q,\qquad p(h)\le C'' h^q.           \tag{21}
+\]
+The second bound uses (14). In particular the $\liminf$ defining the lower exponent is at least the $\limsup$ used for $q$. Thus the exponent exists without a separate dimension argument.
+
+\parttitle{lower}{8. A matching lower bound}
+\noindent For $0<s,t\le1$ we claim
+\[
+                    \mT(st)\le C\mT(s)\mT(t).                     \tag{22}
+\]
+Take $s<1$, $b\ge1$ and first $bt\le1$. Delete the noise on the ball of radius $s^2$ about zero. By (9), $X\le bst$ implies $X_i\le bt$ and $V_o(0)\le s(bt+2 Z_i)$. Thus (15) and (10) give
+\[
+ \begin{aligned}
+   \ga(bst)&\le2\EE[\ind_{\{X_i\le bt\}}
+                            \ga(s(bt+2 Z_i+2M_0))]\\
+            &\le C\mT(s)\mT(bt)\le C b^k\mT(s)\mT(t).
+ \end{aligned}
+\]
+If $bt>1$ use $\ga(bst)\le(bt)^k\mT(s)$ and $\mT(t)\ge c t^k$ from Section 4.1. This gives (22) including $s=1$ by adjusting $C$.
+
+\head{Iteration.}
+By (14) and (22), $p(s^n)\le C'(C\mT(s))^n$ for fixed $0<s<1$. Since the exponent of this probability is $q$, we get
+\[
+                            \mT(s)\ge C^{-1}s^q .
+\]
+By (21) and $k>q$, the part $b>B_0$ of the supremum for $\mT(s)$ is at most half this lower bound by choosing $B_0$ large and fixed. Thus $\ga(B_0s)\ge c s^q$. We conclude
+\[
+    c h^q\le\ga(h)\le H(h)\le C h^q\qquad(0<h\le1).              \tag{23}
+\]
+Using (20) with any fixed $K$, first discard $Z>M$ in the low event using $H(h)\le C h^q$ with $M$ sufficiently large. The translation costs a fixed factor. Hence $\PP(V^K(0)\le h)\asymp h^q$ for each $K\ge0$.
+
+\parttitle{coarse}{8.1. Low balls and the endpoint moment}
+\noindent We record a consequence needed for repeated low events. For every fixed $K\ge0$ there exist constants $D_K,c_K>0$ such that
+\[
+   \PP\Big(\sup_{\cl B_r} V^K\le D_K\sqrt r\Big)\ge c_K r^\alpha
+                                    \qquad(0<r\le1/2).            \tag{24}
+\]
+Indeed for $h=2\sqrt r$ small enough, (18), (23) and (10) allow us to insist on $Z_i,Z\le M$ in the event $X\le h$ at probability at least $c h^q$. Use (19) and (20) for the prescribed $K$. For the remaining compact range of radii bounded away from zero increase $D_K$ using almost sure boundedness.
+
+Choose $K$ so large that $\PP(\sup_{\partial B}U\le K)>0$. On this event $U\le V^K$ by (11). By (6) we may intersect with the local low event in Section 8 or (24) and retain at least the product of their probabilities. Together with (21) this proves (1), and also
+\[
+       \PP\Big(\sup_{\cl B_r} U\le D\sqrt r\Big)\ge c r^\alpha
+                                      \qquad(0<r\le1/2)           \tag{25}
+\]
+for some fixed $D$.
+
+\head{Endpoint.}
+For $0<h<1$ the clipped negative moment is between
+\[
+            q\int_h^1 u^{-q-1}p(u)\dd u
+        \quad\text{and}\quad 1+q\int_h^1 u^{-q-1}p(u)\dd u .
+\]
+It also has the fixed positive lower bound $p(1)$. Thus its order is $1+\log(1/h)$ and the negative moment of order exactly $q$ is infinite. The stationary phase density $aU^{-3}$ has moment index $q/3$, with divergence at that index as well.
+
+\parttitle{clusters}{9. Separating clusters with a gap}
+\noindent For the local argument take $x_1=0$, $|x_i|\le1/8$ and $D=\max_i|x_i|$. For every fixed $m$ we show for some $\delta_m>0$,
+\[
+ \begin{aligned}
+     \EE\big[e^{\delta_m Z^2}
+            \ind_{\{\vz(x_i)\le h_i\ \forall i\}}\big]&\le C_m\Lambda,\\
+     \PP(V^K(x_i)\le h_i\ \forall i)&\ge c_{m,K}\Lambda
+                                                        \quad(K\ge0).
+ \end{aligned}                                                     \tag{26}
+\]
+The hypotheses include the height order in Section 1. The upper bound is for the zero boundary, the lower bound for any fixed finite boundary. By (23) and Section 8 these hold at $m=1$.
+
+\head{Geometry of the partition.}
+Suppose $D>0$, $m\ge2$. There is a radius $c_m D\le\rho\le D/8$ such that every pair distance is either $<\rho/8$ or $>4\rho$. Indeed test successive radii starting at $D/8$ with ratio $1/64$. The excluded intervals $[\rho/8,4\rho]$ are disjoint, so one of the first $1+\binom m2$ radii works.
+
+The relation of distance $<\rho/8$ is then transitive by the triangle inequality. Take each class as a cluster, centered at its first point in the height ordering. The radius-$\rho$ balls about these centers are disjoint and contained in $B_{2D}$. There are at least two clusters and each rescaled cluster satisfies the same local geometry. Denote by $\Lambda_j$ the formula of Section 1 for cluster $j$ after dividing distances by $\rho$ and capping $h_i/\sqrt\rho$ at one, preserving the order.
+
+\head{Scaling identity up to constants.}
+If $h_1\le\sqrt D$, then
+\[
+                     \rho^\alpha\prod_j\Lambda_j\asymp_m\Lambda . \tag{27}
+\]
+Indeed all factors other than the first of each cluster are unchanged. The new first factors are $\min(1,h_i^q/\rho^\alpha)$. For $i>1$ starting a cluster we have $4\rho<d_i\le D$, and $\rho^\alpha\min(1,h_1^q/\rho^\alpha)\asymp_m h_1^q$.
+
+\parttitle{jointup}{10. Multi-point upper bound in the ball}
+\noindent Assume (26) up to size $m-1$ and take the exponents decreasing in size. If $h_1>\sqrt D$ then $\Lambda=h_1^q$, so the upper estimate follows by (23) at the first point. This includes $D=0$. Otherwise use the partition of Section 9, with $l$ clusters.
+
+Delete all $l$ interiors and use $V_o,Z_o$ as in (16). Write $Z_j$ for the rescaled interior weights. On the low event in (26) each interior zero-boundary problem meets the rescaled height tests by comparison. Call this event $E_j$, retaining the original enlarged thresholds $h_i/\sqrt\rho$ even if larger than one. Also
+\[
+     V_o(0)\le h_1+2\sqrt\rho\sum_j Z_j,\qquad
+     Z\le Z_o+\sqrt\rho\sum_j Z_j .
+\]
+Choose $\delta_m$ small enough that
+\[
+             \delta_m Z^2\le(\delta/2) Z_o^2+
+                                     (\delta_{m-1}/2)\sum_j Z_j^2.
+\]
+After conditioning on the deleted interiors, (16), (23) and $h_1\le\sqrt D\le C_m\sqrt\rho$ bound the exterior expectation by
+\[
+          C_m \rho^\alpha\big(1+\textstyle\sum_j Z_j\big)^q .
+\]
+The polynomial is at most $C'_m\exp((\delta_{m-1}/2)\sum_j Z_j^2)$. Therefore the weighted probability in (26) is at most
+\[
+                C''_m \rho^\alpha
+                       \prod_j\EE[e^{\delta_{m-1} Z_j^2}\ind_{E_j}]
+                     \le C'''_m \rho^\alpha\prod_j\Lambda_j .
+\]
+For the last inequality drop the suffix of each cluster with enlarged heights greater than one. Such factors contribute one to $\Lambda_j$ and do not affect earlier distances. Use (8) if no point remains. This proves the first line of (26) by (27), with constants uniform in the configuration.
+
+\parttitle{jointdown}{11. Multi-point lower bound in the ball}
+\noindent We first note that for any $K<\infty$ and any $u>0$ there is positive probability that $\sup_{\cl B_{1/2}}V^K\le u$. Take a smooth positive supersolution equal to $u/2$ on the half ball and at least $K$ on the boundary for a sufficiently negative constant forcing. The assertion follows by stability and Gaussian translation as in Section 3.1.
+
+\head{Within one height scale.}
+If $h_1>\sqrt D$, it suffices to obtain
+\[
+                   \PP(\sup_{\cl B_D}V^K\le h_1)\ge c_{m,K}h_1^q .
+\]
+For $h_1\ge1/2$ use the preceding observation. Otherwise apply (24) at radius $2h_1^2$ and inside that ball prescribe the corresponding boundary $D_K\sqrt{2}h_1$. In its unit variables require the local solution to be at most $1/\sqrt2$ on the half ball. By (6) the two events together have probability at least a constant times $h_1^q$, and on them comparison gives the required low values.
+
+\head{At least two clusters.}
+If $h_1\le\sqrt D$, apply (24) at radius $2D$. This gives the boundary bound $D_K\sqrt{2D}$ simultaneously on all the cluster balls, with probability at least $c'_K D^\alpha$. In each cluster solve the local problem with prescribed boundary $K'\sqrt\rho$ for a fixed $K'$ large enough in terms of $m,K,a$ to dominate $D_K\sqrt{2D}$. Require all the cluster heights in unit variables to be at most the thresholds capped at one. By induction the probability in each ball is at least $c\Lambda_j$.
+
+All tests are decreasing in the original full noise. By (6), multiplying the lower bounds is valid even though the first test uses all the interiors. Comparison then yields the second line of (26) by (27). Unlike the weighted upper argument, this lower bound never deletes an interior or conditions its law.
+
+\parttitle{globaljoint}{12. From the ball to arbitrary points}
+\noindent For the upper estimate choose $R_*>0$ in Section 5.1 small enough to use any number of balls up to $m$ and weight $\eta=\delta_m$. We can suppose $R_*<1$. For any configuration use the gap argument of Section 9 starting at radius $R_*$ and proceeding by ratio $1/64$. It gives disjoint radius-$\rho$ balls, now with $\rho$ bounded below by a fixed positive constant depending only on $m,R_*$. Each cluster in unit variables has its first point at zero and lies in $\cl B_{1/8}$. There may be a single cluster.
+
+By (11)--(13), (26) and independence of the unit noises the global probability in (2) is bounded by $C_m\prod_j\Lambda_j$. As in Section 10 discard suffixes with heights larger than one. The product is at most $C'_m\Lambda$ since in every cluster only its first factor can change and $\rho$ is bounded below. This proves the upper bound, including the cases of coincident and arbitrarily distant points.
+
+\head{Lower bound.}
+Join points of distance less than one and take the connected components. Each has diameter at most $m$. In each component use the ball of radius $L=8m$ about its first point. With probability at least $1/2$ the global field is at most $K\sqrt L$ on the boundary for a sufficiently large fixed $K$, by stationarity and almost sure continuity. Solve on the same ball with this boundary. The lower estimate of (26) applies after scaling. Each normalized factor is at least $L^{-\alpha}$ times the original factor, since distances to earlier points in other components never affect a distance truncated at one. In the normalized variables the truncation at one corresponds to a distance $L$ before rescaling.
+
+Intersect all the boundary and local tests by (6), irrespective of overlap of the balls. Comparison gives the lower bound in (2). The constants just obtained are uniform for each fixed number of points. We make no claim on their growth with $m$.
+
+\parttitle{targets}{13. The same comparison for arbitrary targets}
+\noindent We turn to (3). Constants below are independent of the compact set $A$ and its height function. For a closed cube $Q$ write $\ell_Q$ for its side length, $x_Q$ for its center and
+\[
+      R_Q=16\ell_Q,\quad A_Q=A\cap Q,\quad
+      P_Q=\PP(\exists x\in A_Q:\ U(x)\le h(x)),\qquad
+                      p_Q=P_Q/R_Q^\alpha .
+\]
+Use cubes of side at most a fixed small $\ell_0$ chosen below. In the unit ball define the event
+\[
+  D_Q^K=\left\{\exists x\in A_Q:
+       V^K\Big(\frac{x-x_Q}{R_Q}\Big)\le\frac{h(x)}{\sqrt{R_Q}}\right\}.
+\]
+All normalized points are in $B_{1/8}$. Events are empty for empty targets. They are measurable since the supremum of the upper semicontinuous height minus a continuous field on a compact set is attained and is Lipschitz in the field. Let
+\[
+                 S_Q=\EE[e^{\eta Z^2}\ind_{D_Q^0}],
+                       \qquad 0<\eta\le\delta/8 .
+\]
+The desired uniform comparison is, for every fixed sufficiently large $K$,
+\[
+       \boxed{\qquad S_Q\asymp\PP(D_Q^K)\asymp p_Q
+                    \qquad\text{if }\sup_{A_Q} h^2\le R_Q.\qquad}  \tag{28}
+\]
+In particular $P_Q\le C R_Q^\alpha$ in this range.
+
+\head{Why the weight is useful.}
+For an arbitrary set of points it is important that no change to the height function be made in (28). Changing the Gaussian law at each descent of a tree could accumulate a growing cost. Instead the weighted probability for a full target is controlled by the unweighted one and a small multiple of the sum of the child weights. Monotonicity of the \emph{global} events across generations absorbs this second term without changing any threshold.
+
+\parttitle{targetupper}{13.1. Upper bound by weighted replacement}
+\noindent Choose the radius $R_0$ in Section 5.1 for one ball and exponent $\zeta=\eta/8$ in (13), decreasing $R_0$ to at most $1/4$. Take $\ell_0=R_0/64$. If $\sup_{A_Q}h^2\le R_Q$, we have
+\[
+                              p_Q\le C S_Q.                       \tag{29}
+\]
+Indeed apply (13) on the ball of radius $R_0$ about $x_Q$. On $j-1<\Gamma\le j$, a global hit implies a hit there by the zero-boundary solution with the shifted noise, using (11). Thus $P_Q$ is at most a constant times the probability of this local hit under the centered unit law weighted by $e^{\zeta Z^2}$.
+
+In the unit problem put $r=R_Q/R_0\le1/4$ and delete the centered radius-$r$ interior. If a hit occurred before deletion, then by comparison the rescaled interior event $D_Q^0$ holds. Moreover the solution after deletion satisfies at the hit point $y$,
+\[
+      |y|\le r/8,\qquad V_o(y)\le\sqrt r(1+2Z_i).
+\]
+By (17), $V_o(0)\le C_a\sqrt r(1+Z_i)$. The latter is a test of the exterior at a fixed center, with a random threshold depending only on the interior.
+
+Since $Z^2\le2Z_o^2+2Z_i^2$, apply (16) conditionally on the interior with weight $2\zeta\le\delta/2$. Using (23) and boundedness of $H$ above height one yields
+\[
+  P_Q\le C r^\alpha
+           \EE[e^{2\zeta Z_i^2}(1+Z_i)^q\ind_{D_Q^0}]
+       \le C' r^\alpha S_Q.
+\]
+The fixed cost $R_0^{-\alpha}$ proves (29). The threshold at the possible hit points was used unaltered in the interior event. Only the exterior test required the enlarged height at the center.
+
+\parttitle{targetlower}{14. Absorbing the descendant terms}
+\noindent Fix $K\ge D$ from (25). For every cube, without restricting $h^2$,
+\[
+                      p_Q\ge c\PP(D_Q^K)                           \tag{30}
+\]
+by (25), comparison on the radius-$R_Q$ ball and (6). For any $\epsilon>0$ we also have
+\[
+              S_Q\le C_{\epsilon,K}\PP(D_Q^K)
+                       +\epsilon\sum_{Q'\text{ child of }Q}S_{Q'}.
+                                                                    \tag{31}
+\]
+Here and below use the eight closed half-side children, keeping any boundary overlaps.
+
+\head{Proof.}
+In the definition of $S_Q$, the part with $Z\le M$ is at most $C_{K,M}\PP(D_Q^K)$ by (20). On $Z>M$ use all the possible children. Their normalized radius-$1/2$ balls lie in the unit parent. If a hit occurs in $Q'$ for the parent solution, it occurs for the child zero-boundary solution by comparison. For each child separately use $Z\le Z_o+Z_i/\sqrt2$ with its corresponding exterior and interior, so
+\[
+ e^{\eta Z^2}\ind_{\{Z>M\}}\le
+       e^{-\eta M^2/4}\exp\big(5\eta Z_o^2+(5\eta/6)Z_i^2\big).
+\]
+Indeed $Z^2\le4Z_o^2+(2/3)Z_i^2$. Independence for this split and (8) give (31) on choosing $M$ large. No independence across these child balls is needed.
+
+\head{Iteration.}
+By inclusion of the global events, $p_{Q'}\le2^\alpha p_Q$. Choose $\epsilon\,8\,2^\alpha<1/2$. Iterate (31) using (30). The terms involving $p_Q$ are bounded by a geometric sum times $p_Q$, and the last weighted remainder goes to zero by (8). Thus $S_Q\le C_1 p_Q$ uniformly, for unrestricted heights. Return to (31) with smaller $\epsilon$ so the second term is at most $p_Q/(2C)$ with $C$ from (29). In the range of (29) this proves $\PP(D_Q^K)\ge c_K p_Q$. Together with (29)--(30) it proves (28).
+
+\parttitle{overlap}{15. Hitting two children}
+\noindent In the proof of (3) first suppose $\inf_A h>0$. Tile space with closed cubes of side $\ell_0$ and use the finitely many meeting $A$. Descend dyadically, omitting empty targets and stopping a nonempty cube as soon as
+\[
+                              \max_{A_Q} h^2\ge\ell_Q .
+\]
+The resulting forest is finite. Write $E_Q$ for the global event of probability $P_Q$, which is positive on every retained cube by (1). We have
+\[
+                              P_Q\le C\ell_Q^\alpha               \tag{32}
+\]
+at every node. Indeed (28) applies on every proper descendant since its parent did not stop, so $h^2<2\ell_Q$ on $A_Q$. At initial cubes (32) holds with a larger fixed constant.
+
+If $Q_i,Q_j$ are two distinct nonempty children of a nonterminal $Q$, then
+\[
+        \PP(E_{Q_i}\cap E_{Q_j})
+                   \ge c\,\ell_Q^{-\alpha}P_{Q_i} P_{Q_j}.         \tag{33}
+\]
+To see this, apply (25) at radius $2R_Q$ around $x_Q$. This gives the global boundary bound $K\sqrt{R_Q/2}$ on both child balls simultaneously with probability at least $c R_Q^\alpha$, using a fixed $K\ge2D$. Require the two child tests $D_{Q_i}^K,D_{Q_j}^K$ after rescaling their noise. Multiply the three probability lower bounds using (6). Comparison gives both global hits. Now (28) on the children gives (33). This works with overlapping child balls.
+
+\head{A deficit.}
+Let $s_Q=\sum_i P_{Q_i}$ at a nonterminal node. If the number of hit children is $n\le8$, then $\binom n2\le4(n-1)_+$. Hence
+\[
+     s_Q-P_Q\ge c\,\ell_Q^{-\alpha}\sum_{i<j}P_{Q_i}P_{Q_j}.         \tag{34}
+\]
+The identity $E_Q=\bigcup_i E_{Q_i}$ and this count allow all closed-cube boundary multiplicities.
+
+\parttitle{flow}{16. A flow with bounded energy}
+\noindent Write $P=\PP(\exists x\in A:\ U(x)\le h(x))$ and $S$ for the sum of $P_Q$ over the initial cubes. Then $S\ge P>0$. Assign each initial cube mass $\lambda_Q=P_Q/S$. At nonterminal nodes pass mass to the children according to
+\[
+          w_i=P_{Q_i}/s_Q,\qquad
+             \lambda_{Q_i}=w_i\lambda_Q,\qquad
+                  t_Q=\sum_i w_i^2 .
+\]
+Define
+\[
+        A_Q'=\lambda_Q^2/P_Q,\qquad
+                         B_Q'=\lambda_Q^2\ell_Q^{-\alpha}.
+\]
+By (32), $B_Q'\le C A_Q'$. At every nonterminal node (34) gives
+\[
+ \begin{aligned}
+     A_Q'-\sum_i A_{Q_i}'
+         &=\lambda_Q^2\,\frac{s_Q-P_Q}{s_Q P_Q}\\
+         &\ge c B_Q'(1-t_Q)
+           = c\Big(B_Q'-2^{-\alpha}\sum_i B_{Q_i}'\Big).
+ \end{aligned}                                                     \tag{35}
+\]
+Indeed $\sum_{i<j}P_{Q_i}P_{Q_j}=s_Q^2(1-t_Q)/2$ and $s_Q/P_Q\ge1$. The right side is nonnegative, including for just one nonempty child, in which case the difference on both sides is zero.
+
+The initial sum of $A_Q'$ is $1/S$. Telescoping (35) gives $\sum_{\rm terminal}A_Q'\le1/S$ and
+\[
+      (1-2^{-\alpha})\sum_Q B_Q'
+            \le c^{-1}/S+\sum_{\rm terminal}B_Q'\le C'/S.          \tag{36}
+\]
+This holds with arbitrary stopping depths. In particular long strings with a single child cost only a geometric factor. The proof uses the true union probabilities for splitting, without assuming a probabilistic model for the tree.
+
+\parttitle{kernel}{16.1. Comparing the flow with the kernel}
+\noindent For each terminal cube $Q$ choose $x_Q'\in A_Q$ with $h(x_Q')^2\ge\ell_Q$ and put its mass there. This defines a probability measure $\lambda$ on $A$. In estimating its energy retain the cube labels, even if two representatives coincide.
+
+For a pair of labeled points $x,y$ put
+\[
+                       u=(1\wedge|x-y|)\vee h(x)^2\vee h(y)^2 .
+\]
+If $u>\ell_0$, the kernel is bounded by a fixed constant. Otherwise take a dyadic side $l\in\{\ell_0, \ell_0/2,\ldots\}$ with $u\le l<2u$. Each of the two labels has an ancestor of this side, including possibly its terminal cube, since the terminal sides are at most the corresponding squared heights. The two ancestors have distance at most $l$ because $\ell_0<1$ and $|x-y|\le u$. Thus $K_h(x,y)\le 2^\alpha l^{-\alpha}$ for this choice.
+
+At a fixed side $l$ each cube has at most a fixed number of grid neighbors within distance $l$, including itself. The mass of all labeled descendants of $Q$ equals $\lambda_Q$. Sum over the indicated neighboring pairs and then over all levels. By $2vw\le v^2+w^2$ and (36),
+\[
+   \iint K_h(x,y)\dd\lambda(x)\dd\lambda(y)
+     \le C+C'\sum_Q \lambda_Q^2\ell_Q^{-\alpha}
+     \le C''(1+1/S)\le C'''/P.
+\]
+Hence $P\le C'''\Cap_h(A)$. The bounded first term is independent of the number of initial cubes or the distances between them. It is needed because the kernel is bounded below by one everywhere.
+
+\head{Stopping rule.}
+A terminal representative is required to attain the stopping height. Choosing an arbitrary point of the target in that cube could make the diagonal contribution much larger. Upper semicontinuity on the compact target ensures the required choice.
+
+\parttitle{caplower}{17. The reverse inequality and zero thresholds}
+\noindent Still assuming $\inf_A h>0$, let $\lambda$ be any probability measure on $A$. Form
+\[
+               X_\lambda=\int_A h(x)^{-q}
+                            \ind_{\{U(x)\le h(x)\}}\dd\lambda(x).
+\]
+By (1), $\EE X_\lambda\ge c>0$. By (2), ordering each pair according to its two heights,
+\[
+                 \EE X_\lambda^2
+                        \le C\iint K_h(x,y)\dd\lambda(x)\dd\lambda(y).
+\]
+The diagonal is included. Cauchy--Schwarz gives $P\ge(\EE X_\lambda)^2/\EE X_\lambda^2$. Taking the supremum over $\lambda$ proves the lower bound in (3).
+
+\head{Passage to zero.}
+For general $h$ replace it by $h_n=h\vee(1/n)$. The hitting events decrease to the one for $h$ by continuity of $U$, compactness of $A$ and upper semicontinuity of $h$. The kernels $K_{h_n}$ increase to $K_h$ and are lower semicontinuous on $A^2$. The infima of their energies increase to the infimum for $K_h$. Indeed take nearly minimizing probability measures and a subsequence converging weakly on the compact space. The product measures also converge weakly. For each fixed $j$ use lower semicontinuity for $K_{h_j}$, bounding the subsequential energies from below once $n\ge j$. Then use monotone convergence in $j$ for the limit measure. The other inequality follows by pointwise order. This argument allows infinite limiting energy.
+
+Consequently (3) holds with zeros allowed anywhere in the target. The same upper and lower constants suffice for any mixture of positive and zero heights. In particular, at fixed time the deterministic compact sets of positive hitting probability for $\Z$ are characterized entirely by the energy with kernel $(1\wedge|x-y|)^{-\alpha}$.
+
+\parttitle{balls}{18. Hitting a ball and a regular set}
+\noindent Take $A=\cl B_r$ and constant $0<h\le1$. For any probability measure on $A$ and two independent points $X,Y$ with that law, the energy equals
+\[
+              1+\alpha\int_{h^2}^1 s^{-\alpha-1}
+                                   \PP(|X-Y|\le s)\dd s .
+\]
+For $0<s\le r$, partition $A$ into at most $C(r/s)^3$ sets of diameter at most $s$. Cauchy--Schwarz on the masses gives a lower bound $c(s/r)^3$ on the displayed probability. For $s\ge r$ the same argument gives a positive constant. For the uniform law on $A$ the reverse bounds hold up to constants by volume. Thus the minimal energy is comparable to
+\[
+       1+\int_{h^2}^1 s^{-\alpha-1}\min(1,(s/r)^3)\dd s .
+\]
+This proves every case in (4) by (3), including $r\le h^2$.
+
+\head{Regular targets.}
+More generally suppose the compact target of diameter at most $2r$, $0<r\le1$, carries a probability measure $\sigma$ with
+\[
+       c_0 (s/r)^b\le\sigma(\cl B_s(x))\le C_0 (s/r)^b
+                           \qquad(x\in A,\ 0<s\le r)
+\]
+for $0<b\le3$. The upper bound gives a test law, and the lower bound gives a cover by at most $C (r/s)^b$ sets of diameter $s$ by packing a maximal separated set. The same estimates hold with $b$ in place of three in the integral. For $h^2\le r$ the hitting probability is comparable to
+\[
+       \begin{cases}
+          r^\alpha,&\alpha<b,\\
+          r^b/(1+\log(r/h^2)),&\alpha=b,\\
+          r^b h^{q-2b},&\alpha>b .
+       \end{cases}
+\]
+The comparison constants now also depend on the regularity bounds and $b$.
+
+\parttitle{measure}{19. Contact and finite Hausdorff measure}
+\noindent For $\alpha\ge3$, (4) at $h\downarrow0$ proves that each compact ball has no contact almost surely, by continuity. Take a countable exhaustion. From now on assume $\alpha<3$ and put $d=3-\alpha>0$. For every compact box $J$, the number $N_r$ of dyadic cubes of side $r$ meeting $J\cap\Z$ satisfies
+\[
+                      \EE N_r\le C_J r^{-d}.                      \tag{37}
+\]
+Indeed (4) bounds each probability by $C r^\alpha$. In particular
+\[
+          \mu=\HH^d\!\restriction_{\Z},\qquad \EE\mu(J)<\infty
+\]
+by the dyadic covers and Fatou. This is a random locally finite measure. Measurability on compact sets follows by computing Hausdorff content at shrinking diameter bounds using finite open covers drawn from finite unions of rational balls. Arbitrary covering sets may be enlarged with arbitrarily small diameter and cost increases, and one uses compactness. Extend to bounded Borel sets by the measure property.
+
+\head{A deterministic restriction.}
+For $\mu$-almost every $x$ we must have
+\[
+                \limsup_{r\downarrow0}\frac{\mu(B_r(x))}{r^d}
+                                                     \le 10^d.    \tag{38}
+\]
+For a proof, take the subset of $\Z\cap J$ where this upper density exceeds some $L>10^d$. Cover it inside any bounded open neighborhood $O$ by arbitrarily small balls with $\mu(B_r(x))>Lr^d$. Select a disjoint subfamily whose fivefold dilations cover the subset, by successively taking maximal disjoint families in decreasing dyadic radius classes. The dilated cover costs at most $10^d\mu(O)/L$. Send the upper radius bound to zero and shrink the open neighborhood in measure. Since $\mu$ is Hausdorff measure on the set, the subset must be $\mu$-null. Exhaust in $J$ and $L$ to obtain (38).
+
+\parttitle{amplify}{19.1. Arbitrarily large local masses if any exist}
+\noindent Suppose $\EE\mu(J)>0$ on some compact box. Then for every $K>0$ and $M>0$,
+\[
+       \PP\big(\HH^d(\{V^K=0\}\cap\cl B_{1/2})>M\big)>0.             \tag{39}
+\]
+First obtain positive probability of a smaller mass $m_0>0$ in $\cl B_{1/8}$. In the global field this holds by stationarity and a finite cover of $J$. Intersect with a deterministic bound on $\|F\|_{L^\infty(B)}$ keeping positive probability. For $\psi$ as in Section 7, $U+\psi$ is on this event a supersolution with boundary at least $K$ and forcing $\Wh-L'\ind_B$ inside $B$, for a sufficiently large fixed $L'$. Its contacts in $\cl B_{1/8}$ are unchanged. All are contacts of the smaller local solution by comparison. Equivalence under the deterministic Gaussian translation gives
+\[
+            \PP\big(\HH^d(\{V^K=0\}\cap\cl B_{1/8})>m_0\big)>0.
+\]
+
+Now place at least $c n^3$ disjoint closed balls of radius $1/n$ inside $B_{1/2}$. Require $V^K\le K/\sqrt n$ throughout $\cl B_{1/2}$. This event has positive probability for each fixed $n$ by Section 11. In every small ball require that the solution with boundary $K/\sqrt n$ have contact mass greater than $m_0 n^{-d}$ on the concentric closed ball of one eighth its radius. The probabilities are all positive by scaling, and all events are decreasing on full white noise. The Hausdorff measures on compact zero sets are measurable by the same open covers as in Section 19, even if infinite.
+
+Thus the simultaneous probability is positive by (6). On this event comparison gives at least $c m_0 n^{3-d}$ mass of the original local zero set in $\cl B_{1/2}$. Since $d<3$, choosing $n$ sufficiently large proves (39).
+
+\parttitle{good}{20. Low boundaries at contact}
+\noindent For any compact box $J$ there exists a deterministic $K>0$ such that almost surely for all large $N$, every $x\in J\cap\Z$ satisfies
+\[
+            \sup_{B_{2r_n}(x)} U\le K\sqrt{r_n},\qquad r_n=2^{-n},
+                                                                    \tag{40}
+\]
+on at least $N/3$ levels $N/4\le n\le N-4$. We give details to ensure that the choice of $x$ may use the entire field.
+
+Take $Y$ the full-noise Newtonian potential on a ball containing a neighborhood of $J$. Uniformly for $x\in J$ the sum of $r_n^{-1/2}\osc_{B_{4r_n}(x)}Y$ over these levels is at most $C N$ almost surely eventually. This is the full-noise part of Sections 6.1--6.2 of \emph{Critical-Threshold}. To recall the argument, normalized differences at two levels $i,j$ have covariance bounded by $C2^{-|i-j|/2}$ by polarization of the full kernel increment variance $C|x-y|$, subtracting a smooth complementary contribution. Cover $J$ at scale $2^{-N}$ and use nets of mesh $2^{-l}$ in normalized balls. Each sum of signed predecessor increments, one per level, has variance at most
+\[
+          C N\sum_{k\ge0}\min(2^{-l},2^{-k/2})
+                       \le C' N(1+l)2^{-l}.
+\]
+There are at most $e^{C''N(1+l)}$ choices including signs and the initial cover. Gaussian tails at $C'''N(1+l)2^{-l/2}$, including initial values at level zero of the nets, give the bound by summation in $l,N$. Thus at least $N/3$ levels have bounded normalized oscillation for each $x$.
+
+At a zero, the mean on $B_{4r_n}(x)$ is at most this oscillation plus $C r_n^2\|F\|_\infty$ by (11). The proof of (17) applied to $U-Y$ with the oscillation included, as in Section 7 of \emph{Critical-Threshold}, gives (40). The compact bound on $F$ is almost surely finite, so this last term is eventually negligible uniformly.
+
+\parttitle{zero}{20.1. Vanishing Hausdorff measure}
+\noindent Continue the assumption $\EE\mu(J)>0$. Partition $J$ into parts $A$ using half-open cubes of side $r_N$, and denote the cube centers by $x_A$. For each $n$ from Section 20 let $G_{A,n}$ be the event that $U\le K\sqrt{r_n}$ on $\partial B_{r_n}(x_A)$. Let $I_{A,n}$ denote the scaled event of (39) on that ball, using the same white noise with prescribed boundary $K\sqrt{r_n}$. Take $M>2^d10^d$ in (39) and denote its probability by $p_*>0$.
+
+On $G_{A,n}\cap I_{A,n}$ comparison gives
+\[
+             \mu(B_{2r_n}(x))>M r_n^d\qquad(x\in A)
+\]
+since $|x-x_A|\le\sqrt3\,r_N/2$. The random weight $\mu(A)\ind_{G_{A,n}}$ is nonnegative and decreasing in the full noise, by inclusion of zero sets under comparison. Thus by (6)
+\[
+ \EE\int_A\ind_{\{\mu(B_{2r_n}(x))>M r_n^d\}}\dd\mu(x)
+                         \ge p_*\,\EE[\mu(A)\ind_{G_{A,n}}].       \tag{41}
+\]
+This uses deterministic regions for all tests. There is no conditioning on a point sampled using $\mu$.
+
+Sum over $A,n$ and divide by $N$. The left side tends to zero by (38) and dominated convergence, since $\EE\mu(J)<\infty$. On the right, (40) implies pathwise that every zero in $J$ has at least $N/3$ successes of the corresponding $G_{A,n}$ for all large $N$. Hence the lower limit of the right side is at least $p_*\,\EE\mu(J)/3>0$ by Fatou. This is impossible. We have proved (5).
+
+\head{Times.}
+Scaling gives the same assertion at any fixed positive time. Since the zero sets decrease in time, a countable intersection extends the zero-measure or emptiness conclusion to every positive time simultaneously for the fixed intensity.
+
+\parttitle{occupation}{21. Measures from low values}
+\noindent Suppose $\alpha<3$. Consider the random measures
+\[
+                \nu_h(\dd x)=h^{-q}\ind_{\{U(x)\le h\}}\dx ,
+                               \qquad 0<h\le1.
+\]
+For $0<r\le1/2$ and any positive $h_1,\ldots,h_m\le\sqrt r$, (2) gives
+\[
+      \boxed{\quad\EE\prod_{i=1}^m\nu_{h_i}(B_r(x))
+          \asymp_m r^{3m-(m-1)\alpha}=r^{3+(m-1)d}.\quad}         \tag{42}
+\]
+The upper bound holds even for arbitrary heights at most one. To see this, relabel by height as in Section 1. After dividing by their powers, the probability at points $x_i$ in this ball is bounded above by
+\[
+                C_m\prod_{i=2}^m\left(\sum_{j<i}
+                                             |x_i-x_j|^{-\alpha}\right).
+\]
+Integrate in reverse order. Each integration beyond the first point costs at most $C_m r^{3-\alpha}$ since $\alpha<3$. For the lower bound all factors after the first in the normalized probability are bounded below by $(2r)^{-\alpha}$.
+
+\head{A measure on the original probability space.}
+There exists a deterministic subsequence $h_j\downarrow0$ such that averages $n^{-1}\sum_{j=1}^n\nu_{h_j}$ converge vaguely almost surely along a further deterministic sequence of $n$ to a random Radon measure $\nu$. Here and below vague convergence tests against continuous functions of compact support. We give a construction to preserve the common-noise setting. The bounds (42) apply to mixed heights, so they are preserved under averaging without assuming that the unaveraged laws have a limit.
+
+\head{Choice involved.}
+We only assert existence of a measure with the properties proved below. Neither convergence of the unaveraged family nor independence of the subsequences chosen for the averages follows from (42).
+
+\parttitle{averages}{21.1. Construction, support and stationarity}
+\noindent Take countably many continuous compactly supported tests $f_l$ uniformly dense on each compact exhaustion with supports in the next larger box, including cutoffs at least one on the smaller boxes. By (42) and finite covers, $\sup_{h\le1}\EE|\nu_h(f_l)|^2<\infty$. Choose positive constants $c_l$ decaying sufficiently quickly that
+\[
+               (c_l\nu_h(f_l))_{l\ge1}
+\]
+is bounded in the Hilbert space of square-summable sequences of $L^2$ random variables. Along a subsequence of $h\downarrow0$ obtain a weak limit. For example, restrict to the separable closed span of an initial sequence and use a diagonal argument on an orthonormal basis. Subtract the weak limit. Pass to a further subsequence so that each new vector at step $j$ has absolute inner product at most $2^{-j}$ with each earlier one. This is possible by weak convergence to zero. The Ces\`aro averages of the residuals have squared norm $O(1/n)$, and converge almost surely in the sequence norm along $n=2^k$ by summation.
+
+The resulting convergence on the test family and bounds on compact masses give vague convergence to a positive Radon measure by uniform approximation and the representation of positive linear functionals. The limit is measurable in the noise. A compact subset of $\{U>0\}$ has a positive minimum, so it receives no mass from sufficiently small heights and the limit is supported on $\Z$.
+
+For each deterministic spatial translation, the input translates covariantly, and so do the averages and their vague limit almost surely. Thus $\nu$ is stationary. Its mean measure is a constant multiple of Lebesgue measure with constant strictly between zero and infinity, by (1) and uniform integrability on compact sets from (42). In fact $\nu\ne0$ almost surely. The event of being zero is invariant modulo null sets under integer translations. White noise is mixing for such translations to infinity by approximating events with events on bounded sets and using independence. Its invariant event probabilities are zero or one, and the positive mean excludes the latter for the zero-measure event.
+
+\parttitle{exact}{22. Local dimension and integrability}
+\noindent Every fixed ball has boundary of zero $\nu$-mass almost surely by the mean measure. Thus the averages converge also on that ball. Applying (42), expanding the powers of the averages and using uniform integrability from the next integer moment gives
+\[
+         \EE[\nu(B_r(x))^m]\asymp_m r^{3+(m-1)d},\qquad
+                                                0<r\le1/2 .       \tag{43}
+\]
+Indeed for fixed $r$ the fraction of tuples using only heights at most $\sqrt r$ tends to one.
+
+For every $0<s<d$ the $s$-energy of $\nu$ restricted to a compact box has finite expectation. Cover by $O(r^{-3})$ cubes of side $r$ and count pairs at distance at most $r$ in a ball of radius $4r$ about each cube center. By (43) their expected product mass is $O(r^d)$, so summation of dyadic energies gives the claim. The finite potential bound at $\nu$-almost every $x$ implies $\nu(B_r(x))\le C(x,s)r^s$ there. In the other direction, by (37) the expected mass on occupied dyadic cubes with mass at most $r^{d+\epsilon}$ is at most $C r^\epsilon$ on a compact box. Summability shows that at $\nu$-almost every point its covering cube eventually has mass larger than this threshold. Thus almost surely
+\[
+          \lim_{r\downarrow0}\frac{\log\nu(B_r(x))}{\log r}=d
+                          \quad\text{for }\nu\text{-almost every }x .
+\]
+Use countable exhaustions and ball radii comparable with the dyadic sides. Positive mass with finite $s$-energy gives $\dimH\Z\ge s$ by restricting to a positive-mass set of bounded potential. Together with (5) this recovers dimension $d$, and scaling and time monotonicity recover it simultaneously at all positive times.
+
+\head{Endpoint.}
+On any bounded open set where $U^{-q}$ is integrable, $\nu$ vanishes by dominated convergence, since $h^{-q}\ind_{\{U\le h\}}\le U^{-q}$ and the zero set has volume zero. Thus almost surely $U^{-q}$ fails to be locally integrable somewhere when $\alpha<3$. For $\alpha\ge3$ it is locally bounded almost surely despite its infinite mean.
+
+\parttitle{volume}{23. How much low volume a hit produces}
+\noindent Return to arbitrary $\alpha=q/2$. Even when $\alpha\ge3$, the approximating measures of Section 21 give information on rare events. For $0<h\le\sqrt r$, $0<r\le1/2$, put
+\[
+      J(r,h)=
+      \begin{cases}
+          r^{3-\alpha},&\alpha<3,\\
+          1+\log(r/h^2),&\alpha=3,\\
+          h^{6-q},&\alpha>3.
+      \end{cases}
+\]
+Then for every fixed integer $m\ge1$,
+\[
+                  \EE[\nu_h(B_r)^m]\asymp_m r^3 J(r,h)^{m-1}.
+                                                                    \tag{44}
+\]
+Indeed use (2) at equal heights. The upper bound in the proof of (42) now has the integrable factors $(|x_i-x_j|\vee h^2)^{-\alpha}$. Integrating each such factor on a ball of radius $2r$ costs at most $C J(r,h)$ by radial integration. For the lower bound restrict $x_1$ to $B_{r/2}$ and all other points to $B_{r/2}(x_1)$. Each distance to earlier points is at most the distance to $x_1$. The integral of each corresponding factor is bounded below by $c J(r,h)$.
+
+Write $E=\{\min_{\cl B_r}U\le h\}$. The open ball has zero low volume off $E$. By (4), $\PP(E)\asymp r^3/J(r,h)$, and therefore
+\[
+            \EE\big[(\nu_h(B_r)/J(r,h))^m\mid E\big]\asymp_m 1.
+\]
+The first and second moments give a fixed positive lower bound on the conditional probability of $\nu_h(B_r)\ge c J(r,h)$ for sufficiently small $c>0$. In particular the critical logarithm appears both in the cost of the hit and in the normalized volume conditional on the hit. No implication from merely attaining the exact threshold to having positive volume is required.
+
+\parttitle{scope}{24. Checks, dependencies and scope}
+\noindent The analytic starting points are the construction and stability in \emph{Capacity-Limit}, the time slice equation and low-value upper estimate in \emph{Critical-Geometry} and the local comparison and association in \emph{Critical-Threshold}. Sections 3--8 here prove the existence of the exponent independently of the projected interior construction in that last note. Its parameter results identify the range $\alpha<3$ as $0<a<a_{\rm c}$.
+
+\head{Reading routes.}
+For (1), read Sections 3--8.1. For the capacity estimate, after (1) the two-point bound of Sections 9--12 and the event comparison in Sections 13--14 are the main inputs. Sections 15--17 give the flow argument including variable thresholds. Section 18 evaluates the resulting energy on regular targets. For the Hausdorff measure conclusion only the upper count (37) and the global comparison and scale estimates are needed in Sections 19--20.1.
+
+\head{Verification.}
+Run \texttt{python3 research/check\_hitting.py} for finite rational tests of the envelope bounds, cluster geometry, intersections, flow costs and occupancy integration. The companion \texttt{HittingCapacity.lean} checks scalar implications including the conditional weights and the energy telescoping. Neither check formalizes the stochastic equation, the Gaussian estimates or the compactness and dimension arguments.
+
+\head{What remains open here.}
+We have bounded the ratio $p(h)/h^q$ above and below, without proving convergence of that ratio. The contact measure constructed by subsequence averaging need not yet be canonical. The correct Hausdorff gauge refining (5) remains to be determined. The capacity formula tests the limiting continuum field and does not transfer automatically to microscopic particle occupation events.
+\end{document}

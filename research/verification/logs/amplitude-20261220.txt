@@ -1,0 +1,3 @@
+PASS 107163 secant changes and 3969 two-parameter flux differences
+PASS 256 discrete heat recursions, 1024 first and second derivative pairs
+PASS derivative gap and 72 two-sided increments

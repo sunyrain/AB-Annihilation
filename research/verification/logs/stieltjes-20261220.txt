@@ -1,0 +1,17 @@
+PASS  Conditional lower bound constants
+PASS  3125 rational substitutions, including the covariance determinant
+  chart 1 Bernstein range 3 8
+  chart 2 Bernstein range 3 8
+  chart 3 Bernstein range 2 8
+  chart 4 Bernstein range 2 12
+  chart 5 Bernstein range 2 12
+PASS  64 tree bounds and cotangent coefficients, 195 Borel coefficients
+PASS  252 nested variational brackets on finite test measures
+Gauss order 36 per-axis analytic error <= [3.0310788058032270109911897858e-14 +/- 5.29e-43]
+m1 = [1.2727117637378573661538660258 +/- 2.27e-29]
+integrated cross pair, triangle = [0.053507391950 +/- 5.92e-13] [0.016795611854 +/- 6.16e-13]
+m2 = [3.2422124527 +/- 5.43e-11] variance = [1.62241721919 +/- 7.57e-12]
+PASS  Three expansion coefficients and variance
+z = [0.100000000000000000000000000000 +/- 1.12e-32] bracket: [1.08870979946607056886334471776 +/- 2.27e-30] [1.08985683667120 +/- 5.16e-15]
+z = 1.00000000000000000000000000000 bracket: [1.44000300256084015499974587633 +/- 6.06e-30] [1.641235343964 +/- 7.83e-13]
+z = 10.0000000000000000000000000000 bracket: [1.7284850515719533020164374284 +/- 4.19e-29] [6.1927493591 +/- 1.81e-11]

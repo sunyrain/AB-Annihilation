@@ -1,0 +1,561 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A contact transition for the inverse-cubic equation},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Contact transition}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\proj}{\Pi}
+\newcommand{\spc}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\upp}{\overline{\dim}_{\mathrm B}}
+\newcommand{\cl}{\overline}
+\newcommand{\sg}{\sigma}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\CG}{C_{\mathrm G}}
+\newcommand{\atan}{a_{\rm c}}
+\newcommand{\dx}{\,\mathrm dx}
+\pdfbookmark[0]{A contact transition for the inverse-cubic equation}{title}
+\noindent{\color{navy}\LARGE\bfseries A contact transition for the\\inverse-cubic equation\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Small positive intensity, recursive spatial boxes and a dimension lower bound\par}
+\medskip
+\noindent Take the critical three-dimensional limit of \emph{Capacity-Limit} in the normalization of \emph{Critical-Geometry}. With standard spatial white noise $\Wh$, $a>0$ and a continuous nonnegative potential, write
+\[
+      \partial_t U_a-\Del U_a=\Wh+aU_a^{-3},\qquad U_a(0)=0,
+                   \qquad \Z_t(a)=\{x:U_a(t,x)=0\}.
+\]
+In the immobile particle problem $a=c\G^3/(3v^2)$ for a stationary excess tail asymptotic to $cL^{-4}$, signed variance $v$ and the lattice Green value $\G$ at the origin.
+
+\head{Proposed result.}
+There is a deterministic $\atan$ with
+\[
+             0<\atan\le\frac{243}{1024}\CG^2,\qquad
+   \CG=\frac{16\,\mathrm B(3/4,3/4)}{(4\pi)^{3/2}},
+\]
+where $\mathrm B$ is the beta integral. Almost surely at every positive time,
+\[
+ \boxed{\quad
+       \Z_t(a)\ne\varnothing\quad(0<a<\atan),\qquad
+       \Z_t(a)=\varnothing\quad(a>\atan).
+       \quad}                                                      \tag{1}
+\]
+For all sufficiently small $a$ the global Hausdorff dimension satisfies
+\[
+           \dimH \Z_t(a)\ge
+                      \frac32-\frac{C}{\log(1/a)} .        \tag{2}
+\]
+It therefore tends to $3/2$ as $a\downarrow0$. The transition here concerns zeros of the potential. The stationary phase measure is absolutely continuous for every positive intensity by \emph{Critical-Geometry}.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the argument, checks and typesetting. The construction and probability estimates require independent mathematical review.}
+
+\parttitle{strategy}{1. Strategy and continuum inputs}
+\noindent The upper end of (1) follows from (4) of \emph{Critical-Geometry}. Our goal is to exhibit enough nested regions with small values at the lower end. Work on the white noise alone, in spatial boxes with a fixed boundary bound and an upper bound on the harmonic part of the forcing. We will select separated smaller boxes with the same two bounds after rescaling.
+
+\head{Three parts of the argument.}
+First use a local ordinary obstacle, with no inverse power in its equation. Negative forcing gives positive contact mass. At many scales the noise is controlled around each contact. Thus there are many possible boxes to test, in expectation. Next split off interior Gaussian potentials supported in those boxes. Reveal only which interior potentials are small, along with the actual values of all the others and the exterior information. On a suitable event the still hidden interiors retain an independent conditional law. A separate Gaussian translation for each test box shows that enough candidates meet the boundary and forcing requirements. Finally iterate this construction and put a measure of finite energy on the limit set.
+
+\head{Inputs from the companion notes.}
+The normalized $U_a$ is a translation-covariant function of $\Wh$, continuous up to time zero and nondecreasing in time. At every positive time,
+\[
+    -\Del U_a=\Wh+aU_a^{-3}-F,\qquad
+          F\ge0,\qquad U_a^{-3}\in L^1_{\rm loc}.               \tag{3}
+\]
+These are (1), (5) of \emph{Critical-Geometry}. Section 17 of \emph{Capacity-Limit} gives the scaling $U_a(t,\cdot)\stackrel{\rm law}=t^{1/4}U_a(1,\cdot/\sqrt t)$. The comparison (34) there gives monotonicity and local uniform continuity in $a$ on the same noise. We may first argue for each prescribed $a$ and take a countable common version, extending by this comparison. The only sign needed for $F$ in the construction is the one in (3).
+
+\parttitle{projection}{2. Gaussian potentials supported in a cube}
+\noindent Use the unit cube $Q=(-1/2,1/2)^3$ and the ball $D=B(0,1/4)$. If $C=b+rQ$, write $D_C=b+rD$. Work in $L^2(\R^3)$ with the closed subspace
+\[
+     \spc_C=\overline{\{-\Del\phi:\phi\in C_c^\infty(C)\}}^{L^2},
+                  \qquad\proj_C=\text{orthogonal projection onto }\spc_C .
+\]
+The orthogonal complement consists of functions harmonic in $C$ in the distributional sense. Define the interior Gaussian distribution $\eta_C$ by
+\[
+          \eta_C(\varphi)=\Wh(\proj_C\varphi).
+\]
+The remainder $\Wh-\eta_C$ is harmonic in $C$. If $C\subset Q$ the difference $\eta_Q-\eta_C$ is harmonic there as well. These identities follow by testing on Laplacians, using countable dense tests for simultaneous versions. The projected white noises define random distributions, for instance by expanding local tests in a smooth Fourier basis on a larger box. The coefficients on cutoff basis functions have bounded variances and hence almost surely at most polynomial growth. Only countably many boxes are used.
+
+\head{Interior potential.}
+Let $G(x)=1/(4\pi|x|)$ and set
+\[
+          Y_C(x)=\Wh\big(\proj_C(G(x-\cdot)\ind_C)\big).
+\]
+The projected argument is square integrable. For $x$ outside $\cl C$ it is zero by harmonicity. Also $-\Del Y_C=\eta_C$ on all of $\R^3$, by integration against a test and the Newtonian identity. We have
+\[
+   \EE|Y_C(x)-Y_C(y)|^2
+       \le\int_{\R^3}|G(x-z)-G(y-z)|^2\dd z=C_* |x-y|.          \tag{4}
+\]
+The integral is finite by local integrability of $|z|^{-2}$ and decay of the difference at infinity. Its scaling and rotational invariance give the equality. Gaussian moments now give a continuous version vanishing also on $\partial C$. For example use dyadic grids and sum the Gaussian tails for adjacent increments larger than $2^{-j/4}$ at mesh $2^{-j}$.
+
+\parttitle{nesting}{3. What is independent and what is inherited}
+\noindent For disjoint open cubes the subspaces $\spc_C$ are orthogonal. For a subcube $C$ of $Q$, $\spc_C\subset\spc_Q$. Thus for finitely many disjoint subcubes $C_i$, the variables
+\[
+   (\eta_{C_i})_i,\qquad
+         \eta^{\rm out}=\eta_Q-\sum_i\eta_{C_i}
+\]
+are mutually independent as Gaussian distributions. Their potentials satisfy the identical linear decomposition, using the full Newtonian kernel with inputs supported on the corresponding cubes. Evaluations at fixed points are measurable from the respective Gaussian distributions by approximating the restricted kernels by smooth tests in $L^2$. Use continuity for the full potentials. The clamped potential $Y_{C_i}$ of one interior vanishes everywhere outside its closure. In particular a sum over disjoint interiors has uniform norm equal to the largest individual uniform norm.
+
+Write
+\[
+             H_C=(\eta_Q-\eta_C)|_C .
+\]
+This harmonic function for any $C=C_i$ is determined by $\eta^{\rm out}$ alone, since the other interior noises vanish in that open cube. Its values on $\cl D_C$ can be recovered by averaging with a smooth nonnegative radial test of integral one supported in a ball of radius $r/8$. Harmonic functions here and below use their smooth representatives.
+
+\head{Scaling.}
+The rescaled pair
+\[
+       \left(r^{3/2}\eta_C(b+r\,\cdot),\
+                         r^{-1/2}Y_C(b+r\,\cdot)\right)
+\]
+has the law of $(\eta_Q,Y_Q)$. Indeed the unitary rescaling in $L^2$ carries $\spc_Q$ onto $\spc_C$, and the potential has two more powers of length than its source. Distributional pullbacks include the volume Jacobian. In particular $\sup_x\EE|Y_C(x)|^2\le C_2 r$ by (4) and boundary vanishing.
+
+\head{Filtrations.}
+In a recursion inside one cube, all projections onto the next interior spaces are taken from its own projected noise. They agree with projections of the original noise by nesting. No independence assertion is made between the harmonic parts of nested cubes.
+
+\parttitle{regular}{4. Simultaneous control near all points}
+\noindent Put $B_0=\cl B(0,1/16)$, $r_n=2^{-n}$. For $n\ge n_0$ sufficiently large consider the cubes $C=b+r_n Q$ with $b\in (r_n/2)\zz^3$ and $|b|\le1/8$. They lie inside $D$. At $x\in B_0$ use the cubes with $|b-x|_\infty\le r_n/4$, where the norm here is the maximum of the three coordinates in absolute value. There is at least one such cube, and $x$ has distance at least $r_n/4$ from its boundary.
+
+Let $L_n(x)$ be the sum of the first quantity below and the maximum of the remaining sum over those choices of $C$. Here $r=r_n$.
+\[
+     r^{-1/2}\osc_{B(x,4r)}Y_Q,\qquad
+             r^{-1/2}\|Y_C\|_\infty+
+                         r^{3/2}\|H_C\|_{L^\infty(D_C)} .
+\]
+The oscillation denotes supremum minus infimum. There is a numerical constant $B\ge1$, chosen also so $\PP(\|Y_Q\|_\infty\le B/2)\ge3/4$, with the following property. Except on an event of probability $O(e^{-N})$, for every $x\in B_0$ there are at least $N/2$ indices
+\[
+      \lceil N/4\rceil\le n\le N
+                    \qquad\text{with}\quad L_n(x)\le B           \tag{5}
+\]
+for all sufficiently large deterministic $N$. The event is for one $N$, and the bounds are summable in $N$.
+
+\head{Proof plan.}
+We show that the sum over these indices before the threshold is at most a fixed constant times $N$, uniformly in $x$. It suffices to control the three terms separately. For each, use normalized coordinates at scale $r_n$. We check variance bounds for its values and increments and decay of cross covariances with scale separation. The centers depend on a common point $x$, which keeps smaller cubes strictly inside the larger ones at well-separated scales.
+
+\parttitle{covariance}{5. Covariances of the three local quantities}
+\noindent For the first term of $L_n$ use normalized differences of $Y_Q$ at points within distance $5r_n$ of $x$. For the second use $r_n^{-1/2}Y_C$ on $\cl C$. In both cases variances are bounded and the variances of increments are bounded by $C_3 h$ for a displacement at most $h\le1$ in normalized coordinates, by (4).
+
+\head{Differences of the parent potential.}
+Put $G_{yz}=G(y-\cdot)-G(z-\cdot)\in L^2(\R^3)$. Polarization in (4) for the full Newtonian differences gives
+\[
+         |\langle G_{yz},G_{uv}\rangle|
+                      \le C_3\min(|y-z|,|u-v|).
+\]
+Indeed the inner product is $C_*/2$ times a signed sum of four distances, to which the triangle inequality applies in either order. On the ball $B(0,3/8)$ one also has
+\[
+           \|(I-\proj_Q)G_{yz}\|_2\le C_3|y-z|.
+\]
+Test on a unit vector of the orthogonal complement. It is harmonic in $Q$ and uniformly bounded on $B(0,7/16)$ by the mean-value property. There integrate the locally integrable gradient of the kernel along the segment. Outside that ball the gradient has bounded $L^2$ norm uniformly along the segment. Subtracting the inner product of the complementary projections therefore leaves an absolute covariance at most $C_3 (r_j/r_i)^{1/2}$ between normalized differences at levels $i<j$.
+
+\head{Nested interior potentials.}
+If $j\ge i+4$ and both cubes are chosen about the same $x$, the smaller lies in $b_i+ (2r_i/3)Q$. By nesting, in the covariance of $Y_{C_i}(y)$ with $Y_{C_j}(z)$ we may project the first argument onto $\spc_{C_j}$ as well. Both projected arguments then have norm at most $C_3\sqrt{r_j}$ by Section 3, giving the same normalized decay. A bounded variance suffices for closer levels.
+
+\parttitle{harmonic}{5.1. Harmonic data and summation over scales}
+\noindent For $y\in\cl D_C$ let $\varphi_{r,y}$ be a smooth radial average centered at $y$ of radius $r/8$, using a fixed rescaled test. The value $r^{3/2}H_C(y)$ is white noise on
+\[
+        f_{C,y}=r^{3/2}(\proj_Q-\proj_C)\varphi_{r,y}.
+\]
+These vectors have bounded $L^2$ norms, and increments of norm $O(h)$ for normalized displacements $h$. For $j\ge i+4$ as in Section 5 the vector $f_{C_i,y}$ is harmonic in $C_i$ and has absolute value at most $C_3 r_i^{-3/2}$ on $b_i+(2r_i/3)Q$ by interior averaging. It lies in $\spc_Q$ and is orthogonal to $\spc_{C_j}$. Hence
+\[
+   |\langle f_{C_i,y},f_{C_j,z}\rangle|
+     =r_j^{3/2}|\langle f_{C_i,y},\varphi_{r_j,z}\rangle|
+                              \le C_3(r_j/r_i)^{3/2}.
+\]
+
+\head{Chaining.}
+For each family separately use the argument of Section 4 of \emph{Critical-Geometry}. Cover $B_0$ by $O(2^{3N})$ balls of radius $2^{-N}$. At each level there are a bounded number of possible cube centers for $x$ in any one ball. When listing center sequences retain only those consistent with some common $x$. The number of possibilities still has logarithm $O(N)$, and this restriction ensures the nesting used above. For the first term use differences of pairs of points in the enlarged ball at scale $r_n$. For cube terms use points in each closed cube or closed core.
+
+Use successive nets in normalized coordinates at mesh $2^{-l}$. At each $l$ take one signed increment per level $n$, using initial values at $l=0$. Covariances between increments are bounded by $C_3\min(2^{-l},2^{-|i-j|/2})$ by Cauchy--Schwarz and the preceding estimates. Thus each sum has variance at most $C_3 N(1+l)2^{-l}$. The logarithm of the number of sums is at most $C_3N(1+l)$ including signs and pairs. The Gaussian tail at $A N(1+l)2^{-l/2}$ and summation over $l$ prove (5) for large constants, since signs and grid choices can be chosen separately at every level.
+
+\parttitle{obstacle}{6. A local ordinary obstacle}
+\noindent Fix positive numbers $K,L$ to be chosen. On $D$ use a continuous potential $Y$ with source $\eta=-\Del Y$, and let $V=V[Y]$ satisfy
+\[
+  V\ge0,\qquad V|_{\partial D}=K,\qquad
+   -\Del V=\eta-L+\mu,\qquad
+          \mu\ge0,\quad \supp\mu\subset\{V=0\}.                  \tag{6}
+\]
+Here $\mu$ is a local auxiliary measure, distinct from the stationary phase of the particle problem. To construct $V$, put $P(x)=L|x|^2/6$, take $g$ harmonic in $D$ with boundary $K-Y-P$, and seek
+\[
+                 V=Y+P+g+b,\qquad
+                 b\ge\psi=-Y-P-g .
+\]
+Use the continuous superharmonic majorant $b$ with zero boundary, harmonic on $\{b>\psi\}$. Here $\psi=-K$ on the boundary.
+
+\head{Elementary construction.}
+For smooth $\psi$ negative on the boundary, solve $-\Del b_k=k(\psi-b_k)_+$ with zero boundary. One may iterate the inverse of $-\Del+k$ on $k\max(b_k,\psi)$ starting at zero. The iterates increase and are bounded by $\|\psi\|_\infty$, and the limit solves the equation by dominated convergence. The bounded right side gives continuity to the boundary by the Dirichlet Green formula. By comparison,
+\[
+      b_k\ge0,\qquad
+       \psi-b_k\le\|(-\Del\psi)_+\|_\infty/k.
+\]
+The second bound follows by testing for a positive maximum above that threshold. Thus for $l\ge k$, $b_l$ lies between $b_k$ and $b_k$ plus that error, by comparison. The uniform limit is the desired majorant. For two continuous majorants with the stated harmonicity their uniform difference is at most the uniform difference of the obstacles, by the maximum principle where one exceeds the other by more than this amount. Approximate the continuous obstacle uniformly by smooth ones. The limiting superharmonicity and harmonicity on the strict set follow in distributions. This proves existence and uniqueness in (6).
+
+\parttitle{compare}{7. Comparisons and guaranteed contact mass}
+\noindent If $Y$ is changed by $E$, replacing $V[Y]$ by $V[Y]+E+\|E\|_\infty$ gives a nonnegative supersolution for the new source with boundary at least $K$. Thus
+\[
+      \|V[Y+E]-V[Y]\|_\infty\le2\|E\|_\infty,\qquad
+                     V[Y]\le K+2\|Y\|_\infty.                    \tag{7}
+\]
+For the last bound use $K+Y+\|Y\|_\infty$ as supersolution. Such comparisons follow on the open set where the difference is positive, since the larger candidate solution in (6) is off its obstacle. We use the distributional subharmonic maximum principle for continuous functions, equivalently the submean inequality obtained by local smoothing.
+
+\head{Comparison with the inverse-cubic input.}
+Suppose $W$ is continuous and nonnegative on $\cl D$, is at most $K$ on $\partial D$ and satisfies
+\[
+          -\Del W\le \eta-L+a W^{-3}\qquad\text{in }D,
+                  \qquad W^{-3}\in L^1_{\rm loc}(D).
+\]
+Then
+\[
+                   W\le V[Y]+2a^{1/4}.                           \tag{8}
+\]
+Indeed add $\phi(x)=2a^{1/4}(1-|x|^2)$ to the ordinary solution. On $D$, $-\Del\phi\ge a\phi^{-3}$. On $\{W>V+\phi\}$ the difference $W-V-\phi$ is subharmonic, hence nonpositive by its boundary values.
+
+\head{Local mass.}
+Choose a fixed smooth nonnegative function $\varphi\le1$ supported in the interior of $B_0$ with positive integral. Whenever $\|Y\|_\infty\le B$,
+\[
+        \mu(B_0)\ge L\int\varphi-(K+3B)\int|\Del\varphi|
+\]
+by (6)--(7). We will choose $L$ after $K$ so that the right side is at least one. This ensures a supply of contact points in the central region even after a constraint on the interior noise.
+
+\parttitle{local}{8. What regular scales give at contact}
+\noindent Take $Y=Y_Q$ and $\eta=\eta_Q$ in (6). Suppose $x\in B_0$ is a contact point and $L_n(x)\le B$ at side $r=r_n$. For every cube $C$ selected about $x$ as in Section 4, and all sufficiently small $r$ depending on the fixed $L$, we have
+\[
+     \mu(C)\le C_0 r^{3/2},\qquad
+         \sup_{\cl C} V[Y_Q]\le C_0\sqrt r                       \tag{9}
+\]
+with $C_0$ depending only on $B$ and numerical constants. In particular it can be chosen before $K,L$.
+
+\head{Proof.}
+Let $A=Y_Q+P$ and $H=V-A$. Then $H$ is continuous and superharmonic with $-\Del H=\mu$. On $B(x,4r)\subset D$ the oscillation of $A$ is at most $(B+1)\sqrt r$, since $P$ costs $O(Lr)$. As $V(x)=0$, the mean of $V$ over the ball is bounded above by this oscillation. Also,
+\[
+    \frac{c_1}r\mu(B(x,2r))
+        \le H(x)-\operatorname{avg}_{\partial B(x,4r)} H
+        \le \osc_{B(x,4r)} A .
+\]
+For smooth $H$ the first inequality follows by integrating the negative derivative of its spherical mean, equal to $\mu(B(x,s))/(4\pi s^2)$, from $2r$ to $4r$. For continuous $H$ apply smoothing and lower semicontinuity on the open inner ball. The second inequality follows from $V\ge0$.
+
+For the supremum use the continuous function
+\[
+                  \big(H+\inf_{B(x,4r)} A\big)_+ .
+\]
+It is subharmonic in the ball, being harmonic on its positive set where $V>0$ and satisfying the local submean inequality trivially at zeros. It is bounded above by $V$, and $V$ exceeds it by at most the oscillation of $A$. Use ball averages of radius $r$ around points of $\cl C\subset B(x,2r)$ to obtain the second estimate of (9).
+
+\parttitle{abundance}{9. Many prospective boxes at a common level}
+\noindent Fix the constants in the following order. Use Section 4 for $B$, then Section 8 for $C_0$. Take
+\[
+                K=C_0+4B+4 ,
+\]
+and choose $L$ so large that Section 7 gives $\mu(B_0)\ge1$ whenever $\|Y_Q\|_\infty\le B$. These constants are independent of $a$.
+
+For a cube $C$ at level $n$ from Section 4 define $\sE_C$ by
+\[
+ \begin{aligned}
+    \|Y_Q\|_\infty&\le B/2,\qquad
+         \sup_{\cl C} V[Y_Q]\le C_0\sqrt r,\qquad
+                         \mu(C)\le C_0 r^{3/2},\\
+    \|Y_C\|_\infty&\le B\sqrt r,\qquad
+                     \sup_{\cl D_C}|H_C|\le B r^{-3/2}.
+ \end{aligned}                                                     \tag{10}
+\]
+These events are measurable by continuity of the potential map and the distributional formula for $\mu$ in (6).
+
+For every large $N$, with probability at least $1/2$ we have $\|Y_Q\|_\infty\le B/2$ and the simultaneous assertion (5). On this event each contact point in $B_0$ belongs, for at least $N/2$ levels in $[\lceil N/4\rceil,N]$, to an open cube $C$ satisfying (10). This uses (9) and the margin in the choice of center. Integrate against $\mu$ in $B_0$ and apply (10). Taking expectations gives
+\[
+  \sum_{n=\lceil N/4\rceil}^N r_n^{3/2}
+        \sum_{C\text{ at level }n}\PP(\sE_C)\ \ge\ c_2 N .         \tag{11}
+\]
+Thus on one deterministic level $n$ in this range the inner sum is at least $c_2 r^{-3/2}$ after adjusting $c_2$. Split centers $(r/2)j$ into $4^3$ colors by coordinates of $j$ modulo four. Retain a deterministic color with largest sum. The resulting family $\bC$ has pairwise distances at least $r$, cardinality at most $C_2r^{-3}$ and
+\[
+                      \sum_{C\in\bC}\PP(\sE_C)\ge c_3 r^{-3/2}.
+\]
+
+\parttitle{extra}{9.1. Controlling the cost of one Gaussian translation}
+\noindent We strengthen (10) before fixing the level and the color for the recursion. For each prospective cube take the deterministic test $\lambda_C$ of Section 11. Its shape and amplitude are now fixed. Indeed they depend only on $B,K,L$ and the compensation radius multiplier chosen in (13). There is a constant $B'$ independent of $N$ such that the strengthened events
+\[
+                 \sE'_C=\sE_C\cap\{|\Wh(\lambda_C)|\le B'\}
+\]
+still satisfy (11) with a possibly smaller positive constant.
+
+\head{Proof.}
+For each $x\in B_0$ consider all the levels and centers allowed in Section 4. If $C_i,C_j$ have sides $r_i\ge r_j$, the shape in Section 11 gives
+\[
+ |\langle\lambda_{C_i},\lambda_{C_j}\rangle|
+ \le \|\lambda_{C_i}\|_\infty\|\lambda_{C_j}\|_1
+ \le C_*'(r_j/r_i)^{3/2}.
+\]
+The constants include the full compensating shell. No inclusion of supports is required. Each signed sum, with one center and one sign per level from $\lceil N/4\rceil$ through $N$, has variance at most $C_*''N$ by summing the geometric covariances. As in Section 5.1, covering $B_0$ at mesh $2^{-N}$ and listing all signs and admissible centers gives at most $\exp(CN)$ sums.
+
+Except on an event of probability $O(e^{-N})$, every sum is at most $C'N$, by the Gaussian tail with a sufficiently large fixed $C'$. Choosing the maximizing centers and signs at each level shows that with $B'=4C'$ at most $N/4$ levels fail the additional test at any given $x$, simultaneously in $x$. Intersect with (5) and the event $\|Y_Q\|_\infty\le B/2$. The probability is still at least $1/2$ for large $N$. Every contact point in $B_0$ retains at least $N/4$ levels. Integration against $\mu$ and the deterministic level and color selection of Section 9 give
+\[
+              \sum_{C\in\bC}\PP(\sE'_C)\ge c_3' r^{-3/2}.
+\]
+Use this strengthened choice throughout. The extra test is used only in the lower estimate of probabilities. It is never used to select the actual children.
+
+\parttitle{reveal}{10. Which interior fields to leave hidden}
+\noindent Fix the deterministic family $\bC$ from Section 9.1. The strengthened events there will be used to lower-bound probabilities only. We do not select children by conditioning on (10).
+
+Under the unconditional parent law first reveal $\eta^{\rm out}$ of Section 3. For every $C\in\bC$ reveal whether
+\[
+                   \A_C=\{\|Y_C\|_\infty\le B\sqrt r\}
+\]
+holds. Reveal the full interior noise only for the boxes where it fails. Let $\sF$ denote this information. The remaining interiors are independent with their respective conditional laws given $\A_C$, by independence of the original coordinates. Write
+\[
+          Y^*=Y_Q-\sum_{C\in\bC:\ \A_C}Y_C.
+\]
+It is $\sF$-measurable and $\|Y^*-Y_Q\|_\infty\le B\sqrt r$ by disjointness. All the $H_C$ are known as well.
+
+\head{The parent restriction.}
+We need to repeat the procedure under the parent law conditioned on
+\[
+            \A_Q=\{\|Y_Q\|_\infty\le B\}.
+\]
+Test the revealed field by the event
+\[
+             \B=\{\|Y^*\|_\infty\le B(1-\sqrt r)\}\in\sF .
+\]
+It implies $\A_Q$ for every allowed completion of the unexposed interiors. Thus on $\B$ the conditional distribution of those interiors given $\sF$ is unchanged by conditioning on $\A_Q$. On $\B^c$ select no children.
+
+\head{Selection rule.}
+On $\B$ select every $C\in\bC$ satisfying
+\[
+   \A_C,\qquad
+   \sup_{\cl C} V[Y^*]\le(C_0+1+2B)\sqrt r,\qquad
+   \sup_{\cl D_C} H_C\le -Lr^{-3/2}.                             \tag{12}
+\]
+Write $\sS_C$ for selection including the parent test. These are $\sF$-events. Given $\sF$ on any outcome with children, their rescaled interior noises are independent copies of the initial parent law conditioned on $\A_Q$.
+
+\parttitle{shift}{11. Restoring a negative harmonic upper bound}
+\noindent We relate (10) to (12) by a separate deterministic Gaussian shift for each prospective child. Fix $C=b+rQ$ and put $A=B+L+1$. Let $\chi$ be a nonnegative smooth radial function equal to one on the unit ball and supported in the ball of radius two. Let $\psi\ge0$ be smooth radial, supported in $2<|y|<3$, with $\int\psi=\int\chi$. Define for a large fixed $R$
+\[
+ \lambda_C(y)=A r^{-3/2}\left[-\chi\!\left(\frac{y-b}r\right)
+                +R^{-3}\psi\!\left(\frac{y-b}{Rr}\right)\right].
+\]
+This is the constant $-A r^{-3/2}$ throughout $C$. Its Newtonian potential $E_C=G*\lambda_C$ vanishes outside $B(b,3Rr)$ by radial symmetry and zero integral. Indeed a decaying exterior radial harmonic function is a constant times the inverse radius, and the flux determines that constant. Thus for small $r$, $E_C\in C_c^\infty(Q)$, $\lambda_C\in\spc_Q$ and $\proj_C\lambda_C=0$ by harmonicity in $C$.
+
+\head{Costs.}
+Scaling of the two summands gives
+\[
+  \|\lambda_C\|_2\le C_4 A,\qquad
+   \|E_C\|_\infty\le C_4 A\sqrt r,\qquad
+   \|G*(\lambda_C)_+\|_\infty\le C_4 A\sqrt r/R .                 \tag{13}
+\]
+Choose $R$ sufficiently large that the last bound is at most $\sqrt r$. Choose $N$ large enough for the support inclusion. Translating the parent noise $\eta_Q$ by $\lambda_C$ changes $Y_Q$ by $E_C$ and leaves $\eta_C$ unchanged. For the obstacle,
+\[
+              V[Y_Q+E_C]\le V[Y_Q]+G*(\lambda_C)_+ .
+\]
+The right side is a nonnegative supersolution with sufficient boundary values. Thus although the shift makes the inherited harmonic part in the child strongly negative, the possible increase of the parent solution is at most $\sqrt r$.
+
+\parttitle{offspring}{12. A lower bound on the number of children}
+\noindent For every outcome in $\sE_C$, translate by the shift of Section 11 and apply the revelation rule to the new outcome. The child is still small, and its new harmonic part on $D_C$ equals $H_C-Ar^{-3/2}$, at most $-Lr^{-3/2}$. The new revealed field $Y^*$ has norm at most $B/2+(C_4A+B)\sqrt r$, so the parent test holds at sufficiently small $r$. By (7) and (13), its obstacle value on $\cl C$ is at most $(C_0+1+2B)\sqrt r$. This argument allows the list of other hidden children to change under translation. It uses only the bound $B\sqrt r$ on the sum of their hidden potentials. Thus translation of $\sE_C$ implies $\sS_C$.
+
+\head{Change of measure.}
+Under the unconditioned parent law, translation by $\lambda_C\in\spc_Q$ sends $\sE'_C$ into $\sS_C$. Its Gaussian probability satisfies
+\[
+ \begin{aligned}
+ \PP(\sS_C)&\ge \PP(\sE'_C+\lambda_C)\\
+   &=\EE\!\left[\ind_{\sE'_C}
+      \exp\big(-\Wh(\lambda_C)-\|\lambda_C\|_2^2/2\big)\right]\\
+   &\ge \exp\big(-B'-C_4^2 A^2/2\big)\PP(\sE'_C).
+ \end{aligned}
+\]
+Indeed decompose the Gaussian noise along the unit vector in the direction of $\lambda_C$ and its independent orthogonal complement. Translating the set by the positive vector evaluates the one-dimensional Gaussian density at the original coordinate plus $\|\lambda_C\|_2$, giving the minus sign above.
+
+Let $M$ be the expected number selected under the parent law conditioned on $\A_Q$. Every selection implies $\A_Q$, so each conditional probability is at least the unconditional one. By Section 9.1 there is a fixed $C_7>0$ with
+\[
+ M\ge \sum_{C\in\bC}\PP(\sS_C)
+       \ge e^{-B'-C_4^2 A^2/2}\,c_3' r^{-3/2}
+       \ge e^{-C_7} r^{-3/2}.                                    \tag{14}
+\]
+Each translation is used separately. In particular (14) does not require disjointness of the compensation regions.
+
+\parttitle{inheritance}{13. Propagation of the two bounds}
+\noindent Assume
+\[
+                           2a^{1/4}\le\sqrt r .                   \tag{15}
+\]
+Consider a nonnegative continuous field $W$ on $\cl D$ with $W^{-3}$ locally integrable in $D$ satisfying
+\[
+          W|_{\partial D}\le K,\qquad
+              -\Del W\le \eta_Q-L+aW^{-3}\quad\text{in }D.       \tag{16}
+\]
+All implications here are deterministic for the realized parent and hidden interiors. On each selected $C$ use (7), (8) and (12) to get
+\[
+ \begin{aligned}
+  \sup_{\cl C}W
+    &\le \sup_{\cl C}V[Y^*]+2B\sqrt r+2a^{1/4}\\
+    &\le (C_0+2+4B)\sqrt r\le K\sqrt r .
+ \end{aligned}                                                     \tag{17}
+\]
+In particular the rescaled child $W_C(x)=r^{-1/2}W(b+rx)$ has boundary bound $K$ on $\partial D$. On $D_C$ write $\eta_Q=\eta_C+H_C$ and use (12). Thus
+\[
+   -\Del W_C(x)\le r^{3/2}\eta_C(b+rx)
+                 -L-Lr^{3/2}+a W_C(x)^{-3}.
+\]
+The last term has no scale factor since $r^{3/2}(r^{1/2})^{-3}=1$. Dropping the extra negative term gives exactly the forcing bound in (16) for the rescaled child noise. Local integrability is preserved as well.
+
+\head{No boundary independence needed.}
+The values of $W$ may depend on all the unexposed descendants and on noise outside the parent. They are used only to verify the implication (16)--(17). Selection uses (12), with its auxiliary obstacle and the revealed field, and never tests $W$. This allows the random tree to be built without conditioning on the true boundary values.
+
+\parttitle{iteration}{14. The random tree}
+\noindent Start with the unit interior law conditioned on $\A_Q$ and repeat the selection inside each chosen cube after rescaling. Use the same deterministic $N,n,r,\bC$ at every vertex. Under this root law the resulting tree has independent reproduction with the same offspring distribution and mean $M$ of (14).
+
+Indeed at the first level reveal exactly the data in Section 10. Where the parent test fails there is no surviving subtree. Where it holds, the initial parent constraint has already been guaranteed for every completion. Conditional on the revealed information, the selected interiors are independent with their prescribed conditional laws. After rescaling each has the original conditional root law. Applying the same reasoning inductively proves the assertion on every finite number of generations. Cube positions of siblings can be dependent. Only the independence of subsequent trees in different surviving children is needed.
+
+\head{Limit set.}
+Closed cubes of depth $k$ have side $r^k$. They are nested within their parents, and siblings of that depth are separated by at least $r^k$. Let $E$ be the intersection over positive depths of the finite unions of closed cubes at those depths. This is a random compact set, possibly empty. If (16) holds for an actual field at the root, (17) implies
+\[
+           \sup_{\text{any closed depth }k\text{ cube}} W
+                                         \le K r^{k/2}.
+\]
+Thus every point of $E$ is a zero of $W$. The implication holds simultaneously for all fields meeting (16).
+
+\head{Quantifiers.}
+The scale $r$ is small but fixed throughout the tree. A single positive $a$ is then allowed in (15) at every depth. No limit of shrinking $a$ within a branch is needed. The cost of choosing a small $r$ enters the final bound on dimension through the mean reproduction estimate.
+
+\parttitle{energy}{15. A finite-energy measure on the limit set}
+\noindent Suppose $s>0$ and $M r^s>1$. We claim that with positive probability $E$ carries a nonzero finite measure with finite $s$-energy. Let $Z_k$ be the number of depth $k$ vertices, and let $\lambda_k$ put mass $M^{-k}$ at each center of a depth $k$ cube. Then $Z_k/M^k$ is a nonnegative mean-one martingale bounded in $L^2$. Indeed if $\beta$ is the variance of the offspring count, the expected conditional variance of its next normalized increment is $\beta M^{-k-2}$. These variances are summable. Hence the total masses converge almost surely and in $L^2$, with strictly positive limit on an event of positive probability.
+
+For pairs of distinct depth $k$ points with last common ancestor at depth $l<k$, the distance is at least $r^{l+1}$. Their expected ordered count is
+\[
+       M^l\,\EE[Z_1(Z_1-1)]\,M^{2(k-l-1)}
+\]
+by the conditional independence of the two later subtrees. Thus
+\[
+ \EE\iint_{x\ne y}|x-y|^{-s}\dd\lambda_k(x)\dd\lambda_k(y)
+                 \le C\sum_{l=0}^{k-1}(M r^s)^{-l}\le C'.
+\]
+Fatou gives an almost surely finite lower limit for the off-diagonal energies. Take a weakly convergent subsequence along such a lower limit using compactness. Its limit is supported on $E$, and on the positive mass event it is nonzero. For the bounded continuous kernel $\min(B',|x-y|^{-s})$ the diagonal contribution before passing to the limit is $B' M^{-2k} Z_k\to0$. Then let $B'\to\infty$ to obtain the energy claim.
+
+\head{Dimension.}
+Restrict this measure to a positive-mass set on which its potential is bounded. At centers in that set the mass of a ball of radius $h$ is at most a constant times $h^s$. Applying this bound to a cover, recentering at a support point of the restricted set and doubling radii if necessary, gives $\dimH E\ge s$ on the indicated event.
+
+\parttitle{scale}{16. Choosing the scale for small intensity}
+\noindent For fixed sufficiently small $a>0$, take
+\[
+           N=\left\lfloor \frac12\log_2(1/a)\right\rfloor-4
+\]
+and the deterministic level $n$ and separated family found in Section 9.1. In particular $N/4\le n\le N$, $r=2^{-n}$ and $2^{-N/2}\ge4a^{1/4}$, so (15) holds. From Section 12,
+\[
+                  \log M\ge\tfrac32 n\log 2-C_7.
+\]
+For $s=3/2-C_8/N$, $C_8>4C_7/\log 2$, this yields $\log(M r^s)>0$. The exponent $s$ is positive for all sufficiently large $N$. Section 15 proves that under the conditioned root law there is positive probability of a compact set of zeros of dimension at least $s$ for every $W$ satisfying (16).
+
+\head{Dependence of constants.}
+The regularity constant $B$ is independent of the deterministic forcing and boundary. It fixes $C_0$ in (9) before $K$ and $L$ are chosen. These determine the translation cost $A$ and compensation radius factor $R$. All small-scale and support requirements in Sections 8--12 hold once $N$ exceeds a fixed numerical threshold. The constant $B'$ is chosen last. The constant $C_7$ in the translation cost does not depend on $N$ or on $a$. This proves the exponent in (2) whenever the two input bounds at the root are available.
+
+\head{Why the additional test matters.}
+A bound obtained only from the second moment of a Gaussian likelihood could raise a small event probability to a power greater than one. Here the cost in (14) is a constant factor, since the tested coordinate stays bounded on the input event. Section 9.1 applies the test simultaneously at many scales, prior to choosing the common scale. It gives a loss bounded by $C_7$ in the logarithm of the mean, which is divided by $n\log 2$ in the dimension.
+
+\parttitle{root}{17. Obtaining roots in the original field}
+\noindent In a unit cube let $H^{\rm ext}=(\Wh-\eta_Q)|_Q$. This is a continuous harmonic function on $\cl D$ independent of the interior noise. There is strictly positive probability that
+\[
+                     \sup_{\cl D} H^{\rm ext}\le-L.               \tag{18}
+\]
+Indeed the supremum is finite almost surely. The deterministic $L^2$ shift $-A'\ind_Q$ for a large constant $A'$ is orthogonal to $\spc_Q$ and translates the harmonic function down by $A'$ in the cube. Equivalence of the two Gaussian laws by the scalar translation formula of Section 12 proves (18).
+
+Independently of (18), the interior satisfies $\A_Q$ with positive probability and, under this condition, produces with positive probability the tree of Section 16 with limit set of dimension at least $s$. Both events use only the restriction of white noise to $Q$. For the harmonic function this follows by testing in $Q$ since the interior projection is supported there. Repeat in disjoint translated unit cubes. By independence, almost surely there is at least one such successful cube.
+
+\head{Recovering the boundary without conditioning the tree.}
+In that realized cube $U_a(t)$ tends uniformly to zero on the compact core as $t\downarrow0$. Consequently at every sufficiently small positive time, possibly depending on the whole realization, its boundary is bounded by $K$. From (3), (18) its restriction to the core satisfies (16). Hence at these times $\dimH\Z_t(a)\ge s$. The tree was obtained before any condition on $U_a$ was considered.
+
+\head{All positive times.}
+The probability of $\{\dimH\Z_t(a)\ge s\}$ is independent of $t>0$ by scaling. The events for $t=1/j$ increase with $j$, and their union has probability one by the preceding paragraph. Thus each has probability one. Take a further countable intersection over positive integer times and use monotonicity to obtain the assertion for all $t>0$ on one event. The dimension events are measurable by exhausting with compact boxes and using finite open rational ball covers of the compact zero sets.
+
+\parttitle{threshold}{18. The transition}
+\noindent For fixed $a,t$, the event $\Z_t(a)\ne\varnothing$ is translation invariant and has probability zero or one. Indeed $U_a$ is a translation-covariant function of white noise. Approximate the event indicator in $L^2$ by its conditional expectations on growing boxes. Any such local approximation is independent of a sufficiently far translate of itself. Invariance and passage to the limit show that the probability equals its square. The same argument applies to dimension events.
+
+By monotonicity in $a$ we may define
+\[
+             \atan=\sup\{a>0:\PP(\Z_1(a)\ne\varnothing)=1\}.
+\]
+It is positive by Sections 16--17. The upper bound follows from (4) of \emph{Critical-Geometry}. Below the threshold the event has probability one and above it probability zero. Use scaling and monotonicity in time as in Section 17, also testing at times $1/j$ in the empty case. This proves (1).
+
+\head{Simultaneity.}
+On the common-noise version use rational intensities on either side of the threshold, then use nesting of the zero sets. For (2) take rational intensities decreasing to the desired small positive $a$, using a single uniform constant in the lower bound. This proves the assertions simultaneously. For an upper comparison the local upper box dimension bound of \emph{Critical-Geometry} gives
+\[
+         \dimH\Z_t(a)\le
+           \frac32-c_4\frac{\min(1,a)}{1+\log_+(1/a)}
+\]
+for nonempty zero sets. Use an exhaustion by compact boxes and, for simultaneous parameters, rational intensities approaching from below. Together with (2) this gives the small-intensity limit of the Hausdorff dimension.
+
+\head{At the threshold.}
+This argument leaves the behavior at $a=\atan$ undecided. A nested family of nonempty closed sets in the whole space need not retain points in a fixed compact region as a parameter increases. No conclusion at the threshold is drawn from monotonicity alone.
+
+\parttitle{parameters}{18.1. Parameter range and scaling conventions}
+\noindent The normalized inputs used in the proof are available for every $a>0$ from the particle law. Take $v=1$, $c=3a/\G^3$ and assign the signed value $-k$ probability
+\[
+           c\big(k^{-4}-(k+1)^{-4}\big),\qquad k\ge k_0 .
+\]
+Let $m_i$ be the resulting contribution to the $i$th absolute moment for $i=0,1,2$. Choose $k_0$ large. Give the values $+1,-1$ probabilities $(1-m_2+m_1)/2,(1-m_2-m_1)/2$ respectively, and give zero the remaining probability $m_2-m_0$. The law is balanced with variance one and has the prescribed tail. Take the two initial populations to be the positive and negative parts at each i.i.d.\ site. Thus the starting conclusions used in Section 1 apply at every intensity.
+
+\head{Spatial normalization.}
+At the continuum level a cube of side $r$ has white-noise scaling factor $r^{3/2}$ and potential scaling factor $r^{-1/2}$ under pullback to the unit cube. In (16) the true moving density contributes only a nonpositive term. The deterministic obstacle used in the selection need not solve the continuum equation in time. It provides a spatial upper bound at every slice satisfying the two root conditions.
+
+\head{Intensity versus realization.}
+The recursive construction gives its positive probability bound at fixed $a$. It does not require uniform survival probabilities for a continuum of parameters. The passage to simultaneous statements in Section 18 uses only the countable common-noise comparison and the nested zero sets.
+
+\parttitle{audit}{19. Checks and remaining questions}
+\noindent The first independence issue concerns nested cubes. Only the projected interiors of disjoint cubes are asserted independent. The bound (5) uses covariance decay for interiors, harmonic remainders and parent potential increments separately. The centers on a counted sequence must all be near a common witness. This is what permits the interior harmonic estimate in Section 5.1.
+
+\head{The conditional law.}
+The second issue is the parent restriction on its entire potential. The parent test in Section 10 guarantees that restriction for every completion of the hidden small fields. The selected children have the correct independent conditional laws for recursion on this event. The translation in Section 11 is used only to lower-bound the probability of each single selection under the unconditioned law. A translated field is never passed to a child in the tree construction.
+
+\head{Verification.}
+The script \texttt{check\_transition.py} tests the projection and conditioning calculations on finite examples and checks the moment, separation and scaling balances. The file \texttt{ContactTransition.lean} verifies scalar implications. Neither formalizes the random functions or proves the analytical estimates.
+
+\head{Remaining questions.}
+The construction gives neither the numerical transition point nor a matching rate for the approach of the dimension to $3/2$. It remains to decide whether the zero set survives at the transition itself. The result concerns the zero set on all of $\R^3$. It makes no assertion that every bounded box contains a zero.
+\end{document}

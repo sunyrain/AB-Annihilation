@@ -1,0 +1,641 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An almost fourth-order remainder for the density amplitude},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimensions three and four\hfill\upshape Sign changes and curvature}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.435}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Gc}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{O_{\log}}
+\newcommand{\Op}{O_*}
+\newcommand{\Oq}{O_{2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sn}{S_u}
+\newcommand{\ep}{\EE_\perp}
+\newcommand{\Pp}{\PP_\perp}
+\newcommand{\Y}{\widehat Y}
+\newcommand{\ph}{\phi}
+\newcommand{\q}{\mathfrak q}
+\pdfbookmark[0]{An almost fourth-order remainder}{title}
+\noindent{\color{navy}\LARGE\bfseries An almost fourth-order remainder\\for the density amplitude\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Cancellation at a moving zero in dimensions three and four\par}
+\medskip
+\noindent Let $r=(d_A-d_B)/(d_A+d_B)$ and keep the arithmetic mean of the diffusivities fixed. In dimension three use the balanced limit of Theorem 14 of the manuscript. In dimension four take the particle limit first and then let the fluctuation strength tend to infinity, as in \emph{Strong-Curvature}. In each case $R(r)$ denotes the ratio to the value at equal diffusivities.
+
+\head{Proposed theorem.}
+Under the assumptions of the corresponding limit and the common-noise response results in Section 1 below, there is a finite $C$ such that, for $0<|r|$ sufficiently small and $L=1+|\log |r||$,
+\[
+ \boxed{\begin{aligned}
+ R'(r)&=2\kappa_d r+O(|r|^3 L^C),\\
+ R(r)&=1+\kappa_d r^2+O(|r|^4 L^C).
+ \end{aligned}}                                                   \tag{1}
+\]
+The coefficients are unchanged. The existing enclosures are
+\[
+ .1712<\kappa_3<.199,\qquad .2509<\kappa_4<.2742 .
+\]
+This rules out a nonzero $|r|^3$ term in either amplitude. Estimate (1) alone leaves the quartic coefficient undetermined. The companion draft \emph{Quartic-Response} treats that question.
+
+\head{Why take a derivative first?}
+The sign changes in a layer of probability of order $|r|$. We approximate the sign of the flux by a single threshold with an error of order $|r|^3$ up to logarithms in probability. An integration by parts in the heat kernel controls the correction to the tangent field inside the same layer. Reflection of the noise perpendicular to a single Gaussian coordinate then cancels the terms of order $r^2$ in the derivative. Integrating the slope gives the second line of (1).
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the mathematics, code and typesetting. The analytic bounds and the inputs from the other drafts require review.}
+
+\parttitle{setup}{1. Common-noise normalization}
+\noindent Write $\alpha=d/4$, $P_t=e^{t\Delta}$ with kernel $p_t$ and
+\[
+ G_t=(8\pi)^\alpha P_t\Wh,\quad R_t=t^\alpha G_t,\quad
+ X=G_1(0),\quad S=\sgn X,\quad \mu=\EE|X|=\sqrt{2/\pi}
+\]
+for a single standard white noise $\Wh$. Each $R_t(y)$ is standard normal. We use $\sgn(0)=0$. The notation $R_t$ for a field is distinct from the deterministic ratio $R(r)$. Suppressed field arguments are $(1,0)$. Let $u=u_r$ have trace $(8\pi)^\alpha\Wh$ and satisfy
+\[
+       \partial_t u=\Delta(u+r|u|),\qquad
+       \EE u=0,\qquad \EE|u|=\mu R(r).
+\]
+This follows by positive homogeneity and time rescaling, as in the manuscript, Section 11, and \emph{Strong-Curvature}, Section 1. In particular the factor $1-|r|$ in the four-dimensional normalization is retained.
+
+\head{Inputs.}
+Use \emph{Subcritical-Response}, Sections 5--9, and \emph{Amplitude-Response}, Sections 1--6. In a fixed neighborhood of zero the fields on the same noise are jointly stationary and self-similar, with spatial scale $\sqrt t$ and amplitude $t^{-\alpha}$. Their common-noise derivative $D=\partial_r u_r$ exists in pointwise $L^2$ and is locally H\"older there, uniformly after scaling. We use
+\[
+ \|D\|_{2+\eta}\le C,\qquad
+ \PP\{|u|\le b\}\le C b^\eta,\qquad 0<b\le1,                       \tag{2}
+\]
+for some $\eta>0$. The first estimate follows by Fatou from the local higher integrability of the difference quotients, transferring it to a point by joint scaling and stationarity. For the second apply the same transfer to the small-charge bound. Thus $\partial_r |u|=\sn D$ in $L^2$, where $\sn=\sgn u$, by the Lipschitz bound and dominated convergence on fixed directions.
+
+\head{Pass to the flux.}
+Set $w=u+r|u|$. The identity $|w|=|u|+r u$ holds for $|r|<1$. Then $\sgn w=\sn$ and $\EE|w|=\mu R(r)$ since $\EE u=0$. In particular
+\[
+                  \mu R'(r)=\EE[\sn\,\partial_r w].              \tag{3}
+\]
+Only $r>0$ will be needed. Exchange of species gives evenness of $R$.
+
+\parttitle{cutoff}{2. The heat operator and its adjoint}
+\noindent Take $\lambda=r^N$ with a sufficiently large fixed $N\ge32$. For a jointly scaling stationary field $f$ of exponent $\alpha$ put
+\[
+ Tf=\int_\lambda^1 \Delta P_{1-t}f_t(0)\dd t,\qquad A=I+T .
+\]
+At other times scale both integral endpoints by the output time. Multipliers of exponent zero, such as signs, preserve the exponent of $f$. Write $\OO(a)$ for a bound $CaL^C$ with constants allowed to change and $\Oq(a)$ for an error with $L^2$ norm $\OO(a)$.
+
+\head{A square integrable truncation.}
+For all such inputs $\|T f\|_2\le CL\|f\|_2$. Moreover uniformly for $\theta$ close to zero, with this \emph{same} cutoff,
+\[
+ u_\theta=G+\theta T|u_\theta|+\rho_\theta,\qquad
+                   \|\rho_\theta\|_2\le C\lambda^{1/4}.           \tag{4}
+\]
+In dimension four use (4)--(5) of \emph{Strong-Curvature} and the uniform charge bound there. In dimension three use (51) of the manuscript. The early integral up to $\lambda$ costs $C\int_0^\lambda t^{-\alpha}\dd t$ in that dimension. On $[1/2,1]$ in either dimension, split the heat kernel in half in the pairing with a stationary $L^2$ test. Cauchy--Schwarz bounds each factor by a constant times the norm of the input or test. For the input use the change $v=(1-t)/t$ and
+$\int_0^\infty\|\nabla P_{v/2}f_1\|_2^2\dd v\le\|f\|_2^2$.
+The same estimate on shrinking intervals proves convergence, taking the truncated integral itself for the test. For $t\in[\lambda,1/2]$ use $\|\Delta p_{1-t}\|_1\le C$ and $\int_\lambda^{1/2}t^{-\alpha}\dd t\le CL$ in both dimensions.
+
+\head{Differentiate with fixed cutoff.}
+The map $\theta\mapsto |u_\theta|$ is locally $C^{1,\delta}$ in $L^2$ for some $\delta>0$. Indeed a sign change for a shift $s$ requires $|u_\theta|\le\sqrt{|s|}$ or a change at least $\sqrt{|s|}$, of total probability $O(|s|^{\min(1,\eta/2)})$. Apply (2), H\"older and continuity of the derivative with its power modulus. Thus $\rho_\theta'$ has H\"older seminorm at most $CL$. A difference quotient of step $r^m$ with $m\delta>5$ and $N/4>m+5$ gives
+\[
+                 \|\rho_r'\|_2\le C(Lr^{m\delta}+\lambda^{1/4}r^{-m})
+                                    \le Cr^5.                   \tag{5}
+\]
+
+\parttitle{first}{3. First variations and the proof route}
+\noindent Define fields by
+\[
+ \begin{array}{lll}
+  Y=T|G|,& Q=T(SY), & J=S+\displaystyle\int_1^{1/\lambda}
+                     t^{\alpha-1}\Delta P_{t-1}\sgn R_t(0)\dd t,\\[4pt]
+  Z=A|G|,& W=A(SY).&
+ \end{array}
+\]
+Here $S$ lifts to the field $\sgn R_t(y)$. Stationarity, scaling and the substitution $t\mapsto1/t$ give $\EE[S A f]=\EE[J f]$. For clarity, the original input at time $s$ contributes $s^{-\alpha}$ and rescaling the spatial integral by $y=\sqrt s\,z$ contributes $s^{-1}$ from the Laplacian. With $t=1/s$, the result after the time Jacobian is $t^{\alpha-1}$. First truncate away from the common endpoint, then use Section 2 and the sign increments in Section 4.
+
+\head{The two terms in the curvature.}
+Use $F(g)$ for a field value after setting $X=g$ and keeping all perpendicular Gaussian coordinates unchanged. In particular $Y_0=Y(0)$ is independent of $X$. With $B_\lambda=\mu^{-1}\EE[J S Y]$, the existing formula is
+\[
+       \kappa_d=\tfrac12\EE Y_0^2+B_\lambda
+                           +O(\lambda^{1/4}L^C).                 \tag{6}
+\]
+Indeed use the manuscript, Section 11, and \emph{Strong-Curvature}, (6)--(8). For the full lower endpoint in $Y$, the $L^2$ change is $O(\lambda^{1/4})$ by Section 2. Setting $X=0$ costs at most $C\lambda$ more for the change, since $|\EE[X G_t(y)]|$ is bounded for $t\le1$. In the mixed term the change of $Y$ costs at most $CL\lambda^{1/4}$. For the remaining tail of $T(SY)$ with full $Y$ use direct integration in dimension three and (7) of \emph{Strong-Curvature} in dimension four. The identity $\EE Y=0$ removes the identity part in $B_\lambda$.
+
+\head{Plan.}
+Differentiate (4) and add the derivative of $r|u|$ to get
+\[
+        D=T(|u|+r\sn D)+\rho'_r,\qquad
+        \partial_r w=A(|u|+r\sn D)+\rho'_r.                     \tag{7}
+\]
+Sections 4--9 estimate the dependence on $g$ after the identity term has been added to the heat integral. Section 10 uses these estimates to locate the sign. Sections 11--14 handle the term where the sign itself changes in the tangent equation. Sections 15--16 evaluate (3).
+
+\parttitle{moments}{4. Moment estimates for finitely many operations}
+\noindent Write $F=\Op(a)$ if $\|F\|_p\le Ca(p+L)^C$ for all $p\ge2$. We will apply this to deterministic powers $a=r^j$. For any fixed $M$, taking $p$ of order $L$ makes $|F|\le aL^{C_M}$ outside an event of probability at most $r^M$ for small $r$. Products and finite sums obey the usual bounds by H\"older. In particular a factor $\Op(1)$ costs at most powers of $L$ in estimating a first moment of polynomial order whenever the other factor has at most polynomially growing second moment. Split off the exceptional event and use Cauchy--Schwarz.
+
+\head{Preserving a small size through $T$.}
+Suppose $f=\Op(a)$ and at unit time, uniformly in the center,
+\[
+ \|f_1(y)-f_1(0)\|_p\le C r^{-C}(p+L)^C |y|^{1/(Cp)}
+                         \qquad (|y|\le1,\ p\ge2).               \tag{8}
+\]
+Then $Tf=\Op(a)$ and satisfies (8) with possibly changed constants. For $t\le1/2$, integrate $Ct^{-\alpha}$ from $\lambda$ and use the same estimate for one spatial derivative of the heat kernel. For $h=1-t\le1/2$, subtract the input at the center of the kernel. With $\beta=1/(Cp)$ the integrand is bounded in $L^p$ by
+\[
+             C(p+L)^C h^{-1}\min(a,r^{-C}h^{\beta/2}).
+\]
+Indeed $|\Delta p_h|\le Ch^{-1}p_{2h}$. Integration costs at most another polynomial in $p+L$, times $a$, by splitting where the two terms agree. For spatial differences one also has the bound with $r^{-C}h^{\beta/2}$ multiplied by $C|y|/\sqrt h$, by differentiating the kernel and subtracting at the moving center. Interpolate the two increment bounds using exponent $\beta/2$ on the derivative estimate. The remaining integral is bounded by $4/\beta$.
+
+The Gaussian $G$ and its sign satisfy (8). For the sign, the change has probability $O(|y|)$ by the Gaussian angle formula. Products, absolute values and cutoffs Lipschitz with constant $O(r^{-C})$ preserve (8) for bounded polynomial moment growth. In particular $Y,Z,Q,W=\Op(1)$. For $J$ use the same sign bound for $1<t\le2$ and integrate $Ct^{\alpha-2}$ for $t\ge2$ to obtain $J=\Op(1)$.
+
+\parttitle{condition}{5. Fixing one Gaussian coordinate}
+\noindent Let $U=R_t(y)$, and under $X=g$ write
+\[
+ U^g=U^0+ag,\quad
+ a=\left(\frac{2\sqrt t}{1+t}\right)^{d/2}e^{-|y|^2/(4(1+t))},
+ \quad \sigma^2=\Var(U^0)=1-a^2 .
+\]
+Here and below $\ep,\Pp$ integrate only the perpendicular noise. All $\Op$ estimates conditional on $g$ use this noise. Gaussian convolutions on positive strips admit smooth versions in space and time by the heat equation, for instance by convolving tempered white noise. We always use such versions in the spatial integrals. Fix $H=1/4$ and call $t=1\pm h$, $0<h\le H$, $|y|\le2$ the local region. There
+\[
+ a\ge c,\quad |1-a|\le C(h+|y|^2),\qquad
+                  \sigma^2\asymp h^2+|y|^2 .                    \tag{9}
+\]
+When $|t-1|\ge H$ or $|y|\ge1$ we have $\sigma\ge c$ uniformly in $t>0$.
+
+\head{Moduli of the first response.}
+Use $\Y_t^g(y)=t^\alpha Y_t^g(y)$. For $0<t\le1$, $0<b\le1$,
+\begin{align*}
+ \sup_{|g|\le1}|\Y_t^g(y)|&=\Op(1),\\
+ \sup_{|g|\le b}|\Y_t^g(y)-\Y_t^0(y)|&=\Op\big(b(1+|\log b|)\big).
+\end{align*}
+In the local region for $t<1$ we also have
+\[
+ \sup_{|g|\le1}|\Y_t^g(y)-Y(g)|
+      =\Op\big((\sqrt h+|y|)(1+|\log h|)\big).                  \tag{10}
+\]
+For the first two bounds rescale time to one. The regressed Gaussian input at relative time $v$ has pointwise supremum norm in $L^p$ bounded by $C\sqrt p\,v^{-\alpha}$, and its change for $|g|\le b$ is bounded by $bv^{-\alpha}$. Spatial increments for $v\ge1/2$ cost $C\sqrt p$ times distance, uniformly over $g$, by Gaussian regression and the triangle inequality. Absolute values preserve each estimate. At the upper end subtract the input at the center for convergence. For the shift use subtraction on $1-v<b^2$ and the change estimate elsewhere, with the early interval $v\le1/2$ always treated by the change estimate. All suprema can first be taken over a countable dense set, using the continuous versions given by these integrals.
+
+\parttitle{moduli}{5.1. Time increments and centered signs}
+\noindent To prove (10) first vary space. Early times cost $C\sqrt p L|y|$. Near the endpoint put $s=t-v$ for the gap to the input time $v$. Use the lesser of $C\sqrt p\,s^{-1/2}$ and $C\sqrt p\,|y|/s$ by spatial subtraction for the kernel and its derivative. Splitting at $s=h$ suffices. To vary time from $1-h$ to one, the lower cutoff moves by $\lambda h$, costing $O(\sqrt p\,h\lambda^{1-\alpha})$. Early kernels and normalization cost $O(\sqrt p\,hL)$. The final interval of length $O(h)$ costs $O(\sqrt{p h})$ by spatial subtraction. Away from that interval the kernel change costs $C\sqrt p\, h s^{-3/2}$ for later inputs, by the same subtraction with $\Delta^2 p_s$. This proves (10) uniformly over $g$ by integrating pointwise bounds for the suprema.
+
+\head{A centered sign.}
+For $t=1\pm h$ let $l(y)=\nabla R_1(0)\cdot y$, which depends only on the perpendicular noise. Gaussian Taylor estimates give $\|U^0-l(y)\|_2\le C(h+|y|^2)$ and $\|l(y)\|_2=|y|/2$. Thus the probability of a sign difference is at most
+\[
+              C\min\{1,(h+|y|^2)/|y|\}
+\]
+by the Gaussian angle formula, using the trivial bound if the error is comparable to the norm. In a radial integral the sign of $l$ integrates to zero. Integrating the preceding probability against $p_{2h}$ costs $C\sqrt h$.
+
+\head{Three odd variables.}
+Define
+\[
+ D_0=\int_\lambda^1 t^{-\alpha}\int_{\R^d}
+              \Delta p_{1-t}(y)\,a\,\sgn U^0\dd y\dd t,\qquad
+                    J_0=J(0),\quad W_0=W(0).
+\]
+All three are $\Op(1)$ and odd under reflection of the perpendicular noise. Indeed for bounded radial factors, subtract the sign of $l$. The recent integral costs $C\int_0^H h^{-1+1/(2p)}\dd h\le Cp$ in $L^p$. For $W_0$ freeze the multiplier at $Y_0$ and use (10) on the difference. The other times cost at most a polynomial in $p+L$. $Y_0$ is even. The subscript in $D_0$ specifies this Gaussian variation of $Z$, distinct from the contrast derivative $D$ in (7).
+
+\parttitle{geometry}{6. Conditional gradient estimates}
+\noindent In the local region put $V=U^0/a$, so that $U^g=a(V+g)$. This makes the shift independent of position. Derivatives of $V$ used below have uniformly bounded Gaussian variances there. Conditional on $V$, its spatial gradient has covariance matrix
+\[
+ \frac1{a^2}\left[\frac{I}{4t}-
+       \frac{a^2 yy^{\mathsf T}}{4(1+t)^2(1-a^2)}\right].        \tag{11}
+\]
+Indeed conditioning on $V$ fixes $U^0$ and the remaining randomness in the gradient is that of $\nabla U$ given $(X,U)$. Before conditioning on $V$, the covariance of $\nabla V$ is at least $I/(4ta^2)$, since $V=U/a-X$, and $U,\nabla U$ are independent.
+
+\head{The smallest variance.}
+Set $s=|y|^2/(2(1+t))$ and $z=(t-1)/(1+t)$, so $a^2=(1-z^2)^{d/2}e^{-s}$. In the longitudinal direction multiply (11) by $4ta^2$ to get
+\[
+ \frac{e^s(1-z^2)^{-d/2}-1-(1+z)s}{e^s(1-z^2)^{-d/2}-1}.
+\]
+The numerator is at least $(s^2-2zs+dz^2)/2\ge c(s^2+z^2)$ and the denominator is at most $C(s+z^2)$. The ratio is at least $c|z|\ge c'h$, by $2s|z|\le s^2+z^2$ and $|z|\le1$. The transverse variances are bounded below by $c$.
+
+\head{Inverse moments.}
+There are at least two transverse dimensions. In a diagonal basis the conditional Gaussian probability of $|\nabla V|\le b$ is at most $C\min(b^2,b^3/\sqrt h)$ for $0<b\le1$, uniformly in the conditional mean. Split the inverse-moment integral at $b=\sqrt h$ to obtain
+\[
+ \ep[|\nabla V|^{-1}\mid V]\le C,\qquad
+ \ep[|\nabla V|^{-2}\mid V]\le C(1+|\log h|).                    \tag{12}
+\]
+Without the extra conditioning, full ellipticity gives $\ep|\nabla V|^{-5/2}\le C$. This last bound allows large derivative events to be discarded before using (12). The dimension requirement enters here. For example the singular part of the second inverse moment is bounded, up to a constant, by
+\[
+ \int_0^{\sqrt h}\frac{\dd b}{\sqrt h}
+                  +\int_{\sqrt h}^1\frac{\dd b}{b}.
+\]
+It is important that conditioning on $V$ removes at most one uniformly elliptic direction.
+
+\parttitle{frozen}{7. A heat integral for a fixed function}
+\noindent Take a smooth radial cutoff $\chi$ supported in $|y|<2$, equal to one on $|y|\le1$, with $0\le\chi\le1$. Use either $t=1\pm h$ and a deterministic smooth $\omega$ on $[0,H]$ with $\omega(0)=1$. For $F$ fixed as $h,y$ vary let
+\[
+ \Hh F=F(0)+\int_0^H\omega(h)\int
+                     \chi(y)\Delta p_h(y)F(V)\dd y\dd h.
+\]
+Allow piecewise continuous bounded $F$ with finitely many discontinuities, taking the midpoint of the two limits at each discontinuity. The integral uses the limit from $h>0$. The function may depend on the entire perpendicular noise. For $0<b\le1$ there is a common majorant such that
+\[
+ |F(x)|\le A_0\one_{\{|x|\le b\}}
+ \ \Longrightarrow\ |\Hh F|\le A_0 M(b),\qquad
+              \ep M(b)\le Cb(1+|\log b|)^C.                    \tag{13}
+\]
+Without the support condition use $M(\infty)$ with finite mean. The constant is uniform for bounded $C^1$ norms of $\omega$.
+
+\head{Cancellation at zero.}
+Initially integrate for $h\ge e>0$. Using $\Delta p_h=\partial_h p_h$ gives the boundary terms
+\[
+ F(0)-\omega(e)\int\chi p_e F(V_e)+\omega(H)\int\chi p_H F(V_H)
+\]
+and the negatives of the integrals with $\omega'F(V)$ and $\omega F'(V)\partial_h V$ against $\chi p_h$. The first two boundary terms cancel in the limit $e\downarrow0$. Indeed $V_e(\sqrt e\,y)/\sqrt e$ converges to $\nabla R_1(0)\cdot y$ pathwise. The gradient is almost surely nonzero and the limiting half-spaces have equal heat mass. For the last integral use
+\[
+ F'(V)\partial_h V=\nabla F(V)\cdot B,\qquad
+ B=\frac{\partial_h V\,\nabla V}{|\nabla V|^2}.
+\]
+Move the spatial derivative onto $\chi p_h B$. This gives only integrals of $F(V)$, and hence a common majorant. The identity term in $\Hh$ has removed the jump at the observation.
+
+\parttitle{majorant}{7.1. Integrability of the majorant}
+\noindent Up to constants, the integral terms of the majorant use $\one_{\{|V|\le b\}}$ times $p_{2h}$ on the local region with weight
+\[
+ 1+(1+h^{-1/2})\frac{|\partial_h V|}{|\nabla V|}
+   +\frac{|\nabla\partial_h V|}{|\nabla V|}
+   +C\frac{|\partial_h V|\,|\nabla^2 V|}{|\nabla V|^2}.
+\]
+The boundary at $H$ contributes $O(b)$ in mean by (9). Truncate the derivative numerators at $(1+|\log b|)^C$ times a large constant. The discarded expectation is at most $Cb^2(1+h^{-1/2})$ by Gaussian tails, H\"older and the unconditional inverse moment of order $5/2$. For the rest, condition on $V$ and use (12) and the density bound in (9). The expected integral costs at most a polynomial in $1+|\log b|$ times
+\[
+ \int_0^H (1+h^{-1/2})(1+|\log h|)
+                      \min(1,Cb/\sqrt h)\dd h
+          \le Cb(1+|\log b|)^2.
+\]
+Indeed $\int p_{2h}/\sigma\le C/\sqrt h$ over the local region. Split at $h=b^2$ when inside the interval. The same argument without truncation or the indicator uses the unconditional inverse moment directly.
+
+\head{Justification for all $F$.}
+The estimates with $b=\infty$ imply integrability pathwise. For smooth $F$ first put $|\nabla V|^2+\delta$ in the denominator, integrate by parts and send $\delta$ to zero on $h\ge e$. The same weights dominate the differentiated vector fields. Almost surely $\nabla V\ne0$ for almost every $(h,y)$ and for almost every $y$ at $H$ and each of a fixed sequence of lower cutoffs. For the smooth spatial functions this implies that every level set has zero spatial measure at those times and almost every other time, by the implicit function theorem off the critical set. Thus smoothing any bounded $F$ as above and passing to the limit gives the same identity. The lower boundary converges by the pathwise half-space argument for every such $F$. The sequence can include any specified positive cutoff. To get the limit for all $e\downarrow0$, first use a countable dense set of cutoffs. Continuity of the original integral away from zero and the uniform meaning of the limit on that dense set give the full limit. This gives (13) simultaneously, including for random jump locations.
+
+\parttitle{four}{8. Four conditional estimates}
+\noindent Throughout let $b=rL^k$ with $k$ a sufficiently large fixed integer, and use
+\[
+ \ell(x,v)=|x+v|-|x|-\sgn(x)v,\qquad \ell_*=\ell(X,rY).
+\]
+The function $\ell$ is nonnegative, $2$-Lipschitz in $v$ and at most $2|v|\one_{\{|x|\le|v|\}}$. As a function of $x$ it has the midpoint value at zero. There is an event $\Gc$ of the perpendicular noise with $\Pp(\Gc^c)\le r^{40}$ such that
+\begin{align}
+ \ep\one_\Gc\sup_{|g|\le b}|Z(g)-Y_0-gD_0|&=\OO(r^2),\tag{14}\\
+ \ep\one_\Gc\sup_{|g|\le b}\big(|J(g)-J_0|+|W(g)-W_0|\big)
+                                               &=\OO(r),\tag{15}\\
+ \ep\one_\Gc\sup_{|g|\le b}|(A\ell_*)(g)|&=\OO(r^2).            \tag{16}
+\end{align}
+We use simultaneous versions from the integral formulas. The decompositions below supply measurable majorants for the suprema. The integral versions give the original random variables at $g=X$ by Fubini and uniqueness of the mean-square limits. Values at $g=0$ throughout are the centered versions from Section 5, including the midpoint values of the signs. Require on $\Gc$ that $|Y_0|,|D_0|,|W_0|,|J_0|$ and $\sup_{|g|\le1}|Y(g)|$ be bounded by fixed powers of $L$, and that $\sup_{|g|\le b}|Y(g)-Y_0|\le r L^{C}$. Sections 4--5 permit these choices. The first powers can be fixed before increasing $k$.
+
+\head{Ordinary localization.}
+Besides (13) we use the following elementary bound. If $B_1,B_2=\Op(1)$, then
+\[
+ \ep\big[|B_1|\one_{\{|U^0|\le b|B_2|\}}\big]
+                  \le CL^C\min(1,b/\sigma).                     \tag{17}
+\]
+Truncate both at $L^C$ as in Section 4 and use the Gaussian density on the retained event. The tail costs $O(r^{10})$ and is absorbed since $\sigma\le1$. This needs no independence of the factors. On the local region one may use $V$ instead. Powers of $1+|\log h|$ in the sizes will be kept separately.
+
+\parttitle{linear}{8.1. Linearizing the absolute value and the sign}
+\noindent When $t=1\pm h$, a local error with expectation bounded by
+\[
+ CL^C (1+|\log h|)^C(\sqrt h+|y|)\min(1,b/\sigma)
+\]
+integrates against $|\Delta p_h|$ to $\OO(r)$. Indeed for $h\le b^2$ use the first entry of the minimum, and for $h\ge b^2$ the second, integrating $p_{2h}/\sigma$ as in Section 7.1. More explicitly, the time integral after the spatial integration is bounded, up to a factor $CL^C$, by
+\[
+ \int_0^{b^2}h^{-1/2}(1+|\log h|)^C\dd h+
+ b\int_{b^2}^H h^{-1}(1+|\log h|)^C\dd h .
+\]
+The same bound holds with $h+|y|^2$ in place of $\sqrt h+|y|$. Outside the local cutoff use $\sigma\ge c$ and the integrability of $|\Delta p_h|$ away from the origin. The time weights $t^{-\alpha}$ up to $1-H$ and $t^{\alpha-1}/(t-1)$ above $1+H$ contribute at most $CL$ over the truncated range.
+
+\head{Proof of (14).}
+The exact local integrand of the remainder after subtracting $Y_0+gD_0$ is $t^{-\alpha}a\ell(V,g)$, and the central value is $|g|$. Use (13) with $F(x)=\ell(x,g)$, weight $\omega=t^{-\alpha}$ and the minus direction in time. Its size is bounded by $2bM(b)$. The change restoring $a$ is bounded by
+\[
+             Cb(h+|y|^2)\one_{\{|V|\le b\}}
+\]
+inside the kernel, with expected integral $\OO(r^2)$ by (17). Elsewhere the input $\ell(U^0,ag)$ is bounded by $2b\one_{\{|U^0|\le b\}}$. This proves (14).
+
+\head{The adjoint part of (15).}
+The local change in $J$ has $F(x)=\sgn(x+g)-\sgn x$, weight $\omega=t^{\alpha-1}$ and the plus direction in time. Apply (13) with size $2M(b)$. Elsewhere again use the event $|U^0|\le b$. In particular the adjoint boundary term must be included even though its expectation against $SY$ vanishes in (6).
+
+\parttitle{remaining}{9. Multipliers in the conditional estimates}
+\noindent For $W(g)-W_0$ take $\omega=t^{-\alpha}$ and the minus direction. Freeze the multipliers at $Y(g)$ and $Y_0$. The local contribution with these frozen values is bounded by
+\[
+              |Y(g)-Y_0| M(\infty)+2|Y_0| M(b),
+\]
+after increasing the common majorants by a constant. Its integrated supremum on $\Gc$ is $\OO(r)$. Put $E_t^g=\Y_t^g(y)-Y(g)$. The residual inside the kernel is bounded by
+\[
+             |E_t^g-E_t^0|+2\one_{\{|V|\le b\}}|E_t^0|.
+\]
+For the first term use (10) on $h\le b^2$, and the shift estimate of Section 5 on $h>b^2$. For the second term use (10), (17) and Section 8.1. The same shift estimate and the sign event $|U^0|\le b$ suffice off the cutoff. This proves (15).
+
+\head{A localized absolute-value error.}
+For (16) use the frozen function $F(x)=\ell(x+g,rY(g))$. On $\Gc$ its bound is $CrL^C$, with support in $|x|\le b+CrL^C$. Its central term agrees with the one in $A$. Apply (13) at this enlarged radius to obtain $\OO(r^2)$ in integrated supremum. By homogeneity and Lipschitz continuity the error in replacing $\ell(U^g,r\Y_t^g)$ by $F(V)$ is bounded by
+\[
+ C r\big(|\Y_t^g-Y(g)|+|1-a|\,|Y(g)|\big)
+       \one_{\{|V|\le b+Cr(|\Y_t^g|+|Y(g)|)\}} .
+\]
+Indeed write the first term being compared as $a\ell(V+g,r\Y_t^g/a)$ and use (9). Apply (10), (17) and Section 8.1. Off the cutoff, take the supremum in
+\[
+ |\ell(U^g,r\Y_t^g)|\le 2r|\Y_t^g|
+                      \one_{\{|U^0|\le b+r|\Y_t^g|\}} .
+\]
+This proves (16). In all four estimates, (13) treats the nonintegrable absolute kernel at the final time. Replacing it by an integral of the absolute kernel before combining the central term would lose the stated orders.
+
+\parttitle{sign}{10. Locating the sign of the flux}
+\noindent For $v_0=G$, define $v_{j+1}=G+rT|v_j|$. By (4), Section 4 and iteration, for $1\le j\le3$,
+\[
+ v_j-v_{j-1}=\Op(r^j),\qquad u-v_j=\Oq(r^{j+1}).
+\]
+For the second bound start with $u-G=\Oq(r)$ from (4), then at each step use $\|u-v_j\|_2\le CrL\|u-v_{j-1}\|_2+C\lambda^{1/4}$. The first follows by Lipschitz continuity and (8), with fixed finite depth. More explicitly, $v_j$ satisfies (8) inductively. Apply the small-size estimate of Section 4 to $|v_j|-|v_{j-1}|$ using its size $\Op(r^j)$ and its possibly much larger bound for increments. For
+$w_2=v_2+r|v_2|$ we have
+\begin{align}
+ w_2&=X+rZ+r^2 W+rA\ell_*+\Op(r^3),\notag\\
+ w&=X+rZ+r^2 W+rA\ell_*+\Op(r^3)+\Oq(r^5).                    \tag{18}
+\end{align}
+Indeed $|v_1|=|X|+rSY+\ell_*$. For $w_2$ change $r|v_2|$ to $r|v_1|$. For $w$ use $G+rA|u|+\rho_r$, replace $u$ by $v_3$, and then by $v_1$ using (8).
+
+\head{An affine approximation in $g$.}
+Set
+\[
+ f(g)=(1+rD_0)g+rY_0+r^2 W_0,\qquad
+                 q=-\frac{rY_0+r^2 W_0}{1+rD_0}
+                             \quad\text{on }\Gc .
+\]
+Choose $k$ in $b=rL^k$ large enough that $|q|<b/2$ and $1+rD_0\ge1/2$ on $\Gc$ for small $r$. Outside $\Gc$ set $q=0$. Define
+\[
+ S_b=\sgn(X-q),\qquad
+ S_*=\max(-1,\min(1,v_2/r^3)),\qquad
+ S_1^0=\sgn(X+rY_0).
+\]
+The cutoff in $S_*$ uses the normalized charge, hence at $(t,y)$ its argument is $t^\alpha v_2(t,y)/r^3$. This gives a field with spatial increments controlled by (8). The signs $S_b,S_1^0$ serve only in comparisons at the observation. Counting discrepancies also at zeros, we claim
+\[
+ \PP(\sn\ne S_b)+\PP(S_*\ne S_b)=\OO(r^3),\qquad
+ \PP(S_b\ne S_1^0)=\OO(r^2).                                  \tag{19}
+\]
+
+\parttitle{signproof}{10.1. An averaged error in the zero}
+\noindent For (19), the $\Op(r^3)$ errors in (18) are bounded by $r^3L^C$ outside an event of probability at most $r^{40}$. The $\Oq(r^5)$ error exceeds $r^3$ with probability $\OO(r^4)$. Off $|X|\le b$ the signs equal $S$ up to the same exceptional probabilities, by (18) and Section 4, increasing $k$ if necessary. For the clipped sign use $|w_2|\le 2r^3$ whenever $|v_2|\le r^3$.
+
+Within $|X|\le b$ and on $\Gc$ any remaining sign discrepancy requires
+\[
+ |f(X)|\le r^3 L^C+
+       \sup_{|g|\le b}\Big\{r|Z(g)-Y_0-gD_0|
+       +r^2|W(g)-W_0|+r|(A\ell_*)(g)|\Big\}.
+\]
+The term $2r^3$ can be included by enlarging the first power of $L$. By (14)--(16) the right hand side on $\Gc$ has integral $\OO(r^3)$. Condition on the perpendicular noise. The affine function has slope at least $1/2$ and $X$ has bounded density, proving the first assertion of (19). The second follows since $|q+rY_0|\le r^2L^C$ on $\Gc$. The argument only requires the indicated approximation to the sign. No uniqueness of a pathwise zero of $g\mapsto w(g)$ is used.
+
+\head{Auxiliary sign and concentration estimates.}
+By the same localization and the shift estimate of Section 5,
+\[
+ \PP\{|X+rY|\le b'\}\le C b'+\OO(r^2)
+                       \quad(b'>0),\qquad
+ \PP\{S_*\ne\sgn(X+rY)\}=\OO(r^2).                              \tag{20}
+\]
+For the first inequality, $b'\ge b/2$ follows by $Y=\Op(1)$ and the bounded density of $X$. If $b'<b/2$, first restrict to $|X|\le b$ and $\Gc$, at a tail cost $O(r^{40})$. Replace $rY$ by $rY_0$ with error $r^2L^C$ and use independence. The second inequality follows from (19) and this replacement in the sign. By joint scaling both estimates also hold at every other point with $X,Y$ replaced by their normalized fields.
+
+\parttitle{dual}{11. The tangent source at a changing sign}
+\noindent Set $\Xi=S_*-S$. In addition to (16) we need
+\[
+       \boxed{\quad
+         \EE\big[\one_{\{|X|\le b\}}|A(\Xi Y)|\big]=\OO(r^2).
+       \quad}                                                  \tag{21}
+\]
+Both $\Xi$ and $\Xi Y$ satisfy the increment bound (8) since the clipping constant is $r^{-3}$. Fix a new cutoff $\eps=r^m$ for an integer $m\ge20$ large enough that, in $T(\Xi Y)$ and $T\ell_*$, the portion $0<h<\eps$ has $L^2$ norm at most $r^{10}$. This is possible by spatial subtraction in (8) at $p=2$. The exponent in this cutoff is independent of the one used in (5). On $h\ge\eps$ the total integral of $t^{-\alpha}|\Delta p_h|$ is $O(L)$. Thus by (20) and Section 4 we can replace the input sign $S_*$ by the sign of the first Picard iterate, also in the identity term, at an unconditional first-moment cost $\OO(r^2)$. The new normalized input is
+\[
+        \Y_t\big[\sgn(U+r\Y_t)-\sgn U\big],\qquad
+              \Y_t=t^\alpha Y_t(y),\qquad U=R_t(y).
+\]
+The goal is to freeze the multiplier and the shift together.
+
+\head{Off the local cutoff.}
+Here $\sigma\ge c$. The joint probability of $|X|\le b$ and $|U|\le r|\Y_t|$ is $\OO(r^2)$ by (17) or by truncation and the joint Gaussian density. Multiplying by $\Y_t$ keeps this order up to logarithms. The time integral off the cutoff therefore satisfies (21).
+
+\head{On the local cutoff.}
+Take $t=1-h$ and keep $h\ge\eps$. Together with the central term change the input to $F_X(V)$, where
+\[
+     F_g(x)=Y_0\big[\sgn(x+g+rY_0)-\sgn(x+g)\big].                \tag{22}
+\]
+First we bound the resulting expression. Sections 12--14 will bound the change. This order of operations retains the cancellation at the lower boundary of the heat integral. The truncation at $\eps$ lets us control changes of the signs with no artificial spatial regularity requirement on $\sn$. Only the clipped sign needs an increment bound at the finest scales.
+
+\parttitle{boundary}{11.1. The lower heat boundary}
+\noindent For $|g|\le b$ and on $\Gc$, the function in (22) is supported on $|x|\le b+rL^C$ with magnitude at most $2L^C$. Use the integration by parts of Section 7 with weight $\omega=t^{-\alpha}$ starting at $\eps$. All terms other than the two at the lower boundary are bounded by $2L^C M(b+rL^C)$ after increasing constants. This holds simultaneously for $|g|\le b$. Integrating this majorant over $|X|\le b$ supplies a further factor $O(b)$ by independence, giving $\OO(r^2)$. The cost of $\Gc^c$ in the original truncated expression is negligible by H\"older, since the absolute kernel there costs $O(L)$ and $Y_0=\Op(1)$.
+
+\head{At the cutoff.}
+The remaining two terms are
+\[
+      F_X(0)-\omega(\eps)\int\chi p_\eps F_X(V_\eps).
+\]
+Omitting $1-\chi$ and replacing $\omega(\eps)$ by one costs at most $C\eps\EE|Y_0|$ in expectation, with a possibly larger constant. For each $y$ and fixed perpendicular noise, the integral in $g$ of
+$|F_g(0)-F_g(V_\eps(y))|$ against the standard Gaussian density is bounded by
+\[
+                         C|Y_0|\,|V_\eps(y)|.
+\]
+Each of the two signs gives an interval of length $|V_\eps(y)|$ in the $g$ variable. Integrate only on the support of $\chi$ and use $\|V_\eps(y)\|_2\le C(\eps+|y|)$ there. For example the bound on that part of the boundary is
+\[
+ C\|Y_0\|_2\int_{|y|\le2}p_\eps(y)\|V_\eps(y)\|_2\dd y
+                    \le CL^C(\eps+\sqrt\eps).
+\]
+This gives $\OO(\sqrt\eps)$, proving the bound in (21) for the frozen expression.
+
+\head{Central input.}
+At $(1,0)$ change $Y$ to $Y_0$ in the multiplier at an expected cost $\OO(r^2)$ on $|X|\le b$ by the shift estimate in Section 5. Changing the shifted sign costs the same by (20) and its proof. We now have only the integral over $\eps\le h\le H$ and $|y|\le2$ to estimate.
+
+\parttitle{coefficients}{12. Moving the multiplier and the shift}
+\noindent Put $D_h(y)=r+\sqrt h+|y|$. On $|X|\le b$, except on an event of probability at most $r^{40}$ for each $h,y$, we have
+\[
+ \begin{aligned}
+ |Y_0|+|\Y_t|&\le L^C,\\
+ |\Y_t-Y_0|+|\Y_t-aY_0|&\le L^C D_h(y).
+ \end{aligned}                                                   \tag{23}
+\]
+Use (9)--(10), the shift estimate in Section 5 and $|\log h|\le CL$ on the truncated interval. Exceptional contributions are integrable at total cost $O(r^{10})$ by Cauchy--Schwarz and the logarithmic kernel bound.
+
+\head{The multiplier.}
+The absolute change when replacing $\Y_t$ by $Y_0$ outside the signs is bounded by $2L^C D_h(y)$ and requires $|U|\le rL^C$. With $|X|\le b$ this has probability at most
+\[
+                 CL^C r\min(1,r/\sigma).
+\]
+Integrate against $|\Delta p_h|$. Up to $h=r^2$ use the first bound. Above $r^2$ use $\int p_{2h}/\sigma\le C/\sqrt h$ and $|y|/\sigma\le C$. The total is $\OO(r^2)$, since
+\[
+ \int_\eps^{r^2}\frac{r(r+\sqrt h)}h\dd h+
+ \int_{r^2}^{H}\frac{r^2(1+r/\sqrt h)}h\dd h\le Cr^2 L .
+\]
+
+\head{The shifted sign.}
+As $a>0$, $\sgn U=\sgn(V+X)$ locally. The remaining discrepancy requires \emph{both}
+\[
+ \begin{split}
+ |U+r\Y_t|&\le rL^C D_h(y),\\
+ |U+arY_0|&\le rL^C D_h(y).
+ \end{split}                                                      \tag{24}
+\]
+It suffices to bound the joint probability with $|X|\le b$, integrated against the absolute kernel, by $\OO(r^2)$. The two descriptions serve different purposes. The first is controlled by scaling at $(t,y)$. The second allows a second independent Gaussian coordinate at the observation.
+
+\parttitle{near}{13. Where the two Gaussian values are close}
+\noindent By (20) at the scaled point, the first bound in (24) has unconditional probability at most
+\[
+                         CrL^C(r+\sqrt h+|y|).                  \tag{25}
+\]
+For $\eps\le h\le r^2$ this suffices after integrating against $Ch^{-1}p_{2h}$. The same bound is used when $h\ge r^2$ but $\sigma\le rL^{k_1}$, for a sufficiently large fixed $k_1$ to be chosen in Section 14. In fact (9) then implies $|y|\le CrL^{k_1}$. Put $a_1=CrL^{k_1}\ge r$. The integral in this region is bounded by
+\[
+ CrL^C\int_{r^2}^H (r+\sqrt h)
+                 \min\{1,(a_1/\sqrt h)^d\}\frac{\dd h}h
+                       =\OO(r^2).                               \tag{26}
+\]
+For the spatial bound use $\int_{|y|\le a_1} p_{2h}\le C\min(1,(a_1/\sqrt h)^d)$ and the same estimate times $C\sqrt h$ for the first absolute moment. Up to $a_1^2$ the integral without its prefactor is at most $C(rL+a_1)$. Above $a_1^2$ use $d>1$ and integrate the powers directly.
+
+\head{Why an unconditional bound suffices here.}
+The localization to $|y|\lesssim rL^{k_1}$ supplies the missing power of $r$ in (26). Elsewhere the same estimate (25) would leave a term of order $r$ up to logarithms, too large for (21). There we use the condition on $X$ and the second inequality in (24), together with a deterministic Lipschitz estimate for a truncated Gaussian functional.
+
+\head{Dependence on the cutoff.}
+The powers of $L$ in (23)--(26) may depend on the fixed truncation exponents. The power $k_1$ controls only the division of the spatial integral. It is independent of the size chosen for $b$ and does not enter the truncation of $\Xi$ in Section 11.
+
+\parttitle{far}{14. The second Gaussian coordinate}
+\noindent Now $h\ge r^2$ and $\sigma>rL^{k_1}$. Write $U=aX+\sigma\xi$, with $\xi$ standard normal independent of $X$. Separate $\xi$ also from the remaining perpendicular coordinates. The multiplier $Y_0$ generally depends on $\xi$. To control this dependence set
+\[
+ Y_0^-=\int_{\lambda}^{1-\eps}\int
+          \Delta p_{1-v}(z)\,|G_v^0(z)|\dd z\dd v .
+\]
+By the spatial subtraction in Section 5, $Y_0-Y_0^-=\Op(\sqrt\eps)$, so the replacement enlarges the right side of the second inequality in (24) by at most $r^2$ outside probability $O(r^{40})$.
+
+\head{A deterministic bound.}
+For every fixed direction $\xi$ as above the coefficient of $\xi$ in $G_v^0(z)$ has magnitude at most $v^{-\alpha}$ by Cauchy--Schwarz. Thus as a function of $\xi$, for almost every value of the other coordinates, $Y_0^-$ has Lipschitz constant at most
+\[
+             \int_\lambda^{1-\eps}
+                  \|\Delta p_{1-v}\|_1 v^{-\alpha}\dd v\le CL .
+\]
+This is a deterministic estimate on all increments, by the absolute value inequality inside the integral. Choose $k_1$ so large that $rCL\le\sigma/2$ in the present region. The map
+\[
+                    \xi\longmapsto \sigma\xi+arY_0^-(\xi)
+\]
+is increasing with increments at least $\sigma/2$ times those of $\xi$. Conditional on $X$ and the other coordinates the preimage of the enlarged interval in (24) has length at most $CrL^C D_h(y)/\sigma$. Integrating the bounded density of $\xi$ and then $|X|\le b$ gives the joint bound $Cr^2L^C D_h(y)/\sigma+O(r^{40})$.
+
+\head{Completion of (21).}
+Integrating against $Ch^{-1}p_{2h}$ for $r^2\le h\le H$ costs at most $\OO(r^2)$, as in Section 12. This completes (24) and hence (21). Neither of the two Gaussian coordinates was assumed independent of its entire random shift.
+
+\parttitle{collect}{15. Expanding the tangent field}
+\noindent The two localized sources satisfy
+\[
+\begin{array}{c|cc}
+ f & \|f\|_1+\|Tf\|_1 & \|f\|_2+\|Tf\|_2\\ \hline
+ \ell_* & \OO(r^2)&\OO(r^{3/2})\\
+ \Xi Y  & \OO(r)&\OO(r^{1/2})
+\end{array}                                                       \tag{27}
+\]
+Indeed their supports lie in $|X|\le b$ up to probability $O(r^{40})$, by the moment bounds for $Y$ and $v_2-X$, increasing $k$ if necessary. They have respective sizes $\Op(r),\Op(1)$. Apply Section 2 for the second moments. For the first moments use the cutoff of Section 11 on $h<\eps$ and the absolute kernel elsewhere.
+
+\head{Weighted first moments.}
+For instance $\EE|J\,T(\Xi Y)|\le L^C\EE|T(\Xi Y)|+O(r^{10})$ by Cauchy--Schwarz on $|J|>L^C$, with $C$ chosen large using Section 4. The same applies to $T\ell_*$. A direct second-moment estimate here would lose a factor $r^{1/2}$.
+
+\head{Expansion of $D$.}
+Equation (7), (2) and (4) first give $D-Y=\Oq(r)$. By (19) and $Y=\Op(1)$, $(\sn-S_*)Y=\Oq(r^{3/2})$. In the first equation of (7) replace $|u|$ by $|v_1|=|X|+rSY+\ell_*$ at cost $\Oq(r^2)$ and replace $r\sn D$ by $rS_*Y$ at the same cost. Thus
+\[
+ D=Y+2rQ+T\ell_*+rT(\Xi Y)+\Oq(r^2)
+                    =Y+2rQ+\Oq(r^{3/2}).                      \tag{28}
+\]
+The first equality and (27) also give
+$\EE[|J||D-Y-2rQ|]=\OO(r^2)$ by Section 4.
+
+\head{Expansion of the charge.}
+For later use, the Picard approximation yields
+\[
+       u=X+rY+r^2Q+rT\ell_*+\Oq(r^3).                          \tag{29}
+\]
+In particular $\EE[|J||u-X-rY-r^2Q|]=\OO(r^3)$. Also $u-X-rY=\Op(r^2)+\Oq(r^3)$ by Section 10, since $v_2-v_1=\Op(r^2)$. These two estimates on the same error serve different purposes. The first retains the signed term of order $r^2$. The second controls a change inside the absolute value.
+
+\parttitle{project}{15.1. The part paired with the original sign}
+\noindent By (7) and the adjoint identity,
+\[
+ \EE[S\,\partial_r w]=\EE[J(|u|+r\sn D)]+\OO(r^5).
+\]
+We show separately that
+\[
+ \EE[J|u|]=r\mu B_\lambda+\OO(r^3),\qquad
+ \EE[J\sn D]=\mu B_\lambda+\OO(r^2).                           \tag{30}
+\]
+Under full noise reflection $J,S,Q$ are odd and $Y$ is even. Thus $\EE[J|X|]=\EE[JSQ]=0$. Insert (29) into
+$|u|=|X|+S(u-X)+\ell(X,u-X)$. The only additional term to bound is $\EE[J\ell(X,u-X)]$.
+
+\head{The localized absolute value.}
+Replace $u$ here by $v_2$ at cost $\OO(r^3)$ by Lipschitz continuity and the second moment bound in Section 10. Both $\ell(X,v_2-X)$ and $\ell(X,rY_0)$ vanish off $|X|\le b$ up to probability $O(r^{40})$. On this interval the two displacements differ by at most $r^2L^C$ except on an event of probability $O(r^{40})$, by Section 5 and the bound for $v_2-v_1$. With $J=\Op(1)$ this gives a cost $\OO(r^3)$. In the expectation of the resulting term change $J$ to $J_0$. On $\Gc$ the cost is at most $CrL^C b\,\ep[\one_\Gc\sup_{|g|\le b}|J(g)-J_0|]=\OO(r^3)$ by (15). The omitted tails are negligible by the moment bounds. Finally $\EE[J_0\ell(X,rY_0)]=0$ by perpendicular reflection. This proves the first part of (30), using $\EE[JSY]=\mu B_\lambda$.
+
+\head{The tangent sign.}
+By (28), $\EE[JSD]=\mu B_\lambda+\OO(r^2)$. In $\EE[J(\sn-S)D]$ replace $D$ by $Y$ at cost $\OO(r^2)$ using $Q=\Op(1)$ on the layer and Cauchy--Schwarz on the $\Oq(r^{3/2})$ error against $J(\sn-S)=\Oq(r^{1/2})$. By (19) replace $\sn$ by $S_1^0$ at cost $\OO(r^2)$. On the resulting layer replace $J,Y$ by $J_0,Y_0$ as above, now at cost $\OO(r^2)$. Perpendicular reflection cancels $\EE[J_0(S_1^0-S)Y_0]$. This proves (30).
+
+\parttitle{cross}{16. The part paired with the sign change}
+\noindent Put $\delta S=\sn-S$. The second identity in (7) gives
+\[
+ \partial_r w=Z+2rW+A\ell_*+rA(\Xi Y)
+                              +\Op(r^2)+\Oq(r^{5/2}).          \tag{31}
+\]
+Indeed replace $|u|$ by $|v_2|$ at cost $\Oq(r^3)$ after applying $A$. The term $A(|v_2|-|v_1|)$ is $\Op(r^2)$ by (8). Use (28) in $r\sn D$. The error in replacing $r\sn Y$ by $r S_*Y$ costs $\Oq(r^{5/2})$ by (19). Likewise $2r^2(\sn-S)Q=\Oq(r^{5/2})$ by localization and $Q=\Op(1)$. The retained term $2r^2 A(SQ)$ is $\Op(r^2)$ by (8). Before applying $A$ the expansion of the tangent part is
+\[
+ r\sn D=rSY+r\Xi Y+2r^2SQ+\Oq(r^{5/2}).
+\]
+One further $rSY$ comes from $|v_1|$. Applying $A$ to the two copies yields $2rW$, as required in (31).
+
+\head{Use the two localized source bounds.}
+The change $\delta S$ is supported on $|X|\le b$ up to probability $\OO(r^4)$ by the proof of (19). Both $A\ell_*$ and $A(\Xi Y)$ obey Section 4, so outside this interval the contribution is negligible at order $r^3$. Inside, (16) integrated in $g$ gives $\EE[\one_{\{|X|\le b\}} |A\ell_*|]=\OO(r^3)$, using its unconditional moment bound on $\Gc^c$. Equation (21) gives the same order for the term multiplied by $r$. Finally Cauchy--Schwarz on the layer gives order $\OO(r^3)$ for the last error of (31). Consequently
+\[
+               \EE[\delta S\,\partial_r w]
+                       =\EE[\delta S(Z+2r W)]+\OO(r^3).        \tag{32}
+\]
+
+\head{The odd second term.}
+In the pairing with $W$ change $\sn$ to $S_1^0$ using (19) at cost $\OO(r^2)$ before multiplying by $2r$. Replace $W$ by $W_0$ by (15), integrating over $|X|\le b$ with the tails controlled as above. The cost is again $\OO(r^2)$. Since $Y_0$ is even and $W_0$ odd under perpendicular reflection, the resulting pairing vanishes. It remains to integrate the moving sign against $Z$.
+
+\parttitle{finish}{16.1. Integrating the moving sign}
+\noindent By (19) and $Z=\Op(1)$ we may use $S_b-S$ in the remaining expectation at cost $\OO(r^3)$. This sign difference is zero off $\Gc$ and is supported in $|X|\le b$. Replace $Z(g)$ by $Y_0+gD_0$ using (14), again with error $\OO(r^3)$ after integration over $|g|\le b$. With $\phi$ the standard normal density,
+\begin{align*}
+ \EE[\delta S\, Z]
+     &=-2\ep\left[\one_\Gc\int_0^q (Y_0+gD_0)\phi(g)\dd g\right]
+                  +\OO(r^3)\\
+     &=-2\phi(0)\ep\left[\one_\Gc\big(qY_0+q^2D_0/2\big)\right]
+                  +\OO(r^3).
+\end{align*}
+Indeed $\phi(g)-\phi(0)=O(g^2)$ near zero. From Section 10, uniformly on $\Gc$,
+\[
+ qY_0+q^2D_0/2
+    =-rY_0^2+r^2\big(\tfrac32 Y_0^2D_0-Y_0 W_0\big)+\OO(r^3).
+\]
+For an exact check, write $d_0=D_0$, $y=Y_0$, $v=W_0$. Subtracting the two displayed polynomial terms from the left side gives
+\[
+       \frac{r^3 d_0(v-d_0 y)(4y+r(v+3d_0 y))}
+                      {2(1+rd_0)^2}.
+\]
+Remove the indicator in the displayed polynomial by the moment bounds. The coefficient of $r^2$ is odd in the perpendicular noise. Using $2\phi(0)=\mu$ gives $\EE[\delta S\,Z]=\mu r\EE Y_0^2+\OO(r^3)$.
+
+\head{Conclusion.}
+Combine (3), (30), (32) and (6) to obtain
+\[
+            R'(r)=2rB_\lambda+r\EE Y_0^2+\OO(r^3)
+                      =2\kappa_d r+\OO(r^3).
+\]
+This holds for every sufficiently small positive $r$, with the truncations selected only after taking the common-noise derivative. Integration from zero and evenness give (1). \hfill$\square$
+
+\head{Checks and scope.}
+Run \texttt{python -B research/check\_layer.py} for the scalar checks, including interval enclosures of sampled conditional variances and exact integration of a moving sign against a polynomial test density. \texttt{LayerCancellation.lean} covers selected algebraic implications. The heat bounds, Gaussian conditioning, common-noise response and passage to the particle amplitudes still require mathematical review. No explicit radius, fourth derivative or sign of a quartic term follows from (1).
+\end{document}

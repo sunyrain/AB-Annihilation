@@ -1,0 +1,495 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An occupation formula for contact},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Contact content}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.32}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ca}{c_{\rm crit}}
+\newcommand{\ac}{a_{\rm c}}
+\newcommand{\pd}{\partial}
+\newcommand{\gam}{\operatorname{Gamma}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ui}{U_a(1,\cdot)}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Cyl}{\mathcal M}
+\newcommand{\weight}{\varpi}
+\newcommand{\tC}{\mathbb T}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\m}{\mathsf m}
+\newcommand{\cl}{\overline}
+\newcommand{\Gau}{\mathcal H^\varphi}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Kc}{C_X}
+\newcommand{\Kd}{K_\alpha}
+\newcommand{\Rho}{\mathcal R}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Bal}{\mathcal B}
+\newcommand{\nuu}{\nu_{U}}
+\newcommand{\B}{\mathsf B}
+\newcommand{\bbQ}{\mathbb Q}
+\pdfbookmark[0]{An occupation formula for contact}{title}
+\noindent{\color{navy}\LARGE\bfseries An occupation formula for contact\par}
+\vspace{6pt}
+\noindent{\color{teal}\bfseries A limit at all heights and the normalization of Hausdorff measure\par}
+\medskip
+
+\noindent Let $\Wh$ be standard spatial white noise on $\R^3$. Consider the nonnegative continuous solutions
+\[
+   \pd_t U_a-\Del U_a=\Wh+aU_a^{-3},\quad U_a(0)=0,\qquad
+   (1-\Del)X=\Wh+aX^{-3}.
+\]
+Write $U=U_a(1,\cdot)$. Fix $0<a<15/(64\pi^2)$ and set
+\[
+     q=2+\sqrt{1+64\pi^2a},\qquad \alpha=q/2,\qquad d=3-\alpha>0 .
+\]
+For $V=U,X$ put $\Z_V=\{V=0\}$,
+\[
+    \m_V=\Gau\!\restriction_{\Z_V},\qquad
+    \varphi(r)=r^d(\log\log(1/r))^{\alpha/3}
+\]
+near zero, using the gauge of diameters without a prefactor.
+
+\head{Proposed theorem.}
+There is a common deterministic $\lambda_a\in(0,\infty)$ such that, almost surely as $h\downarrow0$,
+\[
+ \boxed{\qquad h^{-q}\ind_{\{V(x)\le h\}}\dd x
+                 \ \longrightarrow\ \lambda_a\m_V(\dd x).\qquad}     \tag{1}
+\]
+The limit is vague. For $U$, integration against each fixed continuous compactly supported function also converges in every finite $L^p$. In particular
+\[
+  \PP(U(0)\le h)\sim C_U h^q,\qquad
+  C_U=\frac{(4\pi)^\alpha}{\Gamma(1+\alpha)}
+           \frac{\EE\m_U([0,1]^3)}{\EE\m_X([0,1]^3)} .              \tag{2}
+\]
+Both mean masses are finite and strictly positive. The ratio in (2) is not evaluated. Equation (1) uses all heights, with no averages over them.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with derivation, checks and typesetting. This argument depends on earlier continuum drafts.}
+
+\parttitle{inputs}{1. Inputs and the route to (1)}
+\noindent We use the following results of the companion notes.
+\begin{enumerate}
+\item \emph{Critical-Geometry} constructs the positive-time slices and their derivatives $F_t$. They satisfy
+\[
+  -\Del U_a(t)=\Wh+aU_a(t)^{-3}-F_t,\qquad
+  \pd_t F-\Del F=-3a U_a^{-4}F .                                \tag{3}
+\]
+Here $F$ is nonnegative, locally bounded on positive strips, continuous in time in local $L^p$ for finite $p$, and continuous on the positive set. The second equation has a locally integrable right side. The field $U_a$ is nondecreasing in time. Ordered noise shifts give ordered solutions.
+\item \emph{Hitting-Capacity} supplies the small-height and local estimates. \emph{Contact-Gauge} gives local finiteness, positive finite intensity and comparison of $\m_U$ with any one of the converging Ces\`aro constructions there. We revisit the upper gauge estimate for $X$ in Section 6.
+\item \emph{Exact-Exponent} gives the elliptic field, the fixed-line law and the formula for $q$. For $Y=(1-\Del)^{-1}\Wh$, the solution map satisfies
+\[
+        \|X[Y]-X[Y']\|_w\le2\|Y-Y'\|_w,\qquad
+        w(x)=8+|x|^2,\quad\|Y\|_w=\sup_x |Y(x)|/w(x).             \tag{4}
+\]
+It is defined on continuous inputs with weighted ratio vanishing at infinity. For uniformly bounded input differences the same proof gives twice the uniform difference, by comparison with a constant. The map is increasing in the forcing.
+\end{enumerate}
+
+\head{Plan.}
+We first find the occupation limit of $X$ from two-point transforms. A logarithmic mean at a typical contact then identifies the relative densities of limits on overlapping contact sets. A resampling argument shows that the density with respect to Hausdorff measure is constant. Finally we place a suitably shifted $X$ between two slightly shifted parabolic solutions near contact. This last argument yields both the parabolic limit and its normalization.
+
+\parttitle{laplace}{2. A measure from the two-point transform}
+\noindent Set $S=4\pi X^2$ and $\Kc=(4\pi)^\alpha/\Gamma(1+\alpha)$. On every fixed straight line the stationary Markov process $S$ has gamma law of shape $\alpha$, rate 1 and transition transform over distance $r>0$
+\[
+  \EE(\e^{-v S_r}\mid S_0=z)=
+    D^{-\,\alpha}\exp(-v\e^{-2r}z/D),\quad D=1+v(1-\e^{-2r}).
+                                                                    \tag{5}
+\]
+We first use the regularization
+\[
+       L_g(\dd x)=\Kc g^{-\alpha}\e^{-S_x/g}\dd x,\qquad g>0.
+\]
+By (5), for $r=|x-y|$,
+\[
+ \begin{aligned}
+   \EE L_g(\dd x)&=\Kc(1+g)^{-\alpha}\dd x,\\
+   \EE L_g(\dd x)L_b(\dd y)&=\Kc^2
+      \big((1+g)(1+b)-\e^{-2r}\big)^{-\alpha}\dd x\dd y .
+ \end{aligned}                                                     \tag{6}
+\]
+Every pair is collinear. The singularity of the limiting kernel is integrable on bounded sets since $\alpha<3$.
+
+\head{A local error estimate.}
+Fix $0<\sigma<\min(1,d)$. On bounded distance ranges, for $0\le g,b\le1$ and $r>0$, the difference between the scalar kernel in (6) and its value at $g=b=0$ is bounded in absolute value by
+\[
+                         C (g+b)^\sigma r^{-\alpha-\sigma}.        \tag{7}
+\]
+Indeed the mean value theorem and the two separate bounds give the minimum of $C(g+b)r^{-\alpha-1}$ and $C r^{-\alpha}$. This proves the Cauchy property in $L^2$ for integration against every bounded compactly supported test. We use the same estimate on balls of varying size below.
+
+\parttitle{allheights}{2.1. Removing the regularization}
+\noindent Take a countable dense family of nonnegative continuous compactly supported tests, with uniform approximation on a compact exhaustion and cutoffs dominating one on the successive boxes. For $g_n=n^{-p}$ with $p\sigma>1$, (7) gives summable squared errors to the $L^2$ limits. Hence convergence holds almost surely on this family. Since $g^\alpha L_g(f)$ increases with $g$ for $f\ge0$ and $g_n/g_{n+1}\to1$, it holds at all $g\downarrow0$. The cutoffs give compact mass bounds. By approximation and representation of positive linear functionals we obtain vague almost sure convergence to a positive Radon measure $\nu_X$. It is supported on $\Z_X$. Equations (6) extend to $g=0$ or $b=0$ with $L_0=\nu_X$ as measure identities, by $L^2$ convergence and determination on products.
+
+\head{From exponentials to intervals.}
+For a continuous compactly supported $f\ge0$, push $g^{-\alpha}f(x)\dd x$ forward by $x\mapsto S_x/g$. Its Laplace transform at $v>0$ tends to $v^{-\alpha}\nu_X(f)/\Kc$. This is the transform of
+\[
+                       \frac{\nu_X(f)}{\Kc}\,
+                       \frac{u^{\alpha-1}}{\Gamma(\alpha)}\dd u .
+\]
+Indeed, weighting both measures by $\e^{-u}$ and mapping by $u\mapsto \e^{-u}$ gives convergence of all integer moments, including the zeroth, on $[0,1]$. Polynomial approximation gives weak convergence there. We may remove the weight on $[0,1]$ in the $u$ coordinate and test that interval since its endpoints have zero limiting mass. Taking $g=4\pi h^2$ proves
+\[
+             h^{-q}\ind_{\{X\le h\}}\dd x\longrightarrow\nu_X       \tag{8}
+\]
+almost surely vaguely. The factor is $(4\pi)^\alpha/(\Kc\Gamma(1+\alpha))=1$. All almost sure statements for $X$ can be imposed also on a countable family of deterministic $L^2$ shifts of the noise by Gaussian equivalence.
+
+\parttitle{palm}{3. Looking along a ray from a contact}
+\noindent On a fixed unit box $J$ consider the probability law defined by
+\[
+                 \frac1{\Kc}\EE\int_J (\cdot)\,\nu_X(\dd x).
+\]
+This samples a point $x$ with its environment, with the intensity normalization from (6). We call this the contact law here. Along each fixed ray from $x$ the process $S_{x+t\theta}$ under this law starts from zero and has transitions (5).
+
+To see this, test a product of exponentials at a finite list of positive distances, first with $L_g$ in place of $\nu_X$. For each sample the test is continuous in $x$ and bounded by one. The boundary of $J$ has zero $\nu_X$-mass almost surely by (6), and the masses are uniformly integrable. For fixed $g>0$, integration in $x$ and stationarity give the tilted starting law with weight $g^{-\alpha}\e^{-S_0/g}$. It has mass $(1+g)^{-\alpha}$ and normalized starting law gamma with rate $1+1/g$. Repeated use of (5) gives the claimed limit since the conditional transform is continuous in the starting value. This determines all those finite-dimensional laws.
+
+\head{Two scales on the same ray.}
+For $0<t\le u$ under this law, $S_t$ is gamma of scale $b_t=1-\e^{-2t}$. Conditional on $S_t$, the transform at time $u$ in (5) is Lipschitz as a function of $S_t$ with constant at most its Laplace parameter, also at $t=u$. Thus for $v,w\ge0$,
+\[
+   \left|\operatorname{Cov}(\e^{-v S_t},\e^{-w S_u})\right|
+                  \le vw\operatorname{Var}(S_t)
+                  =\alpha vw b_t^2\le 4\alpha vw t^2 .             \tag{9}
+\]
+Use an independent copy of $S_t$ in the two-function covariance identity. We need no joint description of two different rays.
+
+\parttitle{average}{4. A universal logarithmic density}
+\noindent Write $k(z)=(1-|z|)_+$ and, for a measure $\xi$, put
+\[
+             A_r(\xi,x)=r^{-d}\int k((y-x)/r)\,\xi(\dd y).
+\]
+We claim that almost surely at $\nu_X$-almost every $x$,
+\[
+ \frac1N\sum_{j=1}^N A_{2^{-j}}(\nu_X,x)\ \longrightarrow\
+    \Kd:=\Kc\int k(z)(2|z|)^{-\alpha}\dd z
+            =\frac{4\pi\Kc\,2^{-\alpha}}{d(d+1)}>0.                \tag{10}
+\]
+We prove this in the contact law of Section 3.
+
+First take $A_r(L_{\eps r},x)$, where $0<\eps\le1$. It equals
+\[
+       \Kc\eps^{-\alpha}\int k(z)\e^{-S_{x+rz}/(\eps r)}\dd z .
+\]
+The mean replaces $\eps^{-\alpha}\e^{-S_{x+rz}/(\eps r)}$ by
+$(\eps+b_{r|z|}/r)^{-\alpha}$. Since $b_v=2v+O(v^2)$ and $b_v\ge c v$ on $[0,1]$, the difference of the mean from $\Kd$ is at most $C(\eps^\sigma+r)$. Use the argument of (7) for $\eps$ and the relative error $O(r)$ for $b_{r|z|}$.
+
+For fixed $0<|z|\le1$, by (9) the covariance of the two exponentials at $r=2^{-i},2^{-j}$ is bounded by $C\eps^{-2}2^{-|i-j|}$. Summing this geometric estimate and integrating the resulting $L^2$ norms by the triangle inequality gives
+\[
+ \left\|\frac1N\sum_{j=1}^N A_{2^{-j}}(L_{\eps 2^{-j}},x)-\Kd\right\|_2
+       \le C\left(\eps^\sigma+N^{-1}+
+                         \eps^{-\alpha-1}N^{-1/2}\right).          \tag{11}
+\]
+The order of summation and integration here uses just one direction for each variance calculation.
+
+\parttitle{uniform}{4.1. Removing the smoothing at a sampled point}
+\noindent The contact law is weighted by $\nu_X$, so a fixed-center $L^2$ estimate alone does not suffice. At deterministic $y$, (6)--(7) give, in the original probability law,
+\[
+ \begin{aligned}
+  \|\nu_X(B_{3r}(y))\|_2+\|L_{\eps r}(B_{3r}(y))\|_2
+                                  &\le C r^{(3+d)/2},\\
+  \|A_r(\nu_X-L_{\eps r},y)\|_2
+                                  &\le C r^{(3-d)/2}\eps^{\sigma/2}.
+ \end{aligned}                                                     \tag{12}
+\]
+Indeed integrate $|z-z'|^{-\alpha}$ in the first bound and
+$(\eps r)^\sigma|z-z'|^{-\alpha-\sigma}$ in the second, retaining $r^{-2d}$ there. All constants are uniform for $0<r\le1/2$.
+
+For $0<\rho<1/4$, cover $J$ by $C(\rho r)^{-3}$ cells of diameter at most $\rho r$. Evaluate the difference of the two averages at each center. Multiply by the $\nu_X$-mass of the cell, use Cauchy--Schwarz in (12) and sum. This costs at most $C\rho^{-3}\eps^{\sigma/2}$. Moving the center back to $x$ in the cell changes the difference by at most
+\[
+                   \rho r^{-d}(\nu_X+L_{\eps r})(B_{2r}(x)).
+\]
+Its contact-law mean is at most $C\rho$ by (6). Take $\rho=\eps^{\sigma/8}/8$. The total error in contact-law $L^1$ is at most $C\eps^{\sigma/8}$.
+
+Now in (11) take $\eps=N^{-1/(4(\alpha+1))}$. We obtain convergence in $L^1$ in (10) with error $O(N^{-\delta})$ for some $\delta>0$. Along $N=\lfloor n^p\rfloor$, $p\delta>1$, $p>1$, this gives almost sure convergence. The summands are nonnegative, so interpolation between successive partial sums proves (10) along all integers. Exhaust space by countably many unit boxes.
+
+\parttitle{overlap}{5. Identifying the density on common contacts}
+\noindent Suppose two locally finite positive measures $\xi,\eta$ on an open set satisfy $\xi\le\eta$ and each satisfies (10) with the same positive constant at almost every point for the respective measure. Then
+\[
+                \frac{\dd\xi}{\dd\eta}=1
+                            \quad\text{at $\xi$-almost every point}. \tag{13}
+\]
+In particular, a smaller measure agrees with the larger one on the part where it has positive density. To see this, at $\xi$-almost every point the \href{https://www.math.purdue.edu/~torresm/lecture-notes/geometric-measure-theory/Geometric-lecture5.pdf}{Lebesgue--Besicovitch differentiation theorem} for Radon measures on Euclidean space gives
+\[
+             \frac{\xi(B_s(x))}{\eta(B_s(x))}
+                    \longrightarrow f(x)=\frac{\dd\xi}{\dd\eta}(x).
+\]
+Small balls have positive denominator there. The same ratio limit holds for the averages $A_s$ by integrating ball masses over radii in $[0,s]$. Thus in (10) the two limits differ by the factor $f(x)$. More explicitly, after a fixed index compare the summands using $f(x)\pm\epsilon$, then divide the finite initial sum by $N$ and let $\epsilon\downarrow0$. This proves (13).
+
+\head{Scaling and locality.}
+For a field $V$ possessing a limit as in (8), the field
+$\sqrt r\,V((\,\cdot-c)/r)$ has limit measure given by transporting the original one under $z\mapsto c+rz$ and multiplying by $r^d$. The same holds for $\m$ since $\varphi(rs)/\varphi(s)\to r^d$ as $s\downarrow0$. If $r$ is a dyadic power, (10) is preserved by the finite shift in its indices. All these assertions hold locally in an open set.
+
+If $V_1\le V_2$ on such a set then $\nu_{V_1}\ge\nu_{V_2}$ by testing nonnegative functions, and $\m_{V_2}$ is the restriction of $\m_{V_1}$ to $\Z_{V_2}$. If both measures of each field are mutually absolutely continuous and (10) holds, (13) therefore implies equality of the two occupation densities relative to their Hausdorff measures at $\nu_{V_2}$-almost every point.
+
+\parttitle{gauge}{6. The gauge comparison for the elliptic field}
+\noindent We give the changes to the proof in \emph{Contact-Gauge}, abbreviated [G]. The conclusion needed here is
+\[
+                       c\,\m_X\le\nu_X\le C\,\m_X .                \tag{14}
+\]
+Use $F_*=X$ in place of the time derivative. Thus $-\Del X=\Wh+aX^{-3}-F_*$, with $F_*\ge0$. For a ball of radius $s$ let $Z$ denote, in rescaled unit coordinates, the supremum on $\R^3$ of the absolute Newtonian noise potential plus the absolute noise integral. These are the weights of [G], Section 2.1. They have a bounded Gaussian square moment.
+
+\head{Cost of a deletion.}
+For a forcing difference with bounded Newtonian potential $Y_0$, its massive potential is $Y_0-(1-\Del)^{-1}Y_0$, bounded by $2\|Y_0\|_\infty$. Consequently deleting the noise in a radius-$s$ ball changes $X$ by at most $4\sqrt s Z$ by (4). The supremum of $F_*$ on a fixed bounded set has a Gaussian upper tail by (4) and the Gaussian field bound in \emph{Exact-Exponent}. On deleting one small ball, the same tail holds uniformly for the new exterior bound by the difference estimate. Equation (12) of \emph{Hitting-Capacity} therefore holds for this $F_*$ and one ball. Its Gaussian change of measure (13) applies unchanged.
+
+The local massless comparison fields in [G] are unchanged. In particular [G], (6), still concerns only these local fields. A contact in a small cube of side $\ell$ implies contact there for the zero-boundary local solution on a fixed small concentric ball, after subtracting the upper bound on $F_*$. Applying the preceding transfer and [G], (6), gives probability at most $C\ell^\alpha$. The same transfer in [G], (11), now proves (13) there for $\nu_X$ by (8) and Fatou. Thus [G], Section 5, gives $\nu_X\le C\m_X$.
+
+\parttitle{gauge2}{6.1. Covering contacts missed by occupation}
+\noindent Here are details for the reverse inequality in (14). Use the dyadic host cubes $A$ and disjoint neighboring balls $D$ of [G], Section 8. The local abundance tests $I_n$ use only massless local fields. Take any fixed heights tending to zero and their consecutive Ces\`aro means. They converge vaguely for $X$ by (8), so [G], (18), (21) and (22) apply with boundary event $G_n=\{\sup_{\pd D}X\le K_N\sqrt r\}$. The local lower probability in (18) uses no global boundary test. We do not need a global lower bound for $X$ at this step.
+
+Replace the exhaustion $\mathcal B_T$ there by $\{\sup_{J^+}X\le T\}$ on a fixed enlargement containing the unit balls of the hosts. Equations (24)--(29) of [G] use only $0\le F_*\le T$ and the massless local comparison fields. The estimates hence apply to this exhaustion. If the noise in $D=B_{\theta r}(y)$ is replaced, the two solutions differ by at most
+\[
+                  A_0=4\sqrt{\theta r}(Z_D+\widetilde Z_D).
+\]
+Outside $D$ their difference solves the massive equation with decreasing nonlinear source and no noise difference. Compare its absolute value there with $A_0\theta r/|x-y|$. The positive excess is a subsolution for $1-\Del$ by the positive-part inequality. Add $\epsilon w$ to the barrier and send $\epsilon\downarrow0$ to handle infinity. This gives [G], (30), up to a fixed factor.
+
+With the weight cutoffs of [G], Section 11.1, $A_0=o(1)$, so the new bound on $F_*$ is $T+1$. The extra factor $\theta$ at the old contact gives (31) there with a new absolute constant. Conditional association follows by ordered shifts and dyadic projection just as in [G], Section 2. Thus the estimate for failed boundaries (32) and the covering argument in Sections 12--13 of [G] apply. This gives $\m_X\le C\nu_X$. In particular $\m_X$ is locally finite and has positive finite intensity by (6). All uses of (14) below are after establishing (8).
+
+\parttitle{color}{7. Why the proportionality is deterministic}
+\noindent Choose a jointly measurable version $f_X=\dd\nu_X/\dd\m_X$ using ratios of masses in dyadic-radius balls, with an arbitrary default where the limit is undefined. The measures are measurable by (8) and by countable open covers of the zero set on compact sets as in [G]. The ratios give a version by differentiation. On unit boxes the distribution of $f_X$ sampled by $\nu_X$ is the same by stationarity.
+
+Suppose that for a threshold $b$ the two classes $f_X\le b$ and $f_X>b$ each have strictly positive expected $\nu_X$-mass on a unit box. Write $\nu^0,\nu^1$ for the corresponding restricted measures. Both mean measures are fixed positive multiples of Lebesgue measure by translation invariance. We will contradict the possibility of estimating the class at a point by finite observations of the noise and the position to arbitrary precision. The reason is that, on a sufficiently low exterior configuration, each of the two classes can be inserted by an independent local noise with a fixed cost.
+
+\head{Cubes and exterior data.}
+For $r=2^{-n}$ partition $J=[0,1)^3$ into cubes $Q$ of side $r/8$. For a cube with center $c$, let $D=B_{2r}(c)$ and $\mathcal F_o$ record the noise off $D$. Put $X_o$ equal to the massive solution with the noise in $D$ deleted. We will prove that there is an $\mathcal F_o$-measurable event $E$ such that
+\[
+ \boxed{\quad \PP(E)\ge c_0 r^\alpha,\qquad
+          \EE[\nu^i(Q)\mid\mathcal F_o]\ge c_1 r^d
+                \ \text{on }E,\quad i=0,1.\quad}                  \tag{15}
+\]
+Both constants are independent of $Q,n$. Different cubes use different exteriors. No independence among the cubes is needed.
+
+\parttitle{lowexterior}{7.1. A sufficiently low exterior}
+\noindent Write $Z$ for the interior weight at scale $2r$ and $C_0=4\sqrt2$. By Section 6,
+\[
+                     \|X-X_o\|_\infty\le C_0\sqrt r Z .
+\]
+Choose $M_0$ such that $\PP(Z\le M_0)>0$. Independence and the one-point gamma law give, for $u\ge0$,
+\[
+       \PP(X_o(c)\le u\sqrt r)\le
+               C r^\alpha(1+u)^q .                                \tag{16}
+\]
+Indeed restore a fresh interior with $Z\le M_0$ and use the gamma upper bound at $(u+C_0 M_0)\sqrt r$. Conversely $\PP(X(c)\le\sqrt r)\ge c r^\alpha$ for all $0<r\le1$. On this last event $X_o(c)\le(1+C_0 Z)\sqrt r$. Its part with $Z>M$ has probability at most
+$C r^\alpha\EE[(1+Z)^q\ind_{\{Z>M\}}]$ by (16). Fix $M$ large. Thus $E=\{X_o(c)\le(1+C_0 M)\sqrt r\}$ has the first bound of (15).
+
+\head{From the center to the boundary.}
+In rescaled coordinates $Y(z)=r^{-1/2}X_o(c+rz)$ solves
+$(r^2-\Del)Y=aY^{-3}$ in $B_2$. It is strictly positive there. Indeed on each compact interior ball take a small positive multiple of the quadratic cap with zero boundary and subtract $\epsilon>0$. Its massive operator is uniformly small and the cutoff source is large throughout its value range, so it is a subsolution for every sufficiently small cutoff. The regularized boundary values are eventually above $-\epsilon$ by (4) and nonnegativity of the limit. First pass to the limit and then send $\epsilon$ to zero. The linear input is smooth on $B_2$ in these coordinates by the homogeneous massive equation, so interior regularity gives the displayed equation classically.
+
+The spherical mean of $Y$ about zero is bounded on $[0,7/4]$ by $Y(0)\sinh(rs)/(rs)$ at radius $s$. Multiply the radial inequality $\Del Y\le r^2Y$ after averaging by $s$ and solve the scalar differential inequality with the positive hyperbolic sine kernel. On $\{Y>1\}$ we have $-\Del Y\le a$. Thus $-\Del(Y-1)_+\le a$ and the submean bound on balls of radius $1/4$ gives
+$\sup_{\pd B_1}Y\le C(1+a+Y(0))$. In particular on $E$ this is bounded by a fixed $K$.
+
+\parttitle{insert}{7.2. Inserting either class}
+\noindent Fix an exterior in $E$. Sample an independent full unit-scale noise $\Wh'$ with associated elliptic field $X'$ and measure $\nu'$. Insert its rescaled restriction to $B_2$ into $D$. In unit coordinates the true field now has boundary on $\pd B_1$ bounded by $K+C_0 Z'$ by the deletion estimate. Here $Z'$ is the corresponding weight on $B_2$ in its own unit variables.
+
+Write $Q_0=[-1/16,1/16)^3$. Both classes of $X'$ have positive expected $\nu'$-mass on $Q_0$. Restrict to the event
+\[
+              Z'+\sup_{\cl B_1} X'+|\Wh'(\ind_{B_2})|\le M_1 .
+\]
+Take $M_1$ sufficiently large that the two restricted expectations are positive, by monotone convergence.
+
+Now insert instead $\Wh'-N\ind_{B_2}$ in unit coordinates with a fixed $N>0$. Denote by $Y_N$ the resulting global field rescaled to these coordinates. Its boundary is no larger by monotonicity. Take a nonnegative smooth $\psi$ on the unit ball, zero on $B_{1/2}$ and equal to $K+C_0 M_1$ on the boundary. For $N\ge M_1+\|\Del\psi\|_\infty$,
+\[
+       (r^2-\Del)(X'+\psi)\ \ge\
+                      \Wh'-N+a(X'+\psi)^{-3}\quad\text{in }B_1 .
+\]
+Indeed the loss in replacing the mass one by $r^2$ is at most $M_1$ for $X'$ there. By comparison $Y_N\le X'$ on $B_{1/2}$. Both marginals obey (8), (10) and (14), with the corresponding spatial scaling for $Y_N$. This holds for almost every pair by Gaussian equivalence and Fubini, before restricting either sample. Thus Section 5 shows that both class measures of $Y_N$ dominate those of $X'$ on $Q_0$. For the original coordinates the multiplier is $r^d$.
+
+\parttitle{decision}{7.3. Predicting the class from coarse data}
+\noindent On the restricted event of Section 7.2, the density for changing the shifted insertion back to the original law is bounded below by $\exp(-NM_1-N^2|B_2|/2)$. This follows from the one-dimensional Gaussian translation in the constant interior direction. The extra sampled noise outside $B_2$ can be integrated out. Each restricted expectation from that section therefore gives the second assertion of (15).
+
+\head{No positive split.}
+For every choice $p_Q\in[0,1]$ measurable off $D$ (separately for each cube), (15) implies
+\[
+ \begin{aligned}
+     \EE\sum_Q\big[p_Q\nu^0(Q)+(1-p_Q)\nu^1(Q)\big]
+            &\ge c_0 c_1\sum_Q r^{d+\alpha}\\
+            &=8^3 c_0 c_1>0 .
+ \end{aligned} \tag{17}
+\]
+Yet the indicator $\ind_{\{f_X(x)>b\}}$ can be approximated arbitrarily well in $L^1(\PP(\dd\Wh)\nu_X(\dd x))$ on $J$ by functions in $[0,1]$ continuous in $x$ and finitely many noise coordinates $\Wh(g_j)$ with smooth compactly supported $g_j$. Indeed a countable dense family of such coordinates generates the noise sigma-field up to completion. Null sets of noises stay null under this finite weighted measure. Use finite-coordinate conditional expectations followed by bounded continuous approximation in Euclidean space.
+
+For any one such approximation, evaluate it on each cube at the center and replace each coordinate by $\Wh(g_j\ind_{D^c})$. This is an allowed $p_Q$. The removed Gaussian coordinates tend to zero uniformly over the cubes almost surely since each variance is $O(r^3)$ and there are only $O(r^{-3})$ cubes. Use Gaussian tails and summability over dyadic radii. By continuity on sample-dependent compact ranges and dominated convergence against $\nu_X(J)$ the additional $L^1$ error tends to zero. This contradicts (17).
+
+Consequently every rational threshold is trivial in the sampled distribution. By (14) and a countable exhaustion, $\nu_X=\lambda_a\m_X$ almost surely for some fixed $0<\lambda_a<\infty$. Taking expectations yields $\lambda_a=\Kc/\EE\m_X(J)$.
+
+\parttitle{derivative}{8. Vanishing of the time derivative at contact}
+\noindent We next prove a local property of $U=U_a(1)$. At every zero $x$ of $U$, almost surely simultaneously on compacts,
+\[
+                \lim_{s\downarrow0}
+                   \|F_1\|_{L^\infty(B_s(x))}=0 .                  \tag{18}
+\]
+Equation (40) of \emph{Hitting-Capacity} gives infinitely many dyadic radii $r$ with $\sup_{B_r(x)}U\le K\sqrt r$. By monotonicity in time the same bound holds throughout $(1-r^2,1]\times B_r(x)$. By (3), on this cylinder
+\[
+       (\pd_t-\Del+\gamma/r^2)F\le0,\qquad \gamma=3a K^{-4}>0 .
+\]
+The inequality is distributional since the original absorption times $F$ is locally integrable. Let $M$ bound $F$ there. In coordinates $s=(t-1)/r^2$, $z=(y-x)/r$ the function
+\[
+              M\left(1-\frac{\gamma}{7+\gamma}
+                           (1-|z|^2)(1+s)\right)
+\]
+is a supersolution for $\pd_s-\Del_z+\gamma$, equal to $M$ on the parabolic boundary. Indeed the cost of the time derivative of the product is at most one and that of its Laplacian at most six. Comparison gives the smaller bound
+\[
+                  M\left(1-\frac{9\gamma}{16(7+\gamma)}\right)
+\]
+on the cylinder of half the radius and a quarter the duration.
+
+For a distributional subsolution one may first convolve with a positive smooth approximate identity inside slightly smaller cylinders, using the same bound $M$ and the barrier rescaled to the shrunken cylinder with its corresponding absorption. Pass to the limit in the interiors and then use time continuity in local $L^1$ at the final slice. Iterate on the indicated dyadic scales, starting with a finite local bound on a positive time strip. This proves (18). We can set $F_1=0$ on $\Z_U$ to obtain a continuous version on the whole slice, using the known continuity on the positive set.
+
+\parttitle{boundary}{9. Approximating the boundary from outside}
+\noindent Fix a ball $B$ with rational center and radius, and a rational $l$. Use a countable $L^2$-dense subset of the affine space
+\[
+           \{g\in L^2(\R^3):g=l\text{ almost everywhere on }B\}.
+\]
+Write $X_g$ for the solution driven by $\Wh+g$. We claim, on one event of full probability, that the boundary values $X_g|_{\pd B}$ for these choices approximate any prescribed nonnegative continuous function uniformly on the sphere. In particular the target may depend on the noise. The fixed forcing on $B$ will be essential.
+
+\head{Smooth approximation.}
+Write $G=(1-\Del)^{-1}$. Choose smooth compactly supported $Y_n$ converging to $G\Wh$ in the norm (4), and write $W_n=(1-\Del)Y_n$. Approximate the target uniformly by a strictly positive smooth boundary value $u$. For each $n$ solve
+\[
+      (1-\Del)V_n=W_n+l+a V_n^{-3}\quad\text{in }B,
+                           \qquad V_n|_{\pd B}=u .
+\]
+Small positive and large constant barriers enclose a smooth solution. Explicitly, choose the constants enclosing the boundary with the lower one $\delta$ satisfying $\delta+\|W_n+l\|_\infty<a\delta^{-3}$ and the upper one satisfying the reverse supersolution bound. Solve first with the decreasing nonlinearity clipped to this interval. If its Lipschitz constant is $L$, add $L$ to the mass and $L V_n$ on the right. The Dirichlet iteration contracts in supremum norm with factor $L/(1+L)$. The barriers remove the clipping and ordinary elliptic regularity gives smoothness up to the boundary.
+
+Extend $V_n$ positively as a $C^2$ function to $\R^3$, equal to $a^{1/4}$ outside a large ball. For instance extend its logarithm in an outer collar by its second order Taylor polynomial in the normal variable, then interpolate smoothly to the constant logarithm.
+
+\parttitle{extension}{9.1. Recovering the required shift}
+\noindent Define on all of space
+\[
+                g_n=(1-\Del)V_n-a V_n^{-3}-W_n .
+\]
+It is bounded, compactly supported and equal to $l$ on $B$. The global elliptic solution for the regular input with forcing $W_n+g_n$ is exactly $V_n$, by its strictly positive minimum and cutoff uniqueness. Thus, for any $g$ in our dense family,
+\[
+ \begin{aligned}
+  \|X_g-V_n\|_w
+     &\le 2\|G\Wh-Y_n\|_w+2\|G(g-g_n)\|_w\\
+     &\le 2\|G\Wh-Y_n\|_w+C\|g-g_n\|_2 .
+ \end{aligned} \tag{19}
+\]
+The kernel of $G$ is square integrable in three dimensions. First choose $n$ large, then approximate $g_n$. The constants are independent of the size of $g_n$. Since the weight is bounded on the sphere, this proves the claim.
+
+The construction of $g_n$ is deterministic for a fixed sample, with no probability claim for the law shifted by this random function. All probabilistic conclusions about the selected $X_g$, in particular (1) for $X_g$, are obtained by imposing the corresponding assertions in advance for the countable dense families, over all rational $B,l$.
+
+\head{Comparison convention.}
+Whenever we compare two fields on a ball, their white noise cancels. On the open set where the lower candidate exceeds the upper candidate, the difference of inverse cubes is nonpositive almost everywhere. A nonpositive right side for $1-\Del$ on that open set contradicts a positive interior maximum with ordered boundary. One can apply the submean inequality there directly since the difference is continuous and the inequality holds in distributions. In particular the argument permits adding a smooth nonnegative function to either field to make it a supersolution.
+
+\parttitle{bracket}{10. An intermediate field near each contact}
+\noindent Fix a bounded open box $O$ with rational endpoints. At time one use the solutions $U_b,F^b$ for the shifted noise $\Wh+b\ind_O$, for all rational $b$. By equivalence, (3) and (18) hold simultaneously for this family. If $b<c$ then $U_b\le U_c$. Write $l=(b+c)/2$ and $\eta=(c-b)/8$.
+
+For every $x\in O$ with $U_c(x)=0$, choose a rational ball $B\Subset O$ with $x$ in its concentric half ball and
+\[
+                  \sup_B U_b\le\eta,\qquad
+                  \|F^c_1\|_{L^\infty(B)}\le\eta .
+\]
+In $B$ the additional forcing for $U_b$ after adding $U_b$ to both sides of the first equation of (3) is $b+U_b-F^b_1\le l-3\eta$. That for $U_c$ is $c+U_c-F^c_1\ge l+3\eta$.
+
+Choose a smooth $\psi\ge0$ on $\cl B$, zero on the half ball, equal to some $\epsilon>0$ on the boundary, with $\|(1-\Del)\psi\|_\infty\le\eta$. This is possible by taking $\epsilon$ sufficiently small after fixing the ball. Use Section 9 to choose $X_g$ with shift $l$ on $B$ and boundary within $\epsilon$ of $U_b$. Then
+\[
+                U_b\le X_g+\psi,\qquad X_g\le U_c+\psi
+                       \quad\text{on }B .
+\]
+Indeed both inequalities hold on the boundary. The loss in the additional forcing from adding $\psi$ is at most $\eta$ and the nonlinear source decreases. Consequently on the half ball
+\[
+                           U_b\le X_g\le U_c .                    \tag{20}
+\]
+This construction only uses smallness of the later field's time derivative near its own contacts. No ordering of the two time derivatives is needed.
+
+\parttitle{limits}{10.1. Passing to the original noise}
+\noindent Write $T_h[V]=h^{-q}\ind_{\{V\le h\}}\dd x$. For $f\ge0$ continuous with compact support in $O$, (20) gives
+\[
+ \begin{aligned}
+   \limsup_{h\downarrow0} T_h[U_c](f)&\le\lambda_a \m_{U_b}(f),\\
+   \liminf_{h\downarrow0} T_h[U_b](f)&\ge\lambda_a \m_{U_c}(f).
+ \end{aligned}                                                     \tag{21}
+\]
+To verify this, cover the zeros of $U_c$ in the support by finitely many half balls as in (20). Include the open positive set of $U_c$ and use a continuous partition of unity with compactly supported pieces. On a half ball the intermediate limit is $\lambda_a\m_{X_g}$, between the two Hausdorff measures multiplied by $\lambda_a$ by inclusion of zero sets. On the positive-set piece the left side of the first line vanishes, as does the right side of the second. All local vague limits hold for every continuous compactly supported test on the common event, allowing this choice of partition.
+
+Apply the first inequality with $c=0$ and $b=-1/n$, and the second with $b=0$ and $c=1/n$. Almost surely for a countable dense family of tests,
+\[
+                   \m_{U_{\pm1/n}}(f)\longrightarrow\m_U(f).
+\]
+Indeed the variables on each side are monotone in $n$ and bracket $\m_U(f)$. Their expectations tend to the same value as $\EE\m_U(f)$ by Gaussian translation, since the test mass has finite second moment by [G] and the translation densities tend to one in $L^2$. Thus the two monotone limits agree almost surely. Use cutoffs and a countable exhaustion in $O$ to conclude (1) for $U$.
+
+The small-height bounds of \emph{Hitting-Capacity}, (42), or [G], Section 4.1, give uniformly bounded moments of all fixed orders on each compact for sufficiently small $h$. This gives the asserted $L^p$ convergence. Taking expectations with a nonnegative test of integral one proves (2) by stationarity.
+
+
+
+\parttitle{conditional}{11. A typical low observation}
+\noindent For $V=X,U$ let $C_V=\lambda_a\EE\m_V(J)$. The constants agree with the notation above. For $X$, the masses in (8) on any fixed compact set are uniformly integrable. In fact
+\[
+       h^{-q}\ind_{\{X\le h\}}\dd x
+                     \le \e(4\pi)^\alpha \Kc^{-1} L_{4\pi h^2},
+\]
+so (6) gives a uniform second moment. In particular (8) holds in $L^2$ on fixed continuous tests as well. To see this last assertion, on a nonnegative test the dominating variables converge in $L^2$ by Section 2, so their squares are uniformly integrable as $h$ tends to zero. Use differences for signed tests.
+
+Let $\theta_x$ center the noise and the field at $x$, so $(\theta_x V)(y)=V(x+y)$. For $0\le u\le1$ and a bounded continuous functional $H$ of the noise and field,
+\[
+ \begin{aligned}
+  &\lim_{h\downarrow0}
+     \EE[H(\Wh,V)\ind_{\{V(0)/h\le u\}}\mid V(0)\le h]\\
+  &\qquad= u^q\,
+       \frac{\EE\int_J H(\theta_x\Wh,\theta_x V)\,\m_V(\dd x)}
+            {\EE\m_V(J)} .
+ \end{aligned}                                                     \tag{22}
+\]
+Use the distribution topology for the noise and local uniform convergence for the continuous field. Indeed the numerator before division by $\PP(V(0)\le h)$ equals the spatial average over $J$ by stationarity. After division by $h^q$, this is $u^q$ times the expected integral against $T_{uh}[V]$ for $u>0$. The test is continuous in the integration point, the boundary has zero limiting mass and the masses are uniformly integrable. Equation (1) gives the result. The case $u=0$ follows from the one-point probability.
+
+Thus the rescaled height has limiting distribution function $u^q$ on $[0,1]$ and separates from the limiting centered environment. For $X$ the law on a ray in that environment is the entrance law of Section 3. The proof gives no such Markov assertion for $U$.
+
+\parttitle{consequences}{11.1. The endpoint moment and other time slices}
+\noindent For $V=X,U$ the critical negative moment has the precise logarithmic coefficient
+\[
+   \lim_{h\downarrow0}
+     \frac{\EE[(V(0)\vee h)^{-q}]}{\log(1/h)}=q C_V .
+                                                                    \tag{23}
+\]
+Indeed integrate $qv^{-q-1}\PP(V(0)\le v)$ over $v\ge h$ and use (2) or the gamma law. The part below the cutoff contributes only $O(1)$ to the moment of the clipped variable.
+
+For any fixed $t>0$, (1) holds with $U_a(t,\cdot)$ in place of $U$ and the same $\lambda_a$. In law this field is $t^{1/4}U(\cdot/\sqrt t)$. Thus the occupation and Hausdorff measures both scale by $t^{d/2}$ after spatial transport, and the probability coefficient is $t^{-q/4}C_U$. This gives a common full-probability event for countably many times.
+
+\head{Time intervals.}
+For continuous compactly supported $f\ge0$ the functions $t\mapsto T_h[U_a(t)](f)$ are nonincreasing, as is $t\mapsto\m_{U_a(t)}(f)$. On the event for rational times, (1) therefore holds at every continuity point of the latter function. On any compact positive interval consisting of continuity points in $(0,\infty)$, convergence is uniform in time. To see this, choose a finite mesh with oscillation of the limiting function less than a prescribed tolerance, using rational times inside and the continuity-point limit at the endpoints. Compare between mesh points by monotonicity. In particular, using also the independent time continuity assertion (1) of \emph{Contact-Lifetimes}, this gives uniform convergence on every compact positive time interval. For each fixed test the suprema of the errors then converge to zero in every finite $L^p$ too, by the bounds on the left endpoint for the absolute test. This last assertion requires the additional time regularity input.
+
+The range $q\ge6$ would put the problem outside the range of the present theorem. Then the absence of zeros in the companion drafts forces eventual vanishing of $T_h$ on any compact set, and the positive one-point order cannot be passed through a uniformly integrable limit of these masses.
+
+\parttitle{checks}{12. Dependence and checks}
+\noindent The following steps are particularly sensitive to the hypotheses.
+\begin{enumerate}
+\item Sections 2--4 use the line law of the massive comparison field. Two points suffice before sampling a contact. For the logarithmic density after sampling, the covariance calculation uses the starting point and two points on the same ray. The final integration is by the triangle inequality. A Markov property for a three-dimensional domain would require a different argument.
+\item The gauge is normalized by the diameter convention of [G]. The exact value of $\lambda_a$ would change under a change of convention, whereas $C_U$ in (2) would be unchanged. The proportionality proof uses (14), the common positive logarithmic density (10) and fresh noise inside a small ball. It does not just invoke ergodicity of the spatial environment.
+\item Section 7.2 compares two different masses after scaling. The negative shift inside the ball both compensates this change and permits a raised boundary. Its probability cost is bounded independently of $r$ because it is fixed in rescaled white noise coordinates.
+\item Sections 8--10 use absorption at many scales, a deterministic approximation of the elliptic boundary with fixed interior forcing, and countably many shifts. The passage to the parabolic equation does not require a change of Gaussian law by a random forcing.
+\end{enumerate}
+
+\head{Finite checks.}
+The companion \texttt{check\_content.py} checks the transform algebra, scale powers, logarithmic average, insertion weights and comparison constants. The \texttt{ContactContent.lean} file checks selected implications including the passage from two bracketing families to a common limit. These do not verify the hypotheses on the continuum fields, the stochastic estimates, the differentiation of measures or the dimensional reduction.
+
+\head{Open issues.}
+The intensity ratio in (2), a quantitative rate in (1) for $U$, and comparably precise low-height probabilities at and above the extinction threshold remain open in this argument. A microscopic occupation formula would also require control of a second limit in the particle approximation.
+\end{document}

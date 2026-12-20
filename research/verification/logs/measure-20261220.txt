@@ -1,0 +1,5 @@
+PASS Newton kernel, covariance rectangles, normalization and potential
+PASS 9216 interval enclosures for adjacent heat covariances
+PASS 8178 strict gaps in the heat integral, kappa below two
+PASS 11760 finite positive-part and comparison configurations
+PASS 1050 exact discrete heat and future-loss identities

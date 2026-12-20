@@ -1,0 +1,940 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Immobile traps and the threshold for the diffusive density law},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Immobile traps}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\pdfbookmark[0]{Immobile traps and the diffusive density law}{title}
+\noindent{\color{navy}\LARGE\bfseries Immobile traps and the threshold\\for the diffusive density law\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Continuous-time annihilation with one stationary species below dimension four\par}
+\medskip
+\noindent Keep the balanced i.i.d.\ lattice model of the manuscript, but let only the $A$ particles move, at rate one to each nearest neighbor. Each $B$ stays at its original site until annihilated. Allow any fixed positive pair rate, including immediate reaction. Write
+\[
+    \xi=A_0-B_0,\quad v=\EE\xi(0)^2>0,\quad
+    \rho(t)=\EE A_t(0)=\EE B_t(0).
+\]
+We assume $\EE\xi(0)=0$ and $\EE(A_0(0)+B_0(0))^2<\infty$. Put $F(L)=\PP\{\xi_-(0)\ge L\}$ for the tail of the initial excess of stationary particles.
+
+\head{Proposed density theorem.}
+For $d=1,2,3$ the conclusion
+\[
+        \boxed{\quad t^{d/4}\rho(t)\longrightarrow
+                    \sqrt v\,\coef_d(1,0)>0\quad}                \tag{1}
+\]
+holds if and only if the corresponding condition below is satisfied.
+\[
+  \begin{array}{ll}
+   d=1&\text{No additional assumption.}\\
+   d=2&L^2\log L\,F(L)\longrightarrow0.\\
+   d=3&L^4 F(L)\longrightarrow0.
+  \end{array}                                                     \tag{2}
+\]
+The constant is the continuous endpoint of the positive-speed amplitude. We also obtain joint convergence of the two spatial measures at positive times, including the singular stationary phase.
+
+\head{A different exponent.}
+In dimension three, if $F(L)\asymp L^{-p}$ for $2<p\le4$, then
+\[
+                         \rho(t)\asymp t^{1/p-1}.                 \tag{3}
+\]
+In dimensions two and three finite second moments alone allow $\limsup t^{d/4}\rho(t)=\infty$. We also determine the order of the integrated density for every initial law in our class.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the proofs, checks and typesetting. The stochastic estimates and their use in the limit theorem require independent review.}
+
+\parttitle{statement}{1. What converges}
+\noindent Let $\alpha=d/4$, $\beta=1-\alpha$ and $\kappa=2-d/2=2\beta$. Use the obstacle of \emph{Slow-Endpoint} on standard continuum white noise $\Wh$, here with unit coefficient in $\Del H=\Wh$. Thus divide the fields of that note by $(8\pi)^\alpha$. With Brownian motion of generator $\Del$ independent of $\Wh$,
+\[
+ \Ur(t,x)=\sup_{\tau\le t}\EM H(x+B_\tau),\quad
+ \fr=\partial_t\Ur,\qquad
+ \nr(t)=\fr(t)\dd x-\Del\Ur(t).
+\]
+Use the time-slice versions from Sections 4--6.1 of that note. The endpoint amplitude is
+\[
+        \coef_d(1,0)=\EE\fr(1,0)
+           =\beta\,\EE[\Ur(1,0)-H(0)] .
+\]
+It is the limit of the manuscript's unit-variance amplitude as the second speed decreases to zero by \emph{Slow-Endpoint} (13).
+
+\head{Proposed process theorem.}
+Assume (2). Define
+\[
+ \AN(t)=N^{-d/2}\sum_x A_{N^2t}(x)\delta_{x/N},\qquad
+ \BN(t)=N^{-d/2}\sum_x B_{N^2t}(x)\delta_{x/N}.
+\]
+Then on every compact positive time interval, jointly in law,
+\[
+  (\AN,\BN)\longrightarrow
+              \sqrt v\,(\fr(t)\dd x,\nr(t)).                      \tag{4}
+\]
+Here convergence is for vague spatial measures with continuous limiting paths, equivalently with uniform convergence of continuous compactly supported tests in a convergent coupling. We prove the assertion through countable determining tests and compact mass bounds. The initial signed tests converge jointly to $\sqrt v\,\Wh$.
+
+In particular the limiting slow measure has exact local dimension $d/2$ almost everywhere for its own mass, by \emph{Slow-Endpoint} (23). The microscopic traps are stationary from the start in (4). No uniform estimate for two strictly positive diffusivities is used to pass to this limit.
+
+\head{Time changes.}
+For fast rate $D>0$ rescale time by $D$, dividing a finite pair rate by $D$. This gives the amplitude $D^{-d/4}\coef_d(1,0)$ in (1).
+
+\parttitle{criterion}{2. Scope of the tail assumptions}
+\noindent In dimension two put $T(L)=L^2\log L$. In dimension three put $T(L)=L^4$. In both cases
+\[
+ \sup_{L\ge2} T(L)F(L)<\infty
+       \quad\Longleftrightarrow\quad
+                   \rho(t)=O(t^{-d/4})\quad(t\to\infty).          \tag{5}
+\]
+The criteria (1)--(2) and (5) cover mixed initial sites at finite pair rate. No strengthened positive tail is imposed. In dimension two the normalized density has a finite limit precisely under (2). In dimension three there are bounded oscillating examples.
+
+\head{Where the power changes.}
+For $d=3$, $2<p\le4$, the assumption $F(L)=O(L^{-p})$ implies $\rho(t)=O(t^{1/p-1})$. For the matching lower in (3) we use the two-sided assumption there. The smooth-test argument in (7) of the manuscript also gives the diffusive lower bound $c t^{-d/4}$ here for general input. The carrier argument for the variance bound in that proof allows a stationary carrier.
+
+\head{Reading route.}
+Sections 2.1--2.2 give the general results behind these criteria. Sections 3--6 compare integrated moving counts with a stopping problem. Sections 7--10 bound a current by an exponential martingale with a random bracket. Sections 11--14.2 control the initial heat averages and complete the comparison for clipped inputs. Sections 15--19 recover both measures and the amplitude. Sections 20--21 handle arbitrary tails by stopping at large traps, including the converse to (1).
+
+\head{Related problem in the manuscript.}
+The comparison with discrete-time parking is discussed in the manuscript's introduction and its references 7 and 11. Here the evolution is continuous in time, with general i.i.d.\ initial counts and a possibly finite pair rate.
+
+\parttitle{order}{2.1. A scale for arbitrary tails}
+\noindent Write $S(t)=\int_0^t\rho(u)\dd u$ and $G_t(x)=\int_0^t A_u(x)\dd u$. Let $X$ be an independent lattice walk with the moving particle's rates. Let $p_t(x)$ be its kernel from zero. Define
+\[
+ J_t=\int_0^t p_u(0)\dd u,\qquad q(t)=\frac{J_t}{8t},\qquad
+ m(q)=\int_0^q b(u)\dd u,
+\]
+where $b$ is a decreasing quantile of $\xi_-(0)$. In words, $m(q)$ is the mean contribution of the top fraction $q$ of the stationary excess, splitting ties by independent randomization. With
+\[
+  R(t)=t^\alpha m(q(t)),\qquad
+  \mathcal D(t)=t^\beta(1+R(t))=t^\beta+t m(q(t)),
+\]
+we obtain the order and a representation
+\[
+ \boxed{\begin{aligned}
+ S(t)&\asymp\mathcal D(t),\\
+ \EE\big|G_t(x)-W_t(\xi,x)\big|&=o(\mathcal D(t)),\\
+ W_t(\xi,x)&=\sup_{\tau\le t}\EW\int_0^\tau \xi(X_u)\dd u .
+ \end{aligned}}                                                   \tag{5a}
+\]
+Here the walk starts at $x$, and its stopping rules can use the entire initial field. The value is a function of that field alone. The second estimate is uniform over deterministic sites by translation. These claims need only the initial assumptions on page one in every dimension considered.
+
+\head{Subsequences.}
+Whenever $R(N^2)\to0$ on a sequence, (4) holds there and
+\[
+       (N^2s)^\alpha\rho(N^2s)\longrightarrow\sqrt v\,\coef_d(1,0)
+                                      \quad\text{for fixed }s>0.
+\]
+In particular this is a criterion on a single sequence of scales. It does not require a uniform power bound for the tail.
+
+\parttitle{excess}{2.2. Quantitative excess of the integrated density}
+\noindent Set
+\[
+ V=\frac{\sqrt v\,\coef_d(1,0)}{\beta},\quad
+ U=\limsup_{t\to\infty}t^{-\beta}S(t),\quad
+ R_*=\limsup_{t\to\infty}R(t).
+\]
+In all cases $\liminf t^{-\beta}S(t)\ge V$. If $R_*=\infty$ then $U=\infty$ by (5a). For $R_*<\infty$,
+\[
+ \boxed{\quad c_d R_*
+          \left(\frac{R_*}{\sqrt v+R_*}\right)^{\alpha/\beta}
+              \le U-V\le C_d R_* .\quad}                         \tag{5b}
+\]
+Here $c_d,C_d$ are positive comparison constants depending only on dimension. We use $\coef_d(1,0)$ for the specific endpoint amplitude.
+
+\head{Tail interpretation.}
+In dimension one $R_*=0$ automatically. In dimensions two and three,
+\[
+      R_*\asymp_d\big(\limsup_{L\to\infty} T(L)F(L)\big)^\beta
+\]
+with zero and infinity allowed. The upper bound on the excess comes from clipping at $b(q(t))$ and bounding short heat averages by counting clusters of large sites. The lower bound uses a walk on a slightly shorter time interval. It can exploit the positive mean of the background conditional on avoiding the top $q(t)$ sites, yet retain an almost optimal policy for the fluctuations.
+
+\head{What the excess measures.}
+Integration of any eventual upper bound on $t^\alpha\rho(t)$ gives $\limsup t^\alpha\rho(t)\ge\beta U$. Hence a nonzero $R_*$ forces a strict overshoot of the endpoint amplitude along a sequence. This rules out convergence to the prescribed constant even when the diffusive order holds. A possible different constant at a regular three-dimensional borderline is a separate question.
+
+\parttitle{base}{3. Particle identities with stationary labels}
+\noindent Denote the pair rate by $0<\Lambda\le\infty$. For immediate reaction take counts after the cancellation at time zero. Let $P_t$ in this note be the lattice heat semigroup with generator
+\[
+   \Del_\lat f(x)=\sum_{|e|=1}(f(x+e)-f(x)).
+\]
+The associated independent walk started at $x$ will be written $X$, with expectation $\EW$. The continuum heat semigroup will be denoted by $P_t^{\rm c}$.
+
+Use the independent instructions and finite-exhaustion construction of Section 2.1 of the manuscript. Its local stabilization still holds. A carrier taking over a stationary label stays still until a possible switch, and at every time its jump rate to each neighbor is bounded by one. This suffices for the displacement tails there. Insertion of a stationary particle weakly decreases moving counts and weakly increases stationary counts at every site under the ordered coupling. In particular
+\[
+ \EE |A'_s(0)-A_s(0)|+\EE |B'_s(0)-B_s(0)|
+              \le \EE |B'_0(0)-B_0(0)|                         \tag{6}
+\]
+if the second input is obtained by deleting a translation-covariant number of initial stationary labels at each site with all other inputs fixed. For immediate reaction use deletions after cancellation, leaving purity intact. To see (6), each individual deletion gives one discrepancy, hence an $\ell^1$ cost at most one. Equivalently, use the order and preservation of the mean signed count per site for each system.
+
+\head{Mean identities.}
+For both reaction rules the mean signed count is preserved and both mean counts are nonincreasing. As in the mass transport of equation (4) of the manuscript, assign each initially present label its position at the given time if alive, and its reaction position otherwise. Both particles lost at a reaction are assigned to the same site. This argument also works with a nonzero mean signed count.
+
+\head{Occupation.}
+Put $G_t(x)=\int_0^t A_s(x)\dd s$. Its nonnegativity and monotonicity will be used before any estimate on the density is available.
+
+\parttitle{clock}{3.1. Survival and the current martingale}
+\noindent There is a nonnegative random field $L(x)$ with
+\begin{align}
+        &B_t(x)>0\ \Longrightarrow\ G_t(x)\le L(x)
+                                   \quad\text{for every }t,\notag\\
+        &\PP\{L(x)>u\}\le \EE B_0(x)e^{-\Lambda u}
+                      \quad (\Lambda<\infty,\ u>0).              \tag{7}
+\end{align}
+For immediate reaction take $L=0$, since any stationary label alive at $t$ was present at all earlier times at $x$, preventing moving occupation there. For finite reaction, one stationary label has killing intensity $\Lambda A_t(x)$ while alive. Its survival indicator times $e^{\Lambda G_t(x)}$ is a nonnegative local martingale starting from one, conditionally on the initial configuration. This follows from the independent pair clocks or the compensated death process after localizing at bounded occupation. Its maximal inequality and a sum over the initial labels give (7) with $L=\sup_{t:B_t>0}G_t$, using zero if empty. No independence of these thresholds and particle histories is assumed.
+
+\head{The signed evolution.}
+With sitewise martingales $M_t$,
+\[
+           A_t-B_t=\xi+\Del_\lat G_t+M_t .                        \tag{8}
+\]
+This is (6) of the manuscript. A moving jump from $y$ to $y+e$ contributes $\delta_{y+e}-\delta_y$ to the signed count, including a jump causing a reaction. The predictable rate of such jumps is $A_{s-}(y)$ for each $e$. There is no other signed martingale. For deterministic time-dependent coefficients $g_s$ the jump martingale tested against $g_s$ therefore has bracket
+\[
+               \int_0^t\sum_{y,e} A_s(y)
+                  [g_s(y+e)-g_s(y)]^2\dd s .                    \tag{9}
+\]
+The formulas first apply on finite spatial supports and bounded time intervals. The estimates below justify the additional summations in mean square. The same identities apply to the clipped inputs of Section 4.
+
+\parttitle{clip}{4. Scaling and clipping the negative excess}
+\noindent Fix $T>0$. Use microscopic times up to $TN^2$, real $N\ge3$, and $l=\log(eN)$. In dimension one take $D=N^\kappa$ with no clipping. In dimensions two and three the basic choice is
+\[
+ D=\mathcal D(N^2),\quad q=q(N^2),\quad b_N=b(q),\quad
+              \theta_N=b_N J_{N^2}/D\le 8N^2 m(q)/D .
+\]
+Indeed $q b(q)\le m(q)$. Take the quantile with
+$\PP(\xi_->b(q))\le q\le\PP(\xi_-\ge b(q))$. By (16)--(17) below, $J_t$ is comparable to $\sqrt t$, $\log(2t)$, $1$ in dimensions one, two, three respectively for $t\ge1$.
+
+At each site remove $(\xi_--b_N)_+$ stationary labels. Use the clipped system until indicated otherwise. With $a_0=(A_0-B_0)_+$ and $b_0=(B_0-A_0)_+$ before clipping, the new signed variable and its mean satisfy
+\[
+       \xi=a_0-(b_0\wedge b_N),\qquad
+       e_N=\EE\xi=\EE(b_0-b_N)_+\le m(q) .
+\]
+Use $b_N=\infty$ and $e_N=\theta_N=0$ in dimension one. The estimates through Section 14.2 hold for arbitrary nonnegative deterministic integer cutoffs and scales satisfying the corresponding bounds
+\[
+  D\ge N^\kappa,\qquad \theta_N=O(1),\qquad
+                    0\le N^2e_N/D=O(1).                         \tag{10}
+\]
+The definition $\theta_N=b_N J_{N^2}/D$ applies to both higher dimensions. In particular if $R(N^2)\to0$ we take $D=N^\kappa$ and the basic quantile cutoff, giving
+\[
+                \theta_N\longrightarrow0,\qquad
+                      N^{d/2}e_N\longrightarrow0 .               \tag{11}
+\]
+By (6) the error on the integrated mean through $TN^2$ is at most $TN^2 e_N$. The clipped moving counts dominate the original ones. In the general order bound we use only the domination.
+
+\parttitle{residual}{5. A terminal reward from a heat potential}
+\noindent Put $D=D_N$ and define the lattice potential operators and scaled sources
+\[
+ H_t=\int_0^tP_s\dd s,\qquad
+ h=D^{-1}H_{N^2}\xi,\qquad g=N^2D^{-1}P_{N^2}\xi .
+\]
+The letter $H$ without a time subscript is reserved for the continuum initial potential. Since $\Del_\lat h=g/N^2-\xi/D$, setting
+\[
+       Z_t=\int_0^t P_{t-s}M_s\dd s,\qquad
+       Y_t=(G_t-Z_t)/D-h
+\]
+in (8) gives
+\[
+ \partial_t Y=\Del_\lat Y+g/N^2+B_t/D,\qquad Y_0=-h .             \tag{12}
+\]
+Here $B_t$ is the count of stationary labels. It can act only while $G_t\le L$. Equations are pathwise, with absolutely continuous time integrals. By domination by free paths all fields have polynomial growth on finite time slabs, as quantified in Section 6.
+
+\head{Lower estimate.}
+Condition on all particle instructions. For any stopping time $\tau\le t$ of the independent walk started at $x$, the backward heat formula applied to (12) yields
+\[
+ \begin{split}
+ Y_t(x)\ \ge\ \EW\left[-h(X_\tau)-Z_{t-\tau}(X_\tau)/D
+                        +N^{-2}\int_0^\tau g(X_s)\dd s\right].
+ \end{split}                                                       \tag{13}
+\]
+Indeed the exact formula uses terminal value $Y_{t-\tau}(X_\tau)$ and includes the integral of the nonnegative source $B/D$. Then use $G\ge0$. This is ordinary optional stopping of the spatial jump martingale, localizing in finite boxes first and using the finite moments of the maximal displacement.
+
+\head{Upper estimate.}
+Stop at the first $s\le t$ with $G_{t-s}(X_s)\le L(X_s)$, which occurs by $s=t$. The event is determined by the walk history in the fixed environment. There are finitely many walk jumps and the tested function decreases continuously on each holding interval. Up to this stop the stationary source is zero by (7). Thus for this stopping time the reverse of (13) holds upon adding $\EW L(X_\tau)/D$ to its right side.
+
+\parttitle{weights}{6. Weighted bounds and the main estimate}
+\noindent Set $w(x)=1+(|x|/N)^6$ and $\nnorm{f}=\sup_x |f(x)|/w(x)$. By the walk moment bounds,
+\[
+     \EW\sup_{s\le t}w(X_s)\le C(1+t/N^2)^3w(x) .                \tag{14}
+\]
+Indeed the sixth moment of the centered walk is $O(t+t^3)$ by its independent Poisson coordinates, and use the maximal inequality. Also $\sum_x w(x)^{-1}\le C N^d$. In particular,
+\[
+    \EE\nnorm{L}\le C l .
+\]
+For this bound sum the exponential tails in (7) over sites using $e^{-z w(x)}\le C e^{-z/2}/w(x)$ for $z\ge1$, and integrate.
+
+\head{A crude bound.}
+The expected supremum of $\nnorm{A_t}+\nnorm{B_t}$ on $[0,TN^2]$ is $O_T(N^{d+2})$. Bound $B_t$ by its initial value. Bound the moving count at each site by its initial count and all arrivals there in the free system without killing. The expected free arrivals are at most $C TN^2$ by translation. Sum with $w^{-1}$. Thus $\EE\sup_t\nnorm{G_t}=O_T(N^{d+4})$. The lattice Laplacian is bounded in this weighted norm. Equations (8) and (14) now give
+\[
+      \EE\sup_t\nnorm{M_t}=O_T(N^{d+4}),\qquad
+       \EE\sup_t\nnorm{Z_t}=O_T(N^{d+6}) .
+\]
+In particular $Z$ is Lipschitz in time in this norm at a random cost of expectation $O_T(N^{d+6})$, by $\partial_t Z=\Del_\lat Z+M$.
+
+\head{The needed initial estimate.}
+Write
+\[
+      \rt=1+\nnorm{g}
+          +D^{-1}\sup_{0\le s\le N^2}\nnorm{(H_s\xi)_-}.
+        \qquad\text{We will prove }\EE\rt\le C.                  \tag{15}
+\]
+We will only need a uniform initial bound on the indicated negative side of the potential. Positive excursions need a different treatment.
+
+\parttitle{heat}{7. Heat kernels and a weighted current estimate}
+\noindent Let $p_s(x)$ be the lattice kernel. With any fixed number $j$ of nearest-neighbor differences and integer $k\ge0$, we use
+\[
+ |\nabla^j\partial_s^k p_s(x)|
+ \le C_m(1+s)^{-(d+j+2k)/2}
+                      (1+|x|/\sqrt{1+s})^{-m}                    \tag{16}
+\]
+for every fixed positive integer $m$, with constants also depending on $j,k$. This follows by Fourier inversion on the torus. Write $\omega(\xi)=2\sum_i(1-\cos\xi_i)$. For $s\ge1$ the multiplier is a product of $j$ difference factors, $(-\omega)^k$ and $e^{-s\omega}$. Any $a$ derivatives in one Fourier coordinate are bounded by
+\[
+ C s^{(a-j-2k)/2}(1+\sqrt s|\xi|)^{C_a} e^{-cs|\xi|^2}.
+\]
+Indeed each difference vanishes to first order, $\omega$ to second order, and the first derivative of $\omega$ vanishes at zero. Use the product rule. Integrate for $a=0,m$, using integration by parts in the largest spatial coordinate for $a=m$. For $s\le1$ use bounded derivatives. The same Fourier change of scale and dominated convergence give
+\[
+                         p_{R^2}(y)\ge c R^{-d}
+                 \quad(R\ge1,\ |y|\le2R),                        \tag{17}
+\]
+by the positive limiting Gaussian on this compact set and positivity for bounded $R$.
+
+\head{Integrated kernel.}
+With $\nabla_e$ a neighbor difference, define
+\[
+           Q(y)=\sum_e\left(\int_0^{TN^2}|\nabla_e p_s(y)|\dd s\right)^2.
+\]
+Each integral is at most $Cl$ by (16). On a dyadic shell $R\le|y|<2R$, $R\ge1$, it is at most
+$C_m l R^{1-d}(1+R/N)^{-m}$.
+To see this sum (16) on time blocks with $1+s$ comparable to $r^2$ for dyadic $r\le C_T N$. The cost on each is $C r^{1-d}(1+R/r)^{-m-d}$. The logarithm allows for all blocks also in dimension one.
+
+\parttitle{bracket}{8. A bracket bounded by the occupation}
+\noindent By (17), enlarging the first shell to include the origin and taking $m$ large,
+\[
+   Q(y)\le C l^2\sum_{R=1,2,4,\ldots}
+       R^{2-d}(1+R/N)^{-30}p_{R^2}(y).
+\]
+Put $\mathfrak J_N=l^3\max(1,N^{2-d})$. The sum of the displayed coefficients including $l^2$ remains $O(\mathfrak J_N)$ even after multiplication by $(1+R^2/N^2)^4$.
+
+\head{One-sided averaging.}
+For all $s\ge0$,
+\[
+          P_s h(x)\le h(x)+C \rt (1+s/N^2)^4 w(x).              \tag{18}
+\]
+Indeed
+\[
+ P_s h-h=N^{-2}\int_0^sP_v g\dd v-D^{-1}H_s\xi .
+\]
+Use (14)--(15) for $s\le N^2$. For larger $s$ also split $D^{-1}H_s\xi=h+N^{-2}\int_0^{s-N^2}P_v g\dd v$. This proves (18).
+
+\head{The envelope.}
+Set
+\[
+        \CC=\sup_{0\le t\le TN^2}\nnorm{(G_t/D-2h)_+}.
+\]
+It is finite almost surely by the crude bounds and the finite mean of the absolute initial counts. For each fixed $t,x$,
+\[
+        Z_t(x)=\int_0^t\sum_y (H_{t-s}\delta_x)(y)\dd M_s(y).
+\]
+This follows from the definition by stochastic Fubini or summation by parts, integrating the deterministic heat kernel first. For spatial cutoffs pass by the isometry (9) and bounded sitewise first moments of $A_s$. The sum of squared kernel differences is finite by the preceding estimate on $Q$.
+
+The martingale on the right, with terminal $t,x$ fixed and variable upper integration limit, has jumps bounded by $Cl$ and terminal bracket at most
+\[
+       (Q*G_t)(x)\le C D \mathfrak J_N
+                           \big(h(x)+C'(\rt+\CC)w(x)\big).        \tag{19}
+\]
+For the first bound use (9) and the definition of $Q$ at all elapsed times. For the second use $G_t/D\le 2h+\CC w$, (14), (18) and the dyadic sum. One may bound the positive part of $h$ by $h+\rt w$ when increasing a coefficient. Choose $C'$ also large enough to keep the bracket bound nonnegative when $h<0$.
+
+\parttitle{exponential}{9. An exponential bound with random bracket}
+\noindent We claim that for a deterministic $\delta_N\to0$ and a nonnegative random $E_N$ with $\EE E_N\to0$,
+\[
+     |Z_t(x)|/D\le \delta_N h(x)
+              +\big[C\delta_N(\rt+\CC)+E_N\big]w(x)               \tag{20}
+\]
+for all $t\le TN^2$, $x\in\zz^d$. Here and below deterministic constants can depend on the fixed time horizon.
+
+For a compensated jump martingale $I$ with jumps bounded by $Cl$ and $0<\theta Cl\le1$,
+\[
+        \PP\{\pm I_t>\theta\langle I\rangle_t+z\}
+                                  \le e^{-\theta z} .
+\]
+Indeed $e^{\pm\theta u}-1\mp\theta u\le\theta^2 u^2$ on these jumps. Apply the jump formula to the exponential with the compensating bracket term and use the nonnegative local supermartingale property. For infinite sums of individual jump processes one may first restrict the martingale to finitely many edges. Its bracket is then bounded by the same full bracket. Pass by convergence at fixed terminal time.
+
+\head{Space and time grid.}
+Use this inequality in (19) with $\theta=N^{-1/8}/\mathfrak J_N$. This is admissible for large $N$. The part from the bracket after division by $D$ has the form in (20) with $\delta_N=C N^{-1/8}$. For the excess above this bound divided by $w(x)$, sum the two tail estimates over all sites and a time grid of mesh at most $N^{-16}$ with $O_T(N^{18})$ points. At a threshold $z$ with $\theta D z\ge1$ the sum is at most
+\[
+                        C N^{18+d}e^{-\theta D z/2}.
+\]
+Thus the expected positive excess on the grid is $O(l/(\theta D))=o(1)$ since $\mathfrak J_N/D\le l^3 N^{-1/2}$ by (10). The Lipschitz estimate in Section 6 costs at most $C N^{-16+d+6}/D$ in expectation between grid times. This proves (20). The bracket was kept random throughout.
+
+\parttitle{absorb}{10. Absorbing the estimate and stopping}
+\noindent Let $X$ start at $x$ and use $t\le TN^2$. Put
+\[
+ K_t(H')=\sup_{\tau\le t}\EW\left[-H'(X_\tau)
+                         +N^{-2}\int_0^\tau g(X_s)\dd s\right].
+\]
+This is a lattice stopping value with a fixed environment. Its notation includes the dependence on $x,g,N$. The supremum is measurable by rounding stopping times up to nested grids, since paths are right continuous and the reward has polynomial growth.
+
+\head{First pass.}
+Substitute (20) in the upper estimate of Section 5. The terminal contribution in (13) is bounded above by
+\[
+      -(1-\delta_N)h(X_\tau)+
+              [C\delta_N(\rt+\CC)+E_N]w(X_\tau).
+\]
+The first term is at most $\rt w(X_\tau)$ for large $N$. Also the running reward has expected absolute value at most $C\rt w(x)$ by (14). Adding back $h+Z_t/D$ at the starting point gives
+\[
+    G_t(x)/D\le(1+\delta_N)h(x)+
+                   C(\rt+\delta_N\CC+E_N+D^{-1}\nnorm L) w(x).
+\]
+Subtract $2h(x)$ and use $h\ge-\rt w$. Thus
+\[
+             \CC\le C(\rt+\delta_N\CC+E_N+D^{-1}\nnorm L).
+\]
+For all sufficiently large $N$ absorb $C\delta_N\CC$ on the left. By (15) we obtain $\EE\CC=O(1)$. At the end of Section 14 we verify (15) without using any occupation estimate.
+
+\head{Second pass.}
+Use (20) in both directions of the stopping comparison. With $E'_N\ge0$, $\EE E'_N\to0$, and $z_t(x)=Z_t(x)/D$,
+\begin{align}
+ G_t(x)/D&\ge h(x)+z_t(x)+K_t((1+\delta_N)h)-E'_N w(x),\notag\\
+ G_t(x)/D&\le h(x)+z_t(x)+K_t((1-\delta_N)h)+E'_N w(x).          \tag{21}
+\end{align}
+Here take $E'_N=C[\delta_N(\rt+\CC)+E_N+D^{-1}\nnorm L]$ using (14). We have retained the initial $z_t(x)$ explicitly. Its first moment on bounded rescaled regions tends to zero by (20) and the fixed-site moment estimate below.
+
+\parttitle{average}{11. The initial averages that suffice}
+\noindent In Sections 11--14 all randomness comes from the i.i.d.\ initial variables. We use (10) and the standing variance bound. We will prove (15) and, for $d=1,2,3$,
+\[
+  \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+       D^{-1}\EE\sup_{s\le\delta N^2}
+                 \nnorm{(H_s\xi)_-}\le C_d\limsup_N\theta_N.                       \tag{22}
+\]
+For all cases we also use a fixed-site estimate on the absolute value, uniform over the site. By independence, (16) and bounded variance,
+\[
+ \begin{aligned}
+ \|(P_s(\xi-e_N))(x)\|_{L^2(\PP)}&\le C(1+s)^{-d/4},\\
+ D^{-1}\EE |(H_{\delta N^2}\xi)(x)|
+               &\le C(\delta^\beta N^\kappa/D+\delta)
+                 \le C(\delta^\beta+\delta),\quad 0<\delta\le1 .
+ \end{aligned}                                                    \tag{23}
+\]
+This proves the fixed-site estimate needed in (21). A bound in expectation on a spatial box of side $N$ passes to the weighted supremum by summing over translates by $N\zz^d$ with weights $C/(1+|j|^6)$, $j\in\zz^d$. The same works for higher moment norms by the triangle inequality.
+
+\head{A heat block.}
+Let $R\ge1$, let $u$ be a centered stationary input, and consider $R^2\le s\le4R^2$. Write $P_s=P_{s-R^2/2} P_{R^2/2}$. On a box of side $R$ the supremum of the first kernel at displacement from the box center $y$ is at most
+\[
+                     C R^{-d}(1+|y|/R)^{-d-2}
+\]
+by (16), with bounded sum. Therefore the $L^j(\PP)$ norm of the supremum of $|P_s u|$ over the box and block is bounded by $C\|(P_{R^2/2}u)(0)\|_{L^j}$. For negative parts replace both expressions with their negative parts, by positivity. On $0\le s\le1$ the same holds at $R=1$ with $u$ on the right. Passing to a box of side $N\ge R$ costs at most $C (N/R)^{d/j}$ by summing $j$th powers.
+
+\parttitle{positive}{12. Positive excess and smooth scales}
+\noindent Taking the full signed input in the heat-block estimate at $R=N$ with $j=2$, and using (10), (23), gives $\EE\nnorm{g}\le C$ and even a uniform second moment. In dimension one apply the same estimate at each dyadic $R\le N$ using $j=2$. After time integration and division by $D$, the cost on the large box is bounded by
+\[
+                  C(R/N)^{\kappa-d/2}=C R/N .
+\]
+Include the initial unit block at the same cost as $R=1$. Summation gives (15) and (22) for $d=1$.
+
+\head{The positive excess in dimensions two and three.}
+Write $u=a_0-\EE a_0$. For $\theta\ge0$ and any nonnegative square-summable coefficients of finite sum,
+\[
+    \EE\exp\Big(-\theta\sum_y c_yu(y)\Big)
+                   \le\exp\Big(\tfrac12\theta^2\EE[a_0(0)^2]\sum_y c_y^2\Big).
+\]
+This follows by independence from $e^{-x}\le1-x+x^2/2$ on $x\ge0$ and $1+x\le e^x$. Thus for $j\ge2$ the $L^j$ norm of $(P_{R^2/2}u)_-(0)$ is at most $C\sqrt j R^{-d/2}$ by the Gaussian upper tail. Use the block argument with
+\[
+             j=\lceil 2+d\log(N/R)\rceil .
+\]
+The resulting cost in expected supremum on a box of side $N$, after integration and division by $D$, is at most
+\[
+                     C\sqrt{1+\log(N/R)} (R/N)^\kappa .          \tag{24}
+\]
+Indeed $N^\kappa\le D$ and $(N/R)^{d/j}\le e$. The initial unit block satisfies the analogous estimate. Dyadic summation of (24) is bounded, and the partial sum over $R\le\sqrt\delta N$ tends uniformly to zero as $\delta\downarrow0$. A block cut short by the specified horizon costs no more.
+
+\head{Remaining input.}
+The deterministic mean in (10) is nonnegative. It remains to control the positive excursions of the centered clipped stationary excess in its integrated heat average.
+
+\parttitle{large}{13. Clipped excess above mesoscopic scales}
+\noindent Let $u=(b_0\wedge b_N)-\EE(b_0\wedge b_N)$ in dimensions two and three. Put
+\[
+       R_0=N/l^{16}\ (d=2),\qquad R_0=N^{1/8}\ (d=3).
+\]
+Work with sufficiently large $N$ that $1\le R_0\le N$. For $R\ge R_0$ the pointwise block input satisfies
+\[
+       \|(P_{R^2/2}u)(0)\|_{L^j}
+           \le C\big(\sqrt j R^{-d/2}+j b_N R^{-d}\big).
+\]
+Indeed a sum of independent centered bounded variables with total variance at most $V$ and individual absolute bound $a$ has two-sided tail at most $2\exp[-c\min(z^2/V,z/a)]$. Apply the exponential inequality for bounded increments, or expand the exponential up to the variance for parameters up to $1/a$ and optimize. Integrating the tail gives the moment bound with $V\le C R^{-d}$ and $a\le C b_N R^{-d}$ by (16).
+
+\head{Summation.}
+Take $R=2^i R_0$ for $i\ge0$ with $R\le N$, cutting the last time block short. With the choice of $j$ in Section 12 the cost is (24) plus
+\[
+             C(1+\log(N/R))\,\frac{b_N}D\, R^{2-d}.              \tag{25}
+\]
+In dimension two there are $O(1+\log l)$ terms and $b_N/D=O(1/l)$. Thus their sum in (25) is $O((1+\log l)^2/l)=o(1)$. In dimension three $b_N/D=O(1)$ and the sum in (25) is $O(l/R_0)=o(1)$. This proves the needed large-scale bounds for the centered negative excess. All estimates so far on that excess even control absolute values.
+
+\head{The short block.}
+On $0\le s\le R_0^2$ the maximum of a single term may dominate the bound from the exponential moment. We handle such terms by counting nearby pairs of rare sites.
+
+\parttitle{rare}{14. The short block and rare sites}
+\noindent Put $a_N=D/l^5$. Split the clipped stationary excess into the two nonnegative variables
+\[
+       u_s=(b_0\wedge b_N)\ind_{\{b_0\le a_N\}},\qquad
+       u_b=(b_0\wedge b_N)\ind_{\{b_0>a_N\}} .
+\]
+Here $s,b$ label the two pieces only. First center the small piece. For $h'\le R_0^2$ the weighted sum $(H_{h'}(u_s-\EE u_s))(x)/D$ has total variance at most $C R_0^{2\kappa}/D^2$ by (23). Each summand has absolute bound at most $C l^{-4}$ since
+\[
+       \sup_{y,\ h'\le N^2} (H_{h'}\delta_0)(y)
+             \le C l\ (d=2),\qquad \le C\ (d=3)
+\]
+by (16). On a box of side $N$ and at integer times up to $R_0^2$ take the maximum by the preceding tail bound over $O(N^{d+2})$ choices. Its expected absolute supremum is at most
+\[
+             C\big(\sqrt l\,R_0^\kappa/D+l^{-3}\big)=o(1).
+\]
+Between times use positivity and the operator sup norm of $P_t$ to bound the additional cost by $2a_N/D$.
+
+\head{Large sites.}
+By the second moment the probability that a site contributes to $u_b$ is at most $p_N=C l^{10}/D^2$. Enlarge a box of side $N$ by distance $2R_0 l^2$. Count sets of $k$ distinct such sites in the enlarged box of diameter at most $2R_0l^2$, with $k=2$ in dimension two and $k=5$ in dimension three. The expected count is bounded by
+\[
+ C N^d(R_0 l^2)^{d(k-1)} p_N^k
+ \le \begin{cases}
+   C l^{-8},&d=2,\\
+   C N^{-1/2}l^{74},&d=3 .
+  \end{cases}
+\]
+Indeed the first site costs the box volume, all others the volume near it, and the sites are independent. We used $D\ge N^\kappa$.
+
+\parttitle{rareend}{14.1. Completion of the initial estimates}
+\noindent At every observation point in the original box, the number of large sites within distance $R_0 l^2$ is at most $k-1$ plus the count in Section 14. Each such site contributes at most $C_d\theta_N$ to $(H_{h'}u_b)(x)/D$ by the single-site bounds and (10). The contribution of sites farther than $R_0 l^2$ is bounded deterministically by
+\[
+             (b_N/D)R_0^2
+             \sup_{s\le R_0^2}\PP_0(|X_s|>R_0l^2)=o(1).
+\]
+Indeed tilting a coordinate of the walk by $\pm1/R_0$ gives a bound $C e^{-cl^2}$ for the probability. Centering $u_b$ costs at most
+\[
+       R_0^2\EE u_b/D\le C R_0^2/(D a_N)=o(1)
+\]
+by the second moment and the choice of scales. Consequently the expected absolute supremum of the integrated centered negative excess on this first block after normalization is at most $C_d\theta_N+o(1)$. Only the single-site heat estimate and the fixed $k$ enter its leading constant.
+
+Combining Sections 11--14 gives (15) and (22). No moment bound on the maximum of the positive tail over the whole box entered this proof.
+
+\head{Upper bound in (5a).}
+Section 10 gives $G_{N^2}(0)/D\le2h(0)+\CC$ with bounded expectation on the right by (23) and (15). For the basic cutoff this yields for the original system
+\[
+         S(N^2)\le C \mathcal D(N^2),\qquad
+                       \rho(t)\le S(t)/t .                        \tag{26}
+\]
+The latter uses monotonicity. In dimension one $\mathcal D(N^2)\ge N^\kappa$ suffices for this direction. The matching lower bound is given in Section 20. The proof so far did not use the smooth-input or particle limit.
+
+\parttitle{clippedstop}{14.2. Occupation of the clipped system}
+\noindent The estimates above show for each choice satisfying (10) that
+\[
+           D^{-1}\EE|G_{N^2}(0)-W_{N^2}(\xi,0)|\to0              \tag{26a}
+\]
+for the clipped counts and signed input. Here $W$ is the stopping value of (5a). For $t=N^2$, Dynkin's formula for $h$ gives
+\[
+                  W_t(\xi,x)/D=h(x)+K_t(h).
+\]
+Indeed $\Del_\lat h=g/N^2-\xi/D$. These stopping times may use the initial field, and the value does not change if the entire particle history is also available as a fixed parameter independent of the walk.
+
+\head{Terminal perturbations.}
+At $x=0$, for $1/2\le a\le2$, a policy within $\eta>0$ of $K_t(ah)$ satisfies
+\[
+         a\EW h(X_\tau)\le a h(0)+C\nnorm g+\eta,
+\]
+since immediate stopping is allowed and (14) controls the running reward. Also $\EW h(X_\tau)\ge-C\rt$. Compare the policies for $a$ and $1$ in the two problems, then let $\eta\downarrow0$. We get
+\[
+    |K_t(ah)-K_t(h)|\le C |a-1|\big(|h(0)|+\rt\big).
+\]
+Its expectation tends to zero for $a=1\pm\delta_N$. Thus (21), (23) and the expected error bound in Section 10 imply (26a). This argument keeps large positive peaks of $h$ out of the supremum estimates.
+
+\head{Next steps.}
+Assume $R(N^2)\to0$ through Section 19. Work with the cutoff in (11) and $D=N^\kappa$. Section 20.1 later transfers (26a) to arbitrary original tails by a different choice of cutoff.
+
+\parttitle{smooth}{15. Initial convergence at a fixed heat cutoff}
+\noindent Let $0<\delta<1$ be fixed. Write $h^\delta=D^{-1}(H_{N^2}-H_{\delta N^2})\xi$. Interpolate fields from the rescaled lattice in space by multilinear interpolation. Locally uniformly in law,
+\[
+       (h^\delta,g)\ \longrightarrow\
+       (h^\delta_*,g_*)=
+       \sqrt v\left(\int_\delta^1 P_s^{\rm c}\Wh\dd s,\ P_1^{\rm c}\Wh\right).
+                                                                    \tag{27}
+\]
+Include finitely many cutoffs and initial signed tests. The sum $N^{-d/2}\sum_x \xi(x)\varphi(x/N)$ converges jointly with (27) to $\sqrt v\,\Wh(\varphi)$.
+
+\head{Finite-dimensional convergence.}
+Consider $X_N(s,x)=N^{d/2}(P_{N^2s}\xi)(x)$ for $s\in[\delta,1]$, with spatial argument in lattice units on the right. Its mean tends uniformly to zero by (11). The centered site variables have variances tending to $v$ and are uniformly square integrable by domination by the original counts. All individual coefficients in fixed linear combinations of the heat averages and tests are $O_\delta(N^{-d/2})$ by (16), with bounded sum of squares. Thus the Lindeberg condition holds. The covariance limits follow by the heat semigroup identity and the scaled local limit in (17), or by Riemann sums with (16). This gives the claimed common Gaussian input.
+
+\head{Uniformity and moments.}
+On this time strip each fixed number of scaled lattice differences $N\nabla$ and time derivatives of $X_N$ has uniformly bounded pointwise second moment by (16). In particular on each box of side $N$ the suprema of the field and its first scaled differences and time derivative have bounded $L^2(\PP)$ norms, uniformly in the location. To see this telescope from a corner of the space-time box in each coordinate, using integration in time. Expanding the product of the four or fewer telescoping identities bounds a supremum by sums of absolute mixed differences or derivatives over faces, each with the factors $1/N$ for summed spatial indices. Use the triangle inequality in $L^2(\PP)$ on these sums. For first derivatives apply the same reasoning to the differentiated input.
+
+\parttitle{smoothstop}{15.1. Stopping for the smooth inputs}
+\noindent These estimates give tightness on compact sets. Summation over spatial boxes as in Section 11 gives a uniform second moment for the weighted suprema, with the contribution of exterior boxes tending to zero uniformly in $N$. This proves (27), also for weighted convergence in law using weight $1+|x|^6$ in rescaled coordinates. The same estimates apply to $N^2\Del_\lat h^\delta=X_N(1)-X_N(\delta)$.
+
+For $s>0$ let $K_{N^2s,k}$ denote the stopping value of Section 10 with stopping restricted to $k+1$ evenly spaced times including both endpoints. The joint limits for any finite set of such $s,k$, including unrestricted stopping, are
+\begin{align}
+ h^\delta+K_{N^2s,k}(h^\delta)&\ \Longrightarrow\
+                        h^\delta_*+K^{\rm c}_{s,k}(h^\delta_*),\notag\\
+ h^\delta+K_{N^2s}(h^\delta)&\ \Longrightarrow\
+                        h^\delta_*+K^{\rm c}_s(h^\delta_*).        \tag{28}
+\end{align}
+Here $K_s^{\rm c}$ uses the independent Brownian motion from zero added to its starting point, terminal reward minus the argument of $K_s^{\rm c}$, and running reward $g_*$. The convergences are locally uniform in law and include the initial tests of (27).
+
+\head{Proof.}
+For the restricted value start with $-h^\delta$. At each step take the maximum with $-h^\delta$ after applying $P_{N^2s/k}$ and adding $\int_0^{s/k} P_{N^2v}g\dd v$. The analogous recursion holds in the limit. With locally uniform convergence of inputs and bounded weighted norms, convergence of these operations follows from the walk central limit theorem and higher displacement moments for the tails, uniformly for starting points on compact sets. Indeed for any convergent sequence of rescaled starting points the semigroup averages converge, and the running integral follows by domination. Iterate a fixed number of times. One can apply this argument in a convergent coupling for (27).
+
+\head{The unrestricted value.}
+Round a stopping time up to the next grid time. The resulting delay is known at the earlier stop. The expected change in the running reward is at most $C s\,\nnorm{g}w(x)/k$ by (14).
+
+\parttitle{brownian}{16. The Brownian reward and the initial potential}
+\noindent For the terminal reward use $P_u h^\delta-h^\delta=\int_0^uP_v\Del_\lat h^\delta\dd v$ conditionally at the stopping time. The resulting bound in weighted norm is $C(s/k)\nnorm{N^2\Del_\lat h^\delta}$. Thus for fixed $\delta$ the grid error tends to zero in expected weighted norm uniformly in $N$. The same argument applies to $h^\delta_*$ and Brownian motion. This proves (28). The suprema on each compact set in (28) have a uniform second-moment bound, by (14) and Section 15.
+
+\head{Removing the smooth cutoff in the Brownian problem.}
+We have
+\[
+        h^0_*=\sqrt v\,(P_1^{\rm c} H-H),\qquad
+        g_*=\sqrt v\,\Del P_1^{\rm c} H .
+\]
+Indeed $\Del H=\Wh$. By (5) of \emph{Slow-Endpoint}, $h^\delta_*\to h^0_*$ in expected weighted norm as $\delta\downarrow0$. Hence the right sides in (28) converge in expected local supremum with the same limit taken in their terminal rewards. With no restriction on stopping the limiting value is
+\[
+         h^0_*+K^{\rm c}_s(h^0_*)=\sqrt v\,(\Ur(s)-H).             \tag{29}
+\]
+To check the sign, the smooth function $\sqrt v P_1^{\rm c}H$ has expected increment up to a bounded stopping time equal to the expected integral of $g_*$. These terms cancel the smooth part of $h^0_*$ at the start and the stop. Only the expected increment of $\sqrt v H$ remains to be maximized. For the restricted grid the same cancellation holds. Rounding as in Section 3 of \emph{Slow-Endpoint} gives convergence of these restricted Brownian values to (29) as $k\to\infty$.
+
+\head{Order of approximation.}
+First send $N$ to infinity for fixed $\delta$ and fixed lower grid size $k$. Then send $\delta$ to zero, followed by $k\to\infty$. The upper stopping value in (28) is already unrestricted. Its auxiliary rounding uses a separate grid size sent to infinity at a fixed cutoff.
+
+\parttitle{squeeze}{17. Occupation versus the smooth values}
+\noindent Fix a macroscopic time $s>0$, write $t=N^2s$ and put $r^\delta=h-h^\delta$. Define on the lattice
+\[
+         V_N=h^\delta+K_t(h^\delta),\qquad
+         V_{N,k}=h^\delta+K_{t,k}(h^\delta).
+\]
+The error estimates below hold uniformly on each rescaled compact set. From (20), (23) and the first pass in Section 10, $\EE|z_t(x)|=o(1)$ there. Also $\EE|r^\delta(x)|\le C(\delta^\beta+\delta)$ at every site by (23).
+
+\head{Upper bound.}
+For the terminal contribution in the upper bound in (21) use
+\[
+       -(1-\delta_N)h\le -h^\delta+(r^\delta)_-
+                                         +\delta_N|h^\delta|
+\]
+for large $N$. Thus by (14), (22) and the weighted moment bound at fixed cutoff,
+\[
+       \lim_{\delta\downarrow0}\limsup_N
+                 \sup_x\EE\big(G_t(x)/D-V_N(x)\big)_+=0 .         \tag{30}
+\]
+The supremum here and below is on the chosen rescaled compact set. This estimate avoids a supremum of the positive spikes of the terminal potential.
+
+\head{Lower bound.}
+Use a maximizing grid policy for $K_{t,k}(h^\delta)$ in the lower bound of (21). Changing the terminal argument to $(1+\delta_N)h$ costs at most $\delta_N |h^\delta|+2|r^\delta|$ at the selected point. For $r^\delta$ sum the absolute values at all $k+1$ potential times of the independent walk and use (23). Even though the selected time depends on the field, each deterministic-time walk position is independent of the initial input. This costs at most $C(k+1)(\delta^\beta+\delta)$ in joint expectation. Thus for fixed $k$,
+\[
+       \lim_{\delta\downarrow0}\limsup_N
+                \sup_x\EE\big(V_{N,k}(x)-G_t(x)/D\big)_+=0 .       \tag{31}
+\]
+This is the step that allows an unrestricted square-integrable positive tail.
+
+\parttitle{integrated}{17.1. Integrated counts and their expectations}
+\noindent Since $V_N\ge V_{N,k}$, the two estimates imply
+\[
+ \lim_{k\to\infty}\limsup_{\delta\downarrow0}\limsup_N
+     \sup_x\EE\big|G_t(x)/D-V_N(x)\big|=0 .                       \tag{32}
+\]
+Indeed the extra term is the expected difference $V_N-V_{N,k}$. For fixed cutoff and grid size it converges locally uniformly in expectation by (28) and the bounded second moments. Now use (29) in the stated order. The expected supremum of $V_N-V_{N,k}$ on any compact set also tends to zero in these successive limits.
+
+For the clipped system and every smooth compactly supported $\varphi$ we get jointly for finite lists of times and tests
+\[
+ \begin{split}
+   N^{-d}\sum_x\varphi(x/N)G_{N^2s}(x)/D
+      \ \Longrightarrow\
+       \sqrt v\int_{\R^d}\!\!\varphi(y)\big(\Ur(s,y)-H(y)\big)\dd y .
+ \end{split}                                                       \tag{33}
+\]
+The same holds for the values at the origin without spatial averaging. To see this use (32) to replace the variable by the smooth-input value, apply (28) and Riemann sums, and then (29). Bounded Lipschitz tests suffice for convergence in law. First moments converge by the same replacement and uniform integrability at fixed cutoff. The initial charge tests in (27) can be kept jointly throughout.
+
+\head{Return to the original system.}
+By (6) the expected error on each occupation in (33), including at a fixed site, is at most $C N^2 e_N/D=o(1)$. For the initial signed tests the expected absolute error is $O(N^{d/2}e_N)=o(1)$ as well. Therefore (33) and the expectation statements hold for the original input.
+
+\head{Uniform time convergence.}
+For $\varphi\ge0$ the left side of (33) is a nondecreasing continuous function of $s$. Its limit is continuous starting at zero. Finite time grids and monotonicity therefore give convergence in law in the uniform topology on compact time intervals, jointly for finite or countable determining collections. General smooth tests are differences of nonnegative ones.
+
+\parttitle{density}{18. Recovery of the density}
+\noindent At the origin (33) and its expectation statement give
+\[
+     \frac{S(N^2s)}{N^\kappa}
+          \longrightarrow \sqrt v\,\frac{\coef_d(1,0)}{\beta}s^\beta .
+\]
+Keep $t=N^2s$ with $s>0$ fixed. Since $\rho$ is nonincreasing, for $0<h<1$ we have
+\[
+  \frac{S(t+ht)-S(t)}{ht}\le\rho(t)
+                   \le\frac{S(t)-S(t-ht)}{ht}.
+\]
+Multiply by $t^\alpha$, use the preceding limits at $s$ and $(1\pm h)s$, and let $h\downarrow0$. This proves the subsequence statement of Section 2.1. It proves (1) for the full limit whenever $R_*=0$.
+
+\head{Time integrals for the moving measures.}
+By $\kappa=2-d/2$ the left side of (33) is
+\[
+                    \int_0^s \langle\AN(v),\varphi\rangle\dd v .
+\]
+Its limit is the time integral of the moving measure in (4) by Section 6.1 of \emph{Slow-Endpoint}. There is no contribution at time zero in the integrated limit. The expectation convergence from (33) gives uniform control of integrals up to any fixed time over spatial compact sets.
+
+\head{The signed measures.}
+Write $\Delta_N\varphi(x/N)=N^2\Delta_\lat(\varphi(\cdot/N))(x)$. Applying (8) to the original system gives
+\[
+ \langle\AN(s)-\BN(s),\varphi\rangle
+  =\langle\XiN,\varphi\rangle+
+    \int_0^s\langle\AN(v),\Delta_N\varphi\rangle\dd v+M_s^N,
+                                                                    \tag{34}
+\]
+where $\XiN$ is its initial signed measure. For a smooth compactly supported test and a fixed horizon $T$, the expected quadratic variation satisfies, by (9),
+\[
+    \EE\langle M^N\rangle_T
+       \le C_\varphi N^{-d} N^d N^{-2} S(TN^2)
+       = O_T(N^{-d/2}).
+\]
+Use the maximum inequality to remove this term uniformly in time.
+
+\parttitle{path}{19. Fixed times for the stationary species}
+\noindent In (34) the replacement of $\Delta_N\varphi$ by $\Delta\varphi$ costs $o(1)$ in expected time-integrated absolute value by Taylor's formula and the compact mass bound of Section 18. Thus the initial signed test, the integrated moving tests and the signed tests converge jointly in law, with uniform convergence of the time paths in a convergent coupling. The limit of (34) is
+\[
+ \begin{aligned}
+ \sqrt v\left(\Wh(\varphi)
+      +\int(\Ur(s)-H)\Del\varphi\right)
+      &=\sqrt v\langle \Del\Ur(s),\varphi\rangle\\
+      &=\sqrt v\left(\int\fr(s)\varphi-\langle\nr(s),\varphi\rangle\right)
+                         \qquad(s>0).
+ \end{aligned}
+\]
+Here the initial limit in (27) uses the same $\Wh$ as the Brownian value. At time zero the signed test limit is $\sqrt v\,\Wh(\varphi)$.
+
+\head{Monotone counts.}
+Subtract the time integral of (34) from (33) to get convergence of the integrated stationary tests to those of $\sqrt v\,\nr$. For nonnegative $\varphi$ the instantaneous stationary test is nonincreasing in time. On a compact positive interval bound each value between its right and left averages over length $\eps$ using a slightly enlarged interval. The convergence of primitives is uniform and the limiting instantaneous tests are continuous by \emph{Slow-Endpoint}, Section 6.1. After shrinking $\eps$ we get uniform convergence of the instantaneous stationary tests. Restore the signed tests to obtain the moving tests as well.
+
+\head{Path formulation.}
+These arguments may be carried out first on a countable family of smooth tests, including Laplacians and nonnegative compact majorants of increasing balls. Use joint convergence of the primitive paths, the initial data and the vanishing errors, in a countable product of continuous or c\`adl\`ag test-path spaces. The limits are continuous, so a convergent representation gives uniform convergence there. The majorants give compact mass bounds uniformly on each positive interval. Uniform approximation of continuous compact tests now gives (4). No continuity of the initial separate phase measures was assumed.
+
+\parttitle{marks}{20. Stopping before the largest traps}
+\noindent Return to the original input in all dimensions. For any $t$,
+\[
+               \EE W_t(\xi,0)\le S(t).                            \tag{35}
+\]
+Indeed condition (8) on the full initial input. The martingale has conditional mean zero and the conditional moving occupation $\bar G$ satisfies
+\[
+          \partial_s\bar G=\Del_\lat \bar G+\xi+\bar B_s,
+                       \qquad\bar G\ge0,\quad\bar B_s\ge0 .
+\]
+Apply the backward heat formula as in (13) at any walk stopping time. The conditional fields have polynomial growth by Section 6, applied directly to the original free paths without clipping. The value is measurable by the rounding argument of Section 10.
+
+\head{Marking convention.}
+For $0<q<\PP(\xi<0)$ mark the fraction $q$ with largest $\xi_-$ independently at each site, randomizing ties. Equivalently first sample independent Bernoulli marks of parameter $q$, an independent i.i.d.\ field $\zeta$ with the unmarked conditional law of $\xi$, and a further independent field of marked values. The actual field equals $\zeta$ off the marks and is at most $\zeta$ everywhere. In particular
+\[
+                \EE\zeta(0)=\frac{m(q)}{1-q}.
+\]
+In all applications $q\to0$. Let $\sigma$ be the first time the walk visits a mark, allowing time zero. Then
+\[
+       \PP(\sigma\le t)\le 2tq/J_t .                              \tag{36}
+\]
+Each site hit by $t$ contributes conditional expected occupation at least $J_t$ by $2t$ from its first visit onward. Sum to bound the expected range and use the independent marks.
+
+Take $q=q(t)$ and stop at $t\wedge\sigma$ in (35). Until the stop the integrand equals $\zeta(X_s)$. As the stop is independent of $\zeta$, this gives
+\[
+  S(t)\ge \EE(t\wedge\sigma)\,\EE\zeta(0)\ge \tfrac34 t m(q(t)).
+                                                                    \tag{37}
+\]
+Randomization beyond $\xi$ is valid by conditioning on the enlarged input before optimizing. A diffusive lower bound is given in Section 20.2.
+
+\parttitle{markcost}{20.1. Precision for arbitrary tails}
+\noindent Write $t=N^2$, $D=\mathcal D(t)$. In dimension one (26a) already suffices. Otherwise fix $M>16$ and clip at
+\[
+                  b_N=\lceil M D/J_t\rceil .
+\]
+The basic quantile satisfies $b(q(t))\le 8D/J_t$. Thus this cutoff meets (10). Mark just the sites with $\xi_->b_N$, a fraction $p$ satisfying
+\[
+        p\le q(t),\quad b_Np\le m(q(t)),\quad
+       \PP(\sigma\le t)\le 2tp/J_t\le2/M .
+\]
+If $p=0$ there is no comparison to make. Use Section 20 with $p$ as marking fraction and let $\xi'$ be the clipped signed input. Then $\xi\le\xi'\le\zeta$. Walk values are monotone and
+\[
+ \EE W_t(\zeta,0)
+ \le \EE W_t(\xi,0)+t\EE(\zeta-\xi)(0)\le C D,                  \tag{38}
+\]
+by bounding the additional nonnegative integrand over the whole time interval, using (26), (35) and $m(p)\le m(q(t))$. The constant is independent of $M$.
+
+Take an almost optimal policy for $\xi'$ and stop it also at $\sigma$. Before $\sigma$ the integrands agree. The possible expected loss from $\sigma$ onward is bounded above by
+\[
+ \EE[\ind_{\{\sigma\le t\}} W_t(\zeta,X_\sigma)]\le C D/M .
+\]
+Condition at $\sigma$ on the environments and the past of the walk. Any continuation has horizon at most $t$, and its integrand is at most $\zeta$. For the average bound use independence of $(\sigma,X_\sigma)$ from $\zeta$ and translation. This proves $\EE(W_t(\xi',0)-W_t(\xi,0))\le C D/M$. Since $G\le G'$ under clipping, (26a) gives
+\[
+ \EE (G_t(0)-W_t(\xi,0))_+\le o_M(D)+C D/M.
+\]
+Here $o_M(D)/D\to0$ at fixed $M$. By (35) the absolute error costs at most twice this much. Sending $M\to\infty$ proves the second claim of (5a).
+
+\parttitle{gridlower}{20.2. A lower bound that uses the variance}
+\noindent Let $u_N$ be any centered i.i.d.\ input in each row with variance tending to $v$ and uniformly integrable squares. For $a\ge0$ consider the expected value
+\[
+ Q_{N,k}(a)=\EE\sup_{\tau\in\mathcal T_{N,k}}\mathbb E_0\!
+ \left[N^{-\kappa}\int_0^\tau u_N(X_s)\dd s-a\tau/N^2\right]
+\]
+with $\mathcal T_{N,k}$ the walk stopping times on the grid $jN^2/k$, $0\le j\le k$. For fixed $k$,
+\[
+ Q_{N,k}(a)\ \longrightarrow\
+ Q_k(a)=\EE\sup_{\tau\in\mathcal T^{\rm c}_k}
+     \EM[\sqrt v(H(B_\tau)-H(0))-a\tau],                         \tag{39}
+\]
+using the Brownian grid $j/k$. Indeed use the identity in Section 14.2 with $D=N^\kappa$ and the deterministic running cost added. No particle estimates are needed for this identity. Apply Sections 15--16 at fixed cutoff. The errors at the starting and terminal positions on removing the cutoff are bounded in expectation by $C(k+2)\delta^\beta$ by (23), summing over the deterministic grid positions as in Section 17. This works in both directions, including for the optimal policy with the uncut field.
+
+\head{Consequences.}
+Write $Q(a)$ for the unrestricted Brownian value in expectation, so $Q_k(a)\to Q(a)$ and $Q(0)=V$ by Section 16. With $u_N=\xi$ and $a=0$ in (39), use (35) to get
+\[
+                  \liminf_{t\to\infty}t^{-\beta}S(t)\ge V .
+\]
+Together with (37) and (26) this completes the order theorem (5a).
+
+Moreover $Q(0)-Q(\sqrt v)=\gamma_d\sqrt v$ for a strictly positive dimensional constant $\gamma_d$. For a fixed field with strictly positive unpenalized value, equality of the two conditional values would give nearly optimal times with mean duration tending to zero. Their expected increments tend to zero by continuity, polynomial growth and the integrable Brownian maximum bound. This is impossible. Such fields have positive probability since $V>0$.
+
+\parttitle{upperexcess}{20.3. Upper bound on the excess}
+\noindent Suppose $R_*<\infty$. For $d=1$ use $R_*=0$, proved in Section 21, and Section 18. In the two other dimensions use the basic quantile cutoff but $D=N^\kappa$. Then $\theta_N\le8R(N^2)$ and $\mu_N=N^{d/2}e_N\le R(N^2)$. These choices meet (10). By (26a), the order coupling and monotonicity in the running reward,
+\[
+       \frac{S(N^2)}D\le
+          \frac{\EE W_{N^2}(\xi-e_N,0)}D+\mu_N+o(1),             \tag{40}
+\]
+where $\xi$ on the right is the clipped input.
+
+\head{Uniform terminal bound on the negative side.}
+The centered inputs on the right have variance tending to $v$ and uniformly integrable squares. Put $h,g$ as in Section 5 using $\xi-e_N$ and put $h^\delta$ as in Section 15 with the same centering. In the stopping identity of Section 14.2, replacing $h$ with $h^\delta$ at the starting site costs at most $C\delta^\beta$ in expectation. For an upper bound the terminal loss is at most
+\[
+  \mathbb E_0\big[(h-h^\delta)_-(X_\tau)\big]
+              \le C_d\nnorm{(h-h^\delta)_-}
+                   \qquad(\tau\le N^2).
+\]
+The expected weighted norm on the right has successive upper limit at most $C_d\limsup_N\theta_N$ by (22). Centering adds at most $\delta\mu_N$. The constant is dimensional since only the contribution of at most $k-1$ large sites in Section 14.1 survives the two limits. Terms involving the initial moments disappear there.
+
+By (28)--(29) the expected smooth value at the origin tends to $V$ when taking $N\to\infty$ and then $\delta\downarrow0$. This reasoning used only the centered cutoff convergence and the one-sided estimate. It does not assume (11). Taking the upper limit in (40) proves $U\le V+C_d R_*$.
+
+\parttitle{lowerexcess}{20.4. The gain from avoiding the largest traps}
+\noindent Assume $0<R_*<\infty$. Choose $t_j\to\infty$ with $R(t_j)\to R_*$. Fix $0<\lambda<1$, set $T=\lambda t_j=N^2$ and mark the fraction $q=q(t_j)$ as in Section 20. For $u_N=\zeta-\EE\zeta(0)$ the assumptions of (39) hold since $q\to0$. The scaled mean of the unmarked input is
+\[
+                  \mu=T^\alpha\EE\zeta(0)\longrightarrow
+                                      \lambda^\alpha R_*.
+\]
+Let $\tau$ maximize the unpenalized grid value in (39), which exists by the finite recursion. Then
+\[
+ \sqrt v\,\EE(\tau/T)\ge Q_{N,k}(0)-Q_{N,k}(\sqrt v).
+\]
+For every sufficiently large fixed $k$ the lower limit of $\EE(\tau/T)$ is at least $\gamma_d/2$ by (39) and Section 20.2.
+
+\head{Interrupt the policy at a mark.}
+Apply (35) at $\tau\wedge\sigma$. The full policy on $\zeta$ earns $Q_{N,k}(0)+\mu\EE(\tau/T)$ in normalized expectation. As in Section 20.1 the expected loss at interruption is at most $\PP(\sigma\le T)\EE W_T(\zeta,0)/T^\beta$. By the first inequality in (38) and (35) this gives
+\[
+ \frac{S(T)}{T^\beta}\ge Q_{N,k}(0)+\mu\EE(\tau/T)
+       -\PP(\sigma\le T)\left(\frac{S(T)}{T^\beta}+\mu\right).   \tag{41}
+\]
+By (36) the probability is at most $\lambda J_{t_j}/(4J_T)$, with upper limit at most $C_d\lambda$ since $d=2,3$. First take limits along $j$ then send $k\to\infty$. We get
+\[
+ U\ge V+\tfrac12\gamma_d\lambda^\alpha R_*
+                      -C_d\lambda(\sqrt v+R_*)
+\]
+using Section 20.3. Choose $\lambda^\beta=c_d R_*/(\sqrt v+R_*)$ with $c_d$ sufficiently small. This proves the lower bound in (5b).
+
+\parttitle{tailtest}{21. From quantiles to the tail conditions}
+\noindent In dimension one $q(t)\asymp t^{-1/2}$. Since the quantile $b$ is square integrable, $m(q)=o(\sqrt q)$ by Cauchy--Schwarz. This gives $R_*=0$.
+
+For $d=2,3$ the function $q(t)$ decreases continuously to zero. This follows also from strict decrease of $p_t(0)$ by Fourier inversion. Write $q=q(t)$ for large $t$. By (16)--(17),
+\[
+ t^\alpha\asymp_d
+ \begin{cases}
+   \sqrt{\log(1/q)/q},&d=2,\\
+   q^{-3/4},&d=3 .
+ \end{cases}                                                     \tag{42}
+\]
+Put $B=\limsup_{L\to\infty}T(L)F(L)$. For each large $L$ with $F(L)>0$ choose $t$ so $q(t)=F(L)$. Since $m(q)\ge qL$ and $\log(1/F(L))\ge\log L$ eventually by the second moment, this gives $R_*\ge c_d B^\beta$.
+
+For $B<\infty$ and fixed $b'>B$ use
+\[
+          m(q)\le qh+\int_h^\infty F(z)\dd z
+                      \le qh+b'\int_h^\infty\frac{\dd z}{T(z)}
+\]
+for sufficiently large $h$. In dimension three choose $h=(b'/q)^{1/4}$. In dimension two choose $h=\sqrt{b'/(q\log(1/q))}$, so $\log h\sim\tfrac12\log(1/q)$. Equation (42) gives $R_*\le C_d (b')^\beta$. Let $b'\downarrow B$ to prove the comparison in Section 2.2.
+
+Thus $R_*=0$ is exactly (2). Its sufficiency follows from Sections 18--19. If $R_*>0$, (5a)--(5b) imply $U>V$, contradicting the integrated consequence of (1). Finally $\rho(t)\le S(t)/t$, and an upper order bound on $\rho$ gives the corresponding upper order on $S$ by integration. This proves (5).
+
+\parttitle{power}{21.1. Power tails and the two-dimensional limit}
+\noindent In dimension three $F(L)=O(L^{-p})$, $2<p\le4$, gives $m(q)=O(q^{1-1/p})$ by integration with $h=q^{-1/p}$. Under the two-sided assumption in (3), $m(q)\ge c q^{1-1/p}$ by taking $L=cq^{-1/p}$ with $F(L)\ge q$. Since $q(t)\asymp 1/t$, (5a) gives
+\[
+             c t^{1/p}\le S(t)\le C t^{1/p}.
+\]
+The upper bound alone uses only the upper tail. To obtain the lower density bound under both hypotheses take $K>1$ with $cK^{1/p}>2C$. Then $(K-1)t\rho(t)\ge S(Kt)-S(t)\ge C t^{1/p}$. This completes (3). Pure examples can be obtained by assigning a small common multiple of $k^{-1-p}$ to $(0,k)$, $k\ge1$, balancing the mean with $(1,0)$ and filling the remaining probability with $(0,0)$.
+
+\head{A compulsory subsequence in dimension two.}
+For every square integrable quantile one has
+\[
+            \int_0^1\!\left(\frac{m(q)}q\right)^2\dd q
+                                   \le 4\int_0^1 b(q)^2\dd q.
+\]
+Indeed integrate by parts on $[\epsilon,1]$, bound the integral of $2(m/q)b$ by Cauchy--Schwarz and use $m(\epsilon)^2/\epsilon\to0$. In dimension two, $\liminf R(t)>0$ would force the integrand on the left to dominate $c/(q\log(1/q))$ near zero by (42). This is impossible.
+
+Thus there is a sequence returning to the amplitude in (1) by Section 18, with the field limit (4) as well. If (2) fails, Section 2.2 gives a strict overshoot along another sequence. So in dimension two the normalized density then has no limit, finite or infinite. This statement includes tails with $R_*=\infty$.
+
+\parttitle{examples}{21.2. Bounded and unbounded oscillations}
+\noindent Let $k_j=\lceil e^{j^4}\rceil$, $j\ge1$, and assign mass $p_j$ to $(0,k_j)$, balancing by $(1,0)$ as above. All examples use a sufficiently small constant $c>0$.
+
+\head{Unbounded.}
+Taking $p_j=c/(j^2 k_j^2)$ gives a finite second moment but
+\[
+                   k_j^2\log k_j\,F(k_j)\ge c j^2 .
+\]
+The bound in (5) fails in both dimensions. The normalized density has infinite upper limit at every fixed pair rate, including immediate reaction.
+
+\head{Bounded in dimension two.}
+Take $p_j=c/(k_j^2\log k_j)$. The second moment is finite since $\log k_j\ge j^4$. The sum of the probabilities from index $j$ onward is asymptotic to $p_j$, by the growth of the $k_j$. Hence $0<\limsup T(L)F(L)<\infty$, considering $k_{j-1}<L\le k_j$. The normalized density is bounded and oscillates by Section 21.1.
+
+\head{Bounded in dimension three.}
+Now take $p_j=c/k_j^4$. Again the second moment is finite and $0<\limsup T(L)F(L)<\infty$. Choose $q=(k_j k_{j+1})^{-2}$ and $t$ with $q(t)=q$. Then
+\[
+ m(q)\le q k_j+\sum_{i>j} p_i k_i\le q k_j+C k_{j+1}^{-3}.
+\]
+Thus $R(t)\le C q^{-3/4}m(q)\to0$, since the two terms are bounded by constants times $(k_j/k_{j+1})^{1/2}$ and $(k_j/k_{j+1})^{3/2}$. Section 18 gives a sequence with the standard amplitude, while (5b) forces a strictly higher upper limit.
+
+These examples concern the immobile endpoint. Neither a fixed positive slow speed nor a joint limit of a varying speed and time is used.
+
+\parttitle{checks}{22. Checks and open questions}
+\noindent The first estimates to review are the survival threshold (7), the two directions of the stopped comparison in Section 5, and the bracket bound (19). The key initial-data estimates are (22) and (23). They have different spatial quantifiers, which is why the two sides of the comparison in Section 17 use different classes of stopping policies.
+
+\head{Limit identification.}
+The initial-potential normalization in (27)--(29) uses $\Del H=\Wh$ throughout and the lattice generator sums over all $2d$ neighbors. For the law in (4), first pass signed tests and time integrals to the same Gaussian input, then use monotonicity only on the stationary population. Vague continuity on positive slices comes from the companion endpoint note. For sufficiency in (1) use (33) at the origin and monotonicity of the mean. For necessity the key estimates are the independent interruption in (41) and the strict duration bound from (39).
+
+\head{Verification.}
+The script \texttt{check\_immobile.py} checks the scale inequalities, finite stopping recursions, the algebra of the heat potential and the comparison at the first marked visit. The file \texttt{ImmobileTraps.lean} verifies selected scalar implications. Neither establishes the stochastic estimates or the passage to the limit. The proof uses the particle construction and signed-count identities of the manuscript and the continuum results of \emph{Slow-Endpoint}.
+
+\head{Remaining questions.}
+At a regular borderline such as $F(L)\sim cL^{-4}$ in dimension three, the diffusive order holds and the standard amplitude fails. We do not determine whether a different limiting amplitude exists there. In the heavy-tail regime (3) this note gives the exponent, with no assertion about a limiting random field under the changed scaling. It does not address a joint limit with a strictly positive microscopic slow speed varying as a function of time.
+\end{document}

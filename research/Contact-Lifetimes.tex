@@ -1,0 +1,1181 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Regularity of contact lifetimes},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Contact lifetimes}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\proj}{\Pi}
+\newcommand{\spc}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\upp}{\overline{\dim}_{\mathrm B}}
+\newcommand{\cl}{\overline}
+\newcommand{\sg}{\sigma}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\CG}{C_{\mathrm G}}
+\newcommand{\atan}{a_{\rm c}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\low}{p_a}
+\newcommand{\qm}{q_-}
+\newcommand{\qp}{q_+}
+\newcommand{\qa}{q(a)}
+\newcommand{\qb}{\mathfrak q}
+\newcommand{\Zt}{\Z_t(a)}
+\newcommand{\nA}{\mathsf N}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\WT}{\mathcal X}
+
+\newcommand{\bH}{\mathcal H}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dof}{\mathcal I}
+\renewcommand{\Cap}{\operatorname{Cap}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vzero}{V^{0}}
+\newcommand{\vz}{V^{0}}
+\newcommand{\vs}{V^{K}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\mT}{\mathsf T}
+\newcommand{\ga}{g}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\mD}{\mathcal D}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\mQ}{\mathcal Q}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\gauge}{\varphi}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\etaQ}{\eta_{\rm loc}}
+\newcommand{\tail}{\mathsf T}
+\newcommand{\marke}{\mathsf J}
+
+\newcommand{\St}{\mathcal S}
+\newcommand{\limmeas}{\widehat\nu}
+\newcommand{\lk}{\log\log}
+\newcommand{\Life}{\mathcal T}
+\newcommand{\mkms}{\mathcal M}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\rbox}{\mathcal R}
+\newcommand{\BMark}{\mathcal B}
+\newcommand{\Core}{\mathcal C}
+\newcommand{\Boxx}{\mathcal Q}
+
+\newcommand{\one}{\mathbf1}
+\pdfbookmark[0]{Regularity of contact lifetimes}{title}
+\noindent{\color{navy}\LARGE\bfseries Regularity of contact lifetimes\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Time continuity, all-order moment estimates and spatial measures at release\par}
+\medskip
+\noindent Consider the continuous, nonnegative solution on standard spatial white noise in $\R^3$,
+\[
+       \partial_t U-\Del U=\Wh+a U^{-3},\qquad U(0)=0 .
+\]
+Fix $a>0$ with $q=q(a)<6$ as in \emph{Critical-Threshold}. Put
+\[
+        \alpha=q/2,\qquad d=3-\alpha,\qquad
+        \gauge(r)=r^d(\log\log(1/r))^{\alpha/3}
+\]
+at small positive radii. Write $\Z_t=\{x:U(t,x)=0\}$ and $\mass_t=\HH^\gauge\!\restriction_{\Z_t}$ as in \emph{Contact-Gauge}. Put $\Life(x)=\sup\{t\ge0:U(t,x)=0\}$.
+
+\head{Proposed result.}
+For $h_*=\tfrac12-\kappa(a)\in(0,1/2)$ in Section 19.1 and every bounded Borel region $J$, the nonincreasing function $t\mapsto\mass_t(J)$ almost surely has, locally on positive times, the regularity
+\[
+  \boxed{\quad
+      \begin{array}{ll}
+       C^\gamma\ \text{for every }0<\gamma<\min(1,d/h_*)
+                                                  & (d>0),\\
+       W^{1,p}\ \text{for every }1\le p<\infty    & (d>h_*).
+      \end{array}\quad}                                           \tag{1}
+\]
+The assertions hold simultaneously for all such regions. Thus there are no jumps, even at random positive times. For $d>h_*$, for every deterministic $t>0$ we also have almost surely
+\[
+                   \dimH\{x:\Life(x)=t\}\ge d-h_*.                \tag{2}
+\]
+We construct positive locally finite spatial measures carried by these release sets. A point fixed independently of the noise has lifetime zero almost surely.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, checks and typesetting. The Gaussian translations and measure arguments require independent review.}
+
+\parttitle{notation}{1. The marked measure}
+\noindent By Sections 14--15 of \emph{Contact-Gauge}, $\Z_t=\{\Life\ge t\}$ and all positive lifetimes are finite almost surely. For the $\sigma$-finite measure
+\[
+          \mass_*=\HH^\gauge\!\restriction_{\{\Life>0\}}
+\]
+let $\mkms$ record the lifetime marks,
+\[
+       \mkms(\dd x,\dd t)=\mass_*(\dd x)\,\delta_{\Life(x)}(\dd t)
+                              \qquad(t>0).
+\]
+The measure is locally finite on positive times, with mean
+\[
+       \EE\mkms(\dd x,\dd t)
+         =(\alpha m_0/2)t^{-1-\alpha/2}\dx\dd t,\qquad
+                        0<m_0=\EE\mass_1([0,1]^3)<\infty.          \tag{3}
+\]
+In particular for $0<s<t$,
+\[
+            \mass_s(J)-\mass_t(J)=\mkms(J\times[s,t)).
+\]
+Equation (3) rules out atoms at any fixed deterministic time but by itself allows random atoms.
+
+\head{Reading order.}
+Sections 2--16 first prove (1)--(2) with $h_*=1/2$ by unconditioned moment estimates. Sections 17--22 establish the stronger results on the title page, including absolute continuity at $d=1/2$. Section 23 also removes the logarithm in (4) at equality.
+
+If $d>h_*$ we will prove that, almost surely on positive times,
+\[
+               \mkms(\dd x,\dd t)=\sigma_t(\dd x)\dd t ,
+\]
+where $\sigma_t$ has locally finite spatial $b$-energy for every $0<b<d-h_*$ at almost every $t$. Its measure is concentrated on $\{\Life=t\}$. They hold also at any one fixed deterministic time using the right derivative version of Section 16. We make no simultaneous assertion of differentiability at every time.
+
+For all $d>0$ the time marginal of $\mkms$ on a bounded spatial region charges no sets of Hausdorff dimension less than $\min(1,2d)$ by (1). The improvement in Section 21 replaces $2d$ by $d/h_*$.
+
+\parttitle{moments}{2. Short time windows}
+\noindent Take a compact box $J$ and a strip $[t_0,t_1]$ with $0<t_0<t_1$. Use $H_t=\int_0^t P_s\dd s$ for the integrated heat flow of generator $\Del$, $w(x)=1+|x|^6$ and
+\[
+        \|Z\|_w=\sup_{0\le t\le t_1+2,\ x\in\R^3}|Z(t,x)|/w(x),
+          \qquad Z=H_\cdot\Wh .
+\]
+Our main estimate is, for any positive integer $m$ and closed interval $I\subset[t_0,t_1]$ of length $0<\epsilon\le1/2$,
+\[
+ \boxed{\quad
+   \EE\mkms(J\times I)^m\le C
+    \begin{cases}
+       \epsilon^m,&d>1/2,\\
+       \epsilon^m(1+\log(1/\epsilon))^{m-1},&d=1/2,\\
+       \epsilon^{1+2d(m-1)},&d<1/2.
+    \end{cases}\quad}                                              \tag{4}
+\]
+Here constants may depend on $m,J,a$ and the strip, but not on the location or length of $I$. Section 23 strengthens the last two cases. The estimate concerns the full probability law. Section 8 explains how to pay for the size of the heat potential without losing any spatial powers.
+
+\head{Mechanism.}
+For each tuple of distinct spatial points we choose smooth or continuous, compactly supported Gaussian translations at their successive separation scales. A deterministic comparison advances at least one lifetime test whenever the translation parameters move far enough. This squeezes the parameter volume for a common short window. The directions depend on the point tuple, which is integrated against a random measure. Section 11 handles the change of variables by simple functions and a common dominating measure. The spatial singularities are then summed in Section 13.
+
+\head{Why several scales.}
+Moving every point only at its smallest distance to another point would pay twice for an isolated close pair. The construction assigns the finer scale only to the point inserted later. This distinction yields the threshold $d>1/2$ in the density estimate.
+
+\parttitle{deterministic}{3. A deterministic solution map}
+\noindent For every potential $Z$ in the closure of smooth heat potentials under $\|\cdot\|_w$ on the chosen time horizon, write $u[Z]$ for the solution map of Sections 3--6 of \emph{Capacity-Limit}, with exponent four and source coefficient $a$. We suppress the argument when the input is clear. It is nonnegative, continuous and nondecreasing in time. Its weighted norm is bounded by $C(1+\|Z\|_w)$, and the map is Lipschitz in that norm. The closure contains $H_\cdot\Wh$ almost surely.
+
+For a continuous bounded compactly supported forcing $f$, the notation $u_f$ means the solution with potential $Z+H_\cdot f$. In particular we compare signed shifts on the same realization. The estimates below are deterministic for every input in the closure. We never require that a noise chosen using random spatial points still have its original law.
+
+\head{Time increments.}
+For $t_0/2\le t\le t_1$, $0\le v\le\min(1,t_0/4)$,
+\[
+        0\le u(t+v,x)-u(t,x)\le C_J(1+\|Z\|_w)v
+                         \qquad(\operatorname{dist}(x,J)\le1).   \tag{5}
+\]
+By (11) of \emph{Capacity-Limit} the increment is bounded above by $P_{t-s}[u(s+v)-u(s)]$ for $0\le s\le t/2$. Average in $s$, use $P_{t-s}\le C P_t$ on nonnegative functions, then integrate the time differences. This gives the bound by $C v P_t u(t)/t$, implying (5) by the weighted norm. No pointwise differentiability is needed.
+
+\head{Cutoff comparisons.}
+The smooth approximations in that note solve autonomous semilinear equations with a Lipschitz nonincreasing scalar source at fixed cutoffs. The comparison inequalities used next follow at that level by the maximum principle. Smooth approximation of the common input, passage through the two cutoffs and stability yield the deterministic comparisons. Continuous compactly supported forcings can be included by uniform approximation.
+
+\parttitle{potential}{3.1. Comparisons for a change of potential}
+\noindent Let $G(x)=1/(4\pi|x|)$. For a compactly supported $C^2$ function $\Psi$ and $f=-\Del\Psi$,
+\[
+ \begin{aligned}
+       H_t f&=(I-P_t)\Psi ,\\
+       u_f(t,x)&\ge u(t,x)+\Psi(x)-\sup\Psi .
+ \end{aligned}                                                     \tag{6}
+\]
+Indeed adding $\sup\Psi-\Psi$ to the shifted solution gives a supersolution of the original equation at the cutoff level. The added argument is nonnegative, and its elliptic forcing cancels $f$. In particular at \emph{every} point of global maximum of $\Psi$ the value cannot decrease. This holds for signed $\Psi$ as well.
+
+For any continuous compactly supported $f$ we also have
+\[
+                         u_f\ge u-\|G*f_-\|_\infty .               \tag{7}
+\]
+Here add $G*f_-$ to the shifted solution, which cancels its negative forcing. One may use smooth nonnegative approximations to $f_-$ in the comparison and add a time-linear bound on any remaining uniform error. Order under a nonnegative added forcing is included in (7).
+
+\head{Local time comparison.}
+Suppose $f$ is positive on a ball and $0\le v\le\min(1,t_0/4)$. If $g\ge0$ is smooth there on $[t_0/2,t_1]$ and
+\[
+                        (\partial_t-\Del)g+f\ge0 ,
+\]
+then $u_f(t,x)+g(t,x)\ge u(t+v,x)$ throughout this cylinder provided it holds on its parabolic boundary. At fixed cutoffs both solutions have the same autonomous source and the first input differs by $f$. The raised solution is a supersolution. When passing to the limits, add an arbitrarily small positive constant to $g$ to cover a possible boundary error from uniform approximation on the compact cylinder including the time shift. If $f$ is approximated, also add a time-linear error tending to zero. This proves the assertion without requiring the limiting equations at exceptional inputs.
+
+\parttitle{advance}{4. Advancing all designated time tests}
+\noindent The following quantitative consequence is the only time estimate used in the volume argument. Suppose $z\in J$, $0<r\le\min(1,\sqrt{t_0})$ and
+\[
+       f\ge c_0/r^2\text{ on }B_{r/16}(z),\qquad
+                       \|G*f_-\|_\infty\le A_0                   \tag{8}
+\]
+with $A_0$ sufficiently small in terms of $c_0>0$. Given bounds on $\|Z\|_w$ and $D>0$, there exists $c_1>0$ independent of $r$ such that for $0\le b\le D$,
+\[
+    u_{b f}(t,x)\ge u(t+c_1 b,x)
+       \quad(t_0\le t\le t_1,\ |x-z|\le r/64).                    \tag{9}
+\]
+
+\head{Proof.}
+Take $v=c_1 b\le\min(1,t_0/4)$. By (5) and (7) a possible deficit throughout the cylinder beginning at $t_0/2$ is at most $b(A_0+C c_1)$, where $C$ uses the given input bound. In Section 3.1 take
+\[
+             g(t,x)=b(A_0+C c_1)
+                   \big(\chi((x-z)/r)+\rho(t)\big).
+\]
+Here $0\le\chi\le1$ is smooth, vanishes on $\cl B_{1/64}$ and equals one on $\partial B_{1/16}$. Take $\rho$ smooth nonnegative equal to one at $t_0/2$ and zero for $t\ge t_0$, with derivative bounded by $C'/t_0$. This compensates the deficit on the parabolic boundary. Since $r^2\le t_0$,
+\[
+        (\partial_t-\Del)g\ge-C''b(A_0+C c_1)/r^2\ge-b f
+\]
+by first requiring $A_0$ and then $c_1$ small enough. The local comparison gives (9). When the same $f$ meets (8) on several cores, the argument applies on all of them with the same $c_1$. Their radii need not be comparable. For fixed $D$ and $\|Z\|_w\le N$ we may take $c_1=c/(1+N)$ by (5).
+
+\parttitle{manymax}{5. One potential attaining many maxima}
+\noindent Fix $m\ge1$. Let $P$ be a set of at most $m$ distinct points in $\cl B_{1/128}(0)$, including zero. We construct a $C^2$ compactly supported potential $\psi_P$ with
+\[
+ \begin{aligned}
+    &0\le\psi_P\le1,\qquad \psi_P(p)=1\quad(p\in P),\\
+    &-\Del\psi_P\ge c_m>0\quad\text{in }B_{1/16},\\
+    &\supp\psi_P\subset\cl B_{2L},\qquad
+      \|G*(-\Del\psi_P)_-\|_\infty\le C_m L^{-1/2}.
+ \end{aligned}                                                     \tag{10}
+\]
+Here $L\ge2$ is an arbitrarily large fixed number, and $c_m$ is independent of $L$ and the distances within $P$.
+
+\head{A concave function.}
+Use
+\[
+      H_P(z)=\sum_{p\in P}|z-p|^{-1/2},\qquad
+       F(v)=\int_1^2 F_b(v)\dd b\qquad (v\ge0),
+\]
+where
+\[
+       F_b(v)=
+        \begin{cases}
+          4v/(5^{5/4} b),&0\le v\le 5^{1/4} b,\\
+          1-b^4 v^{-4},&v\ge5^{1/4} b .
+        \end{cases}
+\]
+The two pieces meet with common first derivative. Each $F_b$ is increasing and concave. Integration in $b$ gives $F\in C^2$ by dominated convergence for the piecewise second derivatives, since the exceptional joining point occurs for at most one $b$ at each $v$. For $v\ge3$ we have
+\[
+                        F(v)=1-c_*v^{-4},\qquad c_*=31/5.
+\]
+The function $F(H_P)$ is superharmonic off $P$ since $H_P$ is positive and superharmonic. At $p\in P$ give it value one.
+
+\parttitle{curvature}{5.1. Uniform curvature and a small negative part}
+\noindent Put $\delta(z)=\operatorname{dist}(z,P)$. Off $P$,
+\[
+ \begin{aligned}
+      \delta^{-1/2}&\le H_P\le m\delta^{-1/2},\\
+      -\Del H_P&=\tfrac14\sum_{p\in P}|z-p|^{-5/2},\\
+      |\nabla H_P|&\le C m\delta^{-3/2},\qquad
+                 |\nabla^2 H_P|\le C m\delta^{-5/2}.
+ \end{aligned}
+\]
+Near a fixed $p$ write $H_P=|z-p|^{-1/2}+H_0$ with $H_0$ smooth there. Then $H_P^{-4}=|z-p|^2(1+|z-p|^{1/2}H_0)^{-4}$ is $C^2$ across $p$, as the correction to the quadratic has derivatives of orders $j=0,1,2$ bounded there by $C_P |z-p|^{5/2-j}$. The displayed bounds give a uniform Hessian bound for $F(H_P)$, independent of the minimum separation. On $B_{1/16}$ we have $H_P\ge4$, so
+\[
+      -\Del F(H_P)\ge 4c_* H_P^{-5}(-\Del H_P)
+                                                   \ge c_* m^{-5}.
+\]
+This includes the points in $P$ by continuity.
+
+Multiply $F(H_P)$ by a nonnegative smooth radial cutoff, at most one, equal to one up to radius $L$ and zero beyond $2L$, with the usual derivative bounds $C_j L^{-j}$. On the transition shell the uncut function and its gradient are bounded by $C_m L^{-1/2}$ and $C_m L^{-3/2}$. Thus the negative forcing in (10) is supported there and bounded by $C_m L^{-5/2}$. The Newtonian potential of the shell indicator has norm at most $C L^2$, proving (10).
+
+\head{Variation with the points.}
+On tuples of distinct points the potentials vary continuously in the uniform norm. Away from the poles this follows directly. Near a pole use $0\le1-F(H_P)\le c_* \delta^2$ for $\delta$ small. The spatial $C^2$ norm stays bounded by a constant depending only on $m,L$.
+
+\parttitle{gap}{5.2. Nesting potentials of different radii}
+\noindent A further bound from the construction is
+\[
+       1-\psi_P(z)\ge c_{m,L}\operatorname{dist}(z,P)^2
+                                                    \qquad(|z|\le2L).
+                                                                    \tag{11}
+\]
+When $H_P\ge3$ use $H_P\le m\delta^{-1/2}$. Otherwise $F(H_P)\le F(3)<1$ and the distance to $P$ is at most $2L$. The cutoff never decreases the deficit. In the other direction
+\[
+           1-\psi_P(z)\le c_*\operatorname{dist}(z,P)^2
+                                                  \qquad(|z|\le1/16).
+\]
+
+Given a finite cluster $C\subset\cl B_{r/128}(x)$ containing $x$, let
+\[
+             \Psi_{C,x,r}(y)=\psi_{(C-x)/r}((y-x)/r).
+\]
+Suppose another such cluster $C'\subset C$ is given with center $x'\in C$ and radius $r'\le\tau r$. For sufficiently small $\tau>0$ depending only on $m,L$ the smaller potential satisfies
+\[
+                         \Psi_{C',x',r'}\le\Psi_{C,x,r}.           \tag{12}
+\]
+Indeed require $1/128+2L\tau<1/16$ so its support lies in the large core. The large deficit there is at most $c_*\operatorname{dist}(y,C')^2/r^2$ and the small deficit is at least $c_{m,L}\operatorname{dist}(y,C')^2/(r')^2$ on the small support by (11). Require $c_*\tau^2\le c_{m,L}$. Outside the small support the result is immediate.
+
+\head{Order of constants.}
+First fix $c_m=c_*m^{-5}$ in (8). Take $L$ large enough that $m C_m L^{-1/2}$ is below the allowed $A_0$ in that estimate. Having fixed $L$, choose $\tau$ as above. All choices are uniform in the separation scales that follow.
+
+\parttitle{separate}{6. Picking the radii for an ordered tuple}
+\noindent For distinct $x_1,\ldots,x_m$ in $J$ set
+\[
+       s_1=1,\qquad
+       s_i=1\wedge\min_{k<i}|x_i-x_k|\quad(i>1).
+\]
+We may order the points by starting anywhere and at each step choosing a remaining point that maximizes this truncated distance to the ones already chosen. Then $s_i$ is nonincreasing. Use dyadic classes $D_1=1$, $D_i/2<s_i\le D_i$ so $1\ge D_2\ge\cdots\ge D_m$. The case $m=1$ uses $D_m=1$.
+
+There exist radii $r_i$ with
+\[
+ \begin{gathered}
+       c D_i\le r_i\le D_i,\qquad r_1\le\min(1,\sqrt{t_0}),\qquad
+                                 r_{i+1}\le\tau r_i,\\
+       C_i=\{x_j:|x_j-x_i|\le r_i/128\}
+                    \ \text{contains no }x_j\text{ with }j<i,\\
+       |x_j-x_i|\ge 8 L r_i\quad\text{if }x_j\notin C_i .
+ \end{gathered}                                                     \tag{13}
+\]
+All constants may depend on $m,t_0$. We describe a choice stable under small changes of the points.
+
+\head{Construction.}
+Start the search at index $i$ at the minimum of $D_i/(64L)$, $\min(1,\sqrt{t_0})$ and, for $i>1$, $\tau r_{i-1}$. This is bounded below by a fixed multiple of $D_i$ inductively. Test $m$ successive candidate radii decreasing by a factor $8192 L$. At most $m-1$ are excluded by another point at distance in $[r/256,16 L r]$, since these intervals are disjoint. Choose any nonexcluded radius. Earlier points have distance at least $D_i/2$ and cannot be in the near cluster. This proves (13) with slack. It also proves the uniform lower bound by a finite induction, however small $D_m$ may be.
+
+\parttitle{forest}{6.1. The nested clusters}
+\noindent Put $\Psi_i=\Psi_{C_i,x_i,r_i}$. For $i<j$ there are two alternatives. If $x_j\in C_i$, then $C_j\subset C_i$ by (13) and the triangle inequality. The smaller support is in the core of the larger one and $\Psi_j\le\Psi_i$ by (12). Otherwise their support balls are disjoint by (13). The clusters are therefore nested or disjoint, forming a finite forest. Each node contains its own center and no descendant cluster contains that center.
+
+Let $a_i$ be any real numbers and write
+\[
+          \Psi=\sum_i a_i\Psi_i,\qquad
+          b_i=\Psi(x_i)=a_i+\sum_{j\text{ ancestor of }i}a_j .
+\]
+Then
+\[
+      \sup_{\R^3}\Psi=\max(0,b_1,\ldots,b_m),\qquad
+                       \max_i|b_i|\ge\tfrac12\max_i|a_i| .         \tag{14}
+\]
+Indeed at any point the nonzero potentials form a chain with decreasing values $1\ge v_1\ge\cdots\ge v_k\ge0$. The value of the sum is the combination of the corresponding partial sums $b_i$ with coefficients $v_j-v_{j+1}$, using $v_{k+1}=0$ and adding $1-v_1$ at zero. These coefficients are nonnegative and sum to one. Conversely all the indicated values occur. The second estimate follows by differencing a node and its parent with zero above a root.
+
+\head{A direction common to all points.}
+Let $\Psi_*=\sum_{i\text{ root}}\Psi_i$. Its value is one at every $x_i$. The disjoint root supports and (10) give
+\[
+          f_*=-\Del\Psi_*\ge c_m/r_i^2
+                  \ \text{on each root core } B_{r_i/16}(x_i).
+\]
+The norm of $G*(f_*)_-$ is at most $m C_m L^{-1/2}$ by scaling. Thus (9) advances the time test simultaneously at every point of the tuple, since every point lies within $r_i/128$ of its root center.
+
+\parttitle{directions}{7. Independent parameters for the tests}
+\noindent In a parameter box $\lambda=(\lambda_1,\ldots,\lambda_m)\in[-1,1]^m$ put
+\[
+        f_\lambda=\sum_i\lambda_i f_i,\qquad
+                         f_i=-\sqrt{r_i}\Del\Psi_i .
+\]
+The forcings need not be orthogonal. Denote the solution with input $Z+H_\cdot f_\lambda$ by $u_\lambda$. The scale choice in these definitions gives
+\[
+             \|f_\lambda\|_2\le C_m,\qquad
+             \|H_\cdot f_\lambda\|_w\le2m .                        \tag{15}
+\]
+Indeed $f_i$ has amplitude at most $C_m r_i^{-3/2}$ and support in $B_{2Lr_i}(x_i)$. The heat bound uses (6) and $0\le\Psi_i\le1$.
+
+\head{A deterministic bound on parameter volume.}
+For each $i$ fix $t_i\in[t_0,t_1]$. Consider all parameters satisfying
+\[
+ \begin{aligned}
+          \|Z+H_\cdot f_\lambda\|_w&\le N,\\
+          u_\lambda(t_i,x_i)&=0,\qquad
+          u_\lambda(t_i+2\epsilon,x_i)>0\quad\text{for every }i .
+ \end{aligned}                                                     \tag{16}
+\]
+We claim that their Lebesgue volume is at most
+\[
+                 C_{N,m}\prod_i\min(1,\epsilon/\sqrt{D_i}).        \tag{17}
+\]
+The bound is uniform in the original input $Z$ and no derivative of a lifetime in a forcing direction is assumed.
+
+Take two admissible parameters $\lambda,\lambda'$. Use (14) for $a_i=(\lambda_i'-\lambda_i)\sqrt{r_i}$. Interchange the two parameters if necessary so $B_*=\max_i b_i\ge\tfrac12\max_i|a_i|$. The case $B_*=0$ is immediate. Otherwise let $b=B_*/2\le m$ and choose $x_j$ with $b_j=B_*$. We split the change into two parts in the next section.
+
+\parttitle{diameter}{7.1. First advance, then preserve a maximum}
+\noindent Add $b f_*$ to the forcing at $\lambda$. By (9), all the time tests advance by at least $c_1 b$ with a uniform $c_1>0$ since the input at $\lambda$ obeys the norm bound and $b\le m$. Here $c_1$ is chosen using the interval $[t_0,t_1]$.
+
+For the remaining change of forcing, use the potential
+\[
+                         \Phi=\Psi-b\Psi_* .
+\]
+This remains a linear combination of the nested potentials. At every $x_i$ the value has dropped by $b$ from $b_i$. Thus by (14)
+\[
+               \sup\Phi=\max(0,\max_i b_i-b)=B_*-b=\Phi(x_j).
+\]
+The new forcing is precisely the desired one since $-\Del\Psi=f_{\lambda'}-f_\lambda$. Equation (6) shows the remaining change cannot lower the solution at $x_j$. Combining these comparisons,
+\[
+          0=u_{\lambda'}(t_j,x_j)
+             \ge u_{\lambda,\, b f_*}(t_j,x_j)
+             \ge u_\lambda(t_j+c_1 b,x_j),
+\]
+where the middle term adds the indicated forcing to the input at $\lambda$. Hence $c_1 b<2\epsilon$ by (16) and time monotonicity.
+
+It follows that for any two admissible parameters
+\[
+             \max_i\sqrt{r_i}\,|\lambda_i'-\lambda_i|
+                                                  \le 8\epsilon/c_1 .
+\]
+The coordinate diameters and (13) give (17). Since $c_1=c/(1+N)$ is allowed, we may take $C_{N,m}=C_m(1+N)^m$. In particular by (15), with no input restriction the parameters meeting just the height tests in (16) have volume at most
+\[
+           C_m(1+\|Z\|_w)^m\prod_i\min(1,\epsilon/\sqrt{D_i}).
+\]
+
+\head{Role of the nested inequalities.}
+A maximum at a designated point is needed for the signed \emph{remaining} change, after the positive advance. This is why the supports were made nested and the smaller potentials bounded pointwise by the larger. Positive curvature just at each individual center would not suffice.
+
+\parttitle{spatial}{8. A spatial moment estimate at fixed age}
+\noindent We next prepare to integrate over the point tuple. For the rest of the proof let $\rho=\mass_{t_0}$ and write $\rho^m$ for its $m$-fold product measure. On every compact set $\rho$ has moments of all finite orders by (35) of \emph{Contact-Gauge}. For tuples in $J$ define the $s_i$ as in Section 6 in any prescribed order. We have the measure bound
+\[
+             \EE\rho^m(\dd\mathbf x)
+                           \le C_m\prod_i s_i^{-\alpha}\dd\mathbf x
+                   \qquad\text{off the spatial diagonals}.        \tag{18}
+\]
+In fact the product gives zero mass to the diagonals almost surely, since the gauge tends to zero and $\rho$ has no atoms.
+
+\head{Ordering issue.}
+For any insertion order connect each point after the first to a nearest earlier point and truncate the edge lengths at one. Include one extra length one for the first point. Let $e_1\ge\cdots\ge e_m$ be the sorted list and $s_1^*\ge\cdots\ge s_m^*$ the distances in the farthest-first order of Section 6. Then
+\[
+                              e_i\ge s_i^*/m.
+\]
+For $e_i<1$, remove edges of length greater than $e_i$ from the connecting tree. At most $i-2$ edges were removed because the extra length one is among the larger entries. The at most $i-1$ components have diameters at most $(m-1)e_i$. Two of the first $i$ farthest-first points lie in the same component, proving the claim. For the reverse comparison $e_i\le2s_i^*$, observe that the $i$ points contributing the $i$ largest lengths are mutually separated by $e_i$. If $s_i^*<1$ all points lie within $s_i^*$ of the first $i-1$ farthest-first centers, and the result follows by packing. Thus the product in (18) changes by only a fixed factor under any permutation.
+
+\parttitle{occupation}{8.1. Proof of the spatial bound}
+\noindent By scaling it suffices to argue at time one, since $t_0$ is fixed and the distance truncation changes only by a constant. Use the comparison of $\mass_1$ with the averaged occupation measure $\nu$ in (4) of \emph{Contact-Gauge}. In a product of $m$ occupation measures with heights $h_i$, all $0<h_i\le1$, the expected density for distinct points is bounded above by
+\[
+             C_m\prod_{i=2}^m(s_i\vee h_i^2)^{-\alpha}
+\]
+when the points are ordered by nondecreasing height. This is exactly the joint bound (2) in \emph{Hitting-Capacity} after normalizing by the powers of the heights. The ordering argument in Section 8 bounds this by $C'_m\prod_i s_i^{-\alpha}$ in any fixed order.
+
+The bound is preserved on expanding products of the finite averages, using the mixed-height estimate. It passes to the vague limit by nonnegative continuous tests of compact support off the diagonals and Fatou. Products converge vaguely since one has uniform bounds on masses of compact sets along each vaguely convergent sequence of nonnegative measures. This proves (18) by the measure comparison. The spatial estimate also holds on any fixed larger box, with constants depending on that box.
+
+\head{Gaussian weights.}
+For a deterministic forcing $f$ write $\rho_f$ for the shifted gauge measure. The following strengthening for $g$ a sum of smooth bumps will be used on product cells $P$ of Section 9,
+\[
+        \EE[(1+\|Z\|_w)^m \rho_{-g}^m(P)]
+              \le C_m\int_P \prod_i s_i^{-\alpha}\dd\mathbf x.    \tag{19}
+\]
+There are at most $m$ bumps. Each has form
+\[
+             v(y)=u^{-3/2}\zeta((y-z)/u),\qquad 0<u\le1,
+\]
+with $\zeta$ supported in $B_K$, bounded in $C^2$ by $K$ and $|z-x_j|\le K u$ for some index $j$ at every tuple in $P$. Constants may depend on fixed $K$. Ordinary H\"older applied to the entire integral would lose a power of the cell volume. We prove (19) next by keeping one bump in the local probability estimate.
+
+\parttitle{bump}{8.2. One extra Gaussian test}
+\noindent We give details using the notation of \emph{Hitting-Capacity} locally in Sections 8.2--8.5. In the unit ball $B$ let $V^0$ be the zero-boundary solution and write
+\[
+   Y=G*(\Wh\one_B),\qquad A=\|Y\|_\infty+|\Wh(\one_B)|,\qquad
+   M=\Wh(v\one_B).
+\]
+Take $x_1=0$, $|x_j|\le1/8$, $0<h_1\le\cdots\le h_m$. Heights above one are ignored in imposing the event $E$ of the tests $V^0(x_i)\le h_i$. Define
+\[
+                 \Lambda=\prod_{i=1}^m
+                          \frac{h_i^q}{(s_i\vee h_i^2)^\alpha}.
+\]
+The ignored factors equal one. We allow $u>0$ arbitrary in the test $v$ of Section 8.1, attached to any point, including an ignored one. For some $\eta_m>0$,
+\[
+                   \EE[e^{\eta_m(A^2+M^2)}\one_E]
+                                             \le C_m\Lambda .     \tag{19a}
+\]
+Without $M$ this is (26) of that note, by discarding the ignored suffix. For $h_1>1$ the result is immediate from (8) there and $\|v\|_2\le C_K$.
+
+\head{Tests of fixed or larger scale.}
+For $u\ge c>0$, the distributional identity $-\Del Y=\Wh\one_B$ gives
+\[
+            |M|\le \|Y\|_\infty\|\Del v\|_1
+                  \le C_K u^{-1/2} A .
+\]
+Thus (19a) follows in this case. We will also use this calculation after rescaling a ball containing the support to unit size. It works when the original test crosses the boundary since we use the full Newtonian potential of the restricted noise.
+
+\parttitle{delete}{8.3. Deletion and rescaling}
+\noindent Suppose $h_1\le1$. Delete $k\le m$ disjoint balls of equal radius $R\le1$ inside $B$. Write $A_j$ for their rescaled interior weights, $A_o$ and $V_o$ for the exterior weight and zero-boundary solution with the interiors deleted. On $E$ the bounds in Sections 4 and 6 of \emph{Hitting-Capacity} give
+\[
+      V_o(0)\le h_1+2\sqrt R\sum_j A_j,\qquad
+                          A\le A_o+\sqrt R\sum_j A_j .
+\]
+The rescaled zero-boundary solution inside each ball meets the tests there with heights $h_i/\sqrt R$, ignoring those above one. Write $E_j$ for these events, allowing the empty test.
+
+Suppose the support of $v$ lies in one of the balls, so that $M$ uses only interiors. For any small $\eta'>0$ one can choose $\eta>0$ small enough that
+\[
+ \begin{aligned}
+   &\EE[e^{\eta(A^2+M^2)}\one_E]\\
+   &\quad\le C_m (h_1+\sqrt R)^q
+           \EE\big[e^{\eta'(\sum_j A_j^2+M^2)}\prod_j\one_{E_j}\big].
+ \end{aligned}                                                     \tag{19b}
+\]
+Indeed condition on all interiors. For $A_o$ use the replacement bound (16) and weighted estimate (23) of that note. Its contribution with the displayed test for $V_o(0)$ is at most
+\[
+               C_m(h_1+\sqrt R)^q(1+\textstyle\sum_j A_j)^q .
+\]
+These bounds also hold for a threshold above one by Gaussian integrability. Use $A^2\le2A_o^2+2m\sum_j A_j^2$ and absorb the polynomial by half of the interior exponential in (19b). The remaining expectation factors by independence.
+
+\parttitle{oneball}{8.4. When one interior suffices}
+\noindent Write $D=\max_j|x_j|$. Choose $\theta>0$ small in terms of $m,K$ as specified below. If $u\ge\theta D$ take
+\[
+                     R=L_0 u,\qquad L_0=16/\theta+4(K+1).
+\]
+For $R\ge1$ use the fixed-scale estimate in Section 8.2. Otherwise delete the single ball $B_R(0)$, containing the support and all points, which lie within $R/8$ of zero. The interior Gaussian test has scale $1/L_0$ in unit variables. Thus Section 8.2 bounds it by $C A_1$. Apply (19b) and the unmodified local bound (26) to obtain
+\[
+                       C_m (h_1+\sqrt R)^q\,\Lambda_1 ,
+\]
+where $\Lambda_1$ uses all rescaled positions and heights. For $i>1$, distances to earlier points are at most $R$ so the corresponding factors in $\Lambda_1$ equal their original values. The initial factor is $\min(1,h_1^q/R^\alpha)$. Multiplying by $(h_1+\sqrt R)^q$ costs at most $2^q h_1^q$. This covers $D=0$, in particular the base case $m=1$.
+
+\head{A small test when $h_1$ is large.}
+If $u<\theta D$ and $h_1>\sqrt D$, then $\Lambda=h_1^q$ since $s_i\le D$ for $i>1$. Delete only the ball centered at the point to which the test is attached and of radius $4(K+1)u<D$, choosing $\theta$ small. Again the rescaled test has fixed scale. In (19b) drop all interior tests and use just Gaussian integrability. The result is bounded by $C_m h_1^q$.
+
+\parttitle{induction}{8.5. A small test in one cluster}
+\noindent The remaining case $u<\theta D$, $h_1\le\sqrt D$ requires $m\ge2$. Apply the geometry of Section 9 of \emph{Hitting-Capacity}, including points with ignored heights. It gives
+\[
+       c_m D\le R\le D/8,\qquad
+        |x_i-x_j|< R/8\ \text{or}\ |x_i-x_j|>4R .
+\]
+Form clusters under the first relation, centered at their first point. There are at least two clusters. Delete their disjoint radius-$R$ balls inside $B$. Taking $2K\theta<c_m/2$ ensures that the support of $v$ lies inside the ball of its cluster. Its expression in unit variables has precisely the form of Section 8.1 with scale $u/R$ and the same $K$, attached to the same point after rescaling. Even if its height exceeds the testing range, this point was included in the partition.
+
+Use (19b) and the induction hypothesis for the smaller cluster bearing the test, and the unmodified estimate in the others. Choose $\eta'$ sufficiently small for all smaller sizes and then choose $\eta_m$ sufficiently small in (19b) and the preceding cases. Writing $\Lambda_j$ for the corresponding rescaled factors, this gives
+\[
+                            C_m R^\alpha\prod_j\Lambda_j
+                                    \le C'_m\Lambda .
+\]
+The last inequality is (27) of that note. Indeed only the initial factor of each cluster changes. For the cluster of $x_1$ combine its first factor with $R^\alpha$ and use $h_1\le C_m\sqrt R$. Every other first point has $s_i$ between $4R$ and $D$. Ignored original heights still contribute one. This proves (19a) with constants uniform in all locations, heights and scales.
+
+\parttitle{transfer}{8.6. Returning to the full noise}
+\noindent By fixed scaling take $t_0=1$, with a fixed finite horizon $T\ge1$ for $N=\|Z\|_w$. The change of the weight $w$ under this scaling is by bounded factors. Let $E^*$ be all the tests $U(1,x_i)\le h_i$, with $h_i\le1$, and $M=\Wh(v)$ now on full space. We claim for some $\kappa>0$,
+\[
+             \EE[e^{\kappa(N^2+M^2)}\one_{E^*}]\le C_m\Lambda.    \tag{19c}
+\]
+The positions may be anywhere in a fixed compact box. We describe the small modifications to Sections 5 and 12 of \emph{Hitting-Capacity}.
+
+Use the gap partition of its Section 12 by disjoint balls of a common radius $R\le R_*$, with $R$ bounded below by a fixed positive number $R_{\min}$ once $R_*$ is chosen. The clusters are within $R/8$ of their respective centers. Let $A_i$ be the rescaled weights of the interiors, $N_o$ the norm with interiors deleted. Then
+\[
+                N\le N_o+2\sqrt R\sum_i A_i,\qquad
+                     \EE e^{c N_o^2}\le C .
+\]
+These follow from the heat-potential identity in (6) for the removed noises, the Gaussian bound for $N$ (Section 5 there and fixed scaling), and (8) there. The variable $N_o$ is independent of all interiors.
+
+First suppose $2Ku<R_{\min}/2$, so that $M$ uses only one interior. In unit variables its test has scale $u/R$ with the same shape bounds. Use $\Gamma=C_{a,J}(1+N)$ as the upper bound for the time derivative on the balls. On $j-1<\Gamma\le j$, comparison gives the interior zero-boundary tests, with heights divided by $\sqrt R$, for the noises shifted by $-b\one_B$ with $b=R^{3/2}j$.
+
+\parttitle{cost}{8.7. Transfer with the two weights}
+\noindent Change variables to the shifted noises on the preceding event. Denote their interior weights by $A'_i,M'$. The density is bounded by $\exp(b\sum_i A'_i)$. The original $N,|M|$ satisfy
+\[
+            N\le N_o+C_m(\textstyle\sum_i A'_i+b),\qquad
+                             |M|\le |M'|+C_K b .
+\]
+The second estimate uses Cauchy--Schwarz on the unit ball. Write $E_i$ for the shifted interior tests. For any $\eta>0$, choose small $\lambda,\kappa>0$. Multiply the integrand by
+\[
+                 \exp\{\lambda\Gamma^2-\lambda(j-1)^2\}\ge1
+\]
+on the event. Bounding squares of sums and using $b\sum_i A'_i\le(\eta/2)\sum_i (A'_i)^2+C_{\eta,m}b^2$, then integrating $N_o$ independently, gives the upper bound
+\[
+   C e^{-\lambda(j-1)^2+C_{\eta,m,K}R^3 j^2}
+          \EE\left[e^{\eta(\sum_i(A'_i)^2+(M')^2)}
+                                     \prod_i\one_{E_i}\right]
+\]
+with centered interior laws. Take $\eta$ small as in (19a), then $R_*$ small for summability. The product estimate in Section 12 there applies with (19a) on the selected cluster, proving (19c). All constants through the choice of $R_*$ were independent of $R_{\min}$.
+
+The proof without $M$ works identically. This also handles larger scales $2Ku\ge R_{\min}/2$ in our bounded range of $u$ since
+\[
+             \Wh(v)=\langle Z(1),v\rangle
+                           -\int_0^1\langle Z(s),\Del v\rangle\dd s
+\]
+gives $|M|\le C_{K,J,R_{\min}}N$. Decrease $\kappa$ once more. This proves (19c) for the required scales.
+
+\parttitle{weights}{8.8. Paying for all the bumps}
+\noindent For $g=\sum v_j$ as in Section 8.1 use (19c) with one bump at a time. By the inequality for squares of sums and convexity of the exponential, for some $\kappa'>0$,
+\[
+         \EE[e^{\kappa'(N^2+\Wh(g)^2)}\one_{E^*}]
+                                                      \le C_m\Lambda .
+\]
+Indeed the exponential is bounded by a constant times the sum of the single-test exponentials in (19c), using the version without $M$ when there are no bumps. The preceding bound holds throughout an open neighborhood of the admissible tuples using $K+1$ in the attachment condition. We regard $g$ as fixed on this neighborhood.
+
+The passage from the occupation measures to (18) in Section 8.1 works unchanged with this fixed weight. Use nonnegative continuous spatial tests supported off the diagonals in that neighborhood and Fatou in the probability variable. Returning to the original $t_0$ by scaling, we obtain
+\[
+        \EE\big[e^{c(\|Z\|_w^2+\Wh(g)^2)}\rho^m(P)\big]
+                     \le C_m\int_P\prod_i s_i^{-\alpha}\dd\mathbf x.
+\]
+Scaling a bump changes its center and scale but preserves the law of the rescaled white noise pairing. Equivalent norms and the fixed change of distances only change constants.
+
+To prove (19), apply Gaussian translation to its left side. Under the new centered variable the factor is
+\[
+            (1+\|Z+H_\cdot g\|_w)^m
+                             e^{-\Wh(g)-\|g\|_2^2/2}.
+\]
+This is bounded by $C_m$ times the exponential just estimated since $\|H_\cdot g\|_\infty\le C\|g\|_2\le C_m$ on the fixed horizon by the $L^2$ heat-kernel norm. This proves (19), including integrability, with no power loss.
+
+\parttitle{patches}{9. Uniform choices on small products of cubes}
+\noindent We describe the spatial partition for a fixed scale list $1=D_1\ge\cdots\ge D_m$ and a fixed farthest-first permutation. All the relevant tuples have $D_i/2<s_i\le D_i$. Partition a neighborhood of $J$ by half-open cubes of side
+\[
+                         l=\sigma D_m ,
+\]
+where $\sigma>0$ is a sufficiently small fixed constant. Keep each product $P$ of $m$ of these cubes meeting the list and permutation conditions in $J^m$. We may integrate over the full product for upper bounds and use a fixed larger box throughout.
+
+\head{Choices for the entire product.}
+Use one representative tuple in each retained product to select the radii from Section 6. Since $r_i\ge c D_i\ge cD_m$, choosing $\sigma$ small preserves (13) for the entire product. Indeed distances change by at most $2\sqrt3\,l$ and the construction avoided $[r_i/256,16L r_i]$. The index sets in the clusters thus stay fixed. The actual potentials will use the actual point positions. The insertion distances everywhere on $P$ are between $D_i/4$ and $2D_i$. We obtain
+\[
+                         \EE\rho^m(P)\le C |P|\prod_i D_i^{-\alpha},
+                    \qquad |P|=l^{3m}.                            \tag{20}
+\]
+Here $|\cdot|$ denotes Lebesgue volume and (18) permits the fixed order even on tuples where it is no longer farthest-first.
+
+For the fixed list and permutation the sum of $|P|$ over retained products is at most
+\[
+                                C_m\prod_{i=2}^m D_i^3 .           \tag{21}
+\]
+Indeed the initial point lies in a fixed bounded box. Each next point with $D_i<1$ lies within $2D_i$ of an earlier point, using the representative condition and the small change of distances. When $D_i=1$ use just the box volume. Integrate successively, observing that the product cells are disjoint.
+
+\parttitle{dominance}{10. A common dominating measure on each product}
+\noindent Fix a product $P$ of Section 9. For every tuple $\mathbf x\in P$ use Section 7 with its own point positions and the fixed radii, writing $f(\mathbf x,\lambda)$ for the shift. Its heat potential is continuous as a function of the tuple in the weighted norm, uniformly for $\lambda\in[-1,1]^m$. Indeed the underlying potentials vary continuously by Section 5.1, and $I-P_t$ is bounded on the uniform norm. The locations in the product remain separated by a fixed positive distance for this product.
+
+There is a single deterministic smooth function $g\ge0$ of compact support with
+\[
+         |f(\mathbf x,\lambda)|\le g,\qquad \|g\|_2\le C_m
+                       \quad(\mathbf x\in P,\ \lambda\in[-1,1]^m). \tag{22}
+\]
+For each center of the representative tuple take a smooth cutoff equal to one in the ball of radius $3Lr_i$, supported within $4Lr_i$ and bounded by one. Multiply it by $C_m r_i^{-3/2}$ using (15), and sum. The center changes by less than $Lr_i$ on the product. Each summand has bounded $L^2$ norm by the volume scaling.
+
+For $Z=H_\cdot\Wh$, all the shifted fields at every $t\ge t_0$ dominate the field with forcing shift $-g$ at $t_0$, by monotonicity in time and forcing. Thus on every zero set so tested, the measure
+\[
+                               \rho_{-g}
+\]
+restricts to exactly the gauge measure there. This is a statement about restrictions of the same deterministic Hausdorff measure to nested sets. In particular it holds pointwise for the entire family of inputs in (22). The reference measure is almost surely locally finite by equivalence of its shifted law. Its product on $P$ is integrable by (19).
+
+This reference is specific to a product but independent of the tuple within it. It lets us pass to a point-dependent translation without assuming a Gaussian change-of-variables formula for such translations.
+
+\parttitle{translation}{11. A translation inequality for the random integral}
+\noindent For each $i$ put $I_i=[t_i,t_i+\epsilon]$ with $t_i\in[t_0,t_1]$. For $b>0$ let $R_b(Z,\mathbf x)$ be the indicator of
+\[
+       u[Z](t_i,x_i)=0,\qquad
+         u[Z](t_i+2\epsilon,x_i)\ge b
+                      \qquad(1\le i\le m).
+\]
+With $Z=H_\cdot\Wh$ write
+\[
+      L_b(P)=\EE\int_P R_b(Z,\mathbf x)\dd\rho^m(\mathbf x).
+\]
+Use normalized Lebesgue measure $\dd\lambda$ on $[-1,1]^m$. We claim
+\[
+ \begin{aligned}
+        c_m L_b(P)&\le
+         \EE\int_P\int R_b\big(Z+H_\cdot f(\mathbf x,\lambda),\mathbf x\big)
+                              \dd\lambda\dd\rho_{-g}^m(\mathbf x).
+ \end{aligned}                                                     \tag{23}
+\]
+
+\head{Simple choices.}
+First partition $P$ into finitely many Borel subsets $P_j$, and replace $\mathbf x$ in the forcing alone by a representative $\mathbf x_j\in P_j$. For fixed $\lambda$ and $j$ denote this deterministic shift by $f_j$. On $P_j$ the reference $\rho_{-g}^m$ on the right can be replaced by $\rho_{f_j}^m$ because every nonzero integrand requires all points to be zeros at time $t_0$ in the shifted field. By the deterministic Gaussian translation formula the expectation for $P_j$ is therefore
+\[
+       \EE\!\left[
+          e^{\Wh(f_j)-\|f_j\|_2^2/2}
+            \int_{P_j}R_b(Z,\mathbf x)\dd\rho^m(\mathbf x)\right].
+\]
+Integrating over $\lambda$ retains at least a fixed factor $c_m>0$ by symmetry of $f_j$ under $\lambda\mapsto-\lambda$, the norm bound (15) and $\cosh u\ge1$. Summing proves the claim for these simple choices.
+
+\parttitle{closed}{11.1. Passing to the actual tuple}
+\noindent Refine the simple choices so their maximal diameter goes to zero. At every tuple and parameter the shifted input then converges in weighted norm. The conditions in $R_b$ are closed in that input by the deterministic stability estimate. Hence the upper limit of the indicators is at most the indicator with the true point-dependent forcing. With the common finite expected product measure from Section 10, reverse Fatou proves (23). All integrands are jointly measurable by the continuity of the maps into the input space and of the resulting fields. The reference and original random measures are measurable by \emph{Contact-Gauge}.
+
+\head{Short windows.}
+By (17) the right side of (23) is at most
+\[
+             C\,\EE[(1+\|Z\|_w)^m\rho_{-g}^m(P)]
+                     \prod_i\min(1,\epsilon/\sqrt{D_i}).
+\]
+For this bound the original realization and the tuple were fixed before integrating over the parameters. No almost sure comparison restricted to a countable list of directions would suffice.
+
+As $b\downarrow0$, a tuple with $\Life(x_i)\in I_i$ satisfies the height tests for all sufficiently small $b$, by monotonicity and the strict time separation to $t_i+2\epsilon$. Thus
+\[
+ \begin{aligned}
+     &\EE\!\left[
+         \int_P\prod_{i=1}^m\one_{\{\Life(x_i)\in I_i\}}
+                                                   \dd\rho^m(\mathbf x)\right]\\
+     &\qquad\le C\,\EE[(1+\|Z\|_w)^m \rho_{-g}^m(P)]
+                       \prod_i\min(1,\epsilon/\sqrt{D_i}).
+ \end{aligned}                                                     \tag{24}
+\]
+The upper inclusion in a slightly enlarged window suffices. Introducing $b>0$ before approximation ensures the closed condition needed in (23). At no point is the Gaussian density evaluated at a forcing obtained by choosing a tuple from the realized contact set.
+
+\head{Spatial marginal.}
+At lifetimes in $[t_0,t_1+1]$ the measure $\mass_*$ equals the restriction of $\rho$ there. Consequently the left side of (24) is the mixed moment of the marked measure on that product.
+
+\parttitle{density}{12. Mixed moment measures}
+\noindent For distinct spatial points define $s_i$ by any fixed insertion order. Let $I_i$ be closed time windows of common length $\epsilon$ with left endpoints in the strip. On any fixed box the following holds as an inequality of measures,
+\[
+  \EE\Big[\prod_i\mkms(\dd x_i,I_i)\Big]\le
+       C_m\prod_i\Big[s_i^{-\alpha}\min(1,\epsilon/\sqrt{s_i})\Big]
+                                           \dd\mathbf x .          \tag{25}
+\]
+Indeed for a retained product of Section 9, use (24) and (19). The smooth envelope in (22) satisfies the attachment and shape bounds of Section 8.1 with a fixed $K$. The integral in (19) is bounded by the right side of (20). Thus (25) holds on this product in the selected order since $s_i\asymp D_i$ there. Section 8 permits any fixed order with uniform changes to the constants.
+
+The spatial partition for each list and permutation can be refined to arbitrarily fine nested products, keeping the same radii and bump bounds. To prove the measure statement, first take a compact subset of a single list and permutation away from spatial diagonals. Sum over all retained products touching it and pass to the limit. Their union stays in a shrinking neighborhood of the compact set where the majorant is bounded. By inner regularity and a countable Borel partition of the distinct tuples, (25) follows. The spatial diagonals have zero expected mass by diffuseness of $\rho$.
+
+\head{Time and space together.}
+In particular the full $m$th moment measure satisfies
+\[
+         \EE\mkms^{\otimes m}(\dd\mathbf x,\dd\mathbf t)
+             \le C_m\prod_i s_i^{-\alpha-1/2}
+                                          \dd\mathbf x\dd\mathbf t .\tag{26}
+\]
+Indeed apply (25) on equal-side time cubes and refine on every separated spatial stratum. This gives absolute continuity even when the displayed majorant is not integrable near spatial diagonals. This assertion concerns an expectation.
+
+
+\parttitle{sum}{13. Summing the close pairs}
+\noindent Integrate (25) with the spatial variables in any ball $B_r\subset J$ of radius $r\le1/2$. For $x_1$ we pay at most $C r^3\epsilon$. Integrate the variables from the last to the second. At each step the volume within distance $u$ of the previous points is at most $C_m u^3$, as also reflected in (21). Dyadic radial shells or a partition by nearest previous point gives
+\[
+ \begin{aligned}
+     \EE\Big[\prod_i\mkms(B_r,I_i)\Big]
+         &\le C_m r^3\epsilon\, S(2r,\epsilon)^{m-1},\\
+          S(R,\epsilon)
+         &=\int_0^R u^{d-1}\min(1,\epsilon/\sqrt u)\dd u .
+ \end{aligned}                                                     \tag{27}
+\]
+For $R\le\epsilon^2$ the integral is $R^d/d$. Otherwise split at $\epsilon^2$ to obtain
+\[
+   S(R,\epsilon)\le C_d
+     \begin{cases}
+      \epsilon R^{d-1/2},&d>1/2,\\
+      \epsilon(1+\log(R/\epsilon^2)),&d=1/2,\\
+      \epsilon^{2d},&d<1/2.
+     \end{cases}
+\]
+This proves (4) on fixed small balls, and hence on a compact region by a finite cover and the power inequality for sums.
+
+\head{Two different uses.}
+For a single region the possible time singularity comes from a spatial point approaching an earlier point. In contrast, if one integrates on spatial boxes separated by a fixed distance, (26) bounds the temporal mixed moment density uniformly throughout the strip, for every $d>0$. This includes coinciding time coordinates in the sense of bounds on shrinking cubes centered there.
+
+
+\parttitle{holder}{14. Simultaneous time continuity}
+\noindent Write $\nu_J(I)=\mkms(J,I)$ and $\beta=\min(1,2d)$. For every $\beta'<\beta$ the bound (4) is at most $C\epsilon^{1+(m-1)\beta'}$. Fix $0<\gamma<\beta'<\beta$. Divide a fixed strip into equal dyadic subintervals of length $\epsilon$. By the union bound, the probability that any of their closed versions has $\nu_J$-mass exceeding $\epsilon^\gamma$ is bounded by
+\[
+                       C_m\epsilon^{(m-1)\beta'-m\gamma}.
+\]
+Choose $m$ so large that the exponent is positive. This is summable over the dyadic levels. Almost surely, therefore, all these interval masses are at most $C(\Wh)\epsilon^\gamma$. Each interval is covered by at most three of comparable length from one level, yielding the bound for every interval. Exhaust space and positive times by countably many boxes and strips, and use countably many exponents tending to $\beta$.
+
+This proves the first part of (1) with $h_*=1/2$ for all bounded Borel regions simultaneously. Indeed every such region inside a box has increments bounded by those of the box. More precisely the total variation distance of $\mass_s$ and $\mass_t$ on that box is exactly the difference in total mass for $s\le t$ by inclusion of the zero sets. In particular
+\[
+                  \HH^\gauge(\{x:\Life(x)=t\})=0
+                   \qquad\text{for every }t>0\text{ almost surely}.
+\]
+Covering by intervals shows that all the time marginals give zero mass to sets of Hausdorff dimension less than $\beta$. No assertion that the lifetime function is continuous on its domain is used.
+
+
+\parttitle{temporal}{14.1. Energy at the time dimension bound}
+\noindent Let $\ell(u)=\log(e+1/u)$ for $u>0$. For a positive kernel $k$ write $I_k(\lambda)=\iint k(|x-y|)\dd\lambda(x)\dd\lambda(y)$. We give kernels the value $+\infty$ at zero. For each $\eta>0$ the time marginal $\nu_J$ restricted to a compact positive strip has
+\[
+ \begin{aligned}
+      \EE I_{k}(\nu_J)&<\infty ,\\
+                 k(u)&=u^{-\beta}\ell(u)^{-1-\eta-\one_{\{d=1/2\}}}.
+ \end{aligned}                                                     \tag{28}
+\]
+Indeed cover the strip by $O(\epsilon^{-1})$ intervals of length at most $3\epsilon$ so each pair at distance at most $\epsilon$ belongs to one interval. By (4) with $m=2$,
+\[
+      \EE\iint\one_{\{|t-s|\le\epsilon\}}
+                                \dd\nu_J(t)\dd\nu_J(s)
+             \le C\epsilon^\beta\ell(\epsilon)^{\one_{\{d=1/2\}}}.
+\]
+Summing (28) on dyadic distance shells now gives the convergent series $\sum_{n\ge1} n^{-1-\eta}$. The contribution from distances bounded below is finite by the second moment on the strip. The diagonal gives no mass by Section 14.
+
+Consequently almost surely every Borel time set of finite Hausdorff measure for the gauge $1/k$ at small radii has zero $\nu_J$-mass. To see this, for almost every point the mass of its radius-$r$ ball times $k(r)$ tends to zero by finiteness of its potential and eventual monotonicity of $k$. Restrict to sets where this product is uniformly at most $\delta$ at all radii below $1/n$. Covering by sets of small diameter centered at a point of the restriction bounds the mass there by $\delta$ times the Hausdorff measure, up to a fixed factor. Let $n$ grow and then $\delta$ decrease to zero.
+
+
+\parttitle{disintegration}{15. Densities and spatial release measures}
+\noindent Assume from now on $d>1/2$. On a fixed strip $[t_0,t_1]$ partitioned into dyadic intervals $I$, define $f_n(t)=\nu_J(I)/|I|$ on the interval containing $t$ at level $n$. Endpoints do not matter. For every integer $m\ge2$, (4) gives
+\[
+                       \sup_n\EE\int f_n^m\dd t<\infty .
+\]
+By Fatou, almost surely there is a subsequence bounded in $L^m$ of the strip. Weak compactness gives a further subsequence with a weak limit. Against continuous tests the measures $f_n\dd t$ converge to $\nu_J$ by uniform continuity. Thus $\nu_J$ has a density in $L^m$. Differentiation or weak lower semicontinuity and Fatou give the same expected integral bound for this density. Use a countable exhaustion and all integer $m$. Every bounded Borel region in $J$ has a time marginal dominated by $\nu_J$, proving the second part of (1) with $h_*=1/2$.
+
+\head{Constructing the measures.}
+Almost surely the marked measure admits the decomposition
+\[
+                     \mkms(\dd x,\dd t)=\sigma_t(\dd x)\dd t .
+                                                                    \tag{29}
+\]
+Indeed take the time densities of its integrals against a countable rational vector space of spatial tests dense among compactly supported continuous functions on an exhaustion. Include nonnegative cutoffs equal to one on the successive boxes. Outside a common null set these densities define a positive linear functional bounded on each box by the density for the corresponding cutoff times the uniform norm. The extension is positive by approximation with a small cutoff correction and hence is given by a locally finite Borel measure. Integration identifies (29) by continuous tests. Since the Borel graph of $\Life$ carries $\mkms$, for almost every $t$ the measure $\sigma_t$ is concentrated on $\{\Life=t\}$.
+
+
+\parttitle{derivative}{15.1. A derivative defined at a fixed time}
+\noindent We take the following jointly measurable version,
+\[
+              \sigma_t=\lim_{h\downarrow0}
+                         \frac{\mkms(\cdot,[t,t+h))}{h} ,
+                  \qquad\text{vaguely on }\R^3.                    \tag{30}
+\]
+Where the limit fails set the measure equal to zero. In fact (30) holds almost surely for almost every positive time by differentiation of the countable tests of Section 15. The cutoffs ensure local boundedness of the approximating masses there, so convergence of these tests suffices. Testing along positive rational $h$ makes this a measurable condition. For fixed positive $h$ the integrals vary continuously in $h$ by Section 14, extending the criterion to the full limit. One can use the identically zero version on the exceptional realizations where the local finiteness and continuity conditions fail.
+
+\head{Mean and law.}
+By (3), (29), (30) and Fubini, for almost every deterministic $t>0$ we have almost surely a vague limit concentrated on the release set and
+\[
+                       \EE\sigma_t=(\alpha m_0/2)t^{-1-\alpha/2}
+                                                       \dd x .    \tag{31}
+\]
+Concentration is a measurable property since one can integrate the indicator of $\Life(x)\ne t$ on an exhaustion of compact boxes. The expectation identity follows on a countable determining class before extending to measures.
+
+The fields in (30) and the lifetime sets translate covariantly with the underlying white noise. This follows from uniqueness of the deterministic solution map and translation invariance of the gauge. The zero-measure event at the times just obtained is invariant modulo null sets under integer shifts. White noise is ergodic for these shifts, by approximation by random variables depending on bounded sets. The positive mean excludes this event almost surely.
+
+
+\parttitle{scaling}{16. Moving to any one deterministic time}
+\noindent The joint scaling of the integrated field gives, for $\lambda>0$,
+\[
+       \big(\Life(\lambda\,\cdot),\mkms(\lambda\,\cdot,\lambda^2\cdot)\big)
+        \ \stackrel{\rm law}=\;
+       \big(\lambda^2\Life,\lambda^d\mkms\big).
+\]
+Here the measure notation means evaluating on the dilated sets. Indeed the lifetime is defined by the entire time path. The spatial gauge measure scales by $\lambda^d$ since $\gauge(\lambda r)/\gauge(r)\to\lambda^d$ uniformly as the maximal allowed diameter tends to zero. The identity holds also for the marked measure by restriction to the lifetime graph and exhaustion away from zero time.
+
+Fix one deterministic $s>0$ having all properties obtained in Section 15.1. For any prescribed $t>0$ choose $\lambda^2=t/s$. The scaling transports the full right limit, since $h/\lambda^2$ ranges over all small positive increments. It gives
+\[
+                    \sigma_t(\lambda\,\cdot)
+                             \ \stackrel{\rm law}=\;
+                               \lambda^{d-2}\sigma_s .
+\]
+This holds jointly with the corresponding transformation of lifetimes. Thus the limit exists, is nonzero and is concentrated on $\{\Life=t\}$ almost surely. Its mean is (31) at the prescribed $t$ because $d-2-3=-2-\alpha$.
+
+The total mass is almost surely infinite at this time. For example the event $0<\sigma_t(\R^3)<\infty$ has probability zero or one by ergodicity. In the latter case normalization would produce a stationary random probability measure on $\R^3$, impossible by taking expectations over translates of a unit half-open cube.
+
+The null set may depend on $t$. In particular neither the coarse time regularity nor this scaling argument gives existence of the right derivative simultaneously at every time.
+
+
+\parttitle{releasedim}{16.1. Spatial regularity of the release}
+\noindent Write $D=d-1/2>0$. For any fixed deterministic $t>0$ the full spatial moment measures satisfy, locally,
+\[
+           \EE\sigma_t^{\otimes m}(\dd\mathbf x)
+                      \le C_m\prod_i s_i^{-(3-D)}\dd\mathbf x .    \tag{32}
+\]
+Indeed use (25) with all $I_i=[t,t+h]$, divide by $h^m$, and bound the minimum by $h/\sqrt{s_i}$. Pass to (30) by nonnegative continuous compactly supported tests and Fatou. The majorant is locally integrable by successive integration since $3-D<3$. Hence (32) also rules out spatial atoms.
+
+\head{Energy at the dimension bound.}
+For any compact box $J$ and $\eta>0$,
+\[
+           \EE I_k(\sigma_t|_J)<\infty ,\qquad
+                          k(u)=u^{-D}\ell(u)^{-1-\eta}.           \tag{33}
+\]
+Use (32) at $m=2$ and the integrability of $u^{-1}\ell(u)^{-1-\eta}$ at zero. Thus the release measure vanishes on every set of finite Hausdorff measure for the gauge $1/k$, by Section 14.1. Since it is concentrated on the release set and is nonzero almost surely, (2) follows with $h_*=1/2$. In fact that set has non-$\sigma$-finite Hausdorff measure for this gauge. The bounds in (32)--(33) are uniform on compact positive time strips, giving also the almost-every-time energy assertion of Section 1.
+
+\head{Uniform bounds on balls.}
+For each $\eta>0$, almost surely $\sigma_t(B_r(x))\le C(\Wh,J,\eta)r^{D-\eta}$ for $x\in J$, $0<r\le1$. Indeed (32) bounds the $m$th moment on a ball by $C_m r^{3+(m-1)D}$. A grid of $O_J(r^{-3})$ doubled balls and the union bound at dyadic $r$ give summability when $m\eta>D$.
+
+
+\parttitle{gain}{17. Improving the time exponent at contact}
+\noindent We now strengthen the pathwise conclusions. There is a number $0<\kappa(a)<1/2$ bounded away from zero on compact parameter intervals in $(0,\infty)$, obtained by an explicit attenuation argument below. Put
+\[
+                   h_*=\tfrac12-\kappa(a),\qquad
+                         \beta_*=\min(1,d/h_*).
+\]
+Then (1) holds for every $0<\gamma<\beta_*$ and its $W^{1,p}$ assertion holds for $d>h_*$. In this larger density regime there is a release measure as in (29)--(31) and for every fixed $t>0$ almost surely
+\[
+                        \dimH\{\Life=t\}\ge d-h_* .               \tag{34}
+\]
+There is also a lower bound $\min(d+1-h_*,d/h_*)$ on the dimension of sets carrying positive mass of the marked measure. These gains hold with probability one. Section 23 will also give unconditioned moment gains.
+
+\head{A key point about the exponent.}
+For a compact interval of positive $a$ containing the parameter at $q(a)=5$, the gain has a positive lower bound. Thus the result includes $d=1/2$ and an open interval of smaller $d$, by continuity of $q$. No formula for $q$ is required.
+
+\head{The method.}
+A positive fraction of scales around any contact have small field. The negative slope of the source then reduces a time increment by a fixed factor. This permits an advance of order $b r^{-\kappa}$ at scale $r$ for a potential of amplitude $b$. In the parameter argument, we successively hold the earlier coordinates fixed so the common direction only needs to operate on the smaller remaining supports.
+
+
+\parttitle{regularscales}{18. Many small neighborhoods of every contact}
+\noindent Use $r_j'=2^{-j}$, $j\ge1$, writing $r=r_j'$ within a level. There is a deterministic $M=M(a)\ge1$, bounded on compact $a$-intervals, such that almost surely for all sufficiently large integers $n$, for every $x\in J$ and $t\in[t_0,t_1]$ with $U(t,x)=0$, at least $n/2$ of $1\le j\le n$ satisfy
+\[
+                 \sup_{\cl B_r(x)}U(t,\cdot)\le M\sqrt r .        \tag{35}
+\]
+Only the index from which this holds can depend on the realization, box and strip. We give the details using the heat notation of Sections 2--5 of \emph{Critical-Geometry}.
+
+\head{Two short heat integrals.}
+Their (7) and (11) imply the following simultaneously for all $x\in J$ and $t\in[t_0,t_1]$ for all sufficiently large $n$. There are at least $n/2$ indices $\lceil n/4\rceil\le j\le n$ with
+\[
+ \begin{gathered}
+       |H_{r^2}\Wh(x)|+
+             \sup_{B_{2r}(x)} |H_{r^2/4}\Wh|\le C\sqrt r,\\
+         H_{r^2}F(t,x)\le\sqrt r,\qquad
+                 \sup_{B_{2r}(x)}P_{r^2/4}F(t,\cdot)
+                                                     \le r^{-3/2}.
+ \end{gathered}
+\]
+Here $F$ is the time derivative used in the fixed-time elliptic equation. The last bound follows directly from the weighted estimate $F(t,y)\le D(1+|y|^6)$ there, with $D$ almost surely finite. The first uses just the indices $0,1$ of the second scale parameter in (7). Numerical constants are independent of $J,t_0,t_1$.
+
+
+\parttitle{highset}{18.1. From heat means to an upper bound}
+\noindent At a contact $x$, (6) of \emph{Critical-Geometry} gives
+\[
+         P_{r^2}U(t,x)+H_{r^2}\mu_t(x)
+                    =-H_{r^2}\Wh(x)+H_{r^2}F(t,x)
+                    \le C\sqrt r .
+\]
+We fix $t$ and suppress the time variable. Hence the integral of $U$ on $B_{2r}(x)$ is at most $C r^{7/2}$. With $s=r^2/4$ the heat kernels also give
+\[
+      \sup_{B_{2r}(x)}P_s U\le C P_{r^2}U(x)\le C'\sqrt r .
+\]
+Indeed $p_s(y-z)/p_{r^2}(x-z)$ is uniformly bounded for $|y-x|\le2r$ and all $z$ by completing the square.
+
+Define $V=U-P_s U-H_s\Wh$. It satisfies
+\[
+            |U-V|\le C_0\sqrt r,\qquad
+                   -\Del V=\mu_t-P_s\mu_t-F+P_s F
+\]
+on this ball. On the open set $U>\sqrt r$ the right side is at most $(a+1)r^{-3/2}$ as a distribution, since the possible singular part of $\mu_t$ is supported on the zero set. Put $B'=B_{2r}(x)$ and $P(y)=(a+1)|y-x|^2/(6r^{3/2})$. Then
+\[
+               (V+P-\sup_{B'}P-(C_0+1)\sqrt r)_+
+\]
+is subharmonic on $B'$. On its positive set use the distributional bound, and at zeros use the local submean inequality. The function lies below $U$ and differs from it by at most $C(1+a)\sqrt r$. Averaging on balls of radius $r/2$ about points of $\cl B_r(x)$ proves (35) with $M=C'(1+a)$.
+
+
+\parttitle{contraction}{19. Attenuating one time increment}
+\noindent We return to arbitrary deterministic $u=u[Z]$ and assume $u(t,x)=0$ with (35) holding at a given radius $r$. Fix $v>0$ small. For $r^2\le t_0/8$, in the cylinder
+\[
+        Q_r=[t_0/2-2r^2,t]\times\cl B_r(x)
+\]
+put $w_v(s,y)=u(s+v,y)-u(s,y)$ and $A_r=\sup_{Q_r} w_v$. We claim
+\[
+ A_{r/2}\le\theta A_r\quad\text{if } A_r\le\sqrt r,\qquad
+    \theta=1-\frac{3\lambda}{4(7+\lambda)},\qquad
+                      \lambda=\frac{3a}{(M+2)^4}.                 \tag{36}
+\]
+Indeed by time monotonicity $u(s,y)\le M\sqrt r$ on this cylinder, and $u(s+v,y)\le(M+1)\sqrt r$.
+
+\head{Using the source before the limit.}
+For fixed $r,v$, use the autonomous smooth approximations from Section 3. For sufficiently accurate approximants both arguments stay below $(M+2)\sqrt r$ on $Q_r$. On the entire half-line up to this value the negative slope of the cutoff source in (7), (9) of \emph{Capacity-Limit} is at least $\lambda/r^2$ when both cutoffs are sufficiently far along. Indeed in the inverse-cubic part the slope magnitude is $3a/u^4$, in the nonnegative linear part it is the magnitude at the joining value, and on the negative half-line it is the penalty coefficient. Thus the approximate time difference $w$ satisfies
+\[
+                   (\partial_s-\Del+\lambda/r^2)w\le0
+                                     \qquad\text{where }w>0 .
+\]
+This sign suffices for comparison with positive supersolutions. It does not require monotonicity in time of the approximants.
+
+
+\parttitle{attenuation}{19.1. The barrier and the product over levels}
+\noindent For any $s$ in the time range of $Q_{r/2}$, use the smaller time interval $[s-r^2,s]$ in $Q_r$. On this interval take
+\[
+          B(\tau,y)=1-\frac{\lambda}{7+\lambda}
+                  \left(1-\frac{|y-x|^2}{r^2}\right)
+                  \left(1+\frac{\tau-s}{r^2}\right).
+\]
+On the parabolic boundary $B=1$, inside $B\ge7/(7+\lambda)$, and $(\partial_\tau-\Del)B\ge-7\lambda/((7+\lambda)r^2)$. Hence $(\partial_\tau-\Del+\lambda/r^2)B\ge0$. At time $s$ on the half-radius ball $B\le\theta$. Comparing with $(A_r+o(1)) B$ and passing to the limit proves (36).
+
+Put
+\[
+              \kappa=\min\big(1/4,-\tfrac12\log_2\theta\big)>0 .
+\]
+Suppose $\|Z\|_w\le N$ and at least $n/2$ levels up to $n$ satisfy (35) at this point for every $n\ge N$. Then for $0<R\le R_0$, a fixed sufficiently small upper radius, we have
+\[
+  \sup_{[t_0/2,t]\times\cl B_R(x)} w_v
+               \le C_N v R^\kappa
+       \qquad (0\le v\le c_N R^{h_*},\ h_*=1/2-\kappa).           \tag{37}
+\]
+For this assertion choose a starting dyadic radius at most $\min(1/2,\sqrt{t_0/8})$, and take $R_0$ no larger. Use (5) with lower time bound $t_0/4$ for the initial bound $A_{r}\le C_N v$ at that starting radius.
+
+
+\parttitle{bootstrap}{19.2. Closing the iteration and advancing time}
+\noindent End the iteration at the last dyadic radius $r\ge R$. At a level $j$ up to this last level, if the smallness condition for (36) has held at all preceding levels, nesting and (36) give
+\[
+             A_{r_j'}\le C_N v\,\theta^{j/2-C'_N}
+                                 \le C''_N v (r_j')^\kappa .
+\]
+Indeed among the earlier levels at least $j/2-C'_N$ are good, allowing for the finitely many before the start and for $j-1<N$. Choose $c_N$ so small that $C''_N v\le R^{h_*}$ and (5) applies. Then the last bound is at most $\sqrt{r_j'}$ since $r_j'\ge R$. This proves the induction including the starting level by increasing $C''_N$ if necessary. At the terminal level $r_j'<2R$, giving (37).
+
+\head{A replacement for (9).}
+Suppose (8) holds on the core of radius $r/16$ around $z$, $|x-z|\le r/64$ and $r\le R\le R_0$. Under the hypotheses of (37), for every $b\ge0$ the comparison at this point improves to
+\[
+    u_{bf}(t,x)\ge u(t+v,x),\qquad
+      v=c'_N\min\{b R^{-\kappa}, R^{h_*}\}.                     \tag{38}
+\]
+Indeed the entire core is in $B_R(x)$. On its cylinder $[t_0/2,t]$, (37) bounds the unshifted increment by $C_N c'_N b$. Use (7) for the other deficit, at most $A_0 b$. The same barrier as in Section 4 works, with $c'_N$ small enough. The required upper bound on $A_0$ is unchanged.
+
+
+\parttitle{prefix}{20. Volume by fixing successive coordinates}
+\noindent In (16) impose also the following conditions on $u_\lambda$ at each $(t_i,x_i)$,
+\[
+         \text{for every }n\ge N,\quad
+           \text{at least }n/2\text{ of the first }n
+                                    \text{ levels satisfy (35)}. \tag{39}
+\]
+Require $r_1\le R_0$ in Section 6 by decreasing the initial upper bound. Fix $i$ and the first $i-1$ values of $\lambda$. Take any two surviving parameters with this prefix, allowing their later coordinates to differ freely.
+
+Apply Sections 6.1 and 7 to the forest remaining on the suffix $i,\ldots,m$, with its own roots. All the earlier coefficients of the difference vanish. The suffix clusters retain all nesting and ordering properties, and each suffix point lies in a suffix root. With the orientation and notation of Section 7,
+\[
+          b=B_*/2\ge \tfrac14|\lambda_i'-\lambda_i|\sqrt{r_i} .
+\]
+The chosen maximizer $x_j$ belongs to a suffix root of radius $r\le r_i$. The sum of the suffix root potentials satisfies (8) on that core. Apply (38) to $x_j$ with $R=r_i$, using (39) for the starting parameter after orientation. The remaining change still has a maximum at $x_j$ by the convex combination argument on the suffix. Consequently
+\[
+              c'_N\min\{b r_i^{-\kappa},r_i^{h_*}\}<2\epsilon .
+\]
+If the second term times $c'_N$ is less than $2\epsilon$, the full coordinate interval is already bounded in length by $C_N\epsilon/r_i^{h_*}$. Otherwise use the first term and the lower bound for $b$. Thus the projected $i$th coordinate range conditional on any fixed prefix has diameter at most
+\[
+                        C_{N,m}\min(1,\epsilon/D_i^{h_*}).        \tag{40}
+\]
+
+
+\parttitle{localized}{20.1. A localized moment inequality}
+\noindent For the strictly positive height threshold $b$ in Section 11 the set of parameters is closed in a compact box, since (39) is an intersection of closed conditions. Its projections on successive prefixes are compact as well. Fubini from the last coordinate to the first bounds the volume by the product of (40). Only the widths of the fibers of successive projections are needed.
+
+On the original noise let $\mathcal E_N$ require $\|Z\|_w\le N$ and (39) simultaneously at all contacts in $[t_0,t_1]\times J$. The events increase to a set of full probability by (35). They are measurable. At any fixed $n$ a violating contact can be tested by a finite choice of bad levels with each bad supremum exceeding its threshold by at least $1/k$, for some $k\in\mathbb N$. These conditions plus contact are closed in the field and space-time point, and we project onto the field over a compact domain.
+
+In Section 11 add the norm bound and (39) at the tested points to $R_b$. The proof by simple choices, Gaussian translation and reverse Fatou applies since these extra conditions are closed for each fixed tuple. By (40) and (19), letting $b$ decrease to zero gives
+\[
+ \begin{aligned}
+        &\EE\Big[\one_{\mathcal E_N}
+                                \prod_i\mkms(\dd x_i,I_i)\Big]\\
+        &\qquad\le C_{N,m}\prod_i
+              \big[s_i^{-\alpha}\min(1,\epsilon/s_i^{h_*})\big]
+                                                   \dd\mathbf x .
+ \end{aligned}                                                     \tag{41}
+\]
+Here we used that the original event implies the pointwise conditions on the left, and used Section 12 to pass from products of cubes to measures. There is no need for the full event $\mathcal E_N$ to be closed or invariant under shifts. Constants in (41) may grow with $N$.
+
+
+\parttitle{gainconsequences}{21. From the localized estimates to (34)}
+\noindent For fixed $N$ repeat Section 13 on $\mathcal E_N$, now with
+\[
+          S_*(R,\epsilon)
+             =\int_0^R u^{d-1}\min(1,\epsilon/u^{h_*})\dd u .
+\]
+The split is at $\epsilon^{1/h_*}$. Thus (4) for the expectation restricted to $\mathcal E_N$ holds with the three cases $d>h_*$, $d=h_*$, $d<h_*$, replacing $2d$ in the last power by $d/h_*$. Sections 14 and 14.1 apply on each event, giving the assertions there with $\beta_*$ and with the logarithmic exception now at $d=h_*$. For pathwise conclusions take the union over $N$ and then a countable exhaustion.
+
+For $d>h_*$ the same localized bounds give the $L^p$ conclusions of Section 15 by Fatou on each $\mathcal E_N$. The disintegration of the full measure holds almost surely since these events exhaust probability one. Thus Sections 15.1 and 16, using (3) for the original unweighted expectation, give (30)--(31) and nonzero release measures almost surely at each prescribed deterministic time.
+
+For this prescribed time use (41) with common left endpoint $t$ and pass to (30) as in Section 16.1. With $D_*=d-h_*>0$ this gives
+\[
+          \EE[\one_{\mathcal E_N}\sigma_t^{\otimes m}
+                                      (\dd\mathbf x)]
+                     \le C_{N,m}\prod_i s_i^{-(3-D_*)}
+                                                    \dd\mathbf x  \tag{42}
+\]
+in the interior of the chosen box. Consequently (33) with $D_*$ holds on each event, including finite expected energy there, and the uniform bounds on ball masses transfer by the same grid argument. Exhaustion proves (34) and the non-$\sigma$-finiteness for the improved gauge as well. We will track the constants separately for moment bounds in Section 23.
+
+
+\parttitle{graph}{22. Dimension and roughness of the marked graph}
+\noindent Let $G_*=d+(1-h_*)\beta_*=\min(d+1-h_*,d/h_*)$. In the usual Euclidean metric of $\R^3\times\R$, almost surely on every compact region of positive times,
+\[
+            I_k(\mkms)<\infty,\qquad
+            k(u)=u^{-G_*}\ell(u)^{-1-\eta-\one_{\{d=h_*\}}},
+                           \qquad \eta>0 .                        \tag{43}
+\]
+Here the measure in the energy is restricted to the region. Indeed use (27) on $\mathcal E_N$ with $S_*$ and $m=2$. For intervals and balls of size $O(r)$ we have $S_*(C r,C r)\le C' r^{G_*}\ell(r)^{\one_{\{d=h_*\}}}$ by the split of Section 21. The restricted second moments are at most
+\[
+                        C_N r^{4+G_*}\ell(r)^{\one_{\{d=h_*\}}}.
+\]
+A grid of $O(r^{-4})$ enlarged boxes covers all pairs at distance at most $r$. Sum over dyadic distance shells as in Section 14.1, then exhaust the events. Thus every Borel set of positive marked mass has dimension at least $G_*$.
+
+\head{Roughness.}
+Consequently on no Borel set of positive $\mass_*$-mass is $\Life$ H\"older with exponent $\xi>h_*$. Restrict any such set to a compact positive time strip and bounded spatial box retaining positive mass. The spatial set has dimension at most $d$ since it has finite $\HH^\gauge$-measure. For $h_*<\xi\le1$ the dimension of its graph is at most $\min(d/\xi,d+1-\xi)$. Indeed over a spatial cover element of diameter $r$ one graph piece has diameter $O(r^\xi)$ and is covered by $O(r^{\xi-1})$ balls of size $r$. Either bound follows by the definition of Hausdorff dimension. Their minimum is strictly less than $G_*$. Larger exponents imply the bound with exponent one on bounded sets.
+
+
+\parttitle{packingestimate}{23. Removing the logarithm at the borderline}
+\noindent The localization can be removed for ball moments with a gain depending on the moment order. For an integer $m\ge2$ put
+\[
+      \kappa_m=\min(\kappa,1/(2m)),\quad h_m=1/2-\kappa_m,\quad
+      S_m(R,\epsilon)=\int_0^R u^{d-1}\min(1,\epsilon/u^{h_m})\dd u .
+\]
+Then without a restriction on the noise,
+\[
+        \boxed{\quad\EE\mkms(B_r,I)^m
+              \le C_m r^3\epsilon\,S_m(2r,\epsilon)^{m-1}.\quad}   \tag{44}
+\]
+Here $r\le1/2$ and $I$ is a strip interval of length $0<\epsilon\le1/2$. Thus for $d\ge1/2$, including $d=1/2$, the right side of (4) improves to $C_m\epsilon^m$ in all orders. At $d<1/2$ each order $m\ge2$ also gains a strictly positive power, allowing a logarithm when $d=h_m$.
+
+\head{Dependence on the localization level.}
+Use the events $\mathcal E_N$ in a larger fixed region. By (7), (11) of \emph{Critical-Geometry} and the Gaussian norm bound,
+\[
+                     \PP(\mathcal E_N^c)\le C e^{-2N}.             \tag{45}
+\]
+Indeed each level count $n\ge N$ fails with probability at most $C e^{-2n}$ by Sections 18--18.1. For the additional bound on $P_{r^2/4}F$, it suffices that a fixed multiple of the random weighted bound $D$ there is at most $2^{3n/8}$. This has an even smaller exceptional probability by its Gaussian tail. Summing gives (45).
+
+\parttitle{widthcost}{23.1. The cost per time test}
+\noindent Redo Sections 19--21 with $\kappa_m$ in place of $\kappa$ and put
+\[
+                          L_N=(1+N)2^{\kappa_m N}.
+\]
+In (37) we may take $C_N=C L_N$ and $c_N=c/L_N$. In fact the initial increment bound from (5) is $C(1+N)v$. Before level $j\le N$ allow no contraction and use $1\le2^{\kappa_m N}2^{-\kappa_m j}$. For $j>N$ there are at least $(j-1)/2-C_0$ good preceding levels with a fixed $C_0$ determined by the starting radius. Thus
+\[
+                 \theta^{(j-1)/2-C_0}
+                            \le C'2^{-\kappa_m j}.
+\]
+These are precisely the bounds needed for the induction in Section 19.2 with $v\le c R^{h_m}/L_N$. In (38) also take $c'_N=c'/L_N$, since the boundary cost $C_N c'_N$ stays small. Consequently (40) costs at most
+\[
+                      C L_N\min(1,\epsilon/D_i^{h_m})
+\]
+per coordinate. There is no other $N$ dependence in (41), since (19) and the Gaussian translation apply independently of the localization level.
+
+In particular use $k=2m-1$ points in the argument with this same exponent $\kappa_m$, which is independent of the number of points in (35)--(40). By (27) with the improved powers,
+\[
+     \EE[\one_{\mathcal E_N}\mkms(B_r,I)^k]
+                    \le C_m L_N^k r^3\epsilon S_m(2r,\epsilon)^{k-1}.
+                                                                    \tag{46}
+\]
+This remains valid if the radius and time length are multiplied by bounded factors on fixed enlarged strips. A change of variable in $S_m$ changes its bound by only a fixed factor, and bounded distances above one cost at most a fixed factor.
+
+\parttitle{pack}{23.2. Packing copies and summing the tail}
+\noindent Write $I=[t,t+\epsilon]$. Choose left endpoints $\tau_j$ in $[t/2,t]$ starting at $t/2$ with spacing $2\epsilon$. At each endpoint take the interval $(\tau_j/t)I$ and balls of radius $r\sqrt{\tau_j/t}$ with centers on a grid of spacing $3r$ inside a fixed cube. The resulting products are disjoint. Their number is comparable to $r^{-3}\epsilon^{-1}$, and they lie in one fixed spatial box and strip with lower time $t_0/2$. Take the events of (45) there. Denote their masses by $b_i$, and the mass of the full box and strip by $Y$. By Section 16 and spatial stationarity,
+\[
+    \sum_i b_i\le Y,\qquad
+        \EE\sum_i b_i^m\ge c_m r^{-3}\epsilon^{-1}
+                                        \EE\mkms(B_r,I)^m .
+\]
+Indeed each $m$th moment is multiplied by $(\tau_j/t)^{dm/2}$.
+
+On $\mathcal E_{N+1}\setminus\mathcal E_N$, Cauchy--Schwarz in samples and indices bounds the contribution to $\EE\sum_i b_i^m$ by
+\[
+ \begin{aligned}
+   &\Big(\EE\big[\one_{\mathcal E_{N+1}}\textstyle\sum_i b_i^{2m-1}\big]\Big)^{1/2}
+              \Big(\EE[\one_{\mathcal E_N^c}Y]\Big)^{1/2}\\
+   &\qquad\le C_m L_{N+1}^{m-1/2} S_m(2r,\epsilon)^{m-1}e^{-N/2}.
+ \end{aligned}
+\]
+Use (46) and the count of products for the first factor, (45) and $\EE Y^2<\infty$ for the second. This is summable since $\kappa_m(m-1/2)\log 2<1/2$. On the initial event use the same argument without the tail. This proves (44) without any independence assumption on the copies.
+
+\parttitle{annealed}{23.3. Integrability of the release density}
+\noindent As a consequence of (44), when $d>h_m$ the spatial release measure at every prescribed deterministic time satisfies
+\[
+                  \EE\sigma_t(B_r)^m
+                       \le C_m r^{3+(m-1)(d-h_m)} .               \tag{47}
+\]
+Indeed $d>h_m\ge h_*$ gives (30). For open balls use the lower limit inequality under vague convergence and Fatou, then (44) divided by $\epsilon^m$ with $S_m(2r,\epsilon)\le C\epsilon r^{d-h_m}$. Enlarging balls gives the same bound for closed balls. The constants are uniform for deterministic $t$ on compact strips.
+
+For $d\ge1/2$, every finite moment order is allowed. In particular the expectation of the integral of the $p$th power of the time density on such a strip is finite for every bounded spatial region and every $1\le p<\infty$. This follows by covering the region with finitely many balls, taking an integer $m\ge p$, and using (29), (47) and Fubini.
+
+\head{A spatial energy consequence.}
+Since $\kappa\le1/4$, $h_2=h_*$. Thus throughout the entire range of (34), the energy in (33) with $D_*=d-h_*$ actually has finite expectation. On a compact region, all pairs at distance at most $r$ are covered by $O(r^{-3})$ doubled grid balls. Their expected squared masses sum to at most $C r^{D_*}$ by (47) at $m=2$. Summing against the kernel on dyadic shells gives the asserted estimate. This argument needs the second moments of single balls only. The product density in (42) was obtained with localization.
+
+\parttitle{scope}{24. Checks, dependencies and open questions}
+\noindent The unconditional estimates use \emph{Capacity-Limit} for the deterministic solution map, \emph{Hitting-Capacity} for the local and joint low probabilities, and \emph{Contact-Gauge} for the identification and moments of the contact measure. Section 18 additionally uses \emph{Critical-Geometry} for the elliptic identity and simultaneous multiscale noise bounds. The results are for the three-dimensional inverse-cube continuum model, for a fixed parameter in its positive contact regime.
+
+\head{Review priorities.}
+Sections 5--7.1 give the potentials and the two-step comparison. Sections 8.2--8.8 ensure that the spatial costs retain their exact powers. Sections 10--11.1 justify the tuple-dependent shifts. Sections 15.1--16 transfer the derivative to a prescribed deterministic time. Sections 19--20.1 use attenuation for the suffix of a tuple after fixing earlier coordinates. Section 23.2 uses disjoint copies to remove localization. In the last argument all tests use the same field, even for unequal time origins.
+
+The companion \texttt{check\_lifetime.py} checks the piecewise profile, nesting, separation geometry, mixed moment factors, attenuation, dimension exponents and the packing estimates. The file \texttt{ContactLifetimes.lean} verifies scalar implications and identities in the proof. Neither check formalizes the Gaussian measure arguments, the partial differential equation or the geometric measure theory.
+
+\head{What is left.}
+The improved dimension and time exponents are lower regularity estimates. We have no matching upper bounds on release-set dimensions and do not infer singular time marginals for $d\le h_*$. The moment arguments do not establish differentiability of the marked measure at all random times. A further improvement would require quantitative information on how strongly time increments decay near a release. The barrier uses only a fixed positive fraction of regular scales and may underestimate that decay.
+\end{document}

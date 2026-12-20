@@ -1,0 +1,20 @@
+PASS heat-potential cap bound ~ 9.31093793e-05
+PASS ratio <= 4/3, early squared bound ~ 1.18140425e-06, contraction <= 0.16
+PASS covariance integral bound ~ 2.50041512e+53
+PASS scalar bounds for the heat averages, adjoint, moment and spectral tests
+PASS delta <= 1/8, exceptional cost bound ~ 0.0591928794, early squared bound ~ 1.18600031e-06, absorption margin bound ~ 0.0160340509
+PASS  3366 radial bounds through diffusivity ratio 10^6
+PASS  65536 environments including 3256 positive corrections
+PASS  512 periodic adjoint identities including the edge energy
+Finite checks only. The switching and Gaussian estimates require review.
+PASS  central mass, eigenfunction, stopping fraction and small-charge power
+PASS  tilt, reaction squares, resampling and integrated spectral bound
+PASS  order 54, weighted integration, both shifts and quotient bound
+PASS  time cutoff, squared norm and feedback 48613/50000
+      bound for the final norm 481/1387 below 2/5
+These checks do not establish the analytic estimates or the particle limit.
+PASS 19683 finite secant comparisons including repeated arguments
+PASS minority exponents and Gaussian decay factors
+PASS adjoint and resampling recursion
+PASS moment iteration, covariance integral bound ~ 6.40081308e+31
+PASS 1 <= K <= 3/2, recent factor <= 0.84, early factor <= 0.01

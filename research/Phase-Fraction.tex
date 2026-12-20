@@ -1,0 +1,646 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=33mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Which phase occupies more space?},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Phase fractions and local laws}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.49}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\OO}{O_{\log}}
+\newcommand{\Op}{O_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Del}{\Delta}
+\newcommand{\ph}{\phi_0}
+\newcommand{\Ga}{\Psi}
+\newcommand{\EEp}{\mathbb E_\perp}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\eX}{\mathcal X}
+\newcommand{\sfA}{\mathsf A}
+\newcommand{\sfT}{\mathsf T}
+\newcommand{\Hp}{\mathsf H}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\ww}{\mathsf W}
+\newcommand{\op}{\mathfrak o}
+\pdfbookmark[0]{Which phase occupies more space?}{title}
+\noindent{\color{navy}\LARGE\bfseries Which phase occupies more space?\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries A Gaussian energy comparison and the local law of the limiting charge\par}
+\medskip
+\noindent In the balanced two-phase limit the positive and negative parts of the charge have equal means. We compare the probabilities of the two signs. Write $a>b>0$ for the fast and slow diffusivities, $K=a/b$, $r=(a-b)/(a+b)$, and $q=\PP\{u(1,0)>0\}$ for the fast phase fraction. Use the white-noise limit of Theorem 4 of the manuscript for $d=1,2,3$.
+
+\head{Proposed phase bounds.}
+The following strict inequalities hold in the stated ranges.
+\[
+ \boxed{\qquad \frac12<q<\frac{a}{a+b}\qquad}
+ \quad
+ \begin{array}{ll}
+ d=1,2 &: 1<K<\infty,\\
+ d=3 &: 1<K\le10/3 .
+ \end{array}                                                    \tag{1}
+\]
+In dimension three the upper bound alone holds up to $K=19$. The proof gives the following lower bounds.
+\[
+ q-\tfrac12>
+ \begin{cases}
+ r(1-r)/1250 & d=1,\\
+ r(1-r)/250 & d=2,\\
+ r/300 & d=3,\quad K\le3,\\
+ r/4000 & d=3,\quad K\le10/3 .
+ \end{cases}                                                     \tag{2}
+\]
+In particular the local charge law cannot be Gaussian anywhere in the two-sided ranges. These conclusions refer to the sign of the continuum charge. They make no assertion about occupancy of a microscopic lattice site.
+
+\head{Local expansion.}
+Sections 11--17 give a third-order expansion of the entire distribution function of a normalized flux on compact level intervals. This includes $d=4$ in the strong-fluctuation limit. The leading phase bias is positive there as well.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, checks and typesetting. Analytic inputs and their applications require independent review.}
+
+\parttitle{fields}{1. Common noise and normalization}
+\noindent Write $\alpha=d/4$, $P_t=e^{t\Del}$ with kernel $p_t$, and take standard white noise $\Wh$ on $\R^d$. Use noise strength $c_d=(8\pi)^\alpha$ throughout, so $X_t=c_dP_t\Wh$ is standard normal at $(1,0)$. Positive rescaling of the noise does not affect the signs. Until Section 11 take $d\le3$. By time scaling normalize
+\[
+ a=1+r,\quad b=1-r,\qquad \Phi(v)=av_+-bv_-=v+r|v|,
+\]
+where $v_\pm=\max(\pm v,0)$. The charge satisfies
+\[
+ \partial_t u=\Del\Phi(u),\qquad u(0)=c_d\Wh .
+\]
+Use the unique common-noise solutions of Section 4 of the manuscript and the mean-square representatives of \emph{Subcritical-Response} (Subcritical), Section 1. Translation and dilation act jointly by uniqueness. At $(1,0)$ suppress arguments, put $\mu=\EE|X|=\sqrt{2/\pi}$ and write
+\[
+ \EE u=0,\qquad m=\EE u_+=\EE u_->0 .
+\]
+The first equality also follows from the mild formula below. Subcritical (11) gives $\PP\{u=0\}=0$. Hence $0<q<1$, and the probabilities are unchanged at every deterministic point of positive time by stationarity and scaling. The density and distribution function of a standard normal will be denoted by $\phi,\Ga$, with $\ph=\phi(0)$.
+
+\head{The unit-output space.}
+For a square integrable functional $f$ of $\Wh$ let $f_s(z)$ be its lift to scale $s$ and center $z$, carrying the factor $s^{-\alpha}$. Thus the noise is first transformed by the unitary dilation and translation as in \emph{Contrast-Gap} (Gap), Section 1. The fields $X,u,\Phi(u)$ have these lifts. Write $\|f\|$ for the norm at unit output in Gaussian $L^2$. Define
+\[
+ V_f(t)=\int_0^t P_{t-s} f_s\dd s,\qquad
+ Tf=\Del V_f,\qquad Af=(I+T)f=\partial_t V_f .
+\]
+The last two operators act on the unit-output space. The potential has the extra scaling factor $t$.
+
+\parttitle{angles}{2. Heat angles and an exact identity}
+\noindent Put $p=Tf$, $h=Af$ and $B=\EE|\nabla V_f|^2$ at unit output. Spatial integration by parts and differentiation of the scaled second moments give
+\[
+ \EE[V_f p]=-B,\qquad
+ \EE[V_f h]=(1-\alpha)\|V_f\|^2,\qquad
+ \EE[ph]=(\alpha-1/2)B.                                        \tag{3}
+\]
+Indeed the gradient energy scales as $t^{1-2\alpha}$. First use smooth cylindrical functions of smooth compactly supported noise coordinates, with bounded derivatives. Near the output time spatial derivatives can be put on the input. Below half the output time the factor $s^{-\alpha}$ is integrable. All identities then follow directly by stationarity and scaling.
+
+\head{Bounds and extension.}
+For $d\le2$ the last pairing in (3) is nonpositive. For $d=3$ the vector $h-V_f/2$ has norm $\|h\|$ and pairing $3\EE[ph]$ with $p$. Since $f=h-p$ we get
+\[
+ \|T\|,\|A\|\le t_d,\quad t_1=t_2=1,\quad t_3=\frac3{2\sqrt2},
+ \qquad 0\le3\EE[ph]\le\|p\|\|h\|\quad(d=3).                    \tag{4}
+\]
+This is the argument of Gap, Section 2. The bounds extend the operators by density. Since $\|V_f\|\le\|f\|/(1-\alpha)$, (3) also extends and the derivatives agree in distributions. The lifted identities hold in local mean square on positive strips and at fixed points by mean-square continuity of the unitary actions. All operators commute with the Gaussian degree projections $\Pi_n$ since the noise transformations preserve each degree.
+
+\head{The mild formula.}
+Integrate the heat equation for $u$ from a positive cutoff and use the initial trace as in Section 11.1 of the manuscript. Equivalently test the equation against backward heat solutions, using the pathwise weighted bounds in Section 1 of Subcritical for the initial and far spatial cutoffs. The potential integral converges by $\alpha<1$. We obtain
+\[
+      u=X+rT|u|,\qquad \Phi(u)=X+rA|u| .                         \tag{5}
+\]
+Here $T$ kills constants in the unit-output space.
+
+\parttitle{identity}{2.1. A two-noise sum rule in dimension two}
+\noindent Before treating the phase fractions, observe that
+\[
+   \EE[X(p+h)]=(1-2\alpha)\EE[X V_f] .                           \tag{6}
+\]
+This is the derivative of $\EE[X_t V_f(t)]$ at time one. Use $X_t'=\Del X_t$ and stationarity. As in Section 2 the noise for $X$ can be any jointly scaling white noise with the same normalization.
+
+\head{An exact mixed moment.}
+For $d=2$ take two arbitrary pairs of positive speeds, allowing different arithmetic means. Write $u,\widehat u$ for their charges and $\Phi,\widehat\Phi$ for their flux functions. Let the two white noises have cross covariance $\rho I$, realized by mixing two independent noises, with $-1\le\rho\le1$. Then at unit output
+\[
+ \boxed{\quad
+ \EE[u\,\widehat\Phi(\widehat u)+\widehat u\,\Phi(u)]=2\rho .
+ \quad}                                                          \tag{7}
+\]
+Indeed use the same reference heat operator of speed one on both systems. Equation (5) now reads $u=X+Tf$ and $\Phi(u)=X+Af$ with $f=\Phi(u)-u$. The terms linear in an input vanish by (6). The mixed terms vanish by polarization of $\EE[ph]=0$ on the two-noise space, by (3). The two remaining terms each equal $\rho$.
+
+In particular $\EE[u\Phi(u)]=1$, including for unnormalized positive speeds. For the same pair on both noises let $g=\sqrt a\,u_+-\sqrt b\,u_-$, with $\widehat g$ defined on the other noise. Put $\theta=(\sqrt a-\sqrt b)/(\sqrt a+\sqrt b)$. Then
+\[
+ \EE g^2=1,\qquad
+ \EE[g\widehat g]=(1-\theta^2)\rho+\theta^2\EE|g\widehat g|.
+\]
+To check the second identity separate the two signs of $g\widehat g$. In (7) its multiplier is $2$ for equal signs and $(a+b)/\sqrt{ab}$ for opposite signs.
+
+\head{Use below.}
+We now return to arithmetic mean one. Equation (7) controls the mean of one phase by Cauchy--Schwarz. In dimension one we also need the first-chaos term (6).
+
+\parttitle{first}{3. The mean of a single phase}
+\noindent We claim the bounds
+\[
+ m^2<.8\ (d=1),\qquad m^2\le .5\ (d=2),\qquad
+ m^2\le\frac1{4(1-9r^2/8)}\ (d=3,\ r<1/t_3).                    \tag{8}
+\]
+For $d=3$ use (5), subtracting the mean of $|u|$ under $T$:
+\[
+  1\ge \|u\|-rt_3\sqrt{\|u\|^2-4m^2}
+      \ge 2m\sqrt{1-r^2t_3^2}.
+\]
+The second inequality follows by Cauchy--Schwarz. In any dimension
+$\EE[u\Phi(u)]\ge m^2(a/q+b/(1-q))\ge m^2(\sqrt a+\sqrt b)^2$.
+Thus (7) suffices in dimension two.
+
+\head{A shift estimate in dimension one.}
+Take $f=|u|$. For almost every $s\in(0,1)$ we have
+\[
+ \EE\big[X(P_{1-s} f_s)(0)\big]\le c_d^2 p_{2-s}(0).             \tag{9}
+\]
+Here $X=c_d\Wh(p_1)$. To see this, shift the noise by $h p_\eps$, $h>0$, for fixed $\eps>0$. By the positive-shift argument of Subcritical, Section 5, the charge difference divided by $h$ is nonnegative and has total spatial mass at most $c_d$ for almost every positive time. Indeed the approximating positive densities have mass $c_d$ and converge in distributions on positive strips. Test by nonnegative time functions and spatial cutoffs increasing to one. The proof there for $p_4$ applies to $p_\eps$ by dilation.
+
+Apply the single-coordinate Gaussian shift formula to $u_s(y)$ and $|u_s(y)|$. Taking $h\downarrow0$ through a sequence gives by Fatou, for almost every $s$,
+\[
+ k_s(y)=\EE[\Wh(p_\eps)u_s(y)]\ge0,\qquad
+ \int k_s\le c_d,\qquad
+ |\EE[\Wh(p_\eps)|u_s(y)|]|\le k_s(y).
+\]
+The limits of these expectations exist by $L^2$ convergence of the Gaussian likelihood difference quotient.
+
+\parttitle{energy}{4. The Gaussian energy of the two phases}
+\noindent Translate the last inequalities. For $\eps<1$ write $p_1=P_{1-\eps}p_\eps$ and integrate the translated estimates against $p_{1-\eps}$ and $p_{1-s}$. This gives (9) with $2-s-\eps$ in place of $2-s$. Take a sequence $\eps\downarrow0$. Almost every $s$ suffices in (9). Now (3), (5) and (6) give in dimension one
+\[
+ \EE[u\Phi(u)]\le1+\tfrac r2\EE[XV_f]
+      \le 1+\tfrac r2\int_0^1\sqrt{2/(2-s)}\dd s
+      =1+r(2-\sqrt2).
+\]
+This proves (8) since $(\sqrt a+\sqrt b)^2\ge2$.
+
+\head{Gaussian derivatives.}
+For $rt_d<1$ all variables in (5) are in the Gaussian Sobolev space with one square integrable derivative $D$. Indeed $\EE\|Df\|^2=\sum n\|\Pi_n f\|^2$ by Hermite differentiation and closure, so $T$ has norm at most $t_d$ in this derivative seminorm too. The absolute-value map does not increase the seminorm by the scalar chain rule. Iterate (5) starting at $X$. The iterates have derivative seminorms bounded by $(1-rt_d)^{-1}$ and converge in $L^2$ by (4), giving the assertion by lower semicontinuity. The chain rule for $u_\pm$ follows from smooth approximation and absence of a zero atom.
+
+Define
+\[
+ \Q(f,g)=\EE\langle Df,Dg\rangle-\EE[fg],
+ \quad\Q(f)=\Q(f,f),\qquad Q_\pm=\Q(u_\pm) .
+\]
+The two phase parts are orthogonal for both terms. With $M=2m$ put
+\begin{align}
+ U&=\Q(u)=Q_++Q_-,\qquad W=\Q(u,\Phi(u))=aQ_++bQ_-,\notag\\
+ V&=\Q(\Phi(u))+r^2 M^2
+     =a^2Q_++b^2Q_-+r^2M^2=r^2M^2-abU+2W .                    \tag{10}
+\end{align}
+Here $U,V$ are the sums of squared norms at degrees $n\ge2$ weighted by $n-1$ for the respective fields. $W$ is the corresponding mixed sum since $\EE u=0$.
+
+\parttitle{strict}{4.1. Strict energy and an even-part estimate}
+\noindent Apply (3)--(5) to each degree $n\ge2$ of $|u|$. The first degree has zero weight in (10). Cauchy--Schwarz gives
+\[
+ W\le0\ (d=1),\qquad W=0\ (d=2),\qquad
+             0\le W\le\tfrac13\sqrt{UV}\ (d=3).                 \tag{11}
+\]
+We claim that $U,V>0$ for $0<rt_d<1$.
+
+\head{An even-part estimate.}
+Use subscripts $e,o$ for even and odd parts under negation of the entire noise. Write $f=|u|$, $g=|X|$. The pointwise Lipschitz bound on the absolute value gives
+\[
+  \|f_e-g\|^2+\|f_o\|^2
+     \le\|u_e\|^2+\|u_o-X\|^2
+     \le\|u_e\|^2+r^2 t_d^2\|f_o\|^2.
+\]
+Consequently
+\[
+ \|f_e-g\|\le\|u_e\|=r\|T f_e\|,\qquad
+     U\ge\|u_e\|^2\ge\frac{r^2\|Tg\|^2}{(1+rt_d)^2}.             \tag{12}
+\]
+The last inequality follows from $r\|Tg\|\le r\|T f_e\|+rt_d\|f_e-g\|$.
+
+\head{The second degree.}
+For $h_2(x)=(x^2-1)/\sqrt2$ Gaussian regression gives
+\[
+  \EE[h_2(X)Tg]=-\frac{\mu}{\sqrt2}I_2,\quad
+ I_n=\frac{dn}{2}\int_0^1
+ \frac{(1-v^2)^{d(n-1)/4}(1+v)^{d/2-1}}{(1+nv)^{1+d/2}}\dd v . \tag{13}
+\]
+Indeed at time $s$ and displacement $y$ the normalized covariance with $X$ is $(2\sqrt s/(1+s))^{d/2} e^{-|y|^2/(4(1+s))}$. Convolving its $n$th power with $p_h$ at zero replaces the exponential power by $(1+nh/(1+s))^{-d/2}$. Differentiate at $h=1-s$, multiply by $s^{-\alpha}$ and put $v=(1-s)/(1+s)$. For $n=2$ the Hermite coefficient of $g$ is $\mu/\sqrt2$.
+
+\parttitle{support}{5. A Gaussian bound from support size}
+\noindent Thus $U>0$. If $V=0$ then the flux has no terms of degree $n\ge2$. Projecting the evolution onto these degrees gives $\partial_t \Pi_n u=0$. Their initial trace vanishes by (5) since the potential term has norm $O(t^{1-\alpha})$ before applying $\Del$. Therefore $U=0$, a contradiction.
+
+\head{A support inequality.}
+Put $D(s)=\phi(s)-s\Ga(-s)=\EE(X-s)_+$. In this formula $D$ denotes a scalar function, separate from the Gaussian derivative. For any nonnegative Sobolev functional $F$ with $\PP(F>0)=\Ga(-s)$,
+\[
+                 \boxed{\quad \Q(F)\ge s\,\frac{(\EE F)^2}{D(s)}.\quad}       \tag{14}
+\]
+Here $s$ can have either sign. We include the rearrangement argument.
+
+\head{One normal coordinate.}
+Let $F^\sharp$ have the law of $F$, realized as the increasing quantile function of a standard normal $x$. It has no greater gradient energy, as verified below. It vanishes for $x<s$. Write $h=(x-s)_+$ and $G=F^\sharp-h\,\EE F/D(s)$. Then $\EE G=0$ and $G$ has zero trace at $s$ by one-dimensional Sobolev continuity. Integration by parts gives $\Q(h,G)=s\EE G=0$ and $\Q(h)=sD(s)$. Since $\Q(G)\ge0$ by Gaussian Poincar\'e, or directly by the degree decomposition, (14) follows.
+
+\head{Rearrangement in finite dimension.}
+Write $I(v)=\phi(\Ga^{-1}(v))$ for $0<v<1$, with zero boundary values. Thus $II''=-1$. For a smooth function $f$ with bounded derivatives taking values in $[\eps,1-\eps]$, let $w$ be its Ornstein--Uhlenbeck evolution with generator $\mathcal L=\Del-x\cdot\nabla$. For the vector $B=(I(w),\nabla w)$ we have
+\[
+    (\partial_t-\mathcal L)B=(|\nabla w|^2/I(w),-\nabla w).
+\]
+The right side has zero scalar product with $B$. By convexity of the Euclidean norm the Gaussian mean of $|B|$ is nonincreasing. As time tends to infinity $w\to\EE f$ and $\nabla w\to0$ by the Gaussian heat formula.
+
+\parttitle{rearrange}{5.1. Distribution functions and the energy bound}
+\noindent Thus
+\[
+        I(\EE f)\le \EE\sqrt{I(f)^2+|\nabla f|^2}.
+\]
+The inequality extends to values in $[0,1]$ by an affine contraction and passage to the limit. Take $Y$ smooth bounded with bounded derivatives on a finite set of Gaussian coordinates, plus an independent normal coordinate multiplied by $\delta>0$. It has smooth positive density $p_Y$. Approximate $\ind_{\{Y>y\}}$ by a smooth monotone transition of vanishing width. The $I$ term tends to zero and integrating the transition derivative against the extra coordinate gives
+\[
+       I\big(\PP(Y>y)\big)\le
+               p_Y(y)\EE[|\nabla Y|\mid Y=y] .
+\]
+The conditional expression multiplied by $p_Y$ is continuous, by the extra Gaussian variable and bounded gradient. Differentiating the increasing quantile transform at a point sent to $y$ gives derivative $I(\PP(Y>y))/p_Y(y)$. Square, integrate and apply conditional Jensen to bound its energy by $\EE|\nabla Y|^2$.
+
+\head{Passage to the Gaussian space.}
+Approximate the original functional in the derivative and value norms by such variables. Smooth bounded cylindrical approximation follows by finite Hermite sums and smooth cutoffs, with the extra independent coefficient tending to zero. The quantiles converge almost everywhere on $(0,1)$ by convergence in law at the continuity points of the limiting quantile, up to the usual null set. Their squared values are uniformly integrable by the $L^2$ convergence before rearrangement. Hence the transforms converge in $L^2$ and lower semicontinuity proves the energy assertion of Section 5.
+
+\head{Application to the charges.}
+Define $z=\Ga^{-1}(q)$ using the fraction in Section 1. Now (14) gives
+\[
+           Q_+\ge-\frac{zm^2}{D(-z)},\qquad
+           Q_-\ge \frac{zm^2}{D(z)} .                            \tag{15}
+\]
+In particular a negative $Q_+$ forces $z>0$. The energy of the positive part will supply the strict sign.
+
+\parttitle{low}{6. All contrasts in dimensions one and two}
+\noindent From (10)--(11) we have
+\[
+    Q_+=\frac{W-bU}{2r}\le-\frac{bU}{2r}<0 .
+\]
+Thus $z>0$. The upper bound uses $V>0$ as well:
+\[
+  2rbQ_-=abU-bW=r^2 M^2-(V-aW)<r^2 M^2 .
+\]
+By (15) and $D(-z)-D(z)=z$ this yields the stronger restriction
+\[
+              1<\frac{D(-z)}{D(z)}<\frac ab .                     \tag{16}
+\]
+For $z>0$ one has $D(-z)/D(z)>q/(1-q)$. Indeed $D(-z)/q$ and $D(z)/(1-q)$ are the conditional means of normals with means $z,-z$ and unit variance given positivity. The ratio of their conditional densities is strictly increasing, so the first mean is larger. This proves the upper bound in (1).
+
+\head{Quantitative lower bounds.}
+For $n=2$ the numerator of the integrand in (13) is decreasing when $d=1,2$. On each of the $32$ equal subintervals of $[0,1]$ use its right endpoint value and the exact integral of $\frac{dn}2(1+nv)^{-1-d/2}$. These lower sums exceed $.33$ and $.58$, respectively. By (12)--(13),
+\[
+   -Q_+\ge\frac{b r I_2^2}{8\pi},\qquad
+   z\ge\frac{D(-z)}{m^2}(-Q_+)\ge\frac{\ph}{m^2}(-Q_+).
+\]
+For $0<z\le .1$ use $\Ga(z)-1/2>.396 z$ and $\ph>.398$. For larger $z$ the claimed bounds are immediate by monotonicity. The estimates (8) now give (2). All scalar margins in this and the next four sections are checked in \texttt{check\_phase.py}.
+
+\head{Equal rates.}
+At $r=0$ the Gaussian heat field has exactly equal fractions. Interchanging species reverses the sign and replaces the fast label by the other species. The restrictions above apply to every strictly positive pair with the indicated ordering.
+
+\parttitle{upper}{7. A one-sided bound in dimension three}
+\noindent Assume $0<r\le9/10$, so $rt_3<1$. We will show $q<(1+r)/2$. It suffices to consider $z>0$. Define $\lambda_0=17-12\sqrt2<.03$. From (11),
+\[
+ V-aW+\lambda_0 a(aU-W)
+   = V+\lambda_0 a^2 U-(1+\lambda_0)aW\ge0 .
+\]
+Indeed $1+\lambda_0=6\sqrt{\lambda_0}$, and the last bound follows by completing a square. As $aU-W=2r Q_-$, (10) yields
+\[
+  2r (b-\lambda_0 a) Q_-\le r^2 M^2,\qquad
+              \frac{z}{D(z)}\le\frac{2r}{b-\lambda_0 a}.          \tag{17}
+\]
+The denominator is positive over the stated range.
+
+\head{A normal comparison.}
+The function $z/D(z)$ is increasing for positive $z$. Put $x=\Ga^{-1}((1+r)/2)$, so $0<x<1.65$. To exclude $z\ge x$ in (17) it suffices to prove
+\[
+    2\phi(x)\frac{2\Ga(x)-1}{x}
+       +(2\Ga(x)-1)\big(2\Ga(x)-1+.03\big)<.97 .                 \tag{18}
+\]
+Indeed, with $2\Ga(x)-1=r$, this is equivalent to
+$x(1-r-.03(1+r))>2rD(x)$. For (18) divide $[0,1.65]$ into $330$ equal intervals. The first summand is decreasing since both $\phi(x)$ and its average on $[0,x]$ are decreasing. The second is increasing. Using their respective endpoint values on each interval gives an upper bound below $.952$. All evaluations, including the limiting value of the first summand at zero, use ball arithmetic. This proves the announced one-sided estimate for $K\le19$.
+
+\head{Lower bound strategy.}
+The argument for $d=1,2$ no longer fixes the sign of $Q_+$. We use (12) together with a quadratic form that is nonnegative on every Gaussian degree. Its value on a normal absolute value can be bounded by the table in Appendix B of the manuscript.
+
+\parttitle{form}{8. A quadratic form for the lower bound}
+\noindent Work in dimension three. Use one of the following sets of parameters throughout, with $0<r\le r_0$.
+\[
+\begin{array}{cccccc}
+\toprule
+ r_0&c&\eta&\ell_2&\ell_4&\text{margin }B_0\\ \midrule
+ 1/2&2.9&.10&.953&.962&.0245\\
+ 7/13&2.69&.11&.933&.949&.0021\\ \bottomrule
+\end{array}                                                       \tag{19}
+\]
+Define the bounded self-adjoint form $H$ by
+\[
+    \langle Hy,y\rangle=c^2\|Ty\|^2+\|Ay\|^2-6c\langle Ty,Ay\rangle.
+\]
+By (4) it dominates $(c\|Ty\|-\|Ay\|)^2$. Again put $f=|u|$, $g=|X|$ and let subscripts $n$ denote degree projections. Put
+\[
+          D_e=\sum_{n=2,4,\ldots}(n-1)\langle Hf_n,f_n\rangle.
+\]
+All terms are nonnegative and their sum is finite by Section 4. Include the odd terms of degrees at least three as an upper bound. From (5), (10) and $W=bU+2r Q_+$ we get
+\begin{align*}
+  r^2 D_e&\le c^2 U+V-6cW\\
+         &=r^2 M^2+(c^2-6bc+b^2)U-2r(6c-2)Q_+ .
+\end{align*}
+Here $c^2-6bc+b^2<0$ at $b=1-r_0$ by (19), and decreases up to $b=1$. Consequently
+\[
+        -Q_+\ \ge\ \frac{r}{2(6c-2)}\big(D_e-M^2\big).             \tag{20}
+\]
+An estimate on the even part alone will force the required sign. The next section proves
+\[
+                         \eta(D_e-M^2)>B_0.                      \tag{21}
+\]
+
+\parttitle{secant}{9. A lower bound by quadratic minimization}
+\noindent Inequality (12) gives $\|f_e-g\|^2-r_0^2\|T f_e\|^2\le0$. Add this quantity to the left side of (21). The constant term from the resulting expression is
+\[
+          (M-\mu)^2-\eta M^2\ge-\frac{\eta}{1-\eta}\mu^2.
+\]
+At each positive even degree the contribution is
+\[
+   \langle L_n f_n,f_n\rangle-2\langle g_n,f_n\rangle+\|g_n\|^2,
+   \quad L_n=I-r_0^2T^*T+\eta(n-1)H .                            \tag{22}
+\]
+Each $L_n$ is positive and invertible by (4). Minimizing the quadratic gives a lower bound $\|g_n\|^2-\langle g_n,L_n^{-1}g_n\rangle$.
+
+\head{Bounds for the spectrum.}
+For $k=\eta(n-1)$ set
+\[
+        A_n=1-r_0^2+kc^2,\qquad B_n=1+k,\qquad C_n=1+3kc .
+\]
+At a vector $y$ the form of $L_n$ equals
+\[
+       A_n\|Ty\|^2+B_n\|Ay\|^2-2C_n\langle Ty,Ay\rangle .
+\]
+Since $C_n>A_n>B_n$ and $\langle Ty,Ay\rangle\ge0$, it is at most $A_n\|y\|^2$. For $n=2,4$ the table (19) satisfies
+\[
+          \ell_n<B_n,\qquad
+       9(A_n-\ell_n)(B_n-\ell_n)>(C_n-\ell_n)^2 .
+\]
+Applying (4) after subtraction of $\ell_n\|y\|^2$ proves $L_n\ge\ell_n I$. Use $\ell_n=\ell_4$ also at every $n>4$ by positivity of $H$.
+
+\head{The secant.}
+The reciprocal function on $[\ell_n,A_n]$ lies below its secant. By the spectral theorem,
+\[
+       L_n^{-1}\le\frac{(A_n+\ell_n)I-L_n}{A_n\ell_n} .
+\]
+This uses only the first moment of $L_n$ on $g_n$.
+
+\parttitle{table}{10. Evaluation using the Hermite moments}
+\noindent For even $n\ge2$ let $w_n=\|g_n\|^2$ and use $I_n,J_n$ from the certified table of the manuscript, Appendix B.2. Thus
+\[
+ \begin{aligned}
+  \|Tg_n\|^2 &=w_nJ_n,&
+  \langle g_n,Tg_n\rangle&=-w_n I_n,\\
+  \|Ag_n\|^2 &=w_n(1-2I_n+J_n),&
+  \langle Tg_n,Ag_n\rangle&=w_n(J_n-I_n).
+ \end{aligned}
+\]
+These are the forward moments, which are the even rows of that table. They use precisely the lift of Section 1. Put
+\[
+        Z_n=A_n J_n+B_n(1-2I_n+J_n)-2C_n(J_n-I_n).
+\]
+For $n\le128$ use the secant in Section 9, and for larger $n$ use only $L_n^{-1}\le I/\ell_4$. Since $\|g\|^2=1$, the lower bound for $\eta(D_e-M^2)$ is
+\begin{align*}
+  &-\frac{\eta}{1-\eta}\mu^2+
+   \sum_{\substack{2\le n\le128\\ n\ {\rm even}}}
+      w_n\left(1-\frac{A_n+\ell_n-Z_n}{A_n\ell_n}\right)\\
+  &\hspace{16mm}
+    -\left(\frac1{\ell_4}-1\right)
+          \left(1-\mu^2-\sum_{\substack{2\le n\le128\\n\ {\rm even}}}w_n\right).
+\end{align*}
+The script gives values in $(.02478,.02479)$ and $(.00215,.00216)$ in the two rows of (19). This proves (21).
+
+\head{Conclusion.}
+Equations (15), (20) and (21) give $z>0$. As in Section 6 use $\Ga(z)-1/2>.396z$ up to $.1$ and monotonicity thereafter. By (8) a lower bound for $(q-1/2)/r$ in the small-$z$ case is
+\[
+       \frac{.396\cdot .398\cdot 4(1-9r_0^2/8)B_0}{2\eta(6c-2)} .
+\]
+The two values exceed $1/300$ and $1/4000$. This finishes (1)--(2).
+
+\parttitle{cdf}{11. A local law in dimensions one to four}
+\noindent Return to $a=1+r$, $b=1-r$, now with either sign of $r$ near zero. For $d=4$ take the strong-fluctuation scalar limit in \emph{Strong-Curvature}, Section 1. This means the particle limit first and the strong-fluctuation limit second. Use the same arithmetic normalization and the trace $c_d\Wh$ in all dimensions. Define at $(1,0)$
+\[
+       v_r=\frac{u+r|u|}{1-r^2},\qquad F(r,x)=\PP(v_r\le x).
+\]
+The variable $v_r$ has the same sign as $u$.
+
+\head{Proposed expansion.}
+There are real functions $C_1,C_2,C_3$, given by the Gaussian formulas below, such that on every compact interval of $x$,
+\[
+ \boxed{\quad F(r,x)=\Ga(x)+\sum_{j=1}^3 r^j C_j(x)
+                   +O\big(|r|^4(1+|\log|r||)^C\big).\quad}       \tag{23}
+\]
+The charge distribution at $y$ is given by this formula at
+$x=(y+r|y|)/(1-r^2)$. The dependence of that level on $r$ is retained. No differentiability of the coefficient functions in the level is needed.
+
+In particular, for $q=\PP(u>0)$,
+\[
+ q=\frac12+\zeta_d r+\beta_d r^3
+        +O\big(|r|^4(1+|\log|r||)^C\big),\qquad
+                         0<\zeta_d<\tfrac12 .                    \tag{24}
+\]
+The bias toward the faster phase therefore persists in the strong-fluctuation limit in dimension four at small contrast. At positive small $r$ the two bounds in (1) hold there as well. This expansion concerns the limiting scalar law only.
+
+\head{Method.}
+We adapt the choice of a level in \emph{Quartic-Response}, Sections 18--24. We use only an absolute-kernel approximation, with no regularization of the absolute value. Fixing the level first removes an apparent singularity when two points coincide.
+
+\parttitle{cut}{12. A cutoff with small total variation cost}
+\noindent In Sections 12--17 use fields normalized to scale exponent zero, multiplying the previous lifts by $t^\alpha$. In particular
+\[
+      \eX_t(y)=c_d t^\alpha P_t\Wh(y),\qquad \eX_1(0)=X.
+\]
+Write $\op=(1,0)$ for the observation. Put $L=1+|\log|r||$ and use $\OO(h)$ for $C|h|L^C$ in absolute value, uniformly on the given compact level interval. Work throughout with
+\[
+              |r|^{120}\le\lambda\le|r|^{60},\qquad \eps=\lambda^2.
+\]
+The operators in this part depend on $\lambda$. At $\op$ set
+\[
+ \sfA f=P_\eps f_1(0)+\int_\lambda^{1-\eps}
+             t^{-\alpha}\Del P_{1-t} f_t(0)\dd t,\qquad
+ \sfT=\sfA-I .
+\]
+At $(s,z)$ the input in the kernel integrals is $f_{st}(z+\sqrt s\,y)$. The total variations are at most $CL$. Define $\tilde v$ by
+\[
+        \tilde v=\eX+r\sfA|\tilde v|-r^2\sfT\tilde v.             \tag{25}
+\]
+The equation is a contraction in the supremum of pointwise $p$-norms, for every $p\ge2$.
+
+\head{Increments.}
+Let $N_p(f)$ denote this supremum plus the supremum of
+$\|f_{s'}(z')-f_s(z)\|_p/\delta$ over
+$0<\delta=|s'-s|/s+|z'-z|/\sqrt{s}\le1/4$. Then
+\[
+ N_p(\sfA f)+N_p(\sfT f)\le CL N_p(f),\quad
+ N_p(\tilde v)\le C\sqrt p,\quad
+                   N_p(\tilde v-\eX)\le C|r|L\sqrt p .          \tag{26}
+\]
+For the operator bound compare the rescaled kernels on $t\ge1/2$ at the same $(t,y)$. The input displacement in its own units costs at most $C(1+|y|)\delta$. Use separate pointwise bounds for large displacements. The absolute kernels integrate $1+|y|$ at cost at most $CL$, including the time-one average.
+
+\parttitle{accuracy}{12.1. Increments and accuracy}
+\noindent On $t\le1/2$ keep $t$ fixed and write the spatial integral in absolute spatial coordinates $w$. It now uses the kernel $s\Del p_{s(1-t)}(w-z)$ and input $f_{st}(w)$. The kernel changes by $O(\delta)$ in total variation by the gap from the endpoint. Only a relative time change remains in the input. Integrate against $t^{-\alpha}$ for a cost $CL$. This proves the operator estimate. The Gaussian heat covariance gives $N_p(\eX)\le C\sqrt p$. Iterate (25) using $N_p(|f|)\le N_p(f)$ and pass to the limit to obtain (26).
+
+\head{Comparison with the original flux.}
+Let $T_\lambda$ use the integral from $\lambda$ to $1$, and $A_\lambda=I+T_\lambda$. At unit output
+\[
+  \|T_\lambda f\|_2\le CL\|f\|_2                                  \tag{27}
+\]
+for stationary lifted inputs. For $d\le3$ subtract the early integral from $T$ of Section 2, using $t^{-\alpha}$ integrable at zero. For $d=4$ this is \emph{Strong-Curvature} (4).
+
+For the original normalized fields $v_r,u$ one has $|u|=|v_r|-rv_r$. The mild equation gives
+\[
+ v_r=\eX+r A_\lambda|v_r|-r^2 T_\lambda v_r+\rho,\qquad
+                     \|\rho\|_2\le C |r|\lambda^{1/4}.
+\]
+Indeed the missing term is the early integral applied to $r|u|$. Use the same integrability for $d\le3$ and \emph{Strong-Curvature} (4) for $d=4$. The norms of $u$ are bounded near zero contrast by (5) or the estimates following (5) of that note.
+
+For $f=\tilde v,|\tilde v|$, (26) gives $\|(A_\lambda-\sfA)f\|_2\le C\sqrt\eps$. Subtract the central spatial value under the late Laplacian and use the same increment bound for the short heat average. Thus (25), (27) and absorption give
+\[
+                     \|v_r-\tilde v\|_2\le C|r|^{15}.             \tag{28}
+\]
+
+\parttitle{root}{13. Select a level before expanding}
+\noindent Write the Gaussian regression at $X$ as
+\[
+ \eX_z=\eX_z^0+a_z X,\quad
+ a_z=\left(\frac{2\sqrt t}{1+t}\right)^{d/2}e^{-|y|^2/(4(1+t))},
+ \quad \sigma_z=\sqrt{1-a_z^2},\qquad z=(t,y).
+\]
+Here $a_z$ is a covariance, independent of the notation for the fast speed. Denote by $\EEp$ expectation over the residual noise. Use superscript $g$ for replacing $X$ by $g$ throughout (25). For almost every residual noise the function $g\mapsto\tilde v^g_{\op}$ is continuous, strictly increasing and onto. Indeed any two iterates with input values $g,g'$ differ pointwise by at most $2|g-g'|$. After subtracting $a_z(g-g')$ their difference costs at most $C|r|L|g-g'|$. These bounds pass to the limit by first using rational values, pointwise convergence of the summable iteration on that countable set and Fubini in the kernel integrals. The uniform Lipschitz estimates extend the representatives to the real line.
+
+Let $\xi$ be the preimage of $x$. In particular,
+\[
+ \PP(\tilde v_\op\le x)=\EEp\Ga(\xi),\qquad
+               F(r,x)=\EEp\Ga(\xi)+O(|r|^6).                    \tag{29}
+\]
+For the second assertion $\tilde v_\op$ gives any interval probability at most $2\ph$ times its length by the inverse Lipschitz bound. Use a threshold $|r|^6$ in (28) and Chebyshev. Also $\|\xi\|_{p\mid\perp}\le C\sqrt p$ by $|\xi|\le2(|x|+|\tilde v_\op^0|)$ and (26) for the regressed input.
+
+\head{Projected operators.}
+For either $B=\sfA,\sfT$ put $\overline B f=B f-a(B f)_{\op}$, with $a$ the covariance field. Define $G=\eX^0+a x$, $S=\sg G$, and $\vv=\tilde v^\xi$. Subtraction at the observation gives the exact pair of equations
+\begin{align}
+ \vv&=G+r\overline{\sfA}|\vv|-r^2\overline{\sfT}\vv,\notag\\
+ \xi&=x-r(\sfA|\vv|)_{\op}+r^2(\sfT\vv)_{\op}.                    \tag{30}
+\end{align}
+The first is itself a contraction for small $|r|$.
+
+\parttitle{layer}{14. A two-point conditional layer}
+\noindent Set
+\[
+ \Hp=\overline{\sfA}|G|,\qquad
+ \ww=\overline{\sfA}(S\Hp)-\overline{\sfT}G,\quad
+ p=(\sfA|G|)_\op,\quad P=(\sfA(S\Hp)-\sfT G)_\op .
+\]
+All moment estimates through Section 16 use the residual law. Write $\Op(h)$ for $p'$-norm bounds $C|h|(L+p')^C$ for all $p'\ge2$. Since $N_{p'}(a)\le C$ in the corresponding deterministic norm, the argument of Section 12 applies to (30). In particular, uniformly in $z$,
+\[
+ \Hp_z=\Op(\sigma_z),\quad
+  \vv_z-G_z=\Op(r\sigma_z),\qquad
+  \vv-G-r\Hp=\Op(r^2).                                         \tag{31}
+\]
+For the first two statements apply (26) to the projected equations and use vanishing of the indicated differences at $\op$. Near $\op$, $\sigma_z$ is comparable to $|1-t|+|y|$. Away from it $\sigma_z$ is bounded below. The last statement uses the pointwise Lipschitz bound for the absolute value and the total variation bound only.
+
+\head{Pointwise layer.}
+Write $\ell(u,v)=|u+v|-|u|-\sg(u)v$, with $\sg(0)=0$. It is $2$-Lipschitz in $v$, zero for $|u|>|v|$, and has integral $v^2$ in $u$. Define $J_\op=0$ and, for $z\ne\op$,
+\[
+  J_z=\frac{\phi(-a_z x/\sigma_z)}{\sigma_z}
+                       \EEp\!\left[\Hp_z^2\mid G_z=0\right].      \tag{32}
+\]
+Use the conditional Gaussian regression in this formula. We claim uniformly in $z$ that
+\begin{align}
+ \EEp\ell(G_z,r\Hp_z)&=r^2 J_z+\OO(r^3),\notag\\
+ \EEp|\ell(G_z,\vv_z-G_z)-\ell(G_z,r\Hp_z)|&=\OO(r^3).            \tag{33}
+\end{align}
+For the second line (31) puts either layer on $|G_z|\le |r|L^C\sigma_z$ outside probability $O(|r|^{30})$, by taking $p'$ of order $L$. The Gaussian probability of this interval is $\OO(r)$ for $\sigma_z>0$. Apply the last estimate in (31) with the same truncation and Cauchy--Schwarz on the exceptional events. At $\op$ both layers vanish.
+
+\parttitle{freeze}{14.1. Freezing the additional coordinate}
+\noindent For the first line of (33) take $z\ne\op$ and condition on the standard normal $b=\eX_z^0/\sigma_z$. Let $H^b$ be the value of $\Hp_z$ in this regression, and set $b_0=-a_z x/\sigma_z$. The remaining noise carries the following estimates:
+\[
+  \|H^b\|_{p'}\le CL\sigma_z(\sqrt{p'}+|b|+1),\qquad
+                   |H^b-H^{b'}|\le CL|b-b'|.                    \tag{34}
+\]
+Indeed conditioning is an orthogonal projection on the Gaussian space, and the coefficient of $b$ in an increment is at most the original standard deviation of that increment. Thus the input norm $N_{p'}$ is bounded by $C(\sqrt{p'}+|b|+1)$. Apply the argument for the first bound of (31) to the projected operator. The second estimate follows from the total variation bound and the deterministic Lipschitz constant one of every input coordinate in $b$.
+
+In particular $|J_z|\le C L^2\sigma_z$ by (32). Restrict the integral in $b$ to $|b|\le L$ at a cost $O(|r|^{20})$ using (34) and the normal tail. For $|b_0|>2L$ the proposed main term is negligible by its Gaussian factor. The layer there is negligible too, since $|G_z|\ge L\sigma_z$ and $rH^b$ has the first bound of (34).
+
+For $|b_0|\le2L$ use $|b|\le3L$ instead. Up to errors $O(|r|^{20})$ the original and frozen layers vanish outside $|b-b_0|\le |r|L^C$. This follows at each $b$ by applying (34) with $p'$ of order $L$ before integration. On this interval replace $H^b$ by $H^{b_0}$ at integrated cost $\OO(r^3)$ by the second bound of (34). Replace the density by $\phi(b_0)$ at the same cost by its bounded derivative and the height bound $2|rH^{b_0}|$. Extend the frozen integral to the full line: the omitted contribution is negligible by (34) and the triangle area bound $r^2(H^{b_0})^2/\sigma_z$. The resulting integral is $r^2 J_z$, proving (33). No inverse power of $\sigma_z$ remains in the error.
+
+\parttitle{formula}{15. A Gaussian formula for each coefficient}
+\noindent Put $B=(\sfA(S\ww)-\sfT\Hp)_\op$. Define
+\[
+ \begin{aligned}
+   C_{1,\lambda}(x)&=-\phi(x)\EEp p,\\
+   C_{2,\lambda}(x)&=-\phi(x)\EEp[P+xp^2/2],\\
+   C_{3,\lambda}(x)&=\phi(x)\left\{\EEp[-B-xpP+(1-x^2)p^3/6]
+                                      -(\sfA J)_\op\right\}.
+ \end{aligned}                                                   \tag{35}
+\]
+All fields entering these formulas use the same level $x$ and the same cutoff $\lambda$. The only two-coordinate regression is in (32).
+
+\head{Expansion of the inverse.}
+Equations (30)--(33) give on the residual space
+\[
+       \vv=G+r\Hp+r^2\ww+\text{error with first moment }\OO(r^3)
+\]
+uniformly on the input points. Indeed expand $|\vv|=|G|+S(\vv-G)+\ell(G,\vv-G)$. The layer has mean $\OO(r^2)$ by (33). In the linear term use (31), then integrate against the projected kernels of total variation $O(L)$. Applying this expansion in the second equation in (30) yields
+\begin{align*}
+ \EEp(\xi-x)
+   &=-r\EEp p-r^2\EEp P-r^3\big(\EEp B+(\sfA J)_\op\big)+\OO(r^4),\\
+ \EEp[(\xi-x)^2]&=r^2\EEp p^2+2r^3\EEp[pP]+\OO(r^4),\\
+ \EEp[(\xi-x)^3]&=-r^3\EEp p^3+\OO(r^4).
+\end{align*}
+The error in $\xi-x+rp+r^2P$ has first absolute moment $\OO(r^3)$ and size $\Op(r^2)$ by (31)--(33). Products with variables of size $\Op(1)$ preserve the first-moment bound by truncation at a power of $L$. Also $\xi-x=\Op(r)$.
+
+\head{Taylor expansion.}
+Use $\Ga''(x)=-x\phi(x)$ and $\Ga'''(x)=(x^2-1)\phi(x)$ in (29). The fourth derivative is bounded. This gives (23) with the cutoff coefficients (35) and uniform error $\OO(r^4)$.
+
+\parttitle{limits}{16. Removing the cutoff and computing the bias}
+\noindent We claim locally uniformly in $x$ that
+\[
+   C_j(x)=\lim_{\lambda\downarrow0}C_{j,\lambda}(x),\qquad
+   |C_j(x)-C_{j,\lambda}(x)|
+         \le C\lambda^{(4-j)/70}(1+|\log\lambda|)^C.              \tag{36}
+\]
+For $\lambda/2\le\lambda'\le\lambda$ take $s=\lambda^{1/70}$. Both cutoffs are admissible for each of $r=s,2s,3s$ once $\lambda$ is small enough. Subtract the expansions of the same $F$ and invert the fixed matrix $(i^j)_{1\le i,j\le3}$. This bounds $s^j|C_{j,\lambda}-C_{j,\lambda'}|$ by $Cs^4(1+|\log s|)^C$. Dyadic summation and the comparable-cutoff bound give (36). Finally use $\lambda=|r|^{100}$ to prove (23) with the limiting coefficients. The argument applies to the combined expressions without assuming convergence of all the constituent fields.
+
+\head{Level zero.}
+Here $p$ is even and $P$ is odd under reflection of the residual noise. Thus $C_2(0)=0$, and (24) holds with $\beta_d=-C_3(0)$ and $\zeta_d=-C_1(0)$. To see its strict bounds, use the mean of $|G_z|$ at level zero, namely $\mu\sqrt{1-a_z^2}$. The spatial average in $\sfA$ at time one tends to zero. Formula (13) gives
+\[
+        \zeta_d=\frac1\pi\sum_{j\ge1}
+              \frac{\binom{2j}{j}}{4^j(2j-1)} I_{2j}.            \tag{37}
+\]
+Indeed expand $\sqrt{1-a^2}$ as one minus the positive series in $a^{2j}$. On a fixed cutoff the series is absolutely dominated. After spatial integration each term contributes positively by the heat derivative in (13), so monotone convergence applies to the time intervals.
+
+The weights in (37) sum to one before division by $\pi$. For $n\ge2$ the numerator of (13) is at most one for $d\le2$. Otherwise its logarithm is at most $v-v^2$ for $d=4$, and at most $v/2-3v^2/4$ for $d=3$. Thus all $I_n$ here lie in $(0,e^{1/4}]$, giving $0<\zeta_d\le e^{1/4}/\pi<1/2$.
+
+\parttitle{checks}{17. Checks and limitations}
+\noindent For a scalar test replace $\sfA$ by averaging over a fresh independent Gaussian and take $\sfT=\sfA-I$. In (25) write $m_v=\EE|\tilde v|$. Then $\EE\tilde v=rm_v$ and
+\[
+ \tilde v=\frac X{1-r^2}+r m_v,\qquad
+     (1-r^2)m_v=\EE|X+r(1-r^2)m_v|.
+\]
+The right side is $\mu+r^2\mu^3/2+O(r^4)$ by direct Gaussian integration. The inverse at level $x$ therefore equals $x-r\mu-r^2x-r^3\mu^3/2+O(r^5)$. The cubic distribution coefficient is
+\[
+          \phi(x)\big(-\mu^3/2-\mu x^2+(1-x^2)\mu^3/6\big).
+\]
+To use (35), at each fresh coordinate the covariance with the observation is zero, $\Hp=\mu$ and $\ww$ is the fresh Gaussian. At the observation $\Hp=\ww=0$. Thus $p=\mu$, $P=x$, $B=\mu-\mu=0$ and $(\sfA J)_\op=\ph\mu^2$. This gives the same coefficient, including the contribution from the two-coordinate layer.
+
+\head{Reproduction.}
+Run \texttt{python -B research/check\_phase.py} in the repository with the pinned Python-FLINT. The script checks the low-dimensional sums, (18), both spectral comparisons with the $128$-row table, the scalar example and the interpolation coefficients of (36). The companion \texttt{PhaseFraction.lean} checks selected scalar identities and implications. The Gaussian analysis, the heat estimates, and the particle-limit inputs are separate mathematical arguments.
+
+\head{Scope.}
+The lower bound in dimension three is proved here only through $K=10/3$. The upper comparison extends through $K=19$. In dimension four (23)--(24) are local conclusions in the specified order of limits. Neither the sign of $\beta_d$ nor a pointwise expansion of a density is claimed. The square-integrable derivative in Sections 4--10 is taken with respect to Gaussian coordinates. The proof does not differentiate the indicator of a phase.
+\end{document}

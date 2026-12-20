@@ -1,0 +1,7 @@
+PASS 88 rescaled cycle gradients
+PASS 171 periodic Fourier sums and inverse-matrix residuals
+PASS killed ground function, 12 generator tests and Laplace semigroup
+PASS 16 direct displaced-normal quadratures
+PASS 7 gamma source balances and endpoint laws
+PASS 790 two-sided exponent transfers
+PASS 224-bit Arb enclosure: 0.023747152416172915182159249189779 < a_c < 0.023747152416172915182159249189780

@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Decay of a localized forcing in four dimensions},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Decay after a finite forcing}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\dy}{\mathcal D}
+\newcommand{\src}{\mathcal Y}
+\newcommand{\field}[1]{{#1}^{[s,z]}}
+\pdfbookmark[0]{Decay after a finite forcing}{title}
+\noindent{\color{navy}\LARGE\bfseries Decay after a finite forcing\\in four dimensions\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A quantitative stability estimate for spatially stationary scalar diffusions\par}
+\medskip
+\noindent Consider a forward equation with zero charge trace on a common spatial white noise:
+\[
+                  P_t=\Delta F,\qquad F=bP+Y,\qquad 1\le b\le K.
+\]
+The coefficient and the forcing may be dependent. Assume they are stationary in space and depend only weakly on the noise far beyond the current diffusion length. Precise hypotheses are on the next page. All constants can depend on the upper bound $K<\infty$.
+
+\head{Proposed result.}
+If $Y$ acts only at times in $[a,2a]$, the solution with zero past has size
+\[
+     \left(\EE\int_1^2\!\!\int_{[-1/2,1/2]^4}
+        |sP(su,\sqrt s\,x)|^2\dd x\dd u\right)^{1/2}
+                       \le C (a/s)^\eps,\qquad s\ge a ,
+\]
+for some $\eps>0$. This gives a summable response over the dyadic time intervals at the critical scaling. The proof uses the rigidity theorem for localized random potentials, applied to nearly scale-invariant bounds in a sequence of counterexamples.
+
+With forcing at all times, the sum of these responses is the unique localized solution with zero trace. If the forcing is small in a weaker norm, the solution inherits a positive power of that smallness in the same norm. In particular an estimate in a spatial and temporal exponent just below two can improve a mean estimate without improving a mean square estimate.
+
+\head{Inputs.}
+The proof uses the analytic arguments of \emph{Relative-Locality} (Relative), \emph{Localized-Potentials} (Potentials) and \emph{Large-Strength} (Large). The assumptions on $b,Y$ make no reference to particles, self-similarity, adaptedness, a lower bound on the probability of a sign, or a particular interface.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for review. OpenAI Codex assisted with the derivation, arguments, checks and presentation. The exponent is qualitative.}
+
+\parttitle{data}{1. The setting and the decay estimate}
+\noindent Let $Q_j=j+[-1/2,1/2]^4$, $j\in\bbZ^4$, $Q=Q_0$ and $\lc=[1,2]\times Q$. Use the norms $\|f\|_{p,b_0;G}=\Ln{\|f\|_{L^{b_0}(G)}}{L^p(\PP)}$, omitting $G$ for $\lc$. At each center $z\in\R^4$ and scale $s>0$ write
+\[
+ \field P(u,x)=sP(su,z+\sqrt s\,x),\qquad b_{s,z}(u,x)=b(su,z+\sqrt s\,x).
+\]
+Use the same scaling as $P$ for $F,Y$. A prime denotes resampling the spatial white noise outside $B(z,L\sqrt s)$, retaining the inside and replacing the outside by a fresh independent sample for all fields together.
+
+Fix $\eta>0$ sufficiently small as in Section 2, and write
+\[
+       1/q=1/2+\eta,\qquad 1/q_+=1/2-\eta .
+\]
+Fix $C_0\ge1$, $c_0>0$ and an integer $j_0\ge1$. The fields $b,Y$ are measurable functions of the noise, jointly spatially stationary with it, and $1\le b\le K$. Assume, uniformly over $s,z$, for $p\ge2$, $L\ge8$,
+\begin{align}
+ \|b_{s,z}-b'_{s,z}\|_{2p,1/\eta}&\le C_0 e^{-c_0 L^2/p},\tag{1}\\
+ \|\field Y\|_{p,2}&\le C_0 p^{j_0},\notag\\
+ \|\field Y-\field{Y'}\|_{p,q}&\le C_0 p^{j_0} e^{-c_0 L^2/p} .\tag{2}
+\end{align}
+
+\head{Theorem A.}
+If $Y$ is supported in $[a,2a]$, there is a unique solution vanishing before $a$ with polynomial growth of local $L^2$ norms on positive strips. The equation is distributional across the endpoints. For some $\eps>0$, $C,c>0$ and integer $J$ depending only on the data in (1)--(2) and on $K,\eta$,
+\begin{align}
+ \|\field P\|_{p,2}+\|\field F\|_{p,2}
+     &\le C p^J (a/s)^\eps,\notag\\
+ \|\field P-\field{P'}\|_{p,q}+\|\field F-\field{F'}\|_{p,q}
+     &\le C p^J (a/s)^\eps e^{-cL^2/p}. \tag{3}
+\end{align}
+The bounds are for every $s>0$. Both fields vanish on these boxes for $s<a/2$.
+
+\head{Theorem B.}
+For general $Y$ satisfying (2), there is a unique zero-trace response in the class of Potentials, Theorem B. It satisfies (3) with the time factor removed. Section 8 gives the precise small-forcing estimate and an additional regularity statement.
+
+\parttitle{linear}{2. Local estimates with no regularity of the coefficient}
+\noindent Work at unit scale, with $I=[1/32,1/16]$, $J_1=[1/32,2]$. For a solution of $V_t=\Delta(bV+Z)$ on positive strips use the estimates
+\begin{align}
+ \|V\|_{L^l(\lc)}
+    &\le C\sum_j e^{-c|j|^2}\big(
+       \|V\|_{L^l(I\times Q_j)}
+           +\|Z\|_{L^l(J_1\times Q_j)}\big),\tag{4}\\
+ \|V\|_{L^l(\lc)}
+    &\le C\sum_j e^{-c|j|^2}\|Z\|_{L^l([0,2]\times Q_j)}
+                       \quad\text{for zero past},\tag{5}
+\end{align}
+for $l=q,2,q_+$. Here zero past means vanishing on some interval next to zero, also for $Z$. A further form of (4) allows $L^1$ initial terms at output exponent two.
+
+\head{Adjoint.}
+For clarity the only extension of Large, Section 6, needed here is to both sides of two. Put $D=(K+1)/2$, $r=(K-1)/(K+1)$. Solve $-\psi_t=b\Delta\psi+f$ with terminal zero at two and smooth $f$ supported in $\lc$. For $l'=l/(l-1)$ we have
+\[
+  \|\psi\|_{L^{l'}([0,2]\times Q_j)}
+    +\|\Delta\psi\|_{L^{l'}([0,2]\times Q_j)}
+                     \le C e^{-c|j|^2}\|f\|_{L^{l'}(\lc)}.
+\]
+Indeed $|b/D-1|\le r<1$. The unweighted $D\Delta$ heat solution operator has norm one or less on $L^2$ by Plancherel and finite norm on $L^3$ by Relative, Section 8.1. Its adjoint has the same bounds by time reversal, giving a finite $L^{3/2}$ bound as well. Interpolate to get bounds tending to one on either side of two. Conjugating by $e^{\zeta\cdot x+N|\zeta|^2(t-2)}$ adds at most $C\sqrt{D/(N-D)}+D/(N-D)$ to these bounds, as in Large. Choose $\eta$ small and $N$ large so $r$ times each bound is less than one. Use the Neumann series and $\zeta=j/(4N)$.
+
+These solutions and their derivatives agree across exponents by the same series. Testing against the adjoint, with the start averaged on $I$ or in the zero past, gives (4)--(5) as in \emph{Strong-Fluctuations}, Section 4.1. For the larger exponent a possibly infinite norm on the left is interpreted by duality. The fields need only be locally square integrable with polynomial growth for the testing step.
+
+\parttitle{exist}{2.1. Constructing the response to one time interval}
+\noindent With $\mathcal R$ the forward heat solution operator followed by $D\Delta$ and with zero past, solve
+\[
+               P=\mathcal R\big((b/D-1)P+Y/D\big).
+\]
+First cut $Y$ off on a large spatial ball. Then the $L^2$ norm of $\mathcal R$ is at most one on the full space-time domain, and the series converges since $r<1$. The solutions are zero before $a$. After scaling, use (5) at exponent two on differences to remove the spatial cutoff. The tail of the Gaussian sum tends to zero almost surely on each box, since (2) and summation with polynomial weights give polynomial growth of the local $L^2$ norms of $Y$ on each bounded positive strip. This gives a measurable distributional solution, with polynomial growth on strips by (5) and a countable cover. The same estimate proves uniqueness in this class and hence joint stationarity with the noise. In particular $\EE P=0$ distributionally by the equation and the zero past.
+
+\head{A preliminary bound.}
+For $s\ge a/2$, (5) and the cover at scale $a$ give
+\[
+ \|\field P\|_{p,2}\le C p^{j_0}(s/a)^{1/2}. \tag{6}
+\]
+Indeed at scale $s$ the source is supported on $[a/s,2a/s]$. Set $v=a/s\le2$. Each spatial unit cube takes at most $C v^{-2}$ cubes of side $\sqrt v$, and the space-time norm on each at exponent two costs $v^{1/2}C_0p^{j_0}$. Sum the squares by Minkowski in $L^{p/2}(\PP)$. At exponent $l=q$ or two and probability exponent two this same computation gives
+\[
+ \|\field P\|_{2,l}\le C(s/a)^{1-1/l}
+                   \sup_z\|Y^{[a,z]}\|_{2,l}. \tag{7}
+\]
+The volume factor per box is $v^{3/l-1}$, and the number of boxes contributes $Cv^{-2/l}$. No independence has been used.
+
+\head{Propagation from small scales.}
+For $M\ge4$, $v=M^{-2}$, at unit scale we also have
+\[
+ \|P\|_{L^2(\lc)}\le C M^{-2}\sum_i e^{-c|i|^2/M^2} Z_i+
+ C\sum_j e^{-c|j|^2}\|Y\|_{L^2([v,2]\times Q_j)},\quad
+ Z_i=v^{-2}\!\int_v^{2v}\!\!\int_{\sqrt v Q_i}|P| .\tag{8}
+\]
+This is Large (15) for $b$ and forcing $Y$ in flux units. For the initial term smooth $b$ within its bounds and move the difference times $P$ to the forcing. Use Relative (3) on the resulting transition density from $[v,2v]$ to $\lc$. Average over the start and remove the approximation by (5)'s adjoint estimate and dominated convergence.
+
+\parttitle{relative}{3. A weighted estimate for distant resampling}
+\noindent For a cutoff $S\ge a$ and $0\le\gamma\le1/8$ put $w(s)=(s/a)^\gamma$ and
+\[
+ B_p=p^{j_0}+\sup_{s\le S,z} w(s)\|\field P\|_{p,2},\qquad
+ R_p(L)=\sup_{s\le S,z}w(s)\|\field P-\field{P'}\|_{p,q}.
+\]
+The constants in the next estimates are independent of $a,S,\gamma$. Both quantities are finite by (6). Apply (4) at exponent $q$ to the resampling difference at each such scale. Suppressing the dilation and center, its forcing is
+\[
+                 (b-b')P'+Y-Y'.
+\]
+On $J_1\times Q_j$ with $|j|\le L/2$ its $\|\cdot\|_{p,q}$ norm multiplied by $w(s)$ is at most
+\[
+                    C e^{-cL^2/p}B_{2p}. \tag{9}
+\]
+Indeed use (1), H\"older in the two variables and the moment bound in $B_{2p}$. Cover $J_1$ by the six intervals $[\delta,2\delta]$ for $\delta=2^{-k}$, $0\le k\le5$. The ratio $w(s)/w(\delta s)\le32^{1/8}$. For (2), whenever the source contributes on a box at scale $\delta s$, necessarily $w(\delta s)\le2^{1/8}$. When comparing two noises that agree on a ball but need not be independent outside, compare each with a common third noise that retains only that ball and uses an independent exterior. This gives the resampling estimate at twice its cost. Here balls of radius $L/4$ in the local units suffice for large $L$.
+
+\head{The initial data.}
+For the term on $I$ use the same argument at $\delta=1/32$ with balls of radius $2L$ in those local units. The inclusion follows from $L/2+1+2L/\sqrt{32}\le L$ for large $L$, taking the cube centers within $Q_j$. The weighted initial bound is $CR_p(2L)$. For $|j|>L/2$ use $CB_p$ and the Gaussian factor in (4). Consequently
+\[
+ R_p(L)\le C\big(R_p(2L)+ e^{-cL^2/p}B_{2p}\big).
+\]
+The first term actually uses cutoff $S/32$ with the original weight. Iteration terminates once this cutoff falls below $a/2$. Summing for $L\ge C\sqrt p$, then using $2B_p$ for smaller $L$, proves
+\[
+ R_p(L)+\sup_{s\le S,z} w(s)\|\field F-\field{F'}\|_{p,q}
+                      \le C e^{-cL^2/p}B_{2p}. \tag{10}
+\]
+For the flux use the same forcing bound on $\lc$ and $b\le K$.
+
+\parttitle{moments}{4. Recovering the probability moments}
+\noindent We claim that for some fixed integer $J$ and $p\ge2$,
+\[
+                           B_p\le C p^J B_2. \tag{11}
+\]
+At scale $s\le S$ apply (8), multiplied by $w(s)$. The forcing sum in $L^p(\PP)$ costs at most $C M^{1+2\gamma}p^{j_0}$. Indeed for a nonzero contribution $v=M^{-2}\le2a/s$, so (6)'s covering estimate on the source applies with $s/a\le2M^2$.
+
+Each $Z_i$ of (8) is a scaled local integral of the absolute value at scale $sv$. Thus $\|w(s) Z_i\|_{L^p(\PP)}\le M^{2\gamma} B_p$. Replace $Z_i$ by its conditional expectation on the ball of radius $J_0$ in its own units for a large integer $J_0$. The weighted cost per term is at most $M^{2\gamma}R_p(J_0)$, by conditional Jensen and $q\ge1$. The means cost $CM^{2+2\gamma}B_2$ after summation. Split the centered variables into classes by residues modulo $2J_0+1$ in each coordinate. Within a class the variables are independent.
+
+For even $p\ge4$ use the single-class estimate of Relative, Section 9. With the weights $e^{-c|i|^2/M^2}$ and before the factor $M^{-2}$ the cost per class is bounded by
+\[
+                  C p M^{2\gamma}(M^2 B_2+M^{4/p}B_p).
+\]
+That estimate uses only independence and the second and $p$th moment bounds, by expanding the even power. There are at most $81J_0^4$ classes. Since $4/p\le1$, combining all the estimates gives
+\begin{align*}
+ B_p\le C\big[&M^{2\gamma}(M^2+pJ_0^4)B_2
+          + M^{1+2\gamma}p^{j_0}\\
+        &+pJ_0^4 M^{-1+2\gamma} B_p
+          +M^{2+2\gamma}R_p(J_0)\big].
+\end{align*}
+Take $J_0=A p$, $M=(Ap)^8$ for a sufficiently large fixed integer $A$. The coefficient on $B_p$ is at most $C A^{-2}/p$. After absorption (10) gives, with $J=18+j_0$,
+\[
+        B_p\le C p^J B_2+2^{-(J+4)p} B_{2p} .
+\]
+Indeed the last coefficient before increasing $A$ is at most $C(Ap)^{18}e^{-cA^2p}$. Iterate. For fixed $S/a$, (6) bounds $B_p$ by a constant times $p^{j_0}$ and removes the terminal term. Round other $p$ up to the next even integer to get (11).
+
+\parttitle{tilt}{5. Stability with a small loss at early times}
+\noindent We need a sequence form of Potentials, Theorem B. Use its finite-time setting $0<t<4$ and its hypotheses (12)--(14), including $\EE P_n=0$, with the following changes:
+\begin{itemize}
+ \item On $0<s<2$ multiply the bounds in (13)--(14) there by $s^{-\gamma_n}$ with $0\le\gamma_n\le1/8$ and $\gamma_n\to0$. The other constants stay uniform.
+ \item Require the interval error $d_K(P_n,F_n)$ to tend to zero in mean square on each compact positive cylinder only.
+\end{itemize}
+Then $\|P_n\|_{2,2}+\|F_n\|_{2,2}\to0$ on $\lc$.
+
+\head{Behavior near zero.}
+Use the primitive in Potentials (15), denoting its heat operator by $T_h$ and $G_n=F_n-\EE F_n$. At a reference scale $s$ work in scaled coordinates, subtracting $c_n(s)$ from the primitive. On an early strip $[v,2v]$ with $0<v\le1$, each local size and resampling estimate now carries the factor $s^{-\gamma_n}v^{-\gamma_n}$. In particular, for subintervals $I_0$ of this strip and rapidly decreasing $f$,
+\[
+ \left\|\int_{I_0}\!\!\int \field{G_n} f\right\|_{L^2(\PP)}
+                      \le C_f s^{-\gamma_n}v^{1-\gamma_n}. \tag{12}
+\]
+The covariance argument in Potentials (16) has two local factors before taking the square root. The crude $L^{2p}(\PP)$ bound is $C_{f,p}s^{-\gamma_n}v^{-\gamma_n}$. Thus for each fixed finite $p\ge2$ the $L^p$ bound gains the summable power $v^{1/(p-1)-\gamma_n}$ once $n$ is large enough. For the construction at every $n$ use $p=2$. Test the charge equation first on compact tests, then in space-time against Schwartz spatial tests by cutoff and (12). This gives the heat identity of Potentials, Section 8.1, in distributions, hence for almost every time after smoothing in space.
+
+\head{Localization of the primitive.}
+For the early integral against the heat kernel at unit scaled time, combine the bound (12) on each of the two noises with the direct bound
+$Cs^{-\gamma_n}v^{-\gamma_n}e^{-cL^2}$ for their difference from Potentials, Section 8.1. Their geometric mean is summable since $1/2-\gamma_n\ge3/8$. The spatial integral involving the charge at the current scale has no early factor and carries only $s^{-\gamma_n}$.
+
+\parttitle{proof}{5.1. Passing to the limit and proving decay}
+\noindent For each fixed $s$ the primitive now has the bounds (2)--(3) of Potentials with the extra factor $s^{-\gamma_n}$, eventually for each fixed moment. The center differences on $[s,2s]$ have the same factor by integrating the mean flux. For the gradient bound use the equations $(V_n)_t=F_n$, $\Delta V_n=P_n$ on scaled boxes. As there, interpolation between the weaker resampling norm and the $H^1$ bound gives (3).
+
+Use local compactness and the product identity (17) of Potentials, Sections 9--10. These arguments use only fixed compact positive cylinders, on which the loss is bounded. For any fixed $s$ one has $s^{-\gamma_n}\to1$. Hence the limit has the original bounds with uniform constants, by lower semicontinuity for the moments and passage to couplings for each fixed separated list. The centers, normalized to zero at one, converge along a subsequence locally uniformly by their time derivative bounds. The limit therefore meets Potentials, Theorem A, and is constant. Its product identity forces local strong convergence of the charge and flux to zero, with uniform integrability from the fourth moments. This proves Section 5's claim.
+
+\head{Proof of Theorem A.}
+The estimates also give
+\[
+                   B_2(2S)\le C B_2(S) . \tag{13}
+\]
+Indeed for $S<s\le2S$ use (4) at exponent two. The starting term uses scale $s/32$. The forcing on $J_1$ has bounded weighted norm since $s/a\le64$ when it contributes. Constants do not depend on $\gamma$.
+
+Suppose no $\gamma>0$ gives a uniform bound for $B_2(S)$. Choose $\gamma_n\to0$ in $(0,1/8]$, allowed data, cutoffs $S_n$ and scales $\nu_n\le S_n$ such that $B=B_2(S_n)\to\infty$ and $w(\nu_n)\|P^{[\nu_n,0]}\|_{2,2}\ge B/2$. By (6), $\nu_n/a_n\to\infty$. Rescale both fields by
+\[
+       (P_n,F_n)=\frac{w(\nu_n)}{B}(P,F)^{[\nu_n,0]}.
+\]
+Use the corresponding scaled white noise. At all scales $s<2$, (10)--(11) at cutoff $2S_n$, together with (13), give the bounds of Section 5 since $w(\nu_n)/w(s\nu_n)=s^{-\gamma_n}$. The source bound for the flux uses $w(s\nu_n)\le2^{1/8}$ whenever it contributes. On each compact positive cylinder the source vanishes eventually. Section 5 contradicts the lower bound $1/2$. Thus a uniform bound holds for some $\gamma=\eps>0$. Use (10)--(11) and let $S$ increase. This proves (3). \hfill$\square$
+
+\parttitle{sum}{6. Superposition through infinitely many early scales}
+\noindent Partition the time axis by half-open intervals $[a,2a)$ with $a=2^i$, $i\in\bbZ$. Let $P_a,F_a$ be the zero-past pair for $Y_a=\ind_{[a,2a)}Y$, always with the same coefficient $b$. These sources satisfy the same bounds. On $\lc$ at scale $s$ only $a<2s$ contribute and
+\[
+                  \sum_{a<2s}(a/s)^\eps\le 2^\eps/(1-2^{-\eps}).
+\]
+Consequently $P=\sum P_a$, $F=\sum F_a$ converge locally in every stated probability norm with space-time exponent two and are jointly stationary with the noise. They solve $P_t=\Delta F$, $F=bP+Y$ and satisfy (3) without the time factor by summing also the differences on the same two noises. Measurability follows by local convergence.
+
+\head{Trace.}
+We verify that the infinite sum has not introduced an initial charge. For each compact smooth spatial test $f$, $0<v\le1$ and any subinterval $I_0\subset[v,2v]$,
+\[
+ \Ln{\int_{I_0}\!\!\langle F_a,\Delta f\rangle}{L^2(\PP)}
+    \le C_f v (a/v)^\eps \ind_{\{a<2v\}} .
+ \tag{14}
+\]
+Indeed the deterministic mean pairs to zero, and the centered part satisfies the covariance estimate in Potentials (16), now with the factor $(a/v)^\eps$ from (3) in size and resampling. Sum first in $a$, then over dyadic time strips down from $t\le1$. Each charge $P_a$ has zero past. Absolute summability in $L^2(\PP)$ gives a version of the sum on the test with
+\[
+                     \|\langle P(t),f\rangle\|_{L^2(\PP)}
+                          \le C_f t .
+\]
+It agrees with the local sum in distributions by (14) and the finite-interval equations. The tested version on positive times is continuous by time integration. This proves the required zero trace.
+
+\head{Uniqueness.}
+For two solutions with common forcing and coefficient, require the size and resampling bounds (13)--(14) of Potentials and zero charge trace in probability on compact smooth tests. Their difference has flux exactly $b$ times its charge. Potentials, Theorem B, gives uniqueness since the interval error vanishes. This also makes the resulting response independent of the particular time partition. For a given $b$ the response is linear in $Y$.
+
+\parttitle{gain}{7. A stronger space-time norm}
+\noindent If (2) is supplemented by
+\[
+              \sup_{s,z}\|\field Y\|_{p,q_+}\le C_0 p^{j_0},
+                          \qquad p\ge2, \tag{15}
+\]
+then the solution for general forcing satisfies
+\[
+                \sup_{s,z}\|\field P\|_{p,q_+}\le C p^J.
+ \tag{16}
+\]
+We show this without assuming any additional integrability of the charge.
+
+\head{Changing the time cutoff.}
+Work at scale one, with $\xi(t)$ smooth, zero for $t\le1/4$ and one for $t\ge1/2$. Then
+\[
+          (\xi P)_t=\Delta(b\,\xi P+\xi Y)+\xi' P .
+\]
+The same adjoint test as for (5) at exponent $q_+$ gives
+\begin{align*}
+ \|P\|_{L^{q_+}(\lc)}
+ &\le C\sum_j e^{-c|j|^2}\left(
+   \|Y\|_{L^{q_+}([1/4,2]\times Q_j)}
+     +\|P\|_{L^2([1/4,1/2]\times Q_j)}\right).
+\end{align*}
+For the added term it suffices that a source $f$ supported in $\lc$ gives
+\[
+         \|\psi\|_{L^2([1/4,1/2]\times Q_j)}
+                \le C e^{-c|j|^2}\|f\|_{L^q(\lc)} . \tag{17}
+\]
+In the series of Section 2, $\psi$ is a backward heat integral of a function $h=f+(b-D)\Delta\psi$ satisfying
+$\|h\|_{L^q([0,2]\times Q_i)}\le C e^{-c|i|^2}\|f\|_{L^q(\lc)}$. To pass from $Q_i$ to $Q_j$ keep half the Gaussian for a factor $C e^{-c|i-j|^2}$. The remaining heat kernel restricted to times $0<t<2$ belongs to space-time $L^u$ for $1\le u<3/2$, by integrating $Ct^{-2(u-1)}$. Take $1/u=1-\eta$, decreasing $\eta$ if needed. Young's inequality gives $1+1/2=1/u+1/q$ and proves (17) after summation in $i$.
+
+Now take probability moments. Use the size bound proved in Section 6 on the earlier interval and (15) on the source, in each case by a finite cover. This proves (16). The identical argument applies to a homogeneous solution on positive strips with the size bound, omitting the $Y$ term.
+
+\parttitle{small}{8. Small forcing in a weaker norm}
+\noindent Complete Theorem B as follows. At exponent $l=q$ or two suppose in addition to (1)--(2) that
+\[
+                \sup_{s,z}\|\field Y\|_{2,l}\le\delta,\qquad 0<\delta\le1 .
+\]
+Then with $\eps$ as in Theorem A and $\beta_l=1-1/l$,
+\[
+ \boxed{\quad\sup_{s,z}\|\field P\|_{2,l}
+            \le C\delta^{\eps/(\eps+\beta_l)} .\quad} \tag{18}
+\]
+
+\head{Two bounds on each contribution.}
+At the observation scale $s$ the response to $Y_a$, $a<2s$, has norm at most
+\[
+                C\min\{(a/s)^\eps,\ \delta(s/a)^{\beta_l}\}.
+\]
+The first bound is (3) and the unit volume of $\lc$. The other is the direct estimate (7), since the scaled norm at $a$ of the restricted source is at most $\delta$. The constant in (3) depends on the data of (1)--(2) for the original source, without dividing those data by $\delta$.
+
+Split the dyadic sum at $a/s=\delta^{1/(\eps+\beta_l)}$. The earlier contributions are a geometric sum of the first bound. In the later contributions use the second, whose geometric sum has the same order. This proves (18) and completes Theorem B. \hfill$\square$
+
+\head{A useful normalization.}
+If (2) holds with the right sides multiplied by $A>0$ and the weaker size bound is $B\le A$, apply (18) to $Y/A$. The response is bounded by
+\[
+                C A^{\beta_l/(\eps+\beta_l)}B^{\eps/(\eps+\beta_l)} .
+\]
+This gives a power gain over $A$ as soon as $B/A$ has one. It needs no resampling estimate normalized by $B$.
+
+\head{Changes of units.}
+The theorems hold uniformly for $0<k_0\le b\le k_1<\infty$ on any fixed such interval. Change the time variable to $t'=k_0 t$, replacing $b,Y$ by $b/k_0,Y/k_0$ in the transformed equation. The space-time boxes and resampling radii in the two conventions differ by fixed ratios, so a finite cover and the common exterior replacement of Section 3 suffice. The same change applies to the uniqueness class.
+
+\parttitle{example}{9. An exactly soluble pulse}
+\noindent Take a constant coefficient $b\in[1,K]$ and
+\[
+          Y(t)=\ind_{[a,2a]}(t)\,p_{\kappa t}*\mathcal W,
+                \qquad \kappa>0,
+\]
+where $\mathcal W$ is standard spatial white noise and $p_s$ is the heat kernel of $\Delta$. The Gaussian second moment and the heat kernel tail verify (2), with the higher moments bounded by $C_\kappa\sqrt p$. More explicitly the variance of the convolution with noise outside a distant ball is the integral of the squared kernel there. After scaling this costs $C e^{-c L^2}$ on $\lc$. The same applies to the fresh noise. Take pointwise Gaussian norms then integrate using Minkowski.
+
+\head{Exact response.}
+For $t\ge a$ put $u=\min(t,2a)$ and $\ell=u-a$. Write $x=bt+(\kappa-b)a$ and $y=bt+(\kappa-b)u$. The solution at time $t$ is the convolution with $\mathcal W$ of
+\[
+       \int_a^u \Delta p_{bt+(\kappa-b)v}\dd v
+       =\begin{cases}
+          (p_y-p_x)/(\kappa-b),&\kappa\ne b,\\
+          \ell\,\Delta p_{bt},&\kappa=b .
+         \end{cases}
+\]
+The Gaussian identity $\int p_x p_y=(4\pi)^{-2}(x+y)^{-2}$ yields in both cases
+\[
+   (4\pi)^2 \EE P(t,0)^2
+        =\ell^2\frac{x^2+4xy+y^2}{4x^2 y^2 (x+y)^2}. \tag{19}
+\]
+Indeed the numerator before division by $(\kappa-b)^2$ is
+$(x+y)^2(x^2+y^2)-8x^2y^2=(x-y)^2(x^2+4xy+y^2)$ over the common denominator. In the equal case take the mixed derivative of $(x+y)^{-2}$ directly. Thus the normalized size at late times decays exactly like $a/t$, so a uniform exponent in (3) cannot exceed one for a class containing this example.
+
+\head{Checks.}
+The companion scripts test the scalar exponents, the heat response, and dyadic summation. They do not verify the compactness, diffusion or probability inputs.
+\end{document}

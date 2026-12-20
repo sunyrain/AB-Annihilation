@@ -53,8 +53,8 @@ jobs:
           mkdir -p toolchain
           tar --zstd -xf "$archive" -C toolchain --strip-components=1
           echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
-      - name: Compile all thirteen files and inspect all public theorem reports
-        run: python3 lean/check.py --fetch
+      - name: Compile manuscript and research proofs and inspect all public theorem reports
+        run: python3 lean/check.py --fetch --research
       - name: Build the Lake library
         working-directory: lean
         run: lake --wfail build

@@ -1,0 +1,375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Regularity and rates of the two-phase amplitude},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape The two-phase amplitude}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.29}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\field}[1]{{#1}^{[s,z]}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rr}{\mathcal R}
+\pdfbookmark[0]{Regularity and rates of the two-phase amplitude}{title}
+\noindent{\color{navy}\LARGE\bfseries Regularity and rates of the\\two-phase amplitude\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A common-noise derivative, a sharper mean estimate and local monotonicity\par}
+\medskip
+\noindent Consider the balanced problem in dimension four, taking the particle limit first. Use the hypotheses on page two. These results apply to arbitrary fixed finite diffusivity ratios. The powers denoted by $\delta$ may decrease from line to line.
+
+\head{Proposed result 1.}
+For $K=d_f/d_s\ge1$, $\sigma=k_*\sqrt v/d_s$ and any $1\le l<2$, the comparison of \emph{Large-Strength} improves in $L^l$:
+\[
+ t\Ln{|a_\sigma-U_+|+|b_\sigma-U_-|}{L^l(\PP)}
+                     \le C_{K,l}\,\sigma^{-1/2-\delta_{K,l}},
+                       \qquad \delta_{K,l}>0 .
+\]
+In particular $k_*c_4/\sigma=C_\infty(K)+O_K(\sigma^{-1/2-\delta})$. At $l=2$ the equal-rate result in \emph{Equal-Interface} prevents any such general power gain.
+
+\head{Proposed result 2.}
+For diffusivities $d=(d_+,d_-)$ in the open positive quadrant, let
+\[
+ \Phi_d(u)=d_+u_+-d_-u_-,\quad
+  \partial_t U^d=\Delta\Phi_d(U^d),\quad U^d(0)=\Wh,\quad
+ \mathcal A(d)=\tfrac12\EE|U^d(1,0)| .
+\]
+Both the common-noise field in the scaled mean square norm and $\mathcal A$ are locally $C^{1,\delta}$ for some $\delta>0$ on each compact subset. The derivative is the response of a scalar diffusion with a coefficient jumping at the interface.
+
+\head{Proposed result 3.}
+Fix the average diffusivity to be one. The field has a second derivative at zero contrast. Combining the argument with \emph{Strong-Curvature} gives
+\[
+ R(r)=\frac{\mathcal A(1+r,1-r)}{\mathcal A(1,1)},\qquad
+ R'(r)=2\kappa_4 r+O(|r|^{1+\delta}) .
+\]
+Thus $R$ and its excess over the one-step Gaussian prediction increase strictly for all sufficiently small positive $r$. No numerical monotonicity radius is asserted.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the derivations, checks and presentation.}
+
+\parttitle{inputs}{1. Inputs, scaling and the response operator}
+\noindent Use \emph{Large-Strength} (Large), its particle inputs and the arguments of \emph{Pulse-Response} (Pulse). The latter uses \emph{Localized-Potentials} (Potentials) and \emph{Relative-Locality} (Relative). All fields are functions of the same standard spatial white noise $\Wh$ in $\R^4$. Write
+\[
+ \lc=[1,2]\times[-1/2,1/2]^4,\qquad
+ \field P(t,x)=sP(st,z+\sqrt s\,x).
+\]
+As in Pulse write $\|P\|_{p,l}=\Ln{\|P\|_{L^l(\lc)}}{L^p(\PP)}$. We suppress rescaling in such bounds when they hold for all $s,z$. Coefficients rescale without the factor $s$. Primes replace the exterior noise beyond $L\sqrt s$ by a common fresh exterior.
+
+\head{Facts about the scalar fields.}
+For $d=(K,1)$, Large, Section 9, constructs $U^d$ with $\mathcal A(K,1)=C_\infty(K)$ and uniqueness in the localized stationary class there. For general $d$ use a constant time change and, if needed, interchange signs and reverse the noise. The simultaneous scaling and spatial translations hold jointly on the common noise for every finite list, by individual equivariance. We use
+\begin{align}
+ \|U^d\|_{p,2}&\le C\sqrt p,\qquad
+ \|U^d-(U^d)'\|_{p,2}\le C\sqrt p\,e^{-cL^2}, \tag{1}\\
+ \EE|\{|U^d|\le t_0\}\cap\lc|&\le C t_0^\alpha,\qquad
+                   0<t_0\le1,\quad \alpha>0 . \tag{2}
+\end{align}
+These follow from Large (7) and its proof by convergence on both noises and Fatou, using cutoff $2t_0$ in (2). Increase constants for bounded $L$. The constants are uniform on compact diffusivity rectangles. Indeed the transition estimates in Relative use just a fixed upper ratio, the heat barrier there can use the same upper ratio, and rescaling time on a compact positive interval takes only a bounded number of boxes. Uniformity of the finite-strength uniqueness thresholds is not needed for this passage. Pulse, Section 7, also gives
+\[
+                 \|U^d\|_{p,q_+}\le C\sqrt p \tag{3}
+\]
+by the homogeneous estimate from an earlier strip. Here $1/q=1/2+\eta$, $1/q_+=1/2-\eta$ for sufficiently small fixed $\eta>0$ on the rectangle.
+
+\parttitle{response}{1.1. Two useful classes of estimates}
+\noindent We call a flux source $Y$ bounded at size $a>0$ if it is jointly stationary with the noise, with uniform bounds at every scale and center
+\[
+    \|Y\|_{p,2}\le C a p^j,\qquad
+    \|Y-Y'\|_{p,q}\le C a p^j e^{-cL^2/p},
+                      \quad p\ge2,\ L\ge8. \tag{4}
+\]
+The constants and finite integer $j$ may vary between applications but are uniform in the parameters being compared. For a coefficient $b$ taking values in a fixed compact positive interval require
+\[
+             \|b-b'\|_{2p,1/\eta}\le C e^{-cL^2/p}. \tag{5}
+\]
+The same change bound is used for bounded multipliers of either sign. These assumptions always concern fields measurable on the original noise.
+
+\head{Response.}
+Let $\rr_b Y$ be the unique stationary localized response of Pulse, Theorem B:
+\[
+          P_t=\Delta(bP+Y),\qquad P(0)=0 .
+\]
+It satisfies (4) at the same size as $Y$, and inherits polynomial moment bounds at exponent $q_+$ from $Y$ by Pulse, Section 7. It is linear in $Y$. If in addition $\|Y\|_{2,l}\le a h$ for $0<h\le1$, $l=q$ or two, then
+\[
+               \|\rr_bY\|_{2,l}\le C a h^\omega,\qquad
+               \omega>0. \tag{6}
+\]
+Use Pulse (18). The constants are uniform for fixed bounds in (4)--(5).
+
+A bounded multiplier satisfying (5) times a source of size $a$ again satisfies (4) at size $a$. Expand the resampling difference and apply H\"older with exponents $1/\eta,2$ in space-time and $2p,2p$ in probability. Sums obey the same assertion. The uniqueness class allows an already known solution to be identified with $\rr_bY$ even if its original localization constants depend on the parameters.
+
+\head{From local to pointwise norms.}
+For jointly self-similar, stationary fields and their fixed linear combinations $P$,
+\[
+ \EE\int_{\lc}|P|^l
+      =\left(\int_1^2 t^{-l}\dd t\right)\EE |P(1,0)|^l . \tag{7}
+\]
+For $l\le2$ the left side to power $1/l$ is at most $\|P\|_{2,l}$. At $l=2$ the factor in parentheses is $1/2$. In particular the norm
+$\|P\|_*=\sup_{t>0,x}t\|P(t,x)\|_{L^2(\PP)}$
+equals $\sqrt2\,\|P\|_{2,2}$ on such combinations.
+
+\parttitle{signs}{2. Changing the slope at an interface}
+\noindent For two charges $U,V$ let
+\[
+ s(U,V)=\frac{|V|-|U|}{V-U}\ \ (V\ne U),\qquad s(U,U)=\sgn U,
+\]
+using zero sign at zero. Its magnitude is at most one. For $t_0>0$ we have
+\begin{align}
+ |s(U,V)-s(U',V')|
+   &\le 2\ind_{\{|U|\le t_0\}}+2\ind_{\{|V|\le t_0\}}
+       +4(|U-U'|+|V-V'|)/t_0 . \tag{8}
+\end{align}
+If the indicators vanish and the total change is below $t_0/2$, the signs are preserved. Equal signs give the same slope, and opposite signs give a ratio of difference to sum of the two magnitudes, with denominator at least $t_0$. A larger change pays for the full bound two. Thus for scalar charges satisfying (1)--(2), (5) holds for the slope and sign, by choosing $t_0=e^{-c'L^2}$ with $c'$ small. Indeed the expected integral of the change is exponentially small. The pointwise bound two then gives (5) by taking the larger of $2p$ and $1/\eta$ on the product space. This proof also works for the finite-strength charges of Large (7).
+
+\head{Changing parameters.}
+Suppose instead that $U$ satisfies (2) and $\|V-U\|_{2,2}\le C h$ at every scale for some $0<h\le1$. Both
+\[
+                s(U,V)-\sgn U,\qquad \sgn V-\sgn U
+\]
+vanish unless $|U|\le\sqrt h$ or $|V-U|\ge\sqrt h$. The expected volume of this event $E$ is at most $C h^\beta$ with $\beta=\min(\alpha/2,1)>0$. If $\|X\|_{q_+,q_+}\le C a$, H\"older gives
+\[
+            \|\ind_E X\|_{2,2}\le C a h^{\beta\eta}.
+ \tag{9}
+\]
+It suffices here to bound the moment of the local norm at any probability exponent at least $q_+$.
+
+\head{At one point.}
+For $U=U^d$, (2) gives $\PP\{|U^d(1,0)|\le t_0\}\le Ct_0^\alpha$ by stationarity and scaling. A field difference with norm $\|\cdot\|_*$ at most $Ch$ then gives the same probability bound $Ch^\beta$ on the change of sign at $(1,0)$. This includes the possibility of equality with zero. It shows in particular that the zero set has probability zero there.
+
+\parttitle{strong}{3. A power improvement below exponent two}
+\noindent Write $U_\sigma=a_\sigma-b_\sigma$, $M_\sigma=2\min(a_\sigma,b_\sigma)$ for the normalized balanced limits of Large at fixed $K$. On the same white noise the scalar limit is $U=U^{(K,1)}$. Put $D=(K+1)/2$, $c=(K-1)/2$, $P=U_\sigma-U$. Then
+\[
+       P_t=\Delta\big((D+c\,s(U,U_\sigma))P+cM_\sigma\big),
+              \qquad P(0)=0 . \tag{10}
+\]
+The coefficient satisfies (5). By Large, Sections 4--5, $M_\sigma$ satisfies (4) at size $\sigma^{-1/2}$, and for some $\kappa>0$
+\[
+                 \|M_\sigma\|_{2,q}\le C\sigma^{-1/2-\kappa}. \tag{11}
+\]
+For precision, on $|U_\sigma|\le\sigma^{-1/4}$ combine
+$M_\sigma^2\le4a_\sigma b_\sigma$ and Large (7) with the small-charge estimate, using H\"older from two to $q$. Elsewhere use $M_\sigma\le2\sigma^{1/4}a_\sigma b_\sigma$ and interpolate between one and two. At moment $p\ge2$ the same proof gives $\|M_\sigma\|_{p,q}\le C\sqrt p\,\sigma^{-1/2-\kappa_0/p}$ with some $\kappa_0>0$ independent of $p$. Interpolation with the absolute resampling estimate in Large (7), putting weight $\kappa_0/p$ on that estimate after decreasing $\kappa_0$ to at most $1/4$, proves (4).
+
+Since $P$ and the flux in (10) satisfy the localization and size conditions of Potentials by Large and (1), uniqueness identifies $P$ with this response. Use (6) with $a=\sigma^{-1/2}$, $l=q$ and $h=\sigma^{-\kappa}$, absorbing fixed constants into the bounds. Together with (11) this gives
+\[
+      \|P\|_{2,q}+\|M_\sigma\|_{2,q}\le C\sigma^{-1/2-\delta},\qquad \delta>0 .
+\]
+The two-species absolute error is at most $|P|+M_\sigma$ by the positive and negative parts identity. Apply (7), use monotonicity below $q$ and interpolate with Large's $L^2$ bound above $q$. For the amplitude use the error in the first mean at $t=1$. This proves proposed result 1. \hfill$\square$
+
+\head{Why improve the mean separately?}
+The minority is small on most of the box but can be larger near an interface. The normalization for resampling uses its mean square size. Only the direct estimate for the most recent forcing intervals uses the gain from their smaller $L^q$ size.
+
+\parttitle{lip}{4. Varying the diffusivities on the same noise}
+\noindent Use a compact rectangle inside the positive quadrant. Write
+\[
+ B_d(s)=\frac{d_++d_-}2+\frac{d_+-d_-}2 s,\qquad
+                b_d=B_d(\sgn U^d).
+\]
+In particular $\Phi_d(u)=B_d(\sgn u)u$. We use the same linear notation in a direction $v\in\R^2$, which can have either sign. Let $d,d+v$ belong to the rectangle and $0<h=|v|\le1$. Put $U=U^d$, $V=U^{d+v}$ and $\Delta_v U=V-U$. With $\widetilde b=B_{d+v}(s(U,V))$ we have
+\[
+ \Phi_{d+v}(V)-\Phi_d(U)=\widetilde b\,\Delta_v U+\Phi_v(U).
+\]
+By (8), $\widetilde b$ satisfies (5). The source $\Phi_v(U)$ has size $h$ in (4) and in the bound at $q_+$ by (1),(3) and its Lipschitz constant at most $h$.
+
+\head{First bound.}
+The difference is a localized field with zero trace, so
+\[
+           \Delta_v U=\rr_{\widetilde b}\Phi_v(U).
+\]
+Consequently it has size $h$ in (4) and
+\[
+        \|\Delta_v U\|_{p,q_+}\le C p^j h,\qquad
+        \|\Delta_v U\|_*\le C h .
+ \tag{12}
+\]
+The last estimate uses the simultaneous scaling (7). The same bounds in (4) and at $q_+$ hold for
+\[
+                W_d[v]=\rr_{b_d}\Phi_v(U).
+ \tag{13}
+\]
+In particular (13) defines a linear function of $v$ with uniform local operator bounds. It is the unique response to the tangent equation
+\[
+       (\partial_t W_d[v])=\Delta(b_d W_d[v]+\Phi_v(U)),
+                       \qquad W_d[v](0)=0 .
+\]
+Here uniqueness is in the class of Pulse, Theorem B. The rule at $U=0$ has no effect since (2) and a countable cover exclude a set of positive space-time measure almost surely.
+
+\head{Why the derivative problem is linear.}
+The only change in the coefficient between the two responses is
+\[
+           \widetilde b-b_d=B_v(s(U,V))
+               +\frac{d_+-d_-}2\big(s(U,V)-\sgn U\big).
+ \tag{14}
+\]
+The first term is bounded by $h$. The second is bounded and carried by the small set in (9).
+
+\parttitle{differential}{5. A derivative and a uniform remainder}
+\noindent Subtract (13) from the first response to obtain
+\[
+           \Delta_v U-W_d[v]
+               =\rr_{b_d}\big((\widetilde b-b_d)\Delta_v U\big).
+\]
+This identity follows from the equations and uniqueness, since all products are localized by (4)--(5). By (12),(14) the new source satisfies (4) at size $h$. Its size at exponent two improves to
+\[
+    \|(\widetilde b-b_d)\Delta_v U\|_{2,2}
+                  \le C(h^2+h^{1+\beta\eta})
+\]
+by (9). Use (6) at $l=2$ to obtain
+\[
+           \|\Delta_v U-W_d[v]\|_{2,2}\le C h^{1+\delta},
+                         \qquad 0<\delta<1. \tag{15}
+\]
+
+\head{A pointwise representative.}
+The fields $U^d$ are mean-square continuous on positive strips. Take a fixed direction $e$ and the difference quotients with $v=t e$ for $t>0$ tending to zero. By (15) these quotients are Cauchy in the local norm. Pairwise differences of the quotients satisfy (7), hence they are Cauchy also in $\|\cdot\|_*$. The limit in that norm is mean-square continuous, agrees with the response locally almost everywhere, and gives the desired pointwise representative. One can use a larger rectangle near the edge. Linearity of the response persists by continuity. All such representatives satisfy (7) jointly with the original fields, by passage to the limit in the joint laws. Thus (15) holds also in $\|\cdot\|_*$ and gives Fr\'echet differentiability.
+
+\head{H\"older continuity.}
+Let $|d'-d|=h$ and $e$ have unit length. Comparing the two tangent equations gives
+\[
+ W_{d'}[e]-W_d[e]=\rr_{b_d}
+       \big((b_{d'}-b_d)W_{d'}[e]+\Phi_e(U^{d'})-\Phi_e(U^d)\big).
+\]
+The source has size one in (4). Its second term has $\|\cdot\|_{2,2}$ norm at most $Ch$ by (12). The first costs $C(h+h^{\beta\eta})$ by (9), now used on the difference of signs. Use (6) and (7) to conclude
+\[
+        \sup_{|e|=1}\|W_{d'}[e]-W_d[e]\|_*\le C h^\delta .
+\]
+This proof uses a common probability space and therefore controls the change of the random field itself.
+
+\parttitle{mean}{6. The limiting amplitude}
+\noindent At $(1,0)$, the elementary convexity estimate
+\[
+ 0\le |y|-|x|-\sgn(x)(y-x)
+      \le 2|y-x|\ind_{\{\sgn x\ne\sgn y\}}
+\]
+and Section 2 give the derivative
+\[
+  \mathcal A'(d)[e]=\tfrac12\EE
+           \left[\sgn(U^d(1,0))\,W_d[e](1,0)\right].
+ \tag{16}
+\]
+Indeed the expectation of the right side of the convexity estimate for $x=U^d(1,0)$, $y=U^{d+v}(1,0)$ costs $O(h^{1+\beta/2})$ by Cauchy--Schwarz, (12) and the sign probability. The replacement of the difference by the tangent uses (15).
+
+In (16) the change of the sign costs $O(h^{\beta/2})$ for a unit direction by the same argument and boundedness of the tangent. The change of the tangent is H\"older by Section 5. This proves proposed result 2. \hfill$\square$
+
+\head{Homogeneity and symmetry.}
+For $a>0$ the solution for $ad$ is $U^d(at,x)$ by the equation and uniqueness. Reflection of $\Wh$ preserves its law and swaps the two signs. Consequently
+\[
+ \mathcal A(ad)=a^{-1}\mathcal A(d),\qquad
+ \mathcal A(d_+,d_-)=\mathcal A(d_-,d_+),\qquad
+ \mathcal A'(d)[d]=-\mathcal A(d).
+\]
+In particular
+\[
+    \partial_+\mathcal A(a,a)=\partial_-\mathcal A(a,a)
+             =-\frac{1}{16\pi\sqrt{2\pi}\,a^2}.
+\]
+Both partial derivatives stay negative in an open cone around equality by continuity and scaling. This describes a change in one diffusivity with the other held fixed.
+
+\head{Contrast at fixed mean.}
+With $d=(1+r,1-r)$, $-1<r<1$, the amplitude is even in $r$. For $r\ge0$,
+\[
+ \mathcal A(1+r,1-r)
+     =(1-r)^{-1}C_\infty\big((1+r)/(1-r)\big).
+\]
+This is precisely the normalization of \emph{Strong-Curvature} after division by $\mathcal A(1,1)$. Changing $r$ at fixed mean moves the two diffusivities in opposite directions.
+
+\parttitle{second}{7. A second derivative of the field at equality}
+\noindent Write $U_r=U^{(1+r,1-r)}$, $G=U_0$, $W_r=\partial_r U_r$ and $S_r=\sgn U_r$. Denote by $\rr=\rr_1$ the unit heat response. Then
+\begin{align}
+    U_r-G&=r\,\rr |U_r|,\notag\\
+    W_r&=\rr\big(|U_r|+r S_r W_r\big),\qquad
+    W_0=\rr |G| .\tag{17}
+\end{align}
+These are identities of localized responses by the equations, linearity and uniqueness. In particular the fields
+\[
+                   H_*=\rr(S_0 W_0),\qquad P_r=(U_r-G)/r
+\]
+are well defined for $r\ne0$ and obey (4) at size one by Sections 4--5. We will identify a continuous representative of $H_*$.
+
+\head{The secant expansion.}
+Subtract the last identity in (17) from its first divided by $r$. This yields
+\[
+       \frac{P_r-W_0}{r}-H_*=\rr\big(s(G,U_r)P_r-S_0 W_0\big).
+\]
+The forcing on the right has size one in (4). Its $\|\cdot\|_{2,2}$ norm is $O(|r|^\delta)$ by (15) on $P_r-W_0$ and (9) on $(s(G,U_r)-S_0)W_0$. Thus (6) gives, reducing $\delta$,
+\[
+                    \left\|\frac{P_r-W_0}{r}-H_*\right\|_{2,2}
+                             \le C|r|^\delta .
+\]
+As in Section 5 the quotients are Cauchy in $\|\cdot\|_*$, giving the representative and the same estimate there.
+
+\head{The tangent expansion.}
+The second equation in (17) gives $W_r=P_r+r\,\rr(S_r W_r)$. Once again $S_r W_r-S_0W_0$ satisfies (4) at size one and is $O(|r|^\delta)$ in $\|\cdot\|_{2,2}$ by Section 5 and (9). By (6) the response is small by a positive power. For $r\ne0$ its continuous representative follows from the identity for $W_r$ and the one just obtained for $H_*$. We conclude in $\|\cdot\|_*$ that
+\begin{align}
+ U_r &=G+rW_0+r^2 H_*+O(|r|^{2+\delta}),\notag\\
+ W_r &=W_0+2rH_*+O(|r|^{1+\delta}).
+ \tag{18}
+\end{align}
+This proves $\partial_r^2 U_r|_{r=0}=2H_*$. It requires no pointwise derivative of the sign function.
+
+\parttitle{slope}{8. The slope near equal diffusivities}
+\noindent The input from \emph{Strong-Curvature} is its value estimate
+\[
+ R(r)=1+\kappa_4 r^2+O\big(|r|^3(1+|\log |r||)\big),
+                 \qquad 0.2509<\kappa_4<0.2742 .
+ \tag{19}
+\]
+Differentiating the remainder in (19) would not be justified by that estimate alone. The following two one-sided inequalities control the derivative.
+
+\head{A supporting inequality.}
+For $0<r$ small and $|t|\le r/2$, (18) gives
+\[
+        \|U_{r+t}-U_r-t W_r\|_*
+                       \le C(t^2+r^{2+\delta}).
+\]
+Indeed the quadratic polynomial leaves $t^2 H_*$ and the tangent error costs at most $C|t|r^{1+\delta}$. At $(1,0)$ use
+$|U_{r+t}|-|U_r|\ge S_r(U_{r+t}-U_r)$ and (16). Divide by $2\mathcal A(1,1)$, obtaining
+\[
+           R(r+t)\ge R(r)+tR'(r)-C(t^2+r^{2+\delta}) .
+ \tag{20}
+\]
+By (19), for $0<\delta<1$ small enough,
+\[
+           R(r+t)-R(r)=2\kappa_4 rt+O(t^2+r^{2+\delta}).
+\]
+Apply (20) with $t=r^{1+\delta/2}$ and $t=-r^{1+\delta/2}$. Thus
+\[
+               |R'(r)-2\kappa_4 r|\le C r^{1+\delta/2}.
+\]
+Evenness extends the result to both sides of zero. In particular $R''(0)=2\kappa_4$ in the derivative sense.
+
+\head{Consequences.}
+Let $G_{\rm step}(r)=\sqrt{-\log(1-r^2)/r^2}$ with the removable value one. Its derivative equals $r/2+O(r^3)$. The gap in the two leading slopes is strictly positive by (19). Both $R$ and $R-G_{\rm step}$ are therefore strictly increasing for $0<r<r_0$ with some $r_0>0$. The explicit interval for the values in the curvature draft is not a bound on $r_0$. This proves proposed result 3. \hfill$\square$
+
+\head{Checks and limits.}
+The accompanying checks address the secant, tangent, normalization and slope inequalities. The response estimates, trace, common-noise limit and the value expansion (19) remain analytic inputs. The arguments here give neither a sign of the slope for every contrast nor a numerical improvement exponent for general $K$.
+\end{document}

@@ -4,6 +4,8 @@
 
 Thirteen files contain 106 public theorems. The proofs cover selected implications in the manuscript. For example, [`AB.Bounds.separation`](Bounds.lean#L152-L184) takes the projection inequality, quadrature error, moment bounds and other explicit hypotheses as inputs. It concludes that $5/32<0.1712<\kappa<0.199$. Lean does not run FLINT.
 
+The [research notes](../research/README.md) have a separate audit. Run `python lean/check.py --research` to include them, or add `--fetch` when obtaining the cache. This uses the same axiom whitelist for both sets. The dated [verification record](../research/verification/README.md) reports the counts and scope.
+
 ## Run the checks
 
 Use Lean and Lake v4.22.0 with Python 3.10 or newer. With elan on `PATH`, run this from the repository root.

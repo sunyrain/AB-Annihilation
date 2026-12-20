@@ -1,0 +1,4 @@
+PASS 21 early-strip exponents, including the three-dimensional threshold
+PASS 16524 finite shift comparisons
+PASS 68520 transitions of the adapted clock comparison
+PASS quadratic expansion and slope gap

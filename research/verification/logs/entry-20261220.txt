@@ -1,0 +1,5 @@
+PASS signed difference matrix, seed charge and positive split
+PASS heat scaling, physical-time seed, Riccati comparison, 20 meshes
+PASS 2080 rational pairs in both mean inductions
+PASS 510 dependent bad-interval patterns for (9)
+PASS 6544 Hermite multi-indices in the covariance identity

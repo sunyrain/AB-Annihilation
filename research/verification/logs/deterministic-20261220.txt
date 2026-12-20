@@ -1,0 +1,4 @@
+PASS heat, translation, tilt, survival, charge, centering and covariance
+PASS 10800 ordered likelihood and decreasing-test comparisons
+PASS 4224 strict heat margins and 61 failed margins at equality
+PASS 2184 weighted covariance and concentration bounds

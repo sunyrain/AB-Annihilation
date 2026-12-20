@@ -1,0 +1,3 @@
+PASS weighted moments, dual exponents and early strips: 4185
+PASS heat response and two-sided variance bounds: 6480
+PASS dyadic splits: 1088

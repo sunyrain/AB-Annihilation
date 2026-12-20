@@ -1,0 +1,654 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A tenfold extension of the contrast interval},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension three\hfill\upshape A tenfold contrast interval}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.29}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\field}[1]{{#1}^{[s,z]}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\Del}{\Delta}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\LC}{R_{\rm LC}}
+\newcommand{\proj}{\Pi}
+\newcommand{\Wt}{\mathcal D}
+\newcommand{\Wm}{\mathcal E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\pdfbookmark[0]{A tenfold contrast interval}{title}
+\noindent{\color{navy}\LARGE\bfseries A tenfold extension of the\\contrast interval in dimension three\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Sharp heat bounds and a one-sided comparison with the Lee--Cardy ratio\par}
+\medskip
+\noindent Let $a,b>0$ be the diffusivities and $r=(a-b)/(a+b)$. Use the balanced particle limit and the normalization of Theorem 14 of the manuscript. Write $R(r)$ for the density amplitude divided by its value at equal diffusivities with the same arithmetic mean. Let
+\[
+       \LC(r)=\sqrt{\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}} .
+\]
+The value at zero is defined by continuity.
+
+\head{Proposed result.}
+Under the same assumptions as Theorem 14 we have
+\[
+    \boxed{\quad R(r)-\LC(r)>\frac{r^2}{1000}
+                        \qquad (0<|r|\le 1/100).\quad}             \tag{1}
+\]
+This extends the previous comparison from $1/1000$ to $1/100$ in absolute contrast. The previous lower bound $r^2/500$ remains valid on its original interval. The comparison at arbitrary contrast is open.
+
+\head{Method.}
+We choose a sign from a quadratic test in the Gaussian coordinates and use it in a linear equation. A positivity argument bounds the amplitude from below by its value under that choice. The operator $T$ in equation (51) of the manuscript satisfies the sharp bounds
+\[
+ \|T\|=\|I+T\|=\frac{3}{2\sqrt2},\qquad
+                     \|T+I/2\|=\frac1{\sqrt2}.
+\]
+The last estimate pays for the sign change without a large uniform penalty. We isolate its leading effect by integrating the heat equation at the moving crossing and by weighting the Gaussian degrees.
+
+\head{Checks.}
+The only prior numerical inputs are the certified bounds and the 128-row moment table of the manuscript. Section 14 assembles the errors. Run \texttt{python -B research/check\_contrast.py} from the repository root with the pinned Python--FLINT.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with the proofs, arithmetic checks and presentation. The supplements verify selected numerical and algebraic steps.}
+
+\parttitle{setup}{1. Conventions and prior inputs}
+\noindent By exchanging species and changing time units take the diffusivities to be $1+r,1-r$, $0<r\le r_0=1/100$. Let $P_t=e^{t\Del}$ with kernel $p_t$ in $\R^3$. Scale the white noise $\Wh$ by $(8\pi)^{3/4}$ as in Section 11 of the manuscript. Use
+\[
+ G_t=(8\pi)^{3/4}P_t\Wh,\quad R_t=t^{3/4}G_t,\quad
+ X=G_1(0),\quad S=\sgn X,\quad\mu=\EE|X|=\sqrt{2/\pi}.
+\]
+A symbol at one point means time one, position zero, unless specified otherwise. Put $\|f\|=(\EE|f|^2)^{1/2}$ at that point. Denote Gaussian density by $\phi$.
+
+\head{The scaling space.}
+Lift a square-integrable function of $\Wh$ to every $(t,x)$ by applying it to the translated and dilated noise in units $\sqrt t$ about $x$, and multiplying by $t^{-3/4}$. In tests the transformed noise acts on $g$ by $t^{-3/4}\Wh(g((\cdot-x)/\sqrt t))$. These transformations act unitarily on Gaussian $L^2$. We always lift the entire input of an operator. Thus $SY$, for example, uses the sign as a multiplier of weight zero. In particular the lift of the input $S$ alone carries the factor $t^{-3/4}$.
+
+The limiting charge $u$ in these units and the ratio satisfy
+\[
+ u=G+rT|u|,\quad (Tf)_t=\int_0^t\Del P_{t-s} f_s\dd s,\qquad
+                         R=\EE|u|/\mu .                           \tag{2}
+\]
+The convergence at unit output in mean square follows from Section 11.1 of the manuscript. All inputs here are jointly stationary and scale on common noise.
+
+\head{Notation from the manuscript.}
+Set $Y=T|G|$, $L=(I+T)^*S$ and $B=\EE[S\,T(SY)]/\mu$. The adjoint is on the unit-output space. Appendix B.1 identifies $L$ by an integral from time one to infinity. Write $Y(g)$ for the Gaussian regression at $X=g$ in Section 11.3. We use
+\begin{gather}
+ \|Y\|<.577,\quad \|L\|<.424,\quad B>-.0687,\notag\\
+ \EE Y(0)^2<.5098,\quad .83768<\EE Y(0)/\mu<.8384 .              \tag{3}
+\end{gather}
+These are (53), Appendix A.2 and (61) of the manuscript. Section 5 below specifies the other input from the quadratic test.
+
+\parttitle{sharp}{2. Sharp bounds on the scaling space}
+\noindent For a lifted field $f$ let
+\[
+ V(t)=\int_0^t P_{t-s} f_s\dd s,\qquad
+                p=\Del V=Tf,\qquad h=V_t=f+p .
+\]
+All identities in this section are per unit spatial volume. The integral for $V$ converges directly since $s^{-3/4}$ is integrable. The formula for $\Del V$ holds by truncation, and the time derivative holds in distributions. Spatial integration by parts gives $\EE|\nabla V|^2=-\EE[V p]$. By scaling $\EE V^2$ is proportional to $t^{1/2}$ and $\EE|\nabla V|^2$ to $t^{-1/2}$. At unit output, putting $A=\EE|\nabla V|^2$, we obtain
+\[
+ \EE[Vh]=\tfrac14\|V\|^2,\qquad
+ \EE[Vp]=-A,\qquad \EE[ph]=\tfrac14 A .
+\]
+For the last identity differentiate the gradient energy and integrate by parts. These computations follow by convolution in space and time on positive strips and convergence of $V,p,h$ in local mean square. This proves the differentiated identities in time distributions first. Joint scaling then identifies the values at one.
+
+\head{The angle estimate.}
+The vector $h-V/2$ has norm $\|h\|$ and inner product $3A/4$ with $p$. Consequently
+\[
+ 0\le 3\EE[ph]\le\|p\|\|h\|,\qquad
+ \|f\|^2\ge\|h\|^2+\|p\|^2-\tfrac23\|h\|\|p\| .
+\]
+Complete the square, and compare $\|p+h\|^2$ with $\|h-p\|^2$, to get
+\[
+   \|Tf\|,\ \|(I+T)f\|\le\tfrac3{2\sqrt2}\|f\|,\qquad
+              \|(T+I/2)f\|\le\tfrac1{\sqrt2}\|f\| .              \tag{4}
+\]
+
+\head{Sharpness.}
+Take $V(t)=\sqrt t\,P_{\lambda t}(-\Del)^{-1/2}\Wh$ and $f=V_t-\Del V$. The kernel multiplier $e^{-\lambda t|\xi|^2}/|\xi|$ is square integrable in dimension three for $\lambda>0$. These are lifts with the required scalings, $V$ tends to zero in mean square at zero, and heat integration of $f$ gives $V$. At unit output $h-V/2=\lambda p$. The positive values $\lambda=1/3,3,1$ give equality for $T,I+T,T+I/2$, respectively.
+
+\parttitle{positive}{3. Testing with a prescribed sign}
+\noindent Let $s$ be any bounded measurable function of the noise with $|s|\le1$, acting as a weight-zero multiplier. Solve on the scaling space
+\[
+                 v=G+rT(sv).
+\]
+This is a contraction by (4). We claim
+\[
+                         \mu R\ge\EE[sv].                         \tag{5}
+\]
+In fact $w=|u|-sv$ and $z=|u|-su\ge0$ satisfy $w=z+rsTw$. A positive response for the potential will give $\EE w\ge0$.
+
+\head{A time-weighted estimate.}
+On stationary fields on $0<t<1$ use the square norm
+$\int_0^1t^{3/4}\EE|f_t(0)|^2\dd t$.
+The same causal integral $T$ has norm at most two there. Indeed use the spectral theorem for spatial translations on the noise space. On a spectral fiber with frequency squared $\lambda$ the time kernel in absolute value is $\lambda e^{-\lambda(t-v)}$ for $v<t$. Conjugate by $t^{\theta/2}$, $\theta=3/4$, and use Schur's test with weight $t^{-\theta/2}$. The column bound is one. The row bound is
+\[
+ \int_0^t\lambda e^{-\lambda(t-v)}(t/v)^\theta\dd v
+   =\frac{\lambda t}{1-\theta}\int_0^1
+            e^{-\lambda t(1-y^{1/(1-\theta)})}\dd y\le4.
+\]
+The causal operator agrees with (2) on lifts by truncating the endpoints and then taking the same limit. For instance relative cutoffs converge on each fiber by the positive time-kernel bound and density, and on the scaling space by Section 11.1 of the manuscript.
+
+\head{Positivity by approximation.}
+Approximate $s,z$ by smooth stationary $s_n,z_n$ with bounded derivatives, $|s_n|\le1$, $z_n\ge0$, converging almost everywhere and with $z_n\to z$ in the weighted norm. Truncate values and times first, then convolve in space and time and take a subsequence. Solve
+\[
+        (V_n)_t=(1+rs_n)\Del V_n+z_n,\qquad V_n(0)=0 .
+\]
+The smooth coefficients give bounded classical solutions with bounded spatial derivatives by the reversed diffusion formula, or by differentiating its smooth stochastic flow. In particular $V_n\ge0$.
+
+\parttitle{algebra}{3.1. The exact lower-bound identity}
+\noindent Set $w_n=z_n+rs_n\Del V_n$. Heat integration gives $\Del V_n=T w_n$. Since $2r<1$, the preceding estimate gives a unique solution in the weighted space and $w_n\to w$ there. Indeed the discrepancy at $w$ tends to zero by dominated convergence on $(s_n-s)Tw$. The lifted $w$ belongs to that space since $t^{3/4}t^{-3/2}$ is integrable. Now
+\[
+ 0\le\EE V_n(1,0)=\int_0^1\EE w_n(t,0)\dd t
+                      \longrightarrow 4\EE w
+\]
+by stationarity, weighted Cauchy--Schwarz and scaling in the last step. This proves (5).
+
+\head{A sign moved to the left.}
+Choose a nonnegative bounded test $Z$ independent of $X$ and even under reflection of the remaining Gaussian coordinates. Set
+\begin{gather*}
+ s=\sgn(X+rZ),\qquad \delta=s-S=2\one_{\{-rZ<X<0\}},\\
+ \eta=\delta(X+rY),\qquad Q=T(SY),\qquad e=v-X-rY .
+\end{gather*}
+We use $G$ at unit output as $X$. Almost surely $s^2=1$, $S\eta=-\eta$, $\delta\eta=2\eta$, and $\EE e=0$ since $T$ kills the mean. Direct substitution gives
+\[
+ sv-|X|=r S Y+\eta+s e,\qquad
+              e=r^2 Q+rT\eta+rT(se).
+\]
+Use $\EE[SY]=0$ by reflection. Expanding $\EE[se]$ with $s=S+\delta$ for the first two terms of $e$ gives
+\begin{align}
+ \mu(R-1)\ \ge\ &\mu B r^2+\EE\eta + r^2\EE[\delta Q]\notag\\
+    &+r\EE[L\eta]+r\EE[\delta (T+I/2)\eta]
+       +r\EE[s(I+T)(se)].                                      \tag{6}
+\end{align}
+Indeed $\EE[ST\eta]=\EE[L\eta]+\EE\eta$ and
+$\EE[\delta T\eta]=\EE[\delta(T+I/2)\eta]-\EE\eta$. The last summand may use $I+T$ because $\EE[s^2 e]=0$.
+
+\head{What needs estimating.}
+The mean of $\eta$ supplies the positive test gain. The pairing with $Q$ involves a jump at $X=0$. We will extract its principal part before estimating the rest. The other three terms in (6) are controlled by (4), a conditional bound for $L$, and parity.
+
+\parttitle{prior}{4. The Gaussian coordinates of a crossing}
+\noindent Write $G_t(y)=V_t(y)+\beta_t(y) X$ in this and the next four sections, using $V_t$ here for the centered residual independent of $X$. With $t=1-h$, $q=|y|^2/(4h)$, $0<h<1$, set
+\[
+ \beta=\beta_t(y)=\left(\frac2{1+t}\right)^{3/2}e^{-|y|^2/(4(1+t))},
+ \qquad \sigma^2=t^{-3/2}-\beta^2 .
+\]
+Thus $\sigma$ is the standard deviation of $V_t(y)$. We use
+\[
+ \frac{\sigma}{\beta}\ge\sqrt{h q},\quad 0<\beta\le1+2h,\qquad
+ \Del p_h(y)=p_h(y)(q-3/2)/h .                                   \tag{7}
+\]
+Indeed $t^{-3/2}/\beta^2\ge e^{2h q/(2-h)}$, and the second bound follows by convexity. Under $p_h(y)\dd y$, $q$ has gamma law of shape $3/2$ and rate one. In particular
+\[
+ \EE_q q^{-1/2}=2/\sqrt\pi,\quad
+ \EE_q(3/2-q)_+q^{-1/2}=(1+2e^{-3/2})/\sqrt\pi<.817 .
+\]
+As in Sections 11.3 and 11.5 of the manuscript,
+\[
+ \|\Del p_h\|_1<.93/h,\qquad \int |y|\,|\Del p_h(y)|\dd y\le3/\sqrt h .
+\]
+
+\head{Two versions of the crossing.}
+Use
+\[
+ \eta_0=\delta(X+rY(0)),\qquad \xi=\eta-\eta_0 .
+\]
+Integrating in $X$ first and substituting $X=-rzZ$ gives
+\[
+ \frac{\EE\eta}{\mu r^2}
+    =\int_0^1\EE\left[Z(Y(-rzZ)-zZ)e^{-r^2z^2 Z^2/2}\right]\dd z .  \tag{8}
+\]
+Here $Y(g)$ denotes the integral of $\Del p_h(y)|V_t(y)+g\beta|$ over $y,h$. The estimates of Section 6 below justify using a random argument of this form. At the singular end one subtracts the spatial value at zero under $\Del p_h$. All integrals with a cutoff agree with the conditional representation by independence of the perpendicular coordinates.
+
+\parttitle{trial}{5. A clipped quadratic test}
+\noindent Denote by $Z_*$ the quadratic test of the manuscript, Section 11.5, and set $M=2.2$. Use
+\[
+         Z=\min(M,\max(0,Z_*)),\qquad
+            \Gamma=\EE[Z Y(0)]-\tfrac12\EE Z^2 .
+\]
+In Appendix A.1 notation $Z_*$ is $\mu$ times $.8376$ plus the eight quadratics with coefficients $.0254,.0087$ inside the same factor $\mu$. Equivalently its law is $m+\sum_j\lambda_j(N_j^2-1)$ with $m=.8376\mu$ and independent standard normals $N_j$. The eigenvalues are those of $\mu c_l C_l S_l$, each repeated $2l+1$ times. Here $c_1=.0254,c_2=.0087$ and
+\[
+ C_1=\begin{pmatrix}7&-2\\-2&-2\end{pmatrix},\quad
+ C_2=\begin{pmatrix}5&-1\\-1&-2\end{pmatrix},\quad
+ S_l=\begin{pmatrix}1&g_l\\g_l&1\end{pmatrix},\quad
+ g_l=(2\sqrt2/3)^{3/2+l}.
+\]
+All these coordinates are perpendicular to $X$. For the coupling with $Y(0)$ use exactly the normalized gradients and trace-free Hessians at times $1,1/2$ in Appendix A.1, paired by $C_l$. The eigenvalue description is used only for bounds on the distribution of $Z_*$. We use (53) of the manuscript, which gives $\EE[Z_*Y(0)]-\EE Z_*^2/2>.2399$.
+
+\head{Cost of clipping.}
+The eigenvalues give $|\lambda_j|<.062$, $\operatorname{Var}(Z_*)<.0331$, $.4796<\EE Z_*^2<.48$ and $\EE Z_*^4<.308$. The centered cumulants of orders $k\ge2$ are $2^{k-1}(k-1)!\sum_j\lambda_j^k$. Direct Gaussian integration gives
+\[
+ \EE e^{7(Z_*-M)}<.000156,\qquad \EE e^{-14Z_*}<.00185 .
+\]
+Use $x_+^2\le4 e^{s x-2}/s^2$ for $s>0$ to get $\|Z-Z_*\|<.0027$. By (3), $\|Y(0)-Z_*\|<\sqrt{.03}$. Thus
+\[
+   \Gamma>.2399-.0027\sqrt{.03}-.0027^2/2>.23942,\qquad
+                          \|Y(0)-Z\|<.176 .                       \tag{9}
+\]
+We will also use
+\[
+ .665<\EE Z<.672,\quad \EE Z^2<.48,\quad
+          \EE Z^3<.385<.621^2,\quad \EE Z^4<.308<.556^2 .
+\]
+The third moment bound uses Cauchy--Schwarz on the second and fourth. Consequently $\|\delta\|\le1.036\sqrt r$, by the length of its interval conditional on the perpendicular coordinates.
+
+\parttitle{eta}{6. Mean-square costs on the crossing interval}
+\noindent First,
+\[
+              \|\eta_0\|\le .631 r^{3/2},\qquad
+      \|\xi\|\le .076 r^{3/2},\qquad \|\eta\|\le .707 r^{3/2}.     \tag{10}
+\]
+To see the first inequality, integrate the square on the crossing interval and bound the normal density by $\phi(0)$. The result divided by $2\mu r^3$ is at most
+\[
+ \int_0^1\EE Z(Y(0)-zZ)^2\dd z
+   =\EE[Z(Y(0)-Z)^2]+\EE[Z^2(Y(0)-Z)]+\tfrac13\EE Z^3 .
+\]
+The first term is at most $M\cdot.176^2$. For the second, subtract the mean of $Z^2$, use (3),(9) and $\|Z\|\ge\sqrt{.4796}-.0027$. This gives the upper bound
+\[
+  .48(.0008\mu+.0027)+.176\sqrt{.308-(\sqrt{.4796}-.0027)^4}<.0521.
+\]
+
+\head{The displaced regression.}
+For the second bound in (10) we need the $L^2$ norm over $z\in[0,1]$ and the perpendicular coordinates of $\sqrt Z(Y(-rzZ)-Y(0))$. Its product with $\sqrt{2\mu}\,r^{3/2}$ bounds $\|\xi\|$. Split the heat integral at $h_*=(r/10)^2$. Above this value use the absolute-value Lipschitz bound and (7). The cost in this norm is at most
+\[
+                 .93r\frac{.621}{\sqrt3}(2\log(10/r)+2).
+\]
+Below $h_*$ subtract the spatial value at zero in both absolute values. Each residual Gaussian increment has standard deviation at most $|y|/(2t^{5/4})$, by regression and the covariance of $G_t$. The increment of $\beta$ has the same bound. For a Gaussian linear form $A$ perpendicular to $X$, $\|\sqrt Z A\|\le(3\cdot.48)^{1/4}\|A\|$. Thus the remaining cost is at most
+\[
+ \big(2(3\cdot.48)^{1/4}+.621r\big)\,3(1-h_*)^{-5/4}\sqrt{h_*}
+                          <.68r .
+\]
+Both estimates increase up to $r_0$. Together they prove (10) and justify the moving substitution in (8), by taking cutoffs first.
+
+\parttitle{cross}{7. The mean gain and the moving zero}
+\noindent We prove
+\[
+                  \frac{\EE\eta}{\mu r^2}\ge\Gamma-.374r .        \tag{11}
+\]
+Writing $Y(0)$ in place of the displaced regression in (8), removal of the exponential costs at most $r^2M\cdot.556\cdot.715/6$ on the positive term in the formula, by Cauchy--Schwarz and (3). The subtracted term can only decrease the lower bound when its exponential is replaced by one. It remains to bound the cost of displacement.
+
+\head{A conditional polynomial.}
+For any standard normal linear coordinate $U$ perpendicular to $X$,
+\[
+                \phi(v)\EE[Z^2\mid U=v]\le .227 .                 \tag{12}
+\]
+Indeed conditioning the quadratic form for $Z_*$ gives absolute mean at most $.731+.062v^2$ and variance at most $.0331+.0154v^2$. To see this split the matrix along the unit direction of $U$. The coefficient of $v^2-1$ has magnitude at most $.062$, the remaining centered quadratic has variance at most the original variance, and the linear term has variance at most $4\cdot.062^2 v^2$. Use $Z^2\le Z_*^2$ and $e^{v^2/2}\ge1+v^2/2+v^4/8$. Likewise
+\[
+    \phi(v)\EE[A^2\mid U=v]\le.399\|A\|^2
+\]
+for a centered Gaussian linear form $A$ in the perpendicular space, by the two-term regression and $v^2 e^{-v^2/2}\le1$.
+
+\head{Symmetrization.}
+In (8) negate all perpendicular coordinates. This fixes $Z$ and negates the residual. The average change in the absolute value is
+\[
+             D_h(y)=(rzZ\beta-|V_t(y)|)_+,\qquad t=1-h .
+\]
+We must bound from below the integral of $\Del p_h D_h$, multiplied by $Z e^{-r^2z^2 Z^2/2}$ before expectation and integration over $z$. We always bound negative contributions with the exponential removed.
+
+Put $H=r/5$. For $h\ge H$ use
+\[
+ D_h\le rzZ\beta\left(1-\frac{|V_t(y)|}{rzM\beta}\right)_+ .
+\]
+Apply (12) with $U=V_t(y)/\sigma$. The area of the triangle in that coordinate is $rzM\beta/\sigma$. Thus $\EE[ZD_h]\le .227\,M r^2 z^2\beta/\sqrt{h q}$ by (7).
+
+\parttitle{near}{7.1. Integrating at the singular end}
+\noindent The contribution of $h\ge H$ can therefore cost at most
+\[
+ \frac{.227\,M\, .817}{3}\,r^2
+          \int_H^1 (1+2h)h^{-3/2}\dd h
+       \le \frac{2\cdot .227\,M\, .817}{3}\,r^2(H^{-1/2}+1).        \tag{13}
+\]
+Here only the negative part of $\Del p_h$ enters.
+
+\head{Boundary term.}
+On $0<h<H$ integrate by parts in $h$. Both $\beta$ and $V_t$ solve the heat equation in $t=1-h$. Thus
+\begin{align*}
+ \int_0^H\!\!\int \Del p_h D_h
+ &= (P_H D_H)(0)-rzZ\\
+ &\quad+\int_0^H\!\!\int p_h\one_{\{|V_t|<rzZ\beta\}}
+                 \big(rzZ\Del\beta-\sgn(V_t)\Del V_t\big).
+\end{align*}
+The equality uses the chain rule for absolutely continuous functions of $h$. One may start at a positive cutoff. The boundary converges since $V_1(0)=0$ and $\beta_1(0)=1$. The derivative terms are integrable in expectation by the following bounds, and Section 6 handles the Laplacian integral by spatial subtraction. This argument gives the boundary loss $r\EE Z^2/2\le.24r$ after weighting and $z$ integration.
+
+Here $\Del\beta\ge-.8$, and $\|\Del V_t(y)\|\le\sqrt{15}\,t^{-7/4}/4<1$ by the heat covariance. Thus the $\Del\beta$ term costs at most $.8\cdot.24rH$. For the other term use (12) and conditional Cauchy--Schwarz to obtain
+\[
+ \EE[Z|\Del V_t|\one_{\{|V_t|<rzZ\beta\}}]
+       \le \sqrt{.227\cdot.399}\,\frac{2rzM}{\sqrt{h q}}.
+\]
+Integration costs at most $2M\sqrt{.227\cdot.399}\,(2/\sqrt\pi)r\sqrt H$.
+With $H=r/5$, (13) and the density loss from Section 7, the total loss in (8) is at most
+\[
+             .24r+1.29r^{3/2}+.46r^2<.374r .
+\]
+This proves (11). The endpoint contribution was evaluated before estimating the absolute kernel integral.
+
+\parttitle{weights}{8. Truncated weights on Gaussian degrees}
+\noindent Write $\proj_n$ for orthogonal projection onto Gaussian chaos of degree $n$ and $h_j$ for the normalized probabilists' Hermites. The operator $T$ commutes with $\proj_n$ by the orthogonal transformations of the noise in its lift, first with time cutoffs and then by mean-square convergence. Use the weights, on odd variables $F$ under reflection of all noise,
+\[
+ \Wt_K(F)^2=\sum_{n\ {\rm odd}}\frac{\|\proj_n F\|^2}{\min(n,2K)},\qquad
+ \Wm_K(F)^2=\sum_{n\ {\rm odd}}\min(n,2K)\|\proj_n F\|^2 .
+\]
+Thus $|\EE FG|\le\Wt_K(F)\Wm_K(G)$ for odd $F,G$. The bound (4) for $T$ holds in either norm by commutation.
+
+\head{A prefix estimate.}
+Let $b_j=4^{-j}\binom{2j}j$. Suppose $\|F\|\le b\sqrt r$ and
+\[
+   \sum_{n<2k}\|\proj_n F\|^2
+              \le a^2r^4\sum_{j=0}^{k-1}(2j+2)b_{j+1}
+                          \qquad(1\le k\le K).
+\]
+Partial summation against the decreasing weights gives
+\[
+ \Wt_K(F)^2\le a^2r^4\frac{4K-1}{3\sqrt{\pi K}}+\frac{b^2r}{2K}
+                       =:\mathcal D(a,b;K,r)^2 .                   \tag{14}
+\]
+Indeed keep the constant part $1/(2K)$ separately. For the remainder use $(2j+2)b_{j+1}=(2j+1)b_j$, $\sum_{j<K} b_j=2K b_K$ and $\sum_{j<K}(2j+1)b_j=2K(2K+1)b_K/3$. Then use $b_K\le1/\sqrt{\pi K}$.
+
+\head{Two applications.}
+Denote odd parts by subscript $o$. We claim
+\begin{align}
+ \Wt_K(\delta_o)&\le\mathcal D(.222,.733;K,r),\notag\\
+ \Wt_K((\eta_0)_o/r)&\le\mathcal D(.504,.447;K,r).                 \tag{15}
+\end{align}
+Both variables before taking odd parts are supported on negative $X$, so their odd parts have norm $1/\sqrt2$ times their norms. Apply (10) and the bound on $\delta$. For the prefixes, projection in the $X$ coordinate alone retains at least as much squared norm as projection by total degree.
+
+\parttitle{hermite}{8.1. The moving interval in one Gaussian coordinate}
+\noindent With the remaining coordinates fixed, the two odd parts in (15) are odd in $X$, since $Y(0)$ and $Z$ are even in those remaining coordinates. The Fourier and derivative bounds in Section 11.5 of the manuscript give
+\begin{align}
+ |\phi(g)h_l(g)|&\le\phi(0)\sqrt{b_{\lfloor l/2\rfloor}},\notag\\
+ |\phi(g)h_{2j+1}(g)|&\le\phi(0)|g|\sqrt{(2j+2)b_{j+1}} .          \tag{16}
+\end{align}
+For the first inequality use Fourier inversion of Gaussian derivatives and Cauchy--Schwarz between even moments. The second follows from $(\phi h_l)'=-\sqrt{l+1}\phi h_{l+1}$ and the zero at the origin.
+
+Integrate the second bound on $-rZ<g<0$ with factor two for $\delta$. The coefficient of $h_{2j+1}$ has norm over the perpendicular coordinates at most
+\[
+           \phi(0)\|Z^2\| r^2\sqrt{(2j+2)b_{j+1}}.
+\]
+For $\eta_0/r$ the corresponding multiplier before $r^2\sqrt{(2j+2)b_{j+1}}$ is at most
+\[
+ \mu\left\|Z^2\int_0^1 z |Y(0)-zZ|\dd z\right\|
+ \le\mu\big(M^2\cdot .176/2 + M\cdot .556/6\big)<.504 .
+\]
+These coefficient bounds prove (15).
+
+\head{Why the weights help.}
+Multiplying by a sign produces high degrees even when the original variable is smooth. In Section 10 a degree-$n$ coefficient will have a regular derivative term and a boundary term at $X=0$. The derivative term admits a uniform bound in $\Wm_K$. The boundary term has squared norm of order at most $\sqrt K$ there. Estimate (14) uses the small width of a crossing on the other side of the pairing.
+
+\head{Next inputs.}
+Put $L_f=(I+T)S$, so $L_f$ uses the forward heat integral and $L$ the adjoint. We need upper bounds on $\Wm_K$ for these variables separately, as well as a conditional bound for $L$ on the crossing. All three are obtained from the Hermite convolutions below.
+
+\parttitle{table}{9. Bounds from the prior moment table}
+\noindent We use the moments $w_n,I_n,J_n$ in Appendix B.2 of the manuscript. Recall the definitions
+\[
+ g_n(v)=(1+nv)^{-3/2},\qquad
+ f_n(v)=(1-v^2)^{3(n-1)/4}\sqrt{1+v},\qquad
+ I_n=\int_0^1(-g_n') f_n .
+\]
+The squared coefficients of $S$ and $|X|$ at positive orders are $w_{2j+1}=\mu^2 b_j/(2j+1)$ and $w_{2j+2}=w_{2j+1}/(2j+2)$ respectively. We have
+\begin{align*}
+ \|\proj_n Y\|^2 &= w_n J_n \quad (n>0\ \text{even}),\\
+ \|\proj_n L\|^2 &= w_n(1-2I_n+J_n) \quad(n\ \text{odd}),\\
+ \|\proj_n L_f\|^2 &\le w_n(1-I_n+1/n) \quad(n\ \text{odd}).
+\end{align*}
+The first two follow from (58) of the manuscript. In the third line use the forward convolution of $h_n(R_t)$, now at odd $n$. Its scalar product with $h_n(X)$ is $-I_n$ by the same change of variables. To verify the forward squared norm, the two heat convolutions of Appendix B.2 give
+\[
+ \int_0^\infty(1+u)^{1/2}g_n''(u)
+         \int_0^{\min(1,u)}(1-v^2)^{3(n-1)/4}\dd v\dd u .
+\]
+This uses $(\EE R_s(x)R_t(y))^n$ as the covariance and $u=(2-s-t)/(s+t)$, $v=|s-t|/(s+t)$. No parity restriction enters this integration. Thus the same forward factor as for even orders applies. Relative to the integrand $(-g_n')f_n$ this factor is
+\[
+       1+\frac{a(1+2\sqrt a)}{3(1+\sqrt a)^2}\le1+a/3,
+                \qquad a=\frac{1+nv}{n(1+v)} .
+\]
+Since $f_n/(1+v)\le1$ and $\int_0^\infty(-g_n')(1+nv)=3$, the squared norm is at most $I_n+1/n$. Adding $S$ proves the third line.
+
+\head{Large orders.}
+Appendix B.3 gives $1-I_n\le .596/\sqrt n$ above order 128, and $J_n-I_n\le1.51/n$ for odd orders, $J_n\le1+2/n$ for even orders. The Wallis bounds there give $w_n\le.512n^{-3/2}$ for odd orders above 128 and $w_n\le.52n^{-5/2}$ for even orders above 128.
+
+\parttitle{row}{9.1. Weighted norms and a conditional estimate}
+\noindent For $n>128$ odd, both squared norms for $L,L_f$ in Section 9 have majorants
+\[
+      .512\big(.596 n^{-2}+c n^{-5/2}\big),
+                      \quad c=1.51,\ 1\quad\text{respectively}.
+\]
+Multiply by $\min(n,2K)$ and sum using midpoint bounds for the powers separately on $[128,2K]$ and $[2K,\infty)$. The tail is at most
+\[
+ .256\left\{.596\big(1+\log(2K/128)\big)
+          +c\left(\frac2{\sqrt{128}}-\frac4{3\sqrt{2K}}\right)\right\}.
+\]
+For weight $n^{.7}$ the tail is at most
+$.256(.596\cdot128^{-.3}/.3+c\cdot128^{-.8}/.8)$.
+At even orders the tail of $\sum n w_n J_n$ is at most $.52\cdot1.016/\sqrt{129}$. Adding the finite parts from \texttt{calculations/tail/intervals.csv} yields
+\begin{align}
+ \Wm_{10000}(L)&<1.32,\qquad \Wm_{30000}(L_f)<1.64,\notag\\
+ \sum_n n^{.7}\|\proj_nL\|^2&<.518,\qquad
+                 \sum_n n\|\proj_n Y\|^2<.961^2 .                  \tag{17}
+\end{align}
+
+\head{A conditional estimate for $L$.}
+At $X=g$ group the remaining Gaussian coordinates by their total degree $k$. The order-$n$ term on such a row carries a factor $h_{n-k}(g)$. By (16) and oddness of $n$ we have
+\[
+ \sum_{\substack{n\ge k\\ n\ {\rm odd}}}
+   n^{-.7} h_{n-k}(g)^2
+ \le e^{g^2}\sum_{j\ge0}(2j+1)^{-.7} b_j <2.756\,e^{g^2}.
+\]
+Indeed $n\ge2j+1$ for $j=\lfloor(n-k)/2\rfloor$. Sum the first 1000 terms and use $2^{-.7}999^{-.2}/(.2\sqrt\pi)$ on the tail. Apply Cauchy--Schwarz on each row with (17), then sum the squared norms over $k$. The calculation for finite truncations controls their tails by the same bound with the corresponding tail of (17). Thus for almost every $|g|\le Mr_0$,
+\[
+           \|L\mid X=g\|_2\le\sqrt{2.756\cdot.518}\,e^{g^2/2}<1.20 .
+\]
+In particular
+\[
+                    \|L\one_{\{-Mr<X<0\}}\|<.113 .                 \tag{18}
+\]
+
+\parttitle{jump}{10. Removing the main jump from the product}
+\noindent Put $m_0=.9$ and $J=S(Y-m_0)$. By (3),
+\[
+                  \|Y(0)-m_0\|<.342 .
+\]
+We claim
+\[
+                   \Wm_{30000}(J)\le .961+\mu\cdot.342\cdot19.8 .
+                                                                    \tag{19}
+\]
+As in Section 11.5 of the manuscript, use an orthonormal Gaussian basis with first coordinate $X$. Index product Hermites by finite multi-indices $a=(j,a')$, of degree $n=|a|$. Write $c_a$ for the coefficient of $J$. The Gaussian integration by parts formula gives for odd $n$
+\[
+ n c_a =\sum_{l:a_l>0}\sqrt{a_l}
+                \big(S\partial_lY\big)_{a-e_l}
+          +\mu\sqrt{j}\, h_{j-1}(0)(Y(0)-m_0)_{a'} .
+\]
+Omit the last term at $j=0$. Indeed integrate once on each half-line for the coordinate $X$ and in the full line for all other coordinates. The boundary term uses $2\phi(0)=\mu$. The calculation holds first for polynomial truncations. Passage to the limit follows from (17) for the Gaussian derivatives and the conditional convergence in Appendix B.4 of the manuscript for the trace at zero.
+
+\head{The two costs.}
+After division by $n$ the regular terms have squared $\Wm_K$ norm bounded by $\sum_n n\|\proj_n Y\|^2$, by Cauchy--Schwarz in $l$, Parseval and $\min(n,2K)\le n$. For the boundary term use $j h_{j-1}(0)^2\le n b_{(n-1)/2}$ since only odd $j$ contribute and $(2i+1)b_i$ increases. At a fixed odd $n$ each perpendicular index $a'$ specifies at most one $j$. The resulting norm is at most
+\[
+ \mu\|Y(0)-m_0\|
+    \left(\sum_{i\ge0}\frac{\min(2i+1,2K)}{2i+1} b_i\right)^{1/2}.
+\]
+The sum is bounded by $2\sqrt{K/\pi}+2K/\sqrt{\pi(K-1/2)}$ by the identity in Section 8 and the midpoint estimate for the power $i^{-3/2}$. Its square root is below $19.8$ at $K=30000$. This proves (19).
+
+\parttitle{pay}{11. The pairing with the second variation}
+\noindent Since $Q=T(SY)$ is odd under negation of the noise,
+\begin{align*}
+ \EE[\delta Q]
+    &=\EE[\delta_o\, TJ]+m_0\EE[\delta_o L_f]-m_0\EE[\delta S]\\
+    &=\EE[\delta_o\, TJ]+m_0\EE[\delta_o L_f]+m_0\EE\delta .
+\end{align*}
+The last term has a favorable sign on the entire crossing interval. In fact
+\[
+            m_0\EE\delta
+          \ge .9\,\mu r\,\EE Z\,(1-M^2 r_0^2/2)>.598\,\mu r.
+\]
+For the first two terms use (4), (15), (17) and (19). By (14) the bound for their absolute sum divided by $\mu$ is at most
+\[
+ \frac{\mathcal D(.222,.733;30000,r_0)}{\mu}
+      \big[1.061(.961+\mu\cdot.342\cdot19.8)+.9\cdot1.64\big]<.00406.
+\]
+In particular
+\[
+                  \mu^{-1}\EE[\delta Q]>.598r-.00406 .           \tag{20}
+\]
+
+\head{The pairing with $L$.}
+Use the second line of (15) with $K=10000$. By (17) and oddness of $L$,
+\[
+  \frac{|\EE[L\eta_0]|}{\mu r}
+           \le \frac{1.32}{\mu}\mathcal D(.504,.447;10000,r_0)<.00090 .
+\]
+The residual $\xi$ vanishes off $-Mr<X<0$, so (10) and (18) give
+\[
+         \frac{|\EE[L\xi]|}{\mu r}
+               \le .113\cdot .076 \sqrt{r_0}/\mu <.00108 .
+\]
+Thus
+\[
+                   \frac{|\EE[L\eta]|}{\mu r}<.00198 .            \tag{21}
+\]
+
+\head{Where the radius enters.}
+Here the increasing majorant in (14) was evaluated at $r_0$. We keep the positive linear term in (20) at the actual $r$ until it can be combined with another linear term of the opposite sign. These estimates need no lower bound on $r$.
+
+\parttitle{errors}{12. The remaining two errors}
+\noindent From the centered operator bound in (4), (10), and the crossing probability estimate in Section 5,
+\[
+ \frac{|\EE[\delta (T+I/2)\eta]|}{\mu r}
+       \le\frac{.708\cdot1.036\cdot.707}{\mu}\,r<.651r .           \tag{22}
+\]
+The last error in (6) involves $e$. The equation for $e$ in Section 3.1 and (4) give
+\[
+ \|Q\|\le1.061\cdot .577,\qquad
+ \frac{\|e\|}{r^2}\le\frac{1.061(.577+.707\sqrt{r_0})}{1-1.061r_0}
+                          <.695 ,
+\]
+and
+\[
+ \frac{\|e-r^2 Q\|}{r^2}
+       \le 1.061(.707\sqrt{r_0}+.695r_0).
+\]
+
+\head{Parity of the leading error.}
+We have
+\[
+       \EE[s(I+T)(se)]=\EE[Ls e]+\EE[\delta(I+T)(se)] .
+\]
+In the first pairing replace $e$ by $r^2Q$ at cost at most $.424\|e-r^2Q\|$. Both $L$ and $Q$ are odd, so only the even part of $s$ contributes after this replacement. This part equals $\one_{\{|X|<rZ\}}$. By symmetry and (18),
+\[
+                |\EE[Ls Q]|\le\sqrt2\cdot.113\,\|Q\|.
+\]
+Use (4) directly on the pairing with $\delta$. Consequently
+\begin{align*}
+ \frac{|\EE[s(I+T)(se)]|}{\mu r^2}
+   &\le\mu^{-1}\big[.424\cdot1.061(.707\sqrt{r_0}+.695r_0)\\
+   &\qquad +\sqrt2\cdot.113\cdot1.061\cdot.577\\
+   &\qquad +1.036\sqrt{r_0}\cdot1.061\cdot.695\big]<.263 .
+\end{align*}
+This proves the last estimate needed for (6).
+
+\head{Vanishing means.}
+All the mean-zero identities used in the proof concern heat Laplacians of stationary lifts. For any integrable spatially stationary field, the mean after convolution with $\Del p_h$ is zero for fixed $h>0$. The unit-output $L^2$ cutoff limit therefore has the same property.
+
+\parttitle{review}{13. Details of the scalar verification}
+\noindent The script \texttt{check\_contrast.py} uses 160-bit ball arithmetic. Its only numerical input file is the moment table used for (17). The entries and their accuracy rely on the main manuscript's separate checks. The script checks the order and Gaussian coefficient of each row and uses the recorded enclosures of $I_n,J_n$ through order 128.
+
+\head{Clipping.}
+For the two eigenvalues per block in Section 5 take
+\[
+  \lambda_\pm=\frac{\mu c_l}2
+     \left(\operatorname{tr}(C_l S_l)\pm
+        \sqrt{\operatorname{tr}(C_l S_l)^2-4\det(C_l S_l)}\right).
+\]
+The matrices $C_l S_l$ are similar to real symmetric matrices. For $s=7,-14$ all $1-2s\lambda_j$ are strictly positive. The verification uses
+\[
+ \EE e^{s(Z_*-u)}
+       = e^{s(m-u-\sum\lambda_j)}
+                      \prod_j(1-2s\lambda_j)^{-1/2}
+\]
+with $u=M,0$ respectively. Further scalar checks cover the moments and losses in (9)--(13), including the conditional polynomial bound in (12).
+
+\head{Summary of rounded upper bounds.}
+The following rows refer to intermediate estimates, before assembling the signs and powers of $r$.
+\[
+\begin{array}{lr}
+\toprule
+\text{Quantity} &\text{Upper bound}\\ \midrule
+ \|Z-Z_*\| & .0027\\
+ \|\eta_0\|/r^{3/2} & .631\\
+ \|\xi\|/r^{3/2} & .076\\
+ \big(\sum n\|\proj_nY\|^2\big)^{1/2} & .961\\
+ \Wm_{10000}(L) & 1.32\\
+ \Wm_{30000}(L_f) & 1.64\\
+ \|L\mid X=g\|_2,\quad |g|\le .022 & 1.20\\
+ \|e\|/r^2 & .695\\
+ \bottomrule
+\end{array}
+\]
+The Lean companion covers selected scalar implications. In particular the sharp operator argument, positivity, moving regression and Gaussian expansions still require mathematical review.
+
+\parttitle{conclusion}{14. Completing the comparison}
+\noindent Divide (6) by $\mu r^2$. The previous bounds give
+\[
+\begin{array}{lrl}
+\toprule
+\text{Term in the lower estimate} &\text{Lower bound}&\text{Source}\\ \midrule
+ B &-.0687 &(3)\\
+ \EE\eta/(\mu r^2) &.23942-.374r &(9),(11)\\
+ \EE[\delta Q]/\mu &.598r-.00406 &(20)\\
+ \EE[L\eta]/(\mu r)&-.00198 &(21)\\
+ \EE[\delta(T+I/2)\eta]/(\mu r)&-.651r &(22)\\
+ \EE[s(I+T)(se)]/(\mu r)&-.263r &\text{Section 12}\\
+ \bottomrule
+\end{array}
+\]
+For the comparison function the binomial expansion in (48) of the manuscript gives
+\[
+ \LC^2
+       \le 1+\frac5{16}r^2+\frac{21}{128}r^4+\frac{8r^6}{1-r^2}.
+\]
+Indeed the binomial coefficients of $\sqrt{1+r}$ have magnitude at most one. Taking the upper tangent at one for the square root gives
+$\LC\le 1+5r^2/32+.1r^4$ throughout this interval.
+
+\head{The final margin.}
+Combining the terms with their indicated signs, we obtain
+\begin{align*}
+ \frac{R(r)-\LC(r)}{r^2}
+     &>.23942-.0687-5/32-.1r^2\\
+     &\quad-.00406-.00198-(.374+.651-.598+.263)r\\
+     &\ge .00152 > 1/1000 .
+\end{align*}
+The remaining expression is decreasing for positive $r$ and the last evaluation is at $r=1/100$. Symmetry under exchange of the two species supplies the negative contrasts. This proves (1). \hfill$\square$
+
+\head{Scope.}
+The conclusion applies after the particle limit, including the order of limits for the dilute comparison specified in Section 10 of the manuscript. It concerns the amplitude itself. It gives neither a derivative radius for the monotonicity in \emph{Subcritical-Response} nor a sign at the infinite-ratio endpoint.
+\end{document}

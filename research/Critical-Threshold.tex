@@ -1,0 +1,900 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The exact threshold for contact and negative moments},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape Critical threshold}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}{f_*}
+\newcommand{\nr}{\nu_*}
+\newcommand{\Ur}{U_*}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\EW}{\mathbb E_x}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\XiN}{\Xi_N}
+\newcommand{\AN}{\mathsf A_N}
+\newcommand{\BN}{\mathsf B_N}
+\newcommand{\coef}{\mathfrak c}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\nnorm}[1]{\|#1\|_w}
+\newcommand{\G}{\mathfrak g}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\proj}{\Pi}
+\newcommand{\spc}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\upp}{\overline{\dim}_{\mathrm B}}
+\newcommand{\cl}{\overline}
+\newcommand{\sg}{\sigma}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\CG}{C_{\mathrm G}}
+\newcommand{\atan}{a_{\rm c}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\low}{p_a}
+\newcommand{\qm}{q_-}
+\newcommand{\qp}{q_+}
+\newcommand{\qa}{q(a)}
+\newcommand{\qb}{\mathfrak q}
+\newcommand{\Zt}{\Z_t(a)}
+\newcommand{\nA}{\mathsf N}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\WT}{\mathcal X}
+
+\newcommand{\bH}{\mathcal H}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dof}{\mathcal I}
+\pdfbookmark[0]{The exact threshold for contact and negative moments}{title}
+\noindent{\color{navy}\LARGE\bfseries The exact threshold for contact\\and negative moments\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries A local probability formula, the dimension of contact and extinction at criticality\par}
+\medskip
+\noindent Take the three-dimensional inverse-cubic limit of \emph{Critical-Geometry} on standard spatial white noise $\Wh$. Write
+\[
+      \partial_t U_a-\Del U_a=\Wh+aU_a^{-3},\qquad U_a(0)=0,
+                \qquad \Zt=\{x:U_a(t,x)=0\}
+\]
+for $a>0$ and the continuous nonnegative solution, and let $\low(h)=\PP(U_a(1,0)\le h)$.
+
+\head{Proposed result.}
+There is a finite exponent
+\[
+      \boxed{\quad \qa=\lim_{h\downarrow0}\frac{\log\low(h)}{\log h}
+               =\sup\{s>0:\EE U_a(1,0)^{-s}<\infty\}.\quad}       \tag{1}
+\]
+It is continuous, strictly increasing from $3$ to infinity. The function $b\mapsto q(b^4)$ is convex. The transition of \emph{Contact-Transition} occurs at the unique $\atan$ with $q(\atan)=6$. Almost surely for every positive time,
+\[
+ \boxed{\quad
+    \begin{aligned}
+      \dimH\Zt&=3-\qa/2 &&(0<a<\atan),\\
+      \Zt&=\varnothing &&(a\ge\atan).
+    \end{aligned}
+   \quad}                                                          \tag{2}
+\]
+In particular the zero set disappears at the transition itself. The dimension is global in space. Section 1 gives a local probability formula and Sections 19--23 prove
+\[
+  0<c\le q(a)-8\pi\sqrt a\le C<\infty,\qquad
+                    \atan<\frac{9}{16\pi^2}.
+\]
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, checks and typesetting. The Gaussian and nonlinear analytic arguments require independent review.}
+
+\parttitle{formula}{1. A local probability formula}
+\noindent Put $Q=(-1/2,1/2)^3$, $D=B(0,1/4)$. For $C=y+rQ$ let $D_C=y+rD$. In $D$ use the local solution $V=V_a^K$ constructed in Section 3, with boundary height $K>0$ and input white noise restricted to $D$. It is continuous and nonnegative and satisfies
+\[
+     -\Del V\ge\Wh+aV^{-3},\qquad
+         -\Del V=\Wh+aV^{-3}\quad\text{on }\{V>0\}.
+\]
+Take $0<r<1$ and a finite nonempty family $\bC$ of disjoint open cubes of side $r$ whose closures lie in $D$. Define
+\[
+    \ms_a(K,r,\bC)=\sum_{C\in\bC}
+                \PP\left(\sup_{\partial D_C} V_a^K\le K\sqrt r\right).
+\]
+We will prove
+\[
+      \qa=6-2\sup_{K,r,\bC}
+                         \frac{\log\ms_a(K,r,\bC)}{\log(1/r)}     \tag{3}
+\]
+using positive sums in the supremum. In particular $\qa\ge6$ implies $\ms_a(K,r,\bC)\le1$ for every choice, uniformly even in $K$. There is no lost constant in this implication.
+
+\head{Other consequences.}
+For each compact $J$ and $a<\atan$, the upper box dimension of $\Zt\cap J$ is at most $3-\qa/2$ whenever the intersection is nonempty. At small positive intensity,
+\[
+       c_0\,\frac{a}{1+\log(1/a)}
+               \le q(a)-3\le C_0 a^{1/4}.                       \tag{4}
+\]
+The upper estimate improves the small-intensity dimension lower bound in \emph{Contact-Transition}. No assertion on finiteness of the moment of order exactly $q(a)$ is needed.
+
+\parttitle{strategy}{2. Which noise law is used}
+\noindent We use three companion arguments. \emph{Capacity-Limit} constructs $U_a$ on the common heat potential of the noise. \emph{Critical-Geometry} identifies both phase densities and gives simultaneous estimates at low points. \emph{Contact-Transition} supplies the independent interior projections and a branching argument. Here we distinguish two probability calculations.
+
+\head{Full white noise.}
+Decreasing events in Sections 4--5 and 14--16 concern unconditioned white noise, on the whole space or restricted to a deterministic domain. Positive association will give a lower bound for the probability of a nested sequence of low boundaries. At a putative zero it will force more occupied neighboring regions than can be supported by a set with finite expected cardinality.
+
+\head{Projected interiors.}
+Sections 6--12 instead project off the harmonic part of the noise. The conditional joint laws here use orthogonality and explicit conditioning, with no positive association assumption. This part converts low values in probability to many admissible boxes under an independent recursion. In particular it gives the lower bound on the dimension.
+
+\head{Continuum facts.}
+The time slices are stationary in space, and
+\[
+  U_a(t,x)\ \stackrel{\rm law}{=}\ t^{1/4}U_a(1,x/\sqrt t)
+\]
+as spatial fields. The solution is continuous including time zero and nondecreasing in time. At time one,
+\[
+    -\Del U_a(1)=\Wh+aU_a(1)^{-3}-F,\qquad F\ge0,                 \tag{5}
+\]
+with $F$ locally bounded by a random constant having a Gaussian tail on each compact set. These statements follow from Sections 1--2 of \emph{Critical-Geometry}. The singular powers are locally integrable. The solution is a translation-covariant function of the noise and is increasing in $a$ on the same noise. In Sections 17--18 we use the stronger convexity in the fourth root of $a$ and the simultaneous parameter conventions.
+
+\parttitle{dirichlet}{3. Local Dirichlet problem}
+\noindent For $Y\in C(\cl D)$, let $V[Y]$ have boundary $K$ and satisfy
+\[
+   V\ge0,\qquad V^{-3}\in L^1_{\rm loc}(D),\qquad
+   -\Del V\ge -\Del Y+aV^{-3}
+\]
+in distributions, with equality on $\{V>0\}$. For $Y$ smooth solve first
+\[
+      -\Del V_{\delta,k}=-\Del Y+
+         a\max(V_{\delta,k},\delta)^{-3}+k(V_{\delta,k})_-       \tag{6}
+\]
+with the same boundary. The scalar source is nonincreasing and Lipschitz at fixed cutoffs. For $M=\|\Del Y\|_\infty$, a lower bound is $-M/k$. An upper bound is $K+(M+a\delta^{-3})\phi$ where $-\Del\phi=1$ and $\phi$ has zero boundary. Monotone iteration between these barriers after adding a sufficiently large multiple of the unknown to both sides gives the solution. Convergence follows from the Dirichlet Green formula with the shift, and comparison follows on the set of a positive difference.
+
+For $l\ge k$ the solution at $l$ lies between $V_{\delta,k}$ and $V_{\delta,k}+M/k$. The upper function is nonnegative, so the increased penalty vanishes there. At fixed $\delta$ this gives a uniform limit $V_\delta\ge0$. For $\delta'<\delta$ we have
+\[
+                V_\delta\le V_{\delta'}\le V_\delta+\delta.
+\]
+Use $V_{\delta,k}+M/k+\delta$ as a supersolution before taking $k\to\infty$. Thus $V$ exists uniformly.
+
+\head{Rough input.}
+All levels of the construction satisfy
+\[
+               \|V[Y]-V[Y']\|_\infty\le2\|Y-Y'\|_\infty .        \tag{7}
+\]
+Indeed add $Y-Y'+\|Y-Y'\|_\infty$ to the solution for $Y'$. Extend by smooth approximation, preserving convergence of both cutoffs by (7). For fixed $\delta,k$ the distributional equation passes by continuity. Passing next in $k$ and then in $\delta$, dropping the penalty and using Fatou gives the stated inequality. On compact subsets of the positive set both passages give equality. In particular $V$ has zero set of volume zero.
+
+\parttitle{comparison}{3.1. Comparison, scaling and local inputs}
+\noindent If $W$ is nonnegative continuous with $W^{-3}$ locally integrable, boundary at most $K$ and $-\Del W\le-\Del Y+aW^{-3}$, then $W\le V[Y]$. Indeed on $\{W>V\}$ the difference is subharmonic by the order of the powers. The same conclusion holds if the differential inequality for $W$ is given only on its positive set, since then $W>V$ still puts us there. The reverse argument with a supersolution of boundary at least $K$ gives an upper bound for $V$. This proves uniqueness, monotonicity in $-\Del Y$ and independence of the harmonic part of $Y$. We use distributional comparisons of continuous functions throughout.
+
+For local white noise use
+\[
+             G(x)=\frac{1}{4\pi|x|},\qquad
+           Y(x)=\Wh(G(x-\cdot)\ind_D).
+\]
+Then $-\Del Y=\Wh$ on $D$, and $Y$ is continuous on $\cl D$ by the increment variance bound $C|x-y|$ as in (4) of \emph{Contact-Transition}. The local solution $V_a^K=V[Y]$ depends only on the noise on $D$. It is also defined for a deterministic $L^2$ shift of this noise.
+
+\head{Subdomains.}
+Pulling back from $D_C$ with the factor $r^{-1/2}$ on the value gives white noise at unit scale. The term in $a$ is unchanged since $r^{3/2}(r^{1/2})^{-3}=1$. Consequently on the event
+\[
+                \sup_{\partial D_C}V_a^K\le K\sqrt r,
+\]
+the solution in $D_C$ with boundary $K\sqrt r$ and the same noise dominates the parent solution inside. This uses the comparison for the parent on its positive set. The same comparison holds for the global time slice on any local domain when the boundary condition holds, by (5) and its positive-time versions.
+
+\head{A shift bound.}
+If a smooth signed forcing $\lambda$ is added, the increase of the value anywhere is at most $\|G*\lambda_+\|_\infty$. Indeed add the nonnegative potential $G*\lambda_+$ to the old solution to obtain a supersolution.
+
+\parttitle{association}{4. Positive association on full noise}
+\noindent A local solution increases under an added nonnegative $L^2$ forcing by Section 3.1. So does $U_a$ under the same change of white noise. For deterministic shifts the laws are equivalent by the Gaussian translation formula. On realizations where both equations hold, subtract them and apply the positive-part comparison in Section 10 of \emph{Critical-Geometry}. The forcing difference has the appropriate sign. Equivalently one can use the monotone smooth approximations from \emph{Capacity-Limit} for the common heat potentials.
+
+We need the resulting positive association, also called the FKG inequality here, on finitely many decreasing events. Each event concerns low values or zeros of these solutions on deterministic compact sets. They are measurable by continuity. If $E_1,\ldots,E_m$ are such events then
+\[
+                   \PP\Big(\bigcap_i E_i\Big)
+                                 \ge\prod_i\PP(E_i).              \tag{8}
+\]
+Here they are all functions of the same full white noise. Restrictions to subdomains are allowed.
+
+\head{Verification.}
+Use increasing finite-dimensional projections onto normalized indicators of disjoint dyadic cubes, exhausting space and refining the meshes. Condition each event indicator on these independent standard normal coordinates. The conditional means are nonincreasing in each coordinate, in the almost-everywhere sense sufficient for integration. Indeed hold the orthogonal complement fixed and compare ordered coordinate values. Outside a null set in the product law, both solutions obey their comparison equations. By Fubini, for changes of a single coordinate with the other ones fixed the comparison holds for almost every pair and complement. Thus it passes to the conditional means.
+
+For one independent coordinate the covariance of two functions with this order is nonnegative by integrating the product of differences over two copies. Induct on coordinates by conditional expectation. The projections of the indicators converge in $L^2$ to the indicators since the spans exhaust $L^2(\R^3)$. Passing the two-function inequality to the limit and iterating over intersections proves (8). This calculation never conditions on projected interior fields or their size.
+
+\parttitle{iteration}{5. The boundary count with its exact constant}
+\noindent Put
+\[
+  \qm=\liminf_{h\downarrow0}\frac{\log\low(h)}{\log h},\qquad
+  \qp=\limsup_{h\downarrow0}\frac{\log\low(h)}{\log h}.
+\]
+For any admissible $K,r,\bC$ with $M=\ms_a(K,r,\bC)>0$ we claim
+\[
+               \qp\le6-2\frac{\log M}{\log(1/r)} .              \tag{9}
+\]
+Choose a fixed small $t>0$ with $\beta=\PP(\sup_{\partial D}U_a(t)\le K)>0$ by continuity at time zero. Insert a copy of the family in each box, using the same relative coordinates at every generation. For a specified path of length $k$, test the root boundary for $U_a(t)$. At every next step test the chosen child boundary for the local parent solution with prescribed boundary equal to $K$ times the square root of its side length.
+
+These are decreasing events on full noise. The marginal probabilities for the successive child tests are the ones in $M$ by scaling. The intersection has probability at least $\beta$ times their product by (8). On it Section 3.1 propagates the low boundary for the true solution down the path. In particular at one deterministic point on the final boundary we have $U_a(t)\le K r^{k/2}$. Sum over paths and use spatial stationarity to obtain
+\[
+       |\bC|^k\low(K t^{-1/4} r^{k/2})\ge \beta M^k .
+\]
+Since $|\bC|\le r^{-3}$ by volume, the probability is at least $\beta(M r^3)^k$. Taking logarithms and using monotonicity between successive heights proves (9). The root factor $\beta$ is paid only once. In particular
+\[
+      \boxed{\quad\qp\ge6\quad\Longrightarrow\quad
+                      \ms_a(K,r,\bC)\le1\ \text{for every family}.\quad}
+                                                                    \tag{10}
+\]
+No independence of nested boundary events was used.
+
+\parttitle{positive}{5.1. A finite exponent for every intensity}
+\noindent To see that (9) applies with positive $M$, one cube centered at zero of side $r=1/16$ suffices. Fix $K>0$. On $D$ consider the smooth function
+\[
+              \phi(x)=b+16K|x|^2,\qquad b=K\sqrt r/4.
+\]
+It has boundary at least $K$. For constant forcing $-L$ with $L\ge96K+ab^{-3}$ it is a supersolution since $-\Del\phi=-96K$. Its supremum on $\partial D_C$ is $b+K r^2<K\sqrt r/2$. The solution for this forcing therefore meets the test with a strict margin.
+
+\head{Probability.}
+The continuous Gaussian potential on $\cl D$ in Section 3.1 has positive probability to be within any prescribed uniform distance of zero. Two independent copies have positive probability to lie in a common small ball by separability. Their difference has the law of $\sqrt2$ times the original. Translating the noise by $-L\ind_D$ gives positive probability of the same proximity to the potential of the constant forcing. Equation (7) proves $M>0$. In particular $\low(h)>0$ for every $h>0$ and $\qp<\infty$. It follows that for a fixed large $A$ depending on $a$ we have
+\[
+        p_N:=\low(2^{-N/2})\ge e^{-A N}\quad\text{for all large }N.
+                                                                    \tag{11}
+\]
+By (2) of \emph{Critical-Geometry}, $\qm>3$.
+
+\head{The reverse problem.}
+We will show that (9) is sharp by extracting a local boundary family from the event in (11). The same construction, with explicit conditioning on interior fields, will give a lower bound on dimension when $\qm<6$. It is important that the boundary sum used in (9) is for full, unconditioned noise.
+
+\parttitle{interior}{6. Projected interiors and harmonic remainders}
+\noindent Recall Sections 2--5.1 of \emph{Contact-Transition}. For each cube $C$, let $\proj_C$ project $L^2$ onto the closure of $-\Del C_c^\infty(C)$. Define
+\[
+    \eta_C(\varphi)=\Wh(\proj_C\varphi),\qquad
+               Y_C(x)=\Wh(\proj_C(G(x-\cdot)\ind_C)).
+\]
+Then $Y_C$ is continuous, vanishes off $C$, and $-\Del Y_C=\eta_C$. The exterior remainder of the white noise is harmonic inside $C$. In disjoint cubes the projected interiors are independent. Subspaces of nested cubes are nested, and the pair on $C=y+rQ$ scales back to the unit pair by the factors $r^{3/2}$ on the forcing and $r^{-1/2}$ on its potential.
+
+Define for $J$ a cube and $C\subset J$ the harmonic function $H_C=(\eta_J-\eta_C)|_C$. The same notation will be used with $J=\R^3$ and $\eta_J=\Wh$, always specifying the parent. A normalized interior size and a normalized harmonic size are
+\[
+       r^{-1/2}\|Y_C\|_\infty,\qquad
+                  r^{3/2}\|H_C\|_{L^\infty(D_C)}.                 \tag{12}
+\]
+At separated nested scales the normalized fields behind these two quantities each have covariance decay. In particular, if $C'$ of side $r'$ is well inside $C$, projection of both potential kernels onto $\spc_{C'}$ gives a covariance bound $C_1\sqrt{r'/r}$. For the harmonic term take smooth radial averages inside the respective cubes. The first projected averaging vector is harmonic on $C$ and bounded by $C_1r^{-3/2}$ near the smaller core. The second projection may be removed in their inner product, giving a bound $C_1(r'/r)^{3/2}$. Both arguments hold with $\proj_J=I$. No positive association is used with these variables.
+
+\parttitle{scales}{6.1. Rare-event version of the scale estimates}
+\noindent Fix $0<\epsilon<1/10$ and $A'>A+1$ with $A$ as in (11). Write $r_n=2^{-n}$, $B_0=\cl B(0,1/16)$. We use a large constant $B=B(A',\epsilon)$ in the following estimates. Each failure probability is at most $C e^{-A'N}$ for all large $N$.
+
+\head{Parents near one observation.}
+Fix $z\in B_0$. For at least half the integers $j\in[\epsilon N,2\epsilon N]$, the cube
+\[
+                        J_j=-r_j z+r_j Q
+\]
+has both sizes in (12) at most $B/2$, using full exterior noise. The failure bound is uniform in deterministic $z$. No simultaneous assertion over $z$ is needed here.
+
+\head{Children inside one parent.}
+In $Q$ take $\eta_Q,Y_Q$ with their unconditional law. Given an integer $m$ between $(1-2\epsilon)N$ and $N$, use levels $(1-\epsilon)m\le n\le m$. At each $x\in B_0$ take cubes $C=y+r_nQ$ with centers in $(r_n/2)\zz^3$, $|y|\le1/8$ and $|y-x|_\infty\le r_n/4$. For all $x$ simultaneously, at least half these levels satisfy
+\[
+   \osc_{B(x,4r_n)}Y_Q\le B\sqrt{r_n}
+\]
+and both sizes (12) at most $B$ for all such cubes, now using parent $Q$. Only deterministic $m$ is needed.
+
+\head{A full local potential.}
+On $\cl B(0,1/8)$ the same oscillation estimate holds for $Y$ of Section 3.1 on at least half the levels $N/4\le n\le N$, simultaneously in $x$, using $B(x,8r_n)$ if desired. This last estimate will be used at the critical exponent. The constants may be enlarged without changing any conclusions.
+
+\parttitle{rareproof}{6.2. Verification of the probability costs}
+\noindent Here are details allowing exponentially small probabilities in Section 6.1. They are also useful because the observation point and the child boxes in the second estimate may be selected using all of the noise.
+
+For separated levels $i<j$ with $j-i\ge4$, all indicated cubes of level $j$ about the same point lie inside the middle two thirds of the level $i$ cube. For each normalized field in (12) the covariance estimates in Section 6 thus have absolute bound $C_1 2^{-(j-i)/2}$. Its increments at normalized distances $h\le1$ have variance at most $C_1h$ by (4) and Section 5.1 of \emph{Contact-Transition}. For normalized differences of $Y_Q$ the same estimates follow from Section 5 of that note. For $Y$ from full noise restricted to $D$ use the full Newtonian difference covariance, bounded before normalization by a constant times the shorter distance by polarization. Subtract the complementary inner product on $\R^3\setminus D$, bounded by a constant times the product of the distances by kernel differentiation away from the centers. The centers in this last calculation lie a fixed distance inside $D$.
+
+Use the nets from Section 5.1 of \emph{Contact-Transition} on each normalized family separately. At mesh $2^{-l}$ the number of possible sums of one signed increment per tested level is at most $\exp(C_2 N(1+l))$. This includes covering all common centers at mesh $2^{-N}$ and keeping only compatible cube choices. At $l=0$ use initial values. Each such sum has variance at most
+\[
+           C_2 N\sum_{d\ge0}\min(2^{-l},2^{-d/2})
+                                  \le C_3 N(1+l)2^{-l}.
+\]
+The tail at $C_4 N(1+l)2^{-l/2}$, summed first over all choices and then $l$, is bounded by $C e^{-A'N}$ by choosing $C_4$ sufficiently large. The signs give a bound $C_5 N$ for the sum of the absolute suprema on this event. Since the tested ranges contain at least $\epsilon N/2$ levels, taking $B$ sufficiently large gives Section 6.1. These constants are fixed before choosing a boundary height.
+
+
+\parttitle{height}{7. From one low value to a low neighborhood}
+\noindent Let $V=V[Y]$ and $\cl B(x,4r)\subset D$. We will use
+\[
+ V(x)\le\sqrt r,\quad \osc_{B(x,4r)}Y\le B_1\sqrt r
+    \quad\Longrightarrow\quad
+   \sup_{B(x,2r)}V\le C(1+B_1+a)\sqrt r .                        \tag{13}
+\]
+Indeed $H=V-Y$ is superharmonic, so the average of $V$ on $B(x,4r)$ is at most $(1+B_1)\sqrt r$. On the open set where $V>\sqrt r$,
+\[
+           -\Del H=aV^{-3}\le a r^{-3/2}.
+\]
+Write $P(y)=a|y-x|^2/(6r^{3/2})$ and take
+\[
+      g=\big(H+P+\inf_{B(x,4r)}(Y-P)-\sqrt r\big)_+ .
+\]
+This is subharmonic wherever positive by the last inequality. At zeros the local submean inequality is automatic. Hence $g$ is subharmonic in the ball. Since $0\le g\le V$, averaging over balls of radius $2r$ at points in $B(x,2r)$ bounds $g$ there by $8(1+B_1)\sqrt r$. Finally
+\[
+               V\le g+\sqrt r+\osc_{B(x,4r)}(Y-P)
+\]
+gives (13). With balls of radii $8r$ and $4r$ the same proof works upon increasing the absolute $C$.
+
+\head{A deterministic change.}
+If $Y=Y_Q+L|\cdot|^2/6$ on $D$ with fixed $L>0$, then at sufficiently small $r$ the extra oscillation is at most $\sqrt r$. Thus at any level of the second estimate in Section 6.1 and any $x$ there with $V(x)\le\sqrt r$, we may use
+\[
+                       C_0=C(2+B+a)
+\]
+in the upper bound $C_0\sqrt r$. Its independence of $L$ and the boundary $K$ will allow us to choose these two parameters after $C_0$.
+
+\parttitle{parent}{8. Extracting a parent from the low event}
+\noindent Enlarge $B$ in Section 6.1 to at least one and take
+\[
+       K=C_0+4B+4,\qquad L>B+1+\|\Del\psi\|_\infty ,
+\]
+where $\psi$ is smooth nonnegative on $\cl D$, vanishes on $B_0$ and equals $K$ on $\partial D$. For the projected pair in $Q$ put
+\[
+   V^0=V[Y_Q+L|\cdot|^2/6],\qquad
+   \A^0=\{\|Y_Q\|_\infty\le B/2\}.
+\]
+This field has forcing $\eta_Q-L$. In this section all local solutions have boundary $K$. We claim there is a deterministic integer $m\in[(1-2\epsilon)N,N]$ with
+\[
+     \EE\!\left[\ind_{\A^0}
+           |\{z\in B_0:V^0(z)\le2^{-m/2}\}|\right]\ge c p_N.       \tag{14}
+\]
+
+\head{Proof.}
+Fix $z\in B_0$ and the possible parent levels $j\in I=[\epsilon N,2\epsilon N]\cap\zz$ of Section 6.1. Outside a set of probability $O(e^{-A'N})$, at least half these levels are good and $\|F\|_{L^\infty(B(0,1))}\le 2^{3\epsilon N/2}$ by (5). For each such level set
+\[
+      U^{(j)}(w)=r_j^{-1/2}U_a(1,r_j(w-z)).
+\]
+In $D$, the rescaled interior forcing $\widehat\eta_Q$ has the unit law. The harmonic remainder is at least $-B/2$, and the rescaled time derivative is at most one. Therefore
+\[
+        -\Del U^{(j)}\ge\widehat\eta_Q-B/2-1+a(U^{(j)})^{-3}.
+\]
+It follows that $U^{(j)}+\psi$ is a supersolution for the rescaled $V^0$. At $z$ the added function vanishes. The event $U_a(1,0)\le2^{-N/2}$ gives $V^0(z)\le 2^{-(N-j)/2}$ in these coordinates, as well as $\A^0$ by the first size bound.
+
+\parttitle{children}{9. A deterministic family at one scale}
+\noindent Summing the \emph{marginal} probabilities just obtained,
+\[
+ \sum_{j\in I}\PP\!\left(\A^0,\ V^0(z)\le2^{-(N-j)/2}\right)
+            \ge (|I|/2)\big(p_N-C e^{-A'N}\big).
+\]
+Each rescaled projected pair has the same unconditional law. There is no assertion of independence across $j$ or uniform success across $z$. Integrate this bound over $B_0$, then choose a deterministic $j$ and set $m=N-j$. This proves (14) by (11).
+
+\head{Child levels.}
+Use the second estimate of Section 6.1 with this $m$ and $I'=[(1-\epsilon)m,m]\cap\zz$. At each level $n\in I'$ take all the candidate cubes $C$ of side $r=r_n$ with centers on $(r/2)\zz^3$ in $\cl B(0,1/8)$. Define
+\[
+  \sE_C=\A^0\cap\left\{
+    \begin{aligned}
+      &\sup_{\cl C}V^0\le C_0\sqrt r,\qquad \|Y_C\|_\infty\le B\sqrt r,\\
+      &\|H_C\|_{L^\infty(D_C)}\le B r^{-3/2}
+    \end{aligned}\right\}.                                        \tag{15}
+\]
+Each low $z$ in (14) is in at least one candidate cube centered within $r/4$ in maximum norm, for large $N$. Its closure lies in $B(z,2r)$. At a good level $V^0(z)\le\sqrt r$, so Section 7 gives (15) on $\A^0$. Integrate the count in $z$ and take expectations. Each box accounts for at most its volume and the exceptional event costs at most $|B_0||I'|Ce^{-A'N}$. Thus
+\[
+        \sum_{n\in I'} r_n^3\sum_{C\ {\rm at}\ n}
+                            \PP(\sE_C)\ \ge\ c |I'|p_N .
+\]
+Choose a level by averaging and one of the $4^3$ residue classes of lattice indices modulo four. This gives a deterministic family $\bC$ separated by at least $r$, with $n\ge(1-3\epsilon)N$ and $\sum_{C\in\bC}\PP(\sE_C)\ge c' p_N r^{-3}$. All its closures are in $D$.
+
+\parttitle{revelation}{10. Selecting without exposing the interiors}
+\noindent Use the revelation from Section 10 of \emph{Contact-Transition}. The local solution used here has the full inverse-cubic source even inside the parent. For the fixed family of Section 9 reveal
+\[
+             \eta^{\rm out}=\eta_Q-\sum_{C\in\bC}\eta_C
+\]
+and the indicators of $\A_C=\{\|Y_C\|_\infty\le B\sqrt r\}$. Where that test fails reveal the corresponding $\eta_C$ as well. In this information the functions $H_C$ are known since other projected interiors vanish in $C$. We also know the potential
+\[
+        Y^*=Y_Q-\sum_{C\in\bC:\ \A_C}Y_C,\qquad
+                         \|Y^*-Y_Q\|_\infty\le B\sqrt r .
+\]
+Indeed it is the potential of the exposed components, and the hidden potentials have disjoint supports up to their boundaries where they vanish. Set
+\[
+     \A_Q=\{\|Y_Q\|_\infty\le B\},\qquad
+     \B=\{\|Y^*\|_\infty\le B(1-\sqrt r)\}.
+\]
+Select $C$ precisely on the event
+\[
+ \sS_C=\B\cap\A_C\cap\left\{
+ \begin{aligned}
+       &\sup_{\cl C} V[Y^*+L|\cdot|^2/6]\le(C_0+1+2B)\sqrt r,\\
+       &\sup_{\cl D_C} H_C\le -Lr^{-3/2}
+ \end{aligned}\right\}.                                         \tag{16}
+\]
+On selection, (7) gives $\sup_{\cl C}V^0\le K\sqrt r$.
+
+\head{Conditional laws.}
+Under the unconditioned law all the hidden interiors are independent given the revealed information, each with its own law conditioned on $\A_C$. On $\B$, the event $\A_Q$ is ensured for every such completion. Thus on outcomes with selections the same conditional independence holds if we started under $\A_Q$. Each selected interior rescales to exactly that conditional law on the unit parent.
+
+\parttitle{reset}{11. A separate shift for each candidate}
+\noindent We claim a lower bound under the unconditioned law,
+\[
+             \sum_{C\in\bC}\PP(\sS_C)\ge
+                          e^{-C_6\sqrt N}p_N r^{-3}.              \tag{17}
+\]
+Here and below constants may depend on $a,\epsilon$ and the fixed heights, never on $N$. The small loss in (17) allows a direct change of measure even for very rare events.
+
+Let $A_0=B+L+1$. Choose smooth nonnegative radial bumps $\chi,\chi_0$ of equal mass, the first supported in the ball of radius two and equal to one on the closed unit ball, the second one supported on $2<|x|<3$. For each $C=y+rQ$ take
+\[
+  \lambda_C(x)=A_0 r^{-3/2}\left[
+    -\chi\Big(\frac{x-y}{r}\Big)+R^{-3}\chi_0\Big(\frac{x-y}{Rr}\Big)
+                                \right].
+\]
+For large fixed $R$ and sufficiently small $r$ the smooth Newtonian potential vanishes outside $B(y,3Rr)\Subset Q$ by radial symmetry and zero mass. Thus $\lambda_C\in\spc_Q$, while $\proj_C\lambda_C=0$ since the shift is constant on $C$. Scaling gives
+\[
+ \begin{aligned}
+   \|\lambda_C\|_2&\le C_7 A_0,\qquad
+         \|G*\lambda_C\|_\infty\le C_7 A_0\sqrt r,\\
+   \|G*(\lambda_C)_+\|_\infty
+                 &\le C_7 A_0\sqrt r/R\le\sqrt r
+ \end{aligned}
+\]
+by choice of $R$.
+
+On translating an outcome in $\sE_C$ by this shift, $\A_C$ still holds. The new $H_C$ has dropped by $A_0 r^{-3/2}$. The new revealed potential has norm at most $B/2+(C_7A_0+B)\sqrt r$, giving $\B$ for small $r$. By the shift comparison in Section 3.1 the new $V^0$ increases by at most $\sqrt r$. Replacing the new $Y_Q$ by the new $Y^*$ costs at most $2B\sqrt r$ by (7), regardless of changes to other indicators. This proves $\sE_C+\lambda_C\subset\sS_C$.
+
+\parttitle{probability}{11.1. Two means from the same construction}
+\noindent Put $\alpha=N^{-1/2}$. By the Gaussian translation density and H\"older's inequality with exponents $1+\alpha$ and $(1+\alpha)/\alpha$,
+\[
+       \PP(\sS_C)\ge
+         e^{-(1+1/\alpha)\|\lambda_C\|_2^2/2}\PP(\sE_C)^{1+\alpha}.
+\]
+Indeed $\PP(\sE_C)$ is at most the probability of $\sS_C$ under a Gaussian shift by $\lambda_C$. Apply H\"older to the shifted density on $\sS_C$. By convexity the sum of the last powers is at least
+\[
+       |\bC|^{-\alpha}\Big(\sum_{C\in\bC}\PP(\sE_C)\Big)^{1+\alpha}
+            \ge (c'p_N)^{1+\alpha}r^{-3}.
+\]
+Together with (11) this proves (17). Each shift has been used separately.
+
+\head{Conditional count.}
+Write $M_{\rm tree}=\sum_{C\in\bC}\PP(\sS_C\mid\A_Q)$. All selections imply $\A_Q$, which has positive probability by the small-ball argument of Section 5.1. Hence $M_{\rm tree}$ is bounded below by (17).
+
+\head{Unconditioned count.}
+The harmonic remainder $H^{\rm ext}=(\Wh-\eta_Q)|_Q$ is independent of $\eta_Q$. It has positive probability $\beta_0$ to be at most $-L$ on $\cl D$. Indeed it is bounded there almost surely, and a large negative constant shift on $Q$ is orthogonal to $\spc_Q$. The translated law is equivalent. On this exterior event the solution $V_a^K$ for full white noise satisfies $V_a^K\le V^0$. Thus (16) yields
+\[
+ \min\{\ms_a(K,r,\bC),M_{\rm tree}\}
+                   \ge \beta_0 e^{-C_6\sqrt N}p_N r^{-3}.          \tag{18}
+\]
+Here independence was used only between the exterior and the projected parent. The first mean in (18) is for full noise, the second for projected interiors conditioned by $\A_Q$.
+
+\parttitle{pressure}{12. Matching the exponent and building a tree}
+\noindent Let $P$ denote the supremum in (3), which is finite by (9) and Section 5.1. By monotonicity of $\low$, choose a subsequence with
+\[
+                -\frac{2\log p_N}{N\log 2}\ \longrightarrow\ \qm.
+\]
+For either of the two means $M$ in (18) the selected scales obey
+\[
+      \liminf\frac{\log M}{\log(1/r)}
+                  \ \ge\ 3-\frac{\qm}{2(1-3\epsilon)} .          \tag{19}
+\]
+Here $r=2^{-n}$ with $n\ge(1-3\epsilon)N$, and all costs outside $p_N r^{-3}$ have logarithm $o(N)$. Applying this to the unconditioned sum and sending $\epsilon\downarrow0$ gives $P\ge3-\qm/2$. Now (9) gives
+\[
+              \qp\le 6-2P\le\qm .
+\]
+This proves existence of $\qa$ and (3). For $s>0$ the integral $s\int_0^1 h^{-s-1}\low(h)\dd h$ governs finiteness of the negative moment. Its convergence for $s<\qa$ and divergence for $s>\qa$ give (1).
+
+\head{Constructing the lower bound.}
+If $\qa<6$, take $0<s<3-\qa/2$. Choose $\epsilon$ small and then $N$ large by (19), this time for the conditional mean, so that
+\[
+                      M_{\rm tree} r^s>1 .
+\]
+Fix this choice of $K,L,B,r,\bC$ for every generation. In a parent conditioned on $\A_Q$ select by (16), then repeat inside the selected cubes. Section 10 proves by induction on any finite number of generations that surviving children have independent further subtrees, each with the original law. The mean number of offspring is $M_{\rm tree}$ at every node and the count is bounded by $|\bC|$. No information on future descendants was used to select a child.
+
+\parttitle{tree}{12.1. Passing the field through the tree}
+\noindent On a unit node consider any continuous nonnegative $W$ on $\cl D$, bounded by $K$ on $\partial D$, with locally integrable inverse cube, satisfying on $\{W>0\}$
+\[
+                  -\Del W\le\eta_Q-L+aW^{-3}.
+\]
+Then $W\le V^0$ by comparison. On each selected $C=y+rQ$ we have $\sup_{\cl C}W\le K\sqrt r$. After rescaling $W$ the harmonic part on $D_C$ contributes at most $-L$ in the new coordinates, in addition to the old negative constant multiplied by $r^{3/2}$. The same inequality therefore holds on the new core with the projected interior there. It follows that every limit point of an infinite branch is a zero of $W$. This implication holds for all eligible $W$ for each successful construction.
+
+\head{Energy.}
+For the nested limit set the argument of Section 15 of \emph{Contact-Transition} applies verbatim. To recall it, write $M=M_{\rm tree}$ and give each depth $k$ center mass $M^{-k}$. The total mass is a mean-one martingale with summable increment variances $\operatorname{Var}(Z_1)M^{-k-2}$, with $Z_1$ the offspring count. Its limit is positive with positive probability. The expected off-diagonal $s$-energy is bounded by
+\[
+   C\sum_{l=0}^{k-1}
+       M^{-2k}M^l M^{2(k-l-1)}r^{-s(l+1)}\le C'
+\]
+by splitting at the last common ancestor and using the separation of siblings. Fatou and a weakly convergent subsequence give finite energy on the positive mass event, first truncating the kernel to remove any diagonal issue since the individual masses tend to zero. A positive-mass restriction with bounded potential then gives dimension at least $s$ by the ball bound.
+
+\head{Intensity.}
+This step has no upper constraint on $a$ relative to $r$. The exact local inverse-cubic equation replaced the ordinary obstacle approximation before choosing the scale.
+
+\parttitle{dimension}{13. Returning to the full field}
+\noindent As in Section 17 of \emph{Contact-Transition}, in disjoint unit cubes test independently for the exterior bound of Section 11.1, $\A_Q$, and tree success under that condition. All three tests together use only the noise in that cube and have positive probability. Almost surely some unit cube succeeds. At every sufficiently small positive time in this realization the global solution has boundary at most $K$ on its core by continuity. By (5) at that time it meets the hypothesis of Section 12.1, so $\dimH\Zt\ge s$. The probability of this dimension event is independent of $t$ by scaling. Since the events increase as $t\downarrow0$, the probability is one. Exhaustion by compact boxes with finite open rational ball covers gives measurability. Countable intersections and monotonicity give the bound simultaneously at all positive times, for a sequence $s\uparrow3-\qa/2$.
+
+\head{Upper dimension.}
+At time one and on a fixed compact box take $Y$ from full noise on a larger ball. It has spatial H\"older regularity of every order $\theta<1/2$ by the increment estimate of Section 3.1 and Gaussian moments. For a contact point $x$, repeat Section 7 on a ball of radius $4r$ about it. The average of $U_a(1)$ is now at most $\osc Y+C r^2\|F\|_\infty$ there, since $U_a(1)-Y-\|F\|_\infty|\cdot-x|^2/6$ is superharmonic. On the high set the subharmonicity argument still works since $F\ge0$. Thus at distance at most $2r$ the height is at most $C(\omega) r^\theta$ uniformly in $x$.
+
+For every integer $J\ge1$ and $0<s'<\qa$ the expected number of dyadic cubes of side $r$ in this box with center height at most $Jr^\theta$ is at most $C_J r^{-3+\theta s'}$ by (1). Markov's inequality and summation over dyadic scales give the upper box bound $3-\theta s'$ for nonempty intersections, and emptiness if this number is negative. Use a countable exhaustion in $J$, in boxes and in exponents, then scaling and monotonicity in time. This proves the upper bound of (2) below $6$, and emptiness above $6$.
+
+\parttitle{critical}{14. At the endpoint the local contact count is finite}
+\noindent Assume now that $\qa\ge6$. Return to the full local problem $V=V_a^K$ of Section 3.1, without conditioning. Put $J=\cl B(0,1/8)$. Use the last estimate of Section 6.1 and choose $K$ so large that the bound of Section 7 on balls of radius $4r$ is at most $(K/2)\sqrt r$ at good levels. In particular with probability tending to one as $N\to\infty$, and almost surely eventually, every $x\in J$ with $V(x)=0$ satisfies
+\[
+        \sup_{B(x,4r_n)}V\le(K/2)\sqrt{r_n}
+          \quad\text{for at least } N/3
+            \text{ integers }n\in[N/4,N-4].                     \tag{20}
+\]
+Indeed the discarded four levels affect at most four successes out of at least $3N/8-O(1)$. Denote this simultaneous event by $\sR_N$.
+
+\head{Counting at constant one.}
+For each sufficiently large $n$ take all dyadic cubes of side $r_n$ whose closures meet $J$, using their open interiors for the family. They all have closures in $D$. Let $T_n$ count those with $\sup_{\partial D_C}V\le K\sqrt{r_n}$. By (10),
+\[
+                            \EE T_n\le1 .                         \tag{21}
+\]
+Every given finite set of distinct zeros in $J$ has distinct covering cubes at all sufficiently fine levels. At a good level the covering cube for that zero counts toward $T_n$, since $\partial D_C\subset B(x,4r_n)$. Thus on eventual occurrence of $\sR_N$,
+\[
+  T:=\#\{x\in J:V(x)=0\}
+     \le 3\liminf_{N\to\infty}\frac1N
+                              \sum_{N/4\le n\le N}T_n .
+\]
+This follows pathwise by considering arbitrary finite subsets, including if the left side is infinite. The count is measurable by counting separated finite sets using compactness. Fatou and (21) give $\EE T\le3$. In particular $T$ is finite almost surely.
+
+\parttitle{neighbors}{15. Adjacent regions at successful scales}
+\noindent Suppose with positive probability the global field $U_a(1)$ has a contact. By stationarity and a countable cover this also holds in $B_0$. Intersect with a sufficiently large deterministic bound on $\|F\|_{L^\infty(D)}$ while keeping positive probability. With the smooth $\psi$ of Section 8, now for the $K$ of Section 14, the function $U_a(1)+\psi$ is then a supersolution for forcing $\Wh-L'$ in $D$ for some fixed $L'$. Its boundary is at least $K$ and the contact in $B_0$ is unchanged. By comparison and equivalence of the law translated by $-L'\ind_D$,
+\[
+            p_*=\PP\big(\{V=0\}\cap B_0\ne\varnothing\big)>0 .    \tag{22}
+\]
+
+For each large $N$ take all dyadic cubes $A$ of side $r_N$ with $\cl A$ meeting $B_0$. Denote their centers by $x_A$ and the event of a contact in $\cl A\cap B_0$ by $E_A$. For $N/4\le n\le N-4$ use
+\[
+        C=C_{A,n}=x_A+r_n e_1+(r_n/4)Q ,
+\]
+where $e_1$ is the first coordinate vector. At fixed $A$ their closures are disjoint, since $9/16<7/8$. All are outside $\cl A$ and inside $J$ for large $N$. Set
+\[
+         G_{A,n}=\{\sup_{\partial D_C}V\le K\sqrt{r_n/4}\}.
+\]
+For $x\in\cl A\cap B_0$, $\partial D_C\subset B(x,4r_n)$. Hence on $E_A\cap\sR_N$ at least $N/3$ events $G_{A,n}$ hold.
+
+\head{New local test.}
+Solve again on $D_C$ with boundary $K\sqrt{r_n/4}$ and the very same full white noise restricted to $D_C$. Let $I_{A,n}$ be the event of a contact in the corresponding copy of $B_0$. Its marginal probability is $p_*$ by scaling. On $G_{A,n}\cap I_{A,n}$ comparison gives a zero of $V$ in $C_{A,n}$.
+
+\parttitle{contradiction}{16. Why even one contact is impossible}
+\noindent Both $E_A\cap G_{A,n}$ and $I_{A,n}$ are decreasing events of the full white noise. Apply (8) to obtain
+\[
+  \PP(E_A,\ \{V=0\}\cap C_{A,n}\ne\varnothing)
+       \ \ge\ \PP(E_A\cap G_{A,n}\cap I_{A,n})
+       \ \ge\ p_*\PP(E_A\cap G_{A,n}).
+\]
+No independence of the two tests is asserted. In particular the event $\sR_N$ is used only to count successes after applying (8). Put
+\[
+     X_N=\frac1N\sum_A\ind_{E_A}\,
+         \#\{n\in[N/4,N-4]:\{V=0\}\cap C_{A,n}\ne\varnothing\}.
+\]
+By summation and (20),
+\[
+ \begin{aligned}
+        \EE X_N
+          &\ge \frac{p_*}{N}\sum_{A,n}\PP(E_A\cap G_{A,n})\\
+          &\ge \frac{p_*}{3}\EE\!\left[\ind_{\sR_N}
+                                             \sum_A\ind_{E_A}\right]\\
+          &\ge \frac{p_*}{3}\big(p_*-\PP(\sR_N^c)\big).
+ \end{aligned}                                                    \tag{23}
+\]
+The last inequality uses only that the fine cubes cover $B_0$.
+
+On the other hand each contact belongs to at most eight closed cubes $A$ and for fixed $A$ the adjacent cubes are disjoint and inside $J$. Therefore
+\[
+                 0\le X_N\le8T\min(1,T/N).
+\]
+Since $\EE T<\infty$ by Section 14, dominated convergence gives $\EE X_N\to0$ without any second moment. This contradicts (22)--(23). Almost surely there is no global contact at time one. Scaling, countable intersection and monotonicity in time give the same conclusion simultaneously for all $t>0$. In particular the dimension-zero alternative at $\qa=6$ has been excluded.
+
+\parttitle{convexity}{17. Joint convexity of the value}
+\noindent Put $b=a^{1/4}>0$ and let $Z$ be the heat potential of the forcing on $[0,1]$. Write $\Phi(b,Z)=U_{b^4}[Z](1,0)$ for the map constructed in Sections 3--6 of \emph{Capacity-Limit}. We claim that $\Phi$ is jointly convex. For two smooth bounded forcings with bounded derivatives write $U_i$ for the corresponding solutions at parameters $b_i>0$.
+
+\head{Positivity for smooth forcings.}
+For one such forcing of absolute bound $M$, choose the cutoff $\delta$ in (7)--(9) of that note so small that the decreasing cutoff source $\Gamma_\delta$ has $\Gamma_\delta(0)>M$. The scalar solution from zero of
+\[
+                         y'=-M+\Gamma_\delta(y)
+\]
+is positive and increasing at positive times. It is a lower bound by comparison at every penalty and then for every smaller cutoff by (10) there. In the limit we have a positive lower bound on every closed positive strip. Hence the exact power equation holds there. All solutions are bounded on finite strips by the two-cutoff comparison, and tend uniformly to zero at the initial time.
+
+\head{Perspective.}
+For $u>0$ the function
+\[
+                  (b,u)\longmapsto u(b/u)^4=b^4u^{-3}
+\]
+is convex. Apply convexity of the fourth power with weights proportional to the original weights times the corresponding $u$. Thus a convex combination of the $U_i$ is a supersolution for the same combination of the forcings and of the $b_i$. Compare on strips starting above zero using the decreasing source, then send the starting time to zero. This proves the claim for smooth inputs. By (12) of \emph{Capacity-Limit} the claim extends to the closure of their heat potentials in norm
+\[
+              \|Z\|_w=\sup_{0\le t\le1,\ x\in\R^3}
+                                       |Z(t,x)|/(1+|x|^6).
+\]
+In particular it applies to the finite projections used next.
+
+\parttitle{logconcavity}{17.1. Log-concavity of the small probabilities}
+\noindent Choose an orthonormal basis of $L^2(\R^3)$ of smooth compactly supported functions by orthogonalizing a countable dense set. Let $Z_d(z)$ be the heat potential of the first $d$ basis functions with coefficients $z\in\R^d$. At fixed $h>0$ and $m>0$ the function
+\[
+       (b,z)\longmapsto
+        \exp\left(-|z|^2/2-m\big(\Phi(b,Z_d(z))-h\big)_+\right)
+\]
+is positive, continuous and log-concave. Its integral in $z$ is log-concave in $b$.
+
+\head{Integration argument.}
+For one coordinate let $f,g$ be the two slices to interpolate with integrals $F,G$. Match the quantiles of $f/F$ to $g/G$ by $y=T(x)$. Then $T'=G f/(F g(T))>0$. At weight $0<\lambda<1$ integrate the interpolating slice by the increasing change $x\mapsto(1-\lambda)x+\lambda T(x)$. Log-concavity and the weighted arithmetic-geometric mean inequality bound its integral below by
+\[
+      \int f(x)^{1-\lambda} g(T(x))^\lambda
+                       T'(x)^\lambda\dx=F^{1-\lambda}G^\lambda.
+\]
+The slices are continuous, positive and integrable with Gaussian domination, also after each integration. Iterate for the remaining coordinates.
+
+\head{Limit.}
+Under the independent Gaussian coordinates of $\Wh$, $Z_d$ is the conditional expectation of its heat potential $Z$ given those coordinates, by testing at a countable dense set. The random $Z$ is integrable in the separable weighted space by Section 6 of \emph{Capacity-Limit}. Thus $Z_d\to Z$ in expected norm by approximation with simple functions of finitely many coordinates and conditional contraction. Normalize the integrals by the Gaussian constant and let $d\to\infty$ using stability, then $m\to\infty$ using bounded convergence. We obtain log-concavity of $b\mapsto p_{b^4}(h)$, including points of equality with the height cutoff.
+
+\parttitle{strict}{18. Quantitative strict increase}
+\noindent Set $\qb(b)=q(b^4)$ for $b>0$. Dividing the log-concavity inequality by $\log h<0$ and using (1) proves convexity of $\qb$. This finite convex function is continuous on $(0,\infty)$. It is nondecreasing by comparison. By (2) in \emph{Critical-Geometry},
+\[
+               \qb(b)>3\qquad(b>0),
+\]
+including the quantitative lower estimate in (4). For small $a$, Section 18 of \emph{Contact-Transition} gives a contact set of dimension at least $3/2-C/\log(1/a)$. By Section 13 we must have $q(a)\to3$ as $a\downarrow0$. Thus $\qb(0)=3$ extends the convex function continuously.
+
+For $b_2>b_1>0$ convexity on $[0,b_2]$ gives
+\[
+ \boxed{\quad
+   \qb(b_2)-\qb(b_1)\ge
+           \left(\frac{b_2}{b_1}-1\right)(\qb(b_1)-3)>0 .
+        \quad}                                                     \tag{24}
+\]
+This also gives divergence to infinity and the upper bound in (4) by taking $b_2=1$. Consequently the transition occurs precisely at the unique solution of $q(\atan)=6$. Sections 12--16 prove (2) including $\atan$.
+
+\head{Simultaneity.}
+We use the common-noise versions continuous and nondecreasing in $a$ from (34) of \emph{Capacity-Limit}. Intersect the probability-one events for positive rational parameters and the single parameter $\atan$. Monotonicity of the zero sets and continuity of $q$ give (2) for all $a>0$ and all $t>0$ simultaneously, with the same upper box bound on compact intersections. At $\atan$ the direct argument is essential because exhaustion by lower parameters would only bound the dimension by zero.
+
+\head{Next estimate.}
+We now quantify the large-intensity limit, including the order of the additive error. This uses (9) but needs no further tree construction.
+
+\parttitle{cylinder}{19. The exponent on a logarithmic cylinder}
+\noindent In this part write
+\[
+        \beta=(4a)^{1/4},\qquad \tau=\log |x|,\qquad
+                    \omega=x/|x|\in S^2 .
+\]
+Surface measure $\dd\omega$ has mass $4\pi$. We will prove that for absolute $0<c<C<\infty$,
+\[
+       \boxed{\qquad c\le q(a)-8\pi\sqrt a\le C
+                                    \qquad(a>0).\qquad}          \tag{25}
+\]
+In particular $\atan<9/(16\pi^2)$. The coefficient in (25) comes from an exact pointwise minimum. Put
+\[
+ \begin{aligned}
+      L&=\partial_{\tau}^2+2\partial_\tau+\Del_{S^2},\\
+      R_\beta(z)&=\tfrac34 z+\frac{\beta^4}{4z^3}-\beta
+        =\frac{(z-\beta)^2(3z^2+2\beta z+\beta^2)}{4z^3}
+                       \qquad(z>0).
+ \end{aligned}                                                     \tag{26}
+\]
+The transform $z=|x|^{-1/2}U_a(1,x)$ solves in distributions
+\[
+       -L(z-\beta)=\xi+\beta+R_\beta(z)-f,\qquad
+                 f=|x|^{3/2}F(x),                               \tag{27}
+\]
+where $\xi=|x|^{3/2}\Wh$ is standard white noise in $\dd\tau\dd\omega$. Indeed the change of volume is $\dx=|x|^3\dd\tau\dd\omega$, and
+\[
+         \Del\big(|x|^{1/2}z\big)=|x|^{-3/2}(L+3/4)z.
+\]
+Compactly supported tests on the cylinder avoid the origin. The power is locally integrable by (5).
+
+\head{Remainder.}
+Formula (26) gives, with absolute constants,
+\[
+ \begin{aligned}
+      |z-\beta|&\le C\big(\sqrt{\beta R_\beta(z)}+R_\beta(z)\big)
+                                                &&(z>0),\\
+      R_\beta(z)&\le C(z-\beta)^2/\beta
+                                                &&(|z-\beta|\le\beta/2).
+ \end{aligned}                                                     \tag{28}
+\]
+For the first bound split at $z=2\beta$ and use $R_\beta(z)\ge3(z-\beta)^2/(4z)$.
+
+\parttitle{tilt}{20. A lower bound from the noise cost}
+\noindent Fix $\beta\ge1/3$. Let $N$ be a large integer, $h=e^{-N/2}$ and $E_N=\{U_a(1,0)\le h\}$. Choose a smooth $\chi_N$ supported in $[-N,0]$, equal to one on $[-N+1,-1]$ and between zero and one, with its first two derivatives uniformly bounded. Below, all cylinder integrals use $\dd\tau\dd\omega$.
+
+\head{The two end strips.}
+On $E_N$ except for probability at most $C e^{-c N^{3/2}}$ under the original law we have
+\[
+ \sup_{[-N,-N+1]\cup[-1,0]}\sup_{\omega}|z|
+                       +\|F\|_{L^\infty(B(0,1))}\le C_a N^{3/4}.
+                                                                    \tag{29}
+\]
+The $F$ term follows from (5). For the outer strip use the joint Gaussian tail for the weighted bounds on $U_a(1),F$ in Section 2 of \emph{Critical-Geometry}. For the inner strip use the proof of Section 13 at the low center with $r=e^{-N}$ and balls of radii $8r,4r$. The normalized oscillation of $Y$ at this one center has a uniform Gaussian tail by the increment variance estimate and dyadic nets. The average argument now includes $h$ in addition to the oscillation and $C r^2\|F\|_\infty$. The resulting height bound, divided by $\sqrt r$, proves (29).
+
+Write $E_N'$ for $E_N$ with (29) imposed. Test (27) against $\chi_N$ and integrate by parts. The term involving $L^*\chi_N$ is supported on the two end strips and $\int\chi_N f=O_a(N^{3/4})$ by the exponential weight in $f$. Thus
+\[
+       \int\chi_N\xi\le -\beta\int\chi_N-\int\chi_N R_\beta(z)
+                                           +C_a N^{3/4}.           \tag{30}
+\]
+Here constants may depend on fixed $a$, but all errors are $o(N)$ before taking any limit in $a$.
+
+\parttitle{gap}{20.1. A strict gap over the pointwise minimum}
+\noindent Change to the Gaussian law $\widetilde{\PP}$ with mean $-\beta\chi_N$ in $\xi$. Then $\tilde\xi=\xi+\beta\chi_N$ is standard white noise. By (30), on $E_N'$,
+\[
+ \begin{aligned}
+  \frac{\dd\PP}{\dd\widetilde{\PP}}
+    &=\exp\left(\beta\int\chi_N\xi+\frac{\beta^2}{2}\int\chi_N^2\right)\\
+    &\le \exp\left(-2\pi\beta^2 N-D_N+C_a N^{3/4}\right),\qquad
+       D_N=\beta\int\chi_N R_\beta(z).
+ \end{aligned}                                                     \tag{31}
+\]
+We claim that for some absolute $\delta,c_1>0$ and all large $N$,
+\[
+               \widetilde{\PP}(E_N',D_N\le\delta N)\le e^{-c_1N}.
+                                                                    \tag{32}
+\]
+
+\head{Independent tests.}
+In every complete unit strip in $[-N+1,-1]$ use the same translated smooth test $\phi_j$ supported strictly inside, normalized in $L^2$. The variables $g_j=\tilde\xi(\phi_j)$ are independent standard normals. On $E_N'$, by (27) tested on each strip and (28),
+\[
+    \sum_j |g_j|\le C\big(\sqrt{N D_N}+D_N/\beta\big)+C_a N^{3/4}.
+\]
+Indeed the integrals against $L^*\phi_j$ use $|z-\beta|$, and the tests and their two derivatives are uniformly bounded. The error bounds the total contribution of $f$. Since $\beta\ge1/3$, a sufficiently small absolute $\delta$ makes this sum less than half its Gaussian mean for large $N$ if $D_N\le\delta N$. Applying the exponential bound with $\EE e^{-u|g_j|}$ at small fixed $u>0$ proves (32).
+
+Combining (29)--(32), splitting at $\delta N$ and using $\log h=-N/2$, gives $q(a)\ge4\pi\beta^2+c_2$ for an absolute $c_2>0$. For $0<\beta<1/3$, $q(a)>3$ already gives a uniform positive gap above $4\pi\beta^2$.
+
+\parttitle{construction}{21. A controlled response to noise on a long strip}
+\noindent For the converse estimate take $N$ a positive integer, set
+\[
+                R=e^{-N}/4,\qquad s=\log(|x|/R),
+\]
+and use $0<s<N$ on the annulus $R<|x|<1/4$. Let $\xi$ now denote the standard cylinder noise on that strip, extended by zero outside. We need the following event for the equation linearized at the minimum in (26).
+
+\head{Claim.}
+There is a centered Gaussian solution $v$ of $-Lv=\xi$ on $\R\times S^2$ with continuous paths. For absolute $M,C,\gamma>0$, $0<\gamma<1$, a symmetric event in this noise of probability at least $e^{-CN}$ ensures
+\[
+      \sup_{s,\omega}|v(s,\omega)|\le M,\qquad
+       |v(s,\omega)|\le M e^{\gamma s}\quad(s\le0).                \tag{33}
+\]
+Here $L$ has the same form with $s$ replacing $\tau$.
+
+\head{Constant spherical component.}
+Project onto the constant normalized harmonic $1/\sqrt{4\pi}$. If $B(s)$ integrates that noise from zero, extended by zero to the left and constantly to the right, take the corresponding coefficient of $v$ to be
+\[
+             v_0(s)=-\int_{-\infty}^s e^{-2(s-u)} B(u)\dd u .
+\]
+Then $-(v_0'+2v_0)'=B'$ and $v_0=0$ for $s<0$. With probability at least $p^N$ for absolute $p>0$ the path $B$ stays bounded by three. Indeed from any value in $[-1,1]$ each unit increment ends back in this interval and stays within two of its initial value with uniformly positive probability. Use the event that its path stays within $1/2$ of the line returning to zero. This has a uniform positive lower bound by translation of a centered small ball through the constant derivative, of norm at most one. The event of these successes on all intervals is symmetric. The integral then bounds $|v_0|$ by $3/2$.
+
+\parttitle{harmonicgreen}{21.1. The nonconstant spherical components}
+\noindent Split the orthogonal noise into independent restrictions to the unit strips $j<s<j+1$, $j=0,\ldots,N-1$. For real spherical harmonics $Y_{lm}$ orthonormal on $S^2$, $l\ge1$, let $\dd B_{lm}$ denote the corresponding independent scalar noises. Define
+\[
+ \begin{aligned}
+    \nu_l&=\sqrt{1+l(l+1)},\qquad
+                G_l(u)=\frac{e^{-u-\nu_l|u|}}{2\nu_l},\\
+    v_j^\perp(s,\omega)
+       &=\sum_{l\ge1,m}Y_{lm}(\omega)
+                      \int_j^{j+1}G_l(s-u)\dd B_{lm}(u).
+ \end{aligned}                                                     \tag{34}
+\]
+The derivative has jump $-1$ at zero for $G_l$ and it solves the homogeneous equation off zero. Thus convolution inverts $-\partial_s^2-2\partial_s+l(l+1)$. The sum is a distributional solution for this noise block by testing first in finite harmonic sums and taking $L^2$ limits.
+
+\head{Uniform bounds.}
+We have
+\[
+ \int_\R G_l^2\le C l^{-3},\qquad
+                    \int_\R |G_l'|^2\le C l^{-1}
+\]
+by integrating the exponentials. The sums of the squared harmonics and their squared gradient lengths at degree $l$ are respectively $(2l+1)/(4\pi)$ and $l(l+1)(2l+1)/(4\pi)$. Indeed both are constant by rotation invariance and their integrals follow by orthonormality and integration by parts.
+
+It follows that pointwise variances are bounded by $C\sum_l l^{-2}$. For cylinder distance $h\le1$, bound each increment variance at degree $l$ by $C l^{-2}$ and also by $C h^2$ using the derivative estimates for the kernel and harmonics. Thus the full variance is at most $C h$. These estimates give convergence in local mean square and continuous versions. When $s$ ranges over a unit interval at distance $d\ge1$ from the block, all these estimates there gain $e^{-c d}$ by (34), since $\nu_l-1\ge c' l$.
+
+\parttitle{continuity}{21.2. Summing the blocks and returning to space}
+\noindent The expected supremum of $|v_j^\perp|$ on a unit strip at distance $d$ from $[j,j+1]$ is at most $C e^{-c_3 d}$. Indeed use nested nets at mesh $2^{-k}$ of cardinality at most $C 2^{3k}$. On level $k$ the expected maximum absolute increment to a nearest predecessor is bounded by
+\[
+                 C e^{-c_3 d}\sqrt{1+k}\,2^{-k/2}
+\]
+by the variance bound and the union bound for Gaussian tails. The sum converges and the initial net has the same type of bound. Thus for $\gamma>0$ small enough
+\[
+ \EE\sup_{s,\omega}
+       e^{\gamma\,\operatorname{dist}(s,[j,j+1])}|v_j^\perp(s,\omega)|
+                                                     \le C_8.
+\]
+With probability at least $2^{-N}$ every such weighted supremum is at most $2C_8$ by independence. The event is symmetric and independent of the constant component. Summing the exponentials over $j$ gives (33) for $v=v_0/\sqrt{4\pi}+\sum_j v_j^\perp$, completing the claim.
+
+\head{Spatial equation.}
+Put $\rho=|x|$ and $W(x)=\sqrt\rho\,v(\log(\rho/R),x/\rho)$ for $x\ne0$, $W(0)=0$. In $D$ the continuous function $W$ satisfies
+\[
+          -\Del W=\Wh\ind_{\{R<\rho<1/4\}}
+                                  -\tfrac34\rho^{-2}W.            \tag{35}
+\]
+The annular white noise in (35) is exactly the one transformed in Section 21. For $\rho>0$ the equation holds by the distributional change of variables on the full cylinder. There is no surface term at $\rho=R$. At zero, the last term is integrable. To extend the identity across zero insert a smooth cutoff vanishing up to radius $\delta$ and equal to one beyond $2\delta$. Errors from the derivatives cost at most $C\delta\sup_{\rho\le2\delta}|W|$, which tends to zero. This proof needs no differentiability of $v$ at the interfaces.
+
+\parttitle{profile}{22. A supersolution with controlled Gaussian cost}
+\noindent Take $\beta$ larger than a fixed absolute constant, to be chosen below. Use a smooth radial shape $P_R$ equal to $\sqrt\rho$ on $R\le\rho\le1/8$ and to $2\sqrt\rho$ near $\rho=1/4$. Interpolate on the outer band by a fixed smooth factor between one and two. For $\rho<R$ take a rescaled smooth cap $\sqrt R\,p(\rho/R)$, equal to $\sqrt\rho$ near $R$ and constant near zero, with $1/2\le p\le2$. On (33) put
+\[
+                       S=\beta P_R+W,\qquad K=3\beta/4 .
+\]
+For $\beta\ge4M$ we have $S>0$, with $S\ge\beta\sqrt R/4$ in the cap, and its outer boundary is at least $K$. At $\rho=R$ it is at most $(\beta+M)\sqrt R$.
+
+\head{Forcing.}
+We will use $\Wh\ind_{\{R<\rho<1/4\}}-g$ with $g$ a deterministic nonnegative $L^2(D)$ function. For $R<\rho<1/8$ take
+\[
+                     g=(\beta+C_9/\beta)\rho^{-3/2}.
+\]
+Here (35) gives
+\[
+ \begin{aligned}
+       -\Del S-\Wh-a S^{-3}
+         &=-\rho^{-3/2}\left(\tfrac34(\beta+v)
+                                  +\frac{\beta^4}{4(\beta+v)^3}\right)\\
+         &=-\rho^{-3/2}\big(\beta+R_\beta(\beta+v)\big)\ \ge\ -g
+ \end{aligned}
+\]
+for fixed sufficiently large $C_9$ by (28) and (33). The cancellation of the term linear in $v$ is what keeps the extra cost per logarithmic unit bounded independently of $\beta$.
+
+For $1/8<\rho<1/4$ take $g=C_{10}\beta$. The shape has uniformly bounded derivatives on this band, the extra term in (35) is bounded and $S\ge c\beta$. This gives the same supersolution inequality for large fixed $C_{10}$.
+
+\parttitle{cap}{22.1. The cap and the omitted noise}
+\noindent For $0<\rho<R$ put
+\[
+           g=C_{11}\beta\left(R^{-3/2}
+                             +\rho^{-3/2}(\rho/R)^\gamma\right).
+\]
+The bound on $S$ in the cap gives $a S^{-3}\le C\beta R^{-3/2}$, and the same bound holds for $|\beta\Del P_R|$. By (33) the extra term in (35) has size at most $C M\rho^{-3/2}(\rho/R)^\gamma$. Thus throughout $D$,
+\[
+             -\Del S\ge\Wh\ind_{\{R<\rho<1/4\}}-g+a S^{-3}
+\]
+for fixed sufficiently large $C_{11}$. This is a distributional inequality since the shape is smooth and all errors besides the displayed noise are locally integrable. The deterministic shift has cost
+\[
+ \begin{aligned}
+             \tfrac12\|g\|_2^2
+       &\le 2\pi(\beta+C_9/\beta)^2 N+C_{12}\beta^2\\
+       &\le (2\pi\beta^2+C_{13})N+C_{12}\beta^2.
+ \end{aligned}                                                    \tag{36}
+\]
+Indeed the main radial integral is $\int_R^{1/8}\rho^{-1}\dd\rho\le N$ and the singular part of the cap costs a bounded multiple of $\beta^2\int_0^1 u^{2\gamma-1}\dd u$.
+
+\head{Finishing the local comparison.}
+On (33) comparison bounds the local solution for the displayed forcing and boundary $K$ by $S$. The potential of the omitted white noise on $B(0,R)$ has uniform norm at most $M'\sqrt R$ on $D$ with probability at least $1/2$ for absolute $M'$. After rescaling this is the potential of white noise in the unit ball. It is continuous near the closed ball and harmonic outside, with bounded supremum as justified next. This event is symmetric and independent of (33). Restoring the omitted noise then costs at most $2M'\sqrt R$ by (7).
+
+\parttitle{bound}{23. The matching upper bound}
+\noindent For the boundedness assertion in Section 22.1, use the Kelvin change of point $x=y/|y|^2$ for $|x|\ge2$. The potential kernel for $|z|\le1$ becomes
+\[
+           G(x-z)=\frac{|y|}{4\pi}
+              (1-2y\cdot z+|y|^2 |z|^2)^{-1/2}.
+\]
+After dividing by $|y|$ the resulting kernels are smooth and uniformly Lipschitz in $|y|\le1/2$. Thus their white noise integrals have a continuous version there. The potential is bounded on all of $\R^3$ almost surely, giving the required $M'$.
+
+Take $\beta$ large enough that $M+2M'\le\beta/2$ and $N$ large. The centered cube of side $r=e^{-N}=4R$ in Section 5 has core boundary $\rho=R$. On the symmetric event of Sections 21--22.1 the local solution $V_g$ driven by $\Wh-g$ satisfies
+\[
+     \sup_{\rho=R}V_g\le(\beta+M+2M')\sqrt R
+                               \le K\sqrt r ,
+\]
+where the local boundary equals $K$. The event has probability at least $\frac12 e^{-CN}$. Translating it by $-g$ in the original Gaussian law gives
+\[
+            \ms_a(K,r,\{rQ\})\ge
+                    \tfrac12\exp(-CN-\|g\|_2^2/2).
+\]
+Indeed on a symmetric event the integral of the linear exponential in the translation density equals the integral of its hyperbolic cosine and is at least the event probability.
+
+By (9) and (36), sending $N\to\infty$ at fixed $\beta$ yields $q(a)\le4\pi\beta^2+C_{14}$ for all large $\beta$. For smaller $\beta$ a uniform upper bound follows by monotonicity. This proves (25). It also improves the sufficient condition of \emph{Critical-Geometry} for absence of zeros. The simple bound $8\pi\sqrt a\ge6$ already puts the field strictly above the transition.
+
+\parttitle{scope}{24. Scope and checks}
+\noindent In the normalization of \emph{Capacity-Limit} with one-site variance $v>0$, stationary tail $\PP(\xi_-\ge u)\sim c_- u^{-4}$ and lattice Green value $\G$ at zero, the normalized coefficient here is
+\[
+            a=\frac{c_-\G^3}{3 v^2},\qquad
+            c_{-,{\rm crit}}=\frac{3v^2}{\G^3}\atan
+                               <\frac{27v^2}{16\pi^2\G^3}.
+\]
+The contact assertions refer to the limiting continuous potential. No assertion on the microscopic number of vacant sites follows from a Hausdorff dimension without a further argument.
+
+\head{Reading routes.}
+Sections 3--5 prove the exact upper bound one in (10) whenever $\qp\ge6$. With Sections 6.1--7 on good scales, Sections 14--16 then give extinction directly. Sections 8--13 identify the exponent and the subcritical dimension, and Sections 17--18 give strict monotonicity. For the large-intensity estimate one can go directly from (9) and the local comparison to Sections 19--23, using existence of the exponent from Section 12.
+
+\head{Reproducibility.}
+Run \texttt{python3 research/check\_threshold.py} for finite tests of the probability, scale and comparison calculations. The separate Lean companion \texttt{CriticalThreshold.lean} verifies scalar implications and identities, including the endpoint count and the cylinder calculations. Neither test verifies the analytic arguments, the infinite-dimensional Gaussian steps or the tree construction.
+
+\head{Remaining questions.}
+The local formula (3) does not evaluate the numerical transition. It also leaves open finiteness of the negative moment precisely at the critical order in (1). At large intensity, (25) controls the additive error but does not show that it has a limit. At small intensity the two orders in (4) still differ.
+\end{document}

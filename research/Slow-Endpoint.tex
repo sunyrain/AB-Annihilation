@@ -1,0 +1,572 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=31mm,top=27mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Vanishing slow diffusivity and singular phase geometry},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two-phase annihilation\hfill\upshape The slow endpoint}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\linespread{1.42}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ca}{\mathcal C}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\nh}{\mathcal N}
+\newcommand{\indim}{\operatorname{dim}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\fr}{f_\lambda}
+\newcommand{\nr}{n_\lambda}
+\newcommand{\Ur}{U^\lambda}
+\newcommand{\dr}{\delta}
+\newcommand{\EM}{\mathbb E_B}
+\newcommand{\PM}{\mathbb P_B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\rm H}}
+\newcommand{\updim}{\overline{\dim}_{\rm B}}
+\newcommand{\xx}{\operatorname{osc}}
+\pdfbookmark[0]{Vanishing slow diffusivity and singular phase geometry}{title}
+\noindent{\color{navy}\LARGE\bfseries Vanishing slow diffusivity\\and singular phase geometry\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries A stopping obstacle, an energy solution and the dimension of the contact set\par}
+\medskip
+\noindent Start from the balanced continuum limits of Theorem 4 of the manuscript, in dimensions $d=1,2,3$. Take fast speed one and slow speed $\lambda>0$, then let $\lambda$ decrease to zero on the same initial white noise. Write $\alpha=d/4$ and $\beta=1-\alpha$.
+
+\head{Proposed endpoint.}
+At every positive time the fast density converges locally in every finite $L^p$ to a field $f$ positive almost everywhere. The slow phase converges as a measure to a nonzero singular measure $\nu_t$. The limiting charge satisfies
+\[
+             \partial_t(f-\nu)=\Del f .
+\]
+A Brownian stopping value $U$ with initial potential $H$ identifies both phases. It is the unique solution in the energy class specified in Section 9. Almost surely, simultaneously for all $t>0$,
+\[
+ \boxed{\qquad
+ \dimH\{U(t,\cdot)=H\}=\dimH\supp\nu_t=d/2 .
+ \qquad}                                                        \tag{1}
+\]
+The local dimension of $\nu_t$ equals $d/2$ at $\nu_t$-almost every point. The proof gives a local upper box dimension bound as well.
+
+\head{Phase probabilities.}
+For $q_\lambda$ the probability of a positive charge at unit output, the following bounds hold with constants $c,C>0$ and $\eta=1/1024$ for small $\lambda$, where $L_\lambda=\log(e/\lambda)$:
+\[
+       c\,\lambda^\alpha/L_\lambda\le1-q_\lambda
+                               \le C L_\lambda^{-\eta}.           \tag{2}
+\]
+The two signs retain equal mean mass, despite the convergence $q_\lambda\to1$.
+
+\medskip\noindent{\footnotesize\color{muted}Research draft for independent review. OpenAI Codex assisted with proofs, code and typesetting. The analytic conclusions require independent review. The order of limits above does not automatically cover a particle system with immobile labels.}
+
+\parttitle{setup}{1. Common noise and time slices}
+\noindent Write $P_s=e^{s\Del}$ with heat kernel $p_s$, and let $\Wh$ be standard white noise on $\R^d$. Use $c_d=(8\pi)^\alpha$. Take the measurable potential $H$ of equation (19) of the manuscript multiplied by $c_d$, so $\Del H=c_d\Wh$. Adding any affine function to $H$ adds the same function to the potentials below without affecting any phase. The noise transformation under translation and parabolic scaling changes the chosen compensation only by such a function. This follows directly by subtracting the two Fourier formulas, or by equality of their second differences.
+
+\head{Inputs from the manuscript.}
+At speeds $1,\lambda$, $0<\lambda\le1/2$, take $\Ur$ from Sections 3--4 of the manuscript. With $u^\lambda$ its charge and $\fr=(u^\lambda)_+$, $\nr=(u^\lambda)_-$, we have
+\[
+ \Ur(0)=H,\quad \Del\Ur=\fr-\nr,\quad
+ \partial_t\Ur=\fr-\lambda\nr.                                   \tag{3}
+\]
+The potential is continuous. The spatial identity holds in distributions at every positive time and the evolution holds on space-time. The two phases are continuous in local spatial $L^2$ on positive strips and are subsolutions for their respective heat equations. Thus, for every $0<s<t$,
+\[
+  \fr(t)\le P_{t-s}\fr(s),\qquad \nr(t)\le P_{\lambda(t-s)}\nr(s) .\tag{4}
+\]
+The inequalities are in spatial distributions, hence almost everywhere. They follow by testing after smoothing, using the weighted bounds of the manuscript for far cutoffs. These input bounds can depend on $\lambda$.
+
+\head{Conventions.}
+All pathwise limits in a parameter are asserted along any prescribed deterministic sequence $\lambda\downarrow0$, with all the fields constructed from the same noise. We may intersect countably many full-probability events. Bounds in law and in mean hold for the full limit. We use spatial $L^p$ classes, or stationary values at a deterministic point as in \emph{Subcritical-Response} (Subcritical). Phase probabilities refer to the latter.
+
+\parttitle{gaussian}{2. The potential and its heat averages}
+\noindent Put $w(x)=1+|x|^4$, $L_h=\log(e/h)$ for $0<h\le1$. We write $\ca$ for a common random bound, enlarged by deterministic factors as necessary, with $\PP(\ca>z)\le C e^{-cz^2}$ for $z\ge1$. Deterministic constants can depend on the dimension, a fixed upper time horizon and, on positive strips, the lower time. The following bounds will suffice:
+\begin{align}
+ |H(x)|&\le\ca w(x),\quad
+ |H(x)-H(y)|\le\ca w(x)|x-y|^{1/4}\quad (|x-y|\le1),\notag\\
+             |P_h H(x)-H(x)|&\le\ca w(x) h^\beta\sqrt{L_h}.       \tag{5}
+\end{align}
+
+\head{Gaussian bounds.}
+On a unit cube enlarged by two, centered at $j\in\mathbb Z^d$, $H$ has standard deviation at most $C(1+|j|^2)$. Increments over distance $h\le1$ have standard deviation at most $C(1+|j|)\sqrt h$ by the low and high frequency bounds following (19) in the manuscript. At dyadic mesh $2^{-l}$ divide each neighboring increment by $w(j)\sqrt{1+l}\,2^{-l/2}$. A Gaussian tail bound summed over $j,l$ and $O(2^{dl})$ edges gives a supremum with the stated tail. Use the same argument on the starting vertices. Joining points over successive meshes proves the first line.
+
+For $2^{-k}\le s\le 2^{1-k}$, $k\ge1$, normalize $P_s\Wh$ by $2^{-k\alpha}$. In time units $2^{-k}$ and space units $2^{-k/2}$ it has bounded variance and bounded standard deviations of first derivatives by heat scaling. On each unit cube of these new coordinates the same net argument in $d+1$ variables gives a supremum with a uniform Gaussian tail. A fixed spatial unit cube contains $O(2^{kd/2})$ such boxes. Summing with weights $w(j)\sqrt{1+k}$ gives
+\[
+             |P_s\Wh(x)|\le\ca w(x)s^{-\alpha}\sqrt{L_s}.
+\]
+Integrating $\partial_s P_s H=c_d P_s\Wh$ from zero proves (5).
+
+\parttitle{clocks}{3. Stopping and the value limit}
+\noindent Let $B$ be Brownian motion with generator $\Del$, independent of the noise. Reveal the field at the start and $B$ up to the current time. For each realized $H$ define
+\[
+       U(t,x)=\sup_{\tau\le t}\EM H(x+B_\tau),\qquad
+                    Z_t=\{x:U(t,x)=H(x)\},
+\]
+using stopping times. On a grid of $N$ equal intervals of length $h=t/N$ the stopping value is $(\max(I,P_h))^N H$ at $x$ by backward induction. Rounding any stopping time up to the grid and using (5) as below gives the value as a measurable limit. The same bounds and Brownian maximal moments give polynomial growth on time slabs and the spatial modulus of (5) for $U$.
+
+\head{Comparison with positive speeds.}
+For $\lambda>0$ use the grid operator $\max(P_{\lambda h},P_h)$. Over the $N$ steps it chooses elapsed Brownian times $\lambda h$ or $h$ at the start of each step. The dynamic programming value allows the full Brownian history at each start, by the strong Markov property. Each terminal time is a stopping time at most $t$, so $U$ bounds the value from above. For dyadic grids the latter tends to $\Ur$ by (21) of the manuscript.
+
+Given any $\tau\le t$, take full steps until the first grid time $s\ge\tau$ and then take slow steps. The terminal time $\sigma=s+\lambda(t-s)$ satisfies $0\le\sigma-\tau\le h+\lambda t$, and this difference is known at $\tau$. Thus the conditional expectation of the final payoff is $P_{\sigma-\tau}H(x+B_\tau)$. By (5) and the Brownian maximal moments, letting $h$ decrease to zero gives uniformly on bounded time intervals
+\[
+       0\le U(t,x)-\Ur(t,x)\le\ca w(x)\lambda^\beta\sqrt{L_\lambda}.
+                                                                    \tag{6}
+\]
+The same argument with $\lambda=0$ gives the grid error $\ca w(x)h^\beta\sqrt{L_h}$, including at intermediate grid times. This uses the heat increment of the payoff even when $\tau$ depends on the whole field. The limit (6) also proves continuity of $U$, including the initial trace $U(0)=H$.
+
+\parttitle{obstacle}{4. Continuation and almost sure positivity}
+\noindent The function $U$ is nondecreasing in time. On the open set
+\[
+                     \ga=\{(t,x):t>0,\ U(t,x)>H(x)\}
+\]
+it is a smooth solution of $U_t=\Del U$. Indeed, on a compact subset the grid values of Section 3 at grid times eventually exceed the obstacle by a fixed margin. There they equal the heat evolution of the preceding step. Test these identities against a smooth space-time function compactly supported in $\ga$, sum by parts in time and transfer the heat operator to the test. The grid convergence and the difference quotient of the heat semigroup give the equation in distributions. Polynomial growth controls the spatial tails. Interior heat regularity gives the assertion.
+
+\head{Strict increase.}
+Set $f=U_t$ on $\ga$ and $f=0$ on its complement. In $\ga$ the derivative is a nonnegative heat solution. If it vanished at $(t,x)\in\ga$, the strong maximum principle along the vertical segment back to the first continuation time at $x$ would force it to vanish throughout that segment. At its lower endpoint $U=H$ by continuity, contradicting $U(t,x)>H(x)$. Thus $f>0$ everywhere on $\ga$.
+
+\head{A lower tail for the excess.}
+At any fixed $s>0$ and deterministic $x$,
+\[
+       \PP\{U(s,x)-H(x)\le z\}\le C_s z^\gamma,\qquad
+                       0<z\le1,\quad\gamma=1/32 .                  \tag{7}
+\]
+Indeed the excess dominates every $Y_h=P_h H(x)-H(x)$ with $0<h\le s$. These centered normal variables have covariance
+\[
+  \EE[Y_hY_k]= c_d^2\int_0^h\!\int_0^k
+                  (4\pi(v+w))^{-d/2}\dd w\dd v .
+\]
+Hence $\|Y_h\|_2=C_d h^\beta$ with $C_d>0$. For $h\le k$ the correlation is at most $3(h/k)^{1/4}$. Indeed split the larger integral at $h$. The first square contributes $(h/k)^\beta$. For the remaining rectangle use $h\int_h^k w^{-d/2}\dd w$ and $\int_0^1\!\int_0^1(v+w)^{-d/2}\dd v\dd w\ge1$ by Jensen. This adds at most $2(h/k)^{1/4}$ in all three dimensions, using $x^{1/4}\log(1/x)\le4/e$ for $d=2$.
+
+\parttitle{exc}{4.1. Separated times and heat comparisons}
+\noindent At times $h_j=sR^{-j}$, $j\ge0$, take $R=2^{24}$. The sum of absolute off-diagonal correlations in each row is at most $6/63<1/10$. Every finite correlation matrix then has eigenvalues in $[.9,1.1]$. Use the first $n$ times with $z/(C_d h_j^\beta)\le1/4$. The joint density of the normalized variables is bounded by $(1.1/.9)^{n/2}$ times the density of independent normals of variance $1.1$. The probability that all are at most $1/4$ is therefore bounded by $(2/3)^n$ using $\sqrt{1.1/.9}(.5+.25/\sqrt{2\pi})<2/3$. For small $z$ we have $n\ge\log(1/z)/(\beta\log R)-C_s$ and $\log(3/2)/(18\log 2)>1/32$, proving (7).
+
+In particular each deterministic point is in continuation almost surely at all positive times, by a countable intersection and monotonicity. By Fubini the same holds pathwise for almost every spatial point simultaneously in time. All $Z_t$ have Lebesgue measure zero on this event.
+
+\head{A spatial heat bound for the values.}
+For $V=U$ or $\Ur$ we have on bounded time slabs
+\[
+ |V(t,x)|\le\ca w(x),\qquad
+      V(t,x)-P_h V(t,x)\le\ca w(x)h^\beta\sqrt{L_h}
+                         \quad(0<h\le1).                         \tag{8}
+\]
+The first follows from (5) and the clock representations. For the second, start with a grid policy nearly optimal at $x$. At $x+y$ use exactly the same decisions as functions of the Brownian path, including any dependence on the original $x$ and known $H$. This is admissible. Integrate in $y$ against $p_h$ and apply (5) at the terminal point. Take the supremum and pass to the limit. Only this one-sided heat bound is needed.
+
+\head{An averaging kernel.}
+Write $R_h=(I-h\Del)^{-1}=\int_0^\infty e^{-v}P_{hv}\dd v$. The same one-sided bound holds with $R_h$ in place of $P_h$, integrating (8) up to $v=1/h$ and using polynomial growth thereafter. If $0<c<C<\infty$ and $c\le u\le C$, then $P_{hu}\le C'R_h$ on nonnegative inputs, by retaining $C\le v\le C+1$.
+
+\parttitle{uniform}{5. Uniform pathwise bounds for the two phases}
+\noindent Fix a positive strip $t_0\le t\le T$. Uniformly over the sequence of Section 1, we claim
+\[
+     \fr(t,x)\le\ca w(x),\qquad
+     \nr(t,x)\le\ca w(x)\lambda^{-\alpha}\sqrt{L_\lambda}.        \tag{9}
+\]
+These inequalities hold for each time as spatial essential bounds.
+
+\head{Fast phase.}
+Apply $R_1$ to (3). For $0<c<d'<\infty$,
+\begin{align*}
+ R_1\nr &=R_1\fr+\Ur-R_1\Ur,\\
+ (1-\lambda)\int_c^{d'}R_1\fr(s)\dd s
+    &=R_1(\Ur(d')-\Ur(c))+\lambda\int_c^{d'}(\Ur-R_1\Ur)(s)\dd s .
+\end{align*}
+All integrals are finite by the individual weighted bounds before taking any uniform estimate. These identities follow in distributions or by smoothing. Take $c=t_0/4$, $d'=t_0/2$. The right side is bounded by $\ca w(x)$ using (8), and $1-\lambda\ge1/2$. Average the first inequality of (4) over this interval and use the kernel comparison of Section 4.1. This gives the first estimate in (9), also on an enlarged strip if needed.
+
+\head{Slow phase.}
+The resolvent identity at the slow scale is
+\[
+               R_\lambda\nr=R_\lambda\fr+
+                             \lambda^{-1}(\Ur-R_\lambda\Ur).
+\]
+Use the first bound on the earlier interval, the resolvent version of (8) and the second inequality of (4), averaged over the same times. This proves (9).
+
+\head{Consequences.}
+The potentials $\Ur$ are locally uniformly Lipschitz in time on positive strips, with derivative bounded by $\ca w(x)$ by (3) and (9). The bound passes to $U$ by (6). Almost every vertical line stays in $\ga$ by Section 4.1. Thus the distributional time derivative of $U$ is exactly $f$, and $0\le f(t,x)\le\ca w(x)$ on positive strips by interior continuity and its definition on the contact set. For every finite $p\ge1$, $f(t)$ is continuous into $L^p_{\rm loc}$ by dominated convergence along those vertical lines.
+
+\parttitle{weak}{6. Convergence on every positive time slice}
+\noindent On compact positive strips, (3), (6) and (9) imply
+\[
+          \fr\longrightarrow f\quad\text{in space-time distributions},
+                 \qquad \lambda\nr\longrightarrow0
+                        \quad\text{in local }L^\infty.            \tag{10}
+\]
+The first convergence also holds against integrable test functions supported in these time intervals and integrable in space against $w$, by approximation and (9). In particular $f$ is a heat subsolution.
+
+\head{Fixed times and varying times.}
+Let $t_\lambda\to t>0$ be any sequence. For $\varphi\ge0$ smooth and compactly supported, (4) gives the two estimates
+\begin{align*}
+ \langle\fr(t_\lambda),\varphi\rangle
+   &\le\frac1h\int_{t_\lambda-2h}^{t_\lambda-h}
+          \langle\fr(s),P_{t_\lambda-s}\varphi\rangle\dd s,\\
+ \langle\fr(t_\lambda),\varphi\rangle
+   &\ge\frac1h\int_{t_\lambda+h}^{t_\lambda+2h}
+          \langle\fr(s),\varphi\rangle\dd s-O_\varphi(\ca h)
+\end{align*}
+for small fixed $h$. In the second line move the heat operator onto the test and use $\int w|P_v\varphi-\varphi|\le C_\varphi v$ for $v\le1$. Pass to the limit using (10), since the tests converge in the indicated weighted norm, then shrink $h$. This proves weak spatial convergence to $f(t)$.
+
+\head{Strong convergence.}
+The first upper estimate also holds almost everywhere in space with the spatial test replaced by evaluation of the heat averages. For each fixed rational $h$ its right side converges pointwise to the analogous heat average of $f$ ending at $t$. Take the countable intersection over the sequence and rational $h$, then send $h$ to zero. At almost every $x$, $(t,x)\in\ga$, so continuity there gives
+$\limsup \fr(t_\lambda,x)\le f(t,x)$.
+Dominated convergence on the positive excess, together with weak convergence of the mass, gives local $L^1$ convergence. The bound (9) gives local $L^p$ convergence for every finite $p$.
+
+\parttitle{negative}{6.1. A decreasing singular measure}
+\noindent On the given probability-one event the proof works for every sequence of times in a compact positive strip. Together with time continuity of $f$ this proves pathwise convergence uniformly in time in each local $L^p$ norm. By (3),
+\[
+       \nr(t)\dd x\longrightarrow
+       \nu_t=f(t)\dd x-\Del U(t)
+                  \quad\text{locally weakly as measures}.         \tag{11}
+\]
+Indeed the smooth-test convergence is uniform in time, and positivity bounds the masses on each compact by testing with a dominating smooth cutoff. Hence $\nu_t$ is a positive Radon measure, continuous in time for the vague topology, and (11) holds uniformly on compact positive time intervals for all continuous compactly supported tests.
+
+Since $U_t=\Del U$ on $\ga$, $\nu_t$ is supported on $Z_t$. Thus it is singular, and the two measures in $\Del U(t)=f(t)\dd x-\nu_t$ are its positive and negative parts. Moreover
+\[
+             \nu_t\le\nu_s\qquad(0<s<t).
+\]
+For instance $\partial_t\nu=\partial_t f-\Del f\le0$ in distributions by (10). Test with nonnegative spatial functions and use continuity in time. The evolution $\partial_t(f-\nu)=\Del f$ follows, and the initial charge trace is $c_d\Wh$ since $U(t)\to H$ locally uniformly. The potential satisfies $U=H+\int_0^t f(s)\dd s$ by the positive-strip identity and monotone passage to zero.
+
+\head{Control at spatial infinity.}
+Uniformly on each compact positive strip the masses of $\nu_t$ on unit cubes centered at $j$ are bounded by $\ca w(j)$. Test (11)'s defining identity against translates of one nonnegative smooth majorant, using (8)--(9) and their limits. In particular all heat and resolvent integrals of these measures used below are justified, including their distributional identities with smooth spatial convolutions.
+
+\parttitle{mean}{7. Endpoint amplitudes and strong convergence}
+\noindent Set $m_\lambda=\EE\fr(1,0)$ and $m_*=\EE f(1,0)$. Translation and scaling in Section 1 give, at all fixed times,
+\[
+   \EE\fr(t,x)=\EE\nr(t,x)=m_\lambda t^{-\alpha},\qquad
+   \EE f(t,x)=m_*t^{-\alpha},\qquad
+              \EE\nu_t(\dd x)=m_*t^{-\alpha}\dd x.               \tag{12}
+\]
+The scaling of $U-H$ follows also by Brownian scaling in the stopping formula, with spatial scaling $\ell$ and potential factor $\ell^{2-d/2}$. For the last identity in (12), $\EE H=0$ and $\EE[U(t,x)-H(x)]$ is spatially constant. Apply the Laplacian in distributions and use (11). All means are finite by the preceding bounds, and $m_*>0$ by Sections 4--4.1.
+
+Taking expectations of the time integrals in (3) and Section 6.1 yields
+\[
+ \begin{split}
+  m_*&=\beta\,\EE[U(1,0)-H(0)],\\
+  0&\le m_*-(1-\lambda)m_\lambda
+                 \le C\lambda^\beta\sqrt{L_\lambda}.
+ \end{split}                                                      \tag{13}
+\]
+Use stationarity of the potential differences or average first over a cube. The second line is (6). Thus the continuous endpoint of the unit-variance amplitude in the manuscript is $m_*/c_d$.
+
+\head{Stationary point values.}
+At $(1,0)$ the fast variables converge in every finite probability $L^p$. Indeed the solutions at positive rates and the endpoint have common-noise translation-covariant versions. The expectation of a power of their absolute difference equals the expected spatial average over a unit cube. Use Section 6 and (9). This argument applies on any fixed positive slice and does not require a simultaneous choice of point values of $\fr$ for uncountably many rates. Tests of the slow measures converge in all finite probability $L^p$ as well by (3), (8), (9) and the cutoff argument of Section 6.1.
+
+\parttitle{rate}{8. A first-moment rate and a second moment}
+\noindent For $0<h<1/4$ apply at time one the backward heat average
+\[
+     J_h g=\frac1h\int_{1-2h}^{1-h}P_{1-s}g(s)\dd s
+\]
+to either $g=\fr$ or $g=f$. By the heat inequalities, $J_h g\ge g(1)$. By (12), the expected difference per unit volume is $O(h)$ uniformly in $\lambda$. On the other hand,
+\[
+  \EE |(J_h\fr)(0)-(J_h f)(0)|
+             \le C\left(\lambda+\frac{\lambda^\beta\sqrt{L_\lambda}}h\right).
+\]
+Indeed replace $\fr-f$ by $\partial_s(\Ur-U)+\lambda\nr$. Use (12) for the second term. Integrate by parts against the heat average for the first, using (6) at the two boundary times and $\int w|\Del p_v|\le C/v$ for $h\le v\le2h$. All comparisons also hold after taking spatial means. Taking $h=\lambda^{\beta/2}L_\lambda^{1/4}$ for small $\lambda$ gives
+\[
+        \EE|\fr(1,0)-f(1,0)|
+                    \le C\lambda^{\beta/2}L_\lambda^{1/4}.         \tag{14}
+\]
+
+\head{The disappearing second-moment term.}
+For $p>2$, (9) and (12) imply at time one
+\[
+   \lambda\EE\nr^2
+       \le C_p\lambda\big(\lambda^{-\alpha}\sqrt{L_\lambda}\big)^{p/(p-1)}
+       \longrightarrow0\qquad \big(p>1/(1-\alpha)\big).
+\]
+This is interpolation between $L^1$ and $L^p$, using stationarity for the pointwise moments. In dimension two equation (7) of \emph{Phase-Fraction} gives $\EE[\fr^2+\lambda\nr^2]=1$ for the present normalization. Hence
+\[
+                      \boxed{\quad\EE f(1,0)^2=1\quad(d=2).\quad} \tag{15}
+\]
+The estimate uses the extra factor $\lambda$. No uniform second moment of $\nr$ alone is asserted.
+
+\parttitle{energy}{9. Characterization in an energy class}
+\noindent We give a uniqueness statement without assuming the stopping representation or the contact set. All function-space requirements hold locally on positive time strips and bounded spatial domains. The space $H^{-1}$ is the dual of $H^1_0$. Consider continuous potentials $V$ of at most polynomial growth on finite time slabs, with $V(0)=H$, such that
+\begin{align}
+ v=\partial_t V&\ge0,\qquad v\in L^2_{\rm loc}(\dd t\,;H^1_{\rm loc}),\notag\\
+ \sigma=v-\Del V&\ge0,\qquad\sigma\in L^2_{\rm loc}(\dd t\,;H^{-1}_{\rm loc}),\notag\\
+             \langle\sigma(t),\chi v(t)\rangle&=0
+             \quad\text{for a.e. }t,\quad
+          0\le\chi\in C_c^\infty(\R^d).                          \tag{16}
+\end{align}
+The inequalities are distributional. The last line is local energy complementarity, with a Sobolev pairing. The claim is that $V=U$ is the unique such potential. Pairings below with a positive element of $H^{-1}$ preserve order on $H^1_0$, by approximation of nonnegative functions with nonnegative smooth functions. On continuous compactly supported $H^1$ inputs they agree with ordinary integration against the measure by spatial mollification.
+
+\head{Membership of the endpoint.}
+The bounded heat subsolution $f$ on each compact positive cylinder has locally square integrable spatial gradient. Indeed smooth inside the cylinder preserving positivity and the heat inequality. Test by the smoothed function times a squared space-time cutoff. Integration by parts and absorption of the mixed cutoff term bound the gradient on smaller cylinders by the local $L^2$ bound. Pass by weak compactness.
+
+Also $U(t)$ is locally $H^1$ with bounds uniform on such strips. Smooth the spatial identity $\Del U(t)=f(t)-\nu_t$ and test against a squared cutoff times the smoothed $U$. After absorption the bound uses only the local supremum of $U$ and the local masses of $f,\nu_t$. Thus $\nu$ lies in the required dual space, and the first two lines of (16) hold.
+
+\parttitle{energytest}{9.1. Recovering the heat inequality}
+\noindent Since $\nu_t$ is supported on $Z_t$,
+\[
+    \langle\nu_t,\chi(U(t)-U(t-h))\rangle=0
+                 \qquad(0<h<t).
+\]
+Indeed at a contact point both values equal $H$ by monotonicity. Divide by $h$ and use differentiation of the $H^1_{\rm loc}$ integral of $f$ at almost every time. This proves the last line of (16) for $U$.
+
+\head{Any candidate has a subcaloric time derivative.}
+Let $V$ satisfy (16), $u=v-\sigma=\Del V$. Then $\partial_t u=\Del v\in L^2_{\rm loc}(\dd t\,;H^{-1}_{\rm loc})$. For $x\ge0$ write $G_\eps(x)=x/(x+\eps)$ and $F_\eps(x)=\int_0^xG_\eps$. Test the backward time difference of $u$ against $\chi(t)G_\eps(v(t))$, where $\chi$ is any nonnegative smooth space-time test. The current $\sigma(t)$ pairs to zero by (16) since $0\le G_\eps(v)\le v/\eps$, and the earlier $\sigma(t-h)$ has a favorable sign. For time-dependent tests one may dominate by a fixed nonnegative spatial cutoff times a constant. Convexity gives, after time integration,
+\[
+ \int\left\langle\frac{u(t)-u(t-h)}h,\chi(t)G_\eps(v(t))\right\rangle\dd t
+ \ge\iint\chi(t)\frac{F_\eps(v(t))-F_\eps(v(t-h))}h\dd x\dd t .
+\]
+The difference quotient on the left converges in the local dual-space norm. With $\eps>0$ fixed the test has finite $L^2_t H^1_0$ norm. After letting $h\downarrow0$, spatial integration by parts gives
+\[
+   \langle\partial_t F_\eps(v),\chi\rangle
+   \le\iint F_\eps(v)\Del\chi\dd x\dd t
+            -\iint\chi\,G_\eps'(v)|\nabla v|^2\dd x\dd t .
+\]
+Discard the last term and let $\eps\downarrow0$. This proves $\partial_t v\le\Del v$ and hence $\partial_t\sigma\le0$.
+
+\parttitle{energycontact}{9.2. From complementarity to contact}
+\noindent For almost every pair $0<s<t$ we have $\sigma(t)\le\sigma(s)$ as spatial measures. Indeed apply the preceding distributional inequality to a countable determining collection of nonnegative smooth tests and take the decreasing representatives. The domination holds in the local Sobolev pairings as well. Consequently
+\[
+   0\le\langle\sigma(t),\chi v(s)\rangle
+       \le\langle\sigma(s),\chi v(s)\rangle=0
+\]
+for such pairs and nonnegative spatial cutoffs. Fix almost every $t$ and integrate over $s\in(\tau,t)$ for rational $0<\tau<t$. We get
+\[
+               \int\chi(x)(V(t,x)-V(\tau,x))\,\sigma(t,\dd x)=0 .
+\]
+Here $V(t)-V(\tau)$ equals the $H^1_{\rm loc}$ integral of $v$, by distributional time differentiation and continuity of $V$. As $\tau\downarrow0$ we can pass by local uniform convergence. Thus the measure $\sigma(t)$ is supported on $\{V(t)=H\}$ since $V\ge H$. This also gives the corresponding space-time support assertion.
+
+\head{Comparison.}
+We have $V_t-\Del V=\sigma\ge0$. By heat comparison on positive strips and continuity at time zero, $V(t)\ge P_{t-s}V(s)$ when $0\le s<t$. Together with $V\ge H$ this gives $V\ge U$ by every grid in Section 3. On the open set $\{V>U\}$ we have $V>H$, hence $V_t-\Del V=0$. Since $U_t-\Del U=\nu\ge0$, the continuous difference $V-U$ is subcaloric there and has zero initial data.
+
+For completeness, subtract $\eps e^{Ct}(1+|x|^2)^k$ from the difference with $k$ large enough to dominate its polynomial growth and $C$ large enough for a strict positive heat residual of the barrier. A positive maximum on any finite time slab would be attained inside $\{V>U\}$ at positive time. The local heat comparison on a backward cylinder there, by interior mollification, excludes such a maximum even at the top time. Send $\eps$ to zero. This proves uniqueness in (16).
+
+\parttitle{mass}{10. Dimension from below}
+\noindent Fix a compact positive time strip and bounded spatial region. The following bounds hold uniformly there, for $0<h\le1$ and $0<\delta\le1$:
+\begin{align}
+ \int_0^h (P_s\nu_t)(x)\dd s
+  &= U(t,x)-P_h U(t,x)+\int_0^h P_s f(t,x)\dd s
+          \le\ca h^\beta\sqrt{L_h},\notag\\
+       \nu_t(B_\delta(x))&\le\ca\delta^{d/2}\sqrt{L_\delta}.       \tag{17}
+\end{align}
+For the first line start the integration at a positive time and differentiate the spatial heat average using (11). Send the lower endpoint to zero by continuity and monotone convergence, then use (8)--(9). For the second take $h=\delta^2$: on $s\in[h/2,h]$ the heat kernel is bounded below by $c\delta^{-d}$ throughout the ball.
+
+\head{Nontriviality.}
+For each fixed $t>0$ the event $\{\nu_t=0\}$ is invariant modulo null sets under integer spatial translations by the noise construction. White noise is ergodic for these translations: approximate an invariant event in probability by events of the noise in bounded boxes and translate a copy to disjoint boxes. Independence then makes its probability equal to its square. The last identity in (12) and $m_*>0$ exclude probability one. Use all rational times and monotonicity of the measures to obtain $\nu_t\ne0$ simultaneously for every $t>0$ almost surely.
+
+\head{Covering.}
+For every $s<d/2$, (17) bounds the mass of any small ball in a compact set by $C_s\ca\delta^s$. Covering any bounded set carrying positive mass by balls therefore gives a positive lower bound on the sum of the $s$th powers of their radii. This proves the lower bound $d/2$ for the Hausdorff dimension of $\supp\nu_t$ and hence for that of $Z_t$. It also excludes atoms.
+
+\head{Upper bounds.}
+In dimensions two and three we test contact by a deterministic small perturbation of the obstacle. The proof in dimension one uses a different consequence of (11).
+
+\parttitle{lift}{11. A local lift of the obstacle}
+\noindent In this and the next two sections take $d=2,3$, a fixed $t>0$ and centers $y$ in a fixed compact set. We prove for small $\delta>0$ that
+\[
+ \PP\{Z_t\cap\overline B_\delta(y)\ne\varnothing\}
+                 \le C\delta^{d/2}L_\delta^{\,3/2+8d}.             \tag{18}
+\]
+Let $\chi$ be smooth, between zero and one, equal to one on the unit ball and zero outside the ball of radius three. With $L=L_\delta$ put
+\[
+  h=\delta^{2\beta}/\sqrt L,\qquad
+  \psi(x)=h\chi((x-y)/\delta),\qquad g=\Del\psi/c_d .
+\]
+Adding $g$ to the white noise gives the obstacle $H+\psi$ up to an affine function. Indeed applying the Fourier formula (19) of the manuscript to the shift cancels the Laplacian multiplier, leaving the smooth function and its affine compensation. In particular the negative measure for this perturbed obstacle has the law obtained by this Gaussian translation.
+
+\head{Translation cost.}
+Since $4\beta=4-d$, $\|g\|_2^2\le C/L$. For any event $E$ on white noise,
+\[
+   \PP\{\Wh+g\in E\}
+       \le\exp((L-1)\|g\|_2^2/2)\,\PP(E)^{1-1/L}.               \tag{19}
+\]
+This is H\"older with exponent $L$ on the likelihood $e^{\Wh(g)-\|g\|_2^2/2}$. The exponential factor is bounded independently of $\delta$. The almost sure properties of the deterministic noise functionals hold on each perturbed noise by absolute continuity.
+
+\head{A value difference.}
+Use tildes for the obstacle $H+\psi$ itself, and put $D=\wt U(t)-U(t)$. Then $0\le D\le h$ everywhere. If $x\in Z_t\cap\overline B_\delta(y)$ then $D(x)=h$ by stopping immediately. On the other hand, for every $z$,
+\[
+             D(z)\le h\,\PM\{z+B_s\in\overline B_{3\delta}(y)
+                                     \text{ for some }s\le t\}.
+\]
+Indeed any policy for $H+\psi$ is also available on the original obstacle.
+
+\parttitle{defect}{12. A heat estimate at a contact point}
+\noindent For $5\delta\le|z-y|\le6\delta$ the probability of avoiding the inner ball until $t$ is at least $c_t/L$. In dimension three use the harmonic function $1/|z-y|$ on the exterior to bound the hitting probability by $3/5$. In dimension two the probability of reaching the circle of radius one before the inner circle is at least
+\[
+              \log(5/3)/\log(1/(3\delta))
+\]
+by harmonicity of $\log|z-y|$ on the annulus. If this outer circle is reached by time $t$, there is a positive probability depending only on $t$ to stay within distance $1/2$ of that exit position for the rest of the interval. An exit later than $t$ on this event already gives avoidance. This proves the stated estimate.
+
+From $x$ in the closed ball of radius $\delta$ the heat average of duration $\delta^2$ assigns a uniformly positive mass to the indicated annulus. Therefore at a contact point there,
+\[
+    c h/L\le D(x)-P_{\delta^2} D(x)
+       \le\int_0^{\delta^2}\big(P_s f(t,x)+P_s\wt\nu_t(x)\big)\dd s .  \tag{20}
+\]
+The last step uses (17) for the two potentials and drops the terms with negative signs. These identities hold simultaneously in $x$, so the contact point need not be sampled independently of the fields.
+
+\head{Removing very short heat times.}
+Except on an event of probability at most $C e^{-cL^2}$, the random bounds for the original and shifted noise in (9) and (17) are at most $L$ up to fixed factors. This follows from their Gaussian tails and (19). The $f$ term in (20) then costs at most $C\delta^2 L=o(h/L)$. For $s_0=\delta^2 L^{-16}$ the initial integral of the shifted measure costs at most
+\[
+    C Ls_0^\beta\sqrt{L_{s_0}}\le
+       C\delta^{2\beta}L^{3/2-16\beta}=o(h/L)
+\]
+since $\beta\ge1/4$. The remaining contribution comes from heat times at least $s_0$.
+
+\parttitle{cell}{13. From a hitting probability to upper dimension}
+\noindent On $s_0\le s\le\delta^2$ and $|x-y|\le\delta$,
+\[
+       p_s(x-z)\le C L^{8d}p_{2\delta^2}(y-z).
+\]
+The prefactor ratio is bounded by $(2\delta^2/s_0)^{d/2}$, and $|y-z|^2\le2|x-z|^2+2\delta^2$ bounds the exponential ratio. It follows from (20) that on the contact event outside the exception of Section 12,
+\[
+          P_{2\delta^2}\wt\nu_t(y)
+                  \ge c\,\delta^{-d/2}L^{-3/2-8d}.               \tag{21}
+\]
+Without the perturbation the probability of this large value is at most $C\delta^{d/2}L^{3/2+8d}$ by (12) and Markov's inequality. Apply (19). The power $1-1/L$ changes this upper bound by at most a constant factor, since $\delta^{-1/L}\le e$. Including the exceptional event proves (18).
+
+\head{Counting cells.}
+Cover a compact cube by dyadic cells of side $2^{-n}$, using a containing ball of comparable radius in (18). The expected number meeting $Z_t$ is at most
+\[
+                         C 2^{nd/2}(1+n)^{3/2+8d}.
+\]
+For every positive rational $\eps$, Markov's inequality and summability show that the count is at most $2^{n(d/2+\eps)}$ eventually almost surely. Thus the upper box dimension on every bounded region is at most $d/2$. Use a countable exhaustion by compact cubes and positive rational times. For any other $t>0$, take an earlier positive rational time $s$ and use $Z_t\subset Z_s$ to obtain the same upper bound.
+
+\head{Why the dimension matters.}
+A bounded-cost Gaussian translation can raise the obstacle on the ball by order $\delta^{2-d/2}$. The associated loss in the heat average must be paid for by negative mass. In one dimension, Brownian motion starting a few radii away has much smaller probability of avoiding the interval up to the given time. We use a slope restriction instead.
+
+\parttitle{oned}{14. Monotone restriction in one dimension}
+\noindent Take $d=1$. The continuous potential has derivative
+\[
+                       H'(x)=c_1 B^{\rm sp}(x)+C_0 ,
+\]
+where $B^{\rm sp}$ is a two-sided standard Brownian motion in the spatial variable. Indeed a primitive of spatial white noise is this Brownian motion, and another primitive of the same distribution differs by a constant. This Brownian motion is part of the given noise. It is unrelated to the auxiliary stopping paths of Section 3.
+
+By (11), $U''(t,\cdot)\le f(t,\cdot)$ in distributions. On each compact interval, enlarged by one, choose an integer $M$ bounding $f$ there. Then $U(t,x)-Mx^2/2$ is concave on the interior and dominates $H(x)-Mx^2/2$. At every contact point the left and right derivatives of the concave function both equal $H'(x)-Mx$. Indeed their concave ordering and the two inequalities from the differentiable lower function force equality. Consequently $c_1 B^{\rm sp}(x)-Mx$ is nonincreasing on the contact set in the original interval.
+
+\head{Pathwise counting lemma.}
+Almost surely, on every bounded interval, every subset on which $c_1 B^{\rm sp}(x)-Mx$ is nonincreasing has upper box dimension at most $1/2$, simultaneously for integer $M\ge0$. We prove this with estimates on a deterministic grid. It suffices to work on one unit interval with integer endpoints, for a fixed integer $M$, and subtract the random starting value. Call the resulting drifted Brownian path $Y$.
+
+Use half-open dyadic cells, and include the right endpoint separately if necessary. Almost surely for all sufficiently large $n$, every cell at depth $n$ has oscillation of $Y$ at most
+\[
+                         n\,2^{-n/2}.
+\]
+This follows by the reflection estimate for Brownian motion and a union bound over $2^n$ cells, with the deterministic drift absorbed by half the threshold for large $n$.
+
+\parttitle{incidence}{14.1. Visits to narrow vertical intervals}
+\noindent At depth $n$ use vertical bins of length $w_n=2^{-n/2}$, with endpoints in $w_n\mathbb Z$. For each parent at depth $m<n$ put $N=2^{n-m}$. For each bin count its depth-$n$ children in that parent whose left endpoint value of $Y$ lies in the bin enlarged by $n w_n$ at both ends. Call this count $A$.
+
+\head{A uniform moment bound.}
+The probability of a visit to this enlarged bin after a gap of $j\ge1$ steps, conditionally on all information through the preceding step of the ordered visits, is at most $C n/\sqrt j$, by the Gaussian transition density. For a repeated index or the initial position use one. Expanding an integer moment and ordering the indices, allowing repetitions, therefore gives
+\[
+                 \EE A^p\le p!\,(C n\sqrt N)^p .
+\]
+Indeed for the first index use the gap from the start of the parent, then sum each gap from $0$ to $N$ and use $\sum_{j=1}^N j^{-1/2}\le2\sqrt N$. With $p=n^2$ this bounds the probability of $A>C' n^3\sqrt N$ by $2^{-n^2}$ for large enough fixed $C'$. Sum over all parents, depths $m<n$ and bins meeting a fixed bounded vertical interval, at most $C n2^{3n/2}$ choices. Exhaust the vertical line by countably many such intervals. By the preceding oscillation estimate, eventually at every depth
+\[
+ \#\{\text{children meeting a given bin in a given parent}\}
+                         \le C' n^3\,2^{(n-m)/2}.                \tag{22}
+\]
+Here we may count any child whose graph intersects the bin. Since the path is bounded the estimate covers all its attained values.
+
+\head{Monotonicity.}
+For any subset $E$ as in Section 14 let $N_m$ count the parents meeting $E$. Over these parents the sum of the ranges of values on $E$ is at most the oscillation $R$ of the whole path, by the ordering of values. Thus the total number of bins needed, counting separately in each parent, is at most $2N_m+R/w_n$. By (22),
+\[
+                  N_n\le C' n^3 2^{(n-m)/2}(2N_m+R2^{n/2}).
+\]
+
+\parttitle{dim}{15. Exact dimension of the slow measure}
+\noindent Put $n=j^2$, $m=(j-1)^2$ and $A_j=2^{-j^2/2}N_{j^2}$. Then eventually
+\[
+               A_j\le C'j^6(2A_{j-1}+R2^j).
+\]
+Iteration gives $1+A_j\le\exp(C j\log(j+1))$ for a path-dependent constant. Between consecutive squares use monotonicity of counts. This proves $N_n\le 2^{n/2+o(n)}$, establishing the pathwise lemma and the upper bound for $Z_t$ in dimension one. The counting event holds for every monotone restriction of every integer drift at once, so no independence of $E$, $M$, $t$ and $Y$ is used.
+
+\head{Completion of (1).}
+On the simultaneous event just obtained and that of Sections 10--13 the upper box bound on compact sets implies the Hausdorff upper bound by a countable exhaustion. Since $\supp\nu_t\subset Z_t$ and the lower bound holds by Section 10, both dimensions in (1) equal $d/2$ for all $t>0$.
+
+\head{Local dimension.}
+For every $t>0$,
+\[
+             \lim_{r\downarrow0}
+               \frac{\log\nu_t(B_r(x))}{\log r}=\frac d2
+                   \qquad\text{for }\nu_t\text{-a.e. }x .        \tag{23}
+\]
+Indeed the lower limit is at least $d/2$ by (17). Fix a compact cube and $\eps>0$. Eventually the support there meets at most $2^{n(d/2+\eps/2)}$ dyadic cells of side $2^{-n}$. The union of those among them with mass below $2^{-n(d/2+\eps)}$ therefore has summable mass over $n$. At almost every point for $\nu_t$, a ball of radius $2\sqrt d\,2^{-n}$ eventually has mass at least this threshold. Interpolate radii and take $\eps\downarrow0$ for the upper limit. The reasoning is deterministic once (17) and the counting bounds hold.
+
+The statement concerns dimension and concentration. Equality of $Z_t$ and $\supp\nu_t$ as sets is unnecessary for the argument.
+
+\parttitle{lowerprob}{16. Bounds on the remaining slow fraction}
+\noindent Return to $\lambda>0$. At a deterministic point of unit time write $q_\lambda=\PP\{u^\lambda>0\}$. We prove (2). Since $\EE\nr=m_\lambda\to m_*>0$, the bound (9) already forces a minimum probability of negative charge. In detail take the unit cube and the event $\{\ca\le A\sqrt{L_\lambda}\}$ for a sufficiently large constant $A$. On this event $\nr(1,x)\le C\lambda^{-\alpha}L_\lambda$ in the cube. Outside it the expected integral in the cube tends to zero by (9) and the Gaussian tail of $\ca$. Thus
+\[
+    m_\lambda\le C\lambda^{-\alpha} L_\lambda(1-q_\lambda)+o(1)
+\]
+by stationarity. This gives the lower bound of (2).
+
+\head{A small-value bound at the endpoint.}
+For $0<z<1/2$ we claim
+\[
+              \PP\{f(1,0)\le z\}\le C L_z^{-\eta},
+                      \qquad\eta=1/1024 .                             \tag{24}
+\]
+Put $N=L_z$. For large $N$ work on the event
+\[
+     U(1/2,0)-H(0)\ge\delta,\qquad
+                 \ca\le N^{1/32},\qquad \delta=N^{-1/32},
+\]
+where $\ca$ now includes the uniform spatial $1/4$-H\"older bounds of $U-H$ on $[0,1]\times[-1,1]^d$ from Section 3. By (5) and (7) the exceptional probability is at most $C N^{-\eta}$ with this exponent.
+
+Take the first time $\tau$ when $U(\tau,0)-H(0)=\delta/2$, which lies strictly between $0$ and $1/2$. Put $\rho=cN^{-1/4}$ with $c>0$ sufficiently small. On the cube $[-2\rho,2\rho]^d$ the spatial modulus of the excess from its central value costs at most $\delta/8$. Thus $[\tau,1]$ times this cube lies in $\ga$ and
+\[
+   U(1/2,y)-U(\tau,y)\ge\delta/4
+                               \quad(y\in[-2\rho,2\rho]^d).
+\]
+
+\parttitle{small}{16.1. Transporting the excess to time one}
+\noindent Integrate the last inequality over $[-\rho,\rho]^d$. Since this difference is the time integral of $f$, at some $s\in[\tau,1/2]$,
+\[
+               \int_{[-\rho,\rho]^d} f(s,y)\dd y
+                             \ge c\delta\rho^d .
+\]
+Compare the nonnegative heat solution $f$ in the larger cube to its solution killed on that boundary. Over duration $1-s\in[1/2,1]$ its Dirichlet heat kernel from the center to the smaller cube is at least
+\[
+                            c\rho^{-d}e^{-C/\rho^2}.
+\]
+Indeed the one-dimensional ground state contributes
+\[
+   (2\rho)^{-1}\cos(\pi y/(4\rho))e^{-\pi^2(1-s)/(16\rho^2)} .
+\]
+On the smaller interval the cosine is at least $1/\sqrt2$. The remaining terms are bounded in absolute sum, relative to $(2\rho)^{-1}$ times the first exponential, by
+$\sum_{k\ge2} e^{-(k^2-1)\pi^2/(32\rho^2)}$, which tends to zero. Multiply the one-dimensional estimates.
+
+We obtain
+\[
+      f(1,0)\ge c\delta e^{-C/\rho^2}
+                        \ge c' N^{-1/32} e^{-C'\sqrt N}>z
+\]
+for all sufficiently large $N$. This proves (24).
+
+\head{Finishing the phase estimate.}
+On the event $\fr(1,0)=0$, either $f(1,0)\le\lambda^{\beta/4}$ or the absolute difference exceeds that threshold. Equations (14) and (24) give
+\[
+    1-q_\lambda\le C L_\lambda^{-\eta}
+                         +C\lambda^{\beta/4}L_\lambda^{1/4}.
+\]
+This proves (2), changing the constant. In particular for sufficiently small slow speed the fast phase occupies more than half the volume in dimension three, without any expansion in the contrast. The argument gives no explicit threshold.
+
+\parttitle{check}{17. Verification route and limitations}
+\noindent For the convergence results, Sections 1--3 specify the continuum input and the coupling. Sections 4--6.1 identify the continuation density and the negative measure, including the upgrade from space-time distributions to every positive slice. Sections 7--8 give the amplitudes and rates. The second moment (15) uses \emph{Phase-Fraction} (7). Section 9 gives an independent characterization of the endpoint once its existence is known.
+
+For dimension, (17) supplies the local mass bound in all cases. The upper bound uses either the shifted obstacle (18)--(21) or the pathwise counting inequality (22). Their common consequence (23) is a statement about the measure itself. Sections 16--16.1 use only the convergence results and do not assume a correspondence between contact dimension and a finite-$\lambda$ decay exponent.
+
+\head{Supplementary checks.}
+Run \texttt{python -B research/check\_slow\_endpoint.py}. It checks separated Gaussian scales, the powers in the estimates, normal and heat kernel bounds, the clock comparison on finite grids, and a discrete obstacle model. The file \texttt{SlowEndpoint.lean} verifies selected scalar identities and implications. The checks are independent of the arguments for the distributional limits, the Gaussian shift and the random geometry.
+
+\head{Scope.}
+All endpoint fields in this note arise after the continuum limit at each positive pair of diffusivities. No estimate on the speed of the particle limit as $\lambda$ varies is used. The two bounds on $1-q_\lambda$ leave a gap. The argument does not decide the sign of the three-dimensional endpoint amplitude difference in Subcritical, Section 11. A microscopic particle system with exactly stationary traps requires a separate argument.
+\end{document}

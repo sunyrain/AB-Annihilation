@@ -1,0 +1,6 @@
+PASS 823 scale and 14814 Gaussian barrier tests
+PASS 17015 scalar interval projections and dissipations
+PASS 72 weighted discrete product identities in dimension four
+PASS 14641 paired reactions, 6050 overlaps, 73205 projections
+PASS 10000 four-dimensional discrete Kato inequalities
+PASS 114244 secant comparisons and 45 exponent choices

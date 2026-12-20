@@ -1,0 +1,6 @@
+PASS 20475 dyadic height-envelope bounds
+PASS 2401 exponential-weight and Gaussian shift calculations
+PASS 980 cluster partitions, caps and joint-probability scaling
+PASS 315 weighted tail recursions and 256 child overlap counts
+PASS 890 flow nodes, 525 terminal cubes, 12761 kernel pairs including 5134 unequal stopping depths
+PASS 9360 joint occupancy tuples and 400 dimensional shell sums

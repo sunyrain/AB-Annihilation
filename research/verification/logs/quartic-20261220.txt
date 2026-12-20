@@ -1,0 +1,5 @@
+PASS 8232 exact paired cancellations and localization tests
+PASS 405 exact two-variable profile integrals
+PASS 23 exact-model Taylor comparisons at 224 bits, 22 detect omission of the two-point contribution
+PASS rank-one curvature at 25 levels, all detect the missing surface term
+PASS independent rank-one Taylor coefficients of the ratio and its slope

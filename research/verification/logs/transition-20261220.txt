@@ -1,0 +1,5 @@
+PASS exact clamped projections, nested and disjoint blocks and reset
+PASS 279 independent conditional blocks among 1115 reveals, 602 truncations without the parent test
+PASS 15 offspring laws and generations by independent convolution
+PASS 12324 retained-level and fixed translation loss tests
+PASS 2033 Gaussian translations and scale balances

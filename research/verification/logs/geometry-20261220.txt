@@ -1,0 +1,5 @@
+PASS heat, derivative, loss and negative-moment powers
+PASS 96 weighted trees and 80 frequency bounds
+PASS 2397 scaled Jensen minima and the dimension threshold
+PASS integrated covariance [0.60859423889974166373405181153327136299496587967934681899 +/- 4.87e-57]
+PASS sufficient normalized intensity [0.087894558859507096206969417406568701268373131209189881761 +/- 6.21e-58]

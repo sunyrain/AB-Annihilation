@@ -1,0 +1,6 @@
+PASS radial heat, accumulated kernel, translation and deletion exponents
+PASS 8993 exact rational loss bounds and 80 two-sided Schur sums
+PASS reference potential, both generators, path sign, two absorbing equations
+PASS two-center Gaussian cancellation for 16 pairs of polynomial scores
+PASS 84 Gaussian interval decompositions and variance slopes at 224 bits
+PASS 40 radius choices, 255 interpolation powers and moment normalization

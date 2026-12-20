@@ -1,0 +1,5 @@
+PASS both propagators, incoming trace, neutral data and zero frequency
+PASS 560 power checks, Young gain, 32895 partition counts
+PASS three square integrals, limiting coefficients, fixed-contrast normalization
+PASS 112 contrast checks in 224-bit real balls
+PASS excess coefficient at K=2^96 [0.00316628698882305535762123321496832409708541851798221615795995756760 +/- 7.63e-69]

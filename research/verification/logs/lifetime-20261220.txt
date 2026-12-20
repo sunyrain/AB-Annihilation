@@ -1,0 +1,6 @@
+PASS profile joins, 31/5 and 3843 multi-pole curvature tests
+PASS 984 orders, 56240 signed suffixes, maximum depth 3
+PASS 21465 mixed-height product factors, including ignored tests
+PASS 360 scale sums and the release and graph exponents
+PASS 6534 parabolic barrier and contraction tests
+PASS 351 packing, Cauchy and localization tail tests

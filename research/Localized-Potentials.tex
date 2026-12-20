@@ -1,0 +1,385 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Localized potentials at a critical initial trace},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Annihilation in dimension four\hfill\upshape Localized potentials}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ddm}{\frac{\dd\xi}{(2\pi)^4}}
+\newcommand{\avg}[2]{\operatorname{avg}_{#1} #2}
+\newcommand{\Ln}[2]{\big\|#1\big\|_{#2}}
+\newcommand{\tb}{\widetilde}
+\linespread{1.37}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\lc}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\rms}[2]{\left(\avg{#1}{|#2|^2}\right)^{1/2}}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\bigC}{\mathcal C}
+\newcommand{\scal}[1]{{#1}^{[s,z]}}
+\pdfbookmark[0]{Localized potentials at a critical initial trace}{title}
+\noindent{\color{navy}\LARGE\bfseries Localized potentials at a critical\\initial trace\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Rigidity for a random heat equation with any finite ellipticity ratio\par}
+\medskip
+\noindent Let $1\le K<\infty$ and consider a random solution in dimension four,
+\[
+            V_t=b(t,x)\Delta V,\qquad 1\le b(t,x)\le K .
+\]
+No independence between the diffusivity and the solution is imposed. On the space-time scale $[s,2s]\times(z+\sqrt{s}\,Q)$, assume the centered field has bounded local moments and that its restrictions to well-separated boxes can be approximated by independent copies. Precise hypotheses appear on the next page.
+
+\head{Rigidity.} We propose that such a field is constant. This includes fields whose means are initially allowed to diverge logarithmically toward zero time. No self-similarity assumption is needed.
+
+\head{A consequence for singular densities.} If $P_t=\Delta F$ with zero distributional initial trace, the potential $\Delta V=P$, $V_t=F$ can inherit localization from $P,F$ despite the nonlocal spatial inverse. Sections 7--10 give a stability test. After normalization, a nonvanishing $P$ cannot have $F$ arbitrarily close to the interval between $P$ and $KP$ under the stated uniform bounds.
+
+\head{Mechanism.} Starting at an arbitrarily small scale, a large value at a later scale requires two separated exceptional boxes. An upper bound on the probability of hitting one small cluster gives this implication for every admissible diffusivity. Iteration makes the range bounded. A lower hitting estimate then removes a fixed part of the range.
+
+The companion note \emph{Large-Strength} applies the test to the critical two-species annihilation problem. The only earlier research inputs in this note are two kernel calculations from \emph{Relative-Locality}.
+
+\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the arguments, checks and presentation. This draft and its inputs require independent mathematical review.}
+
+\parttitle{statement}{1. The rigidity statement}
+\noindent Use $0<t<T$ for $0<T\le\infty$, with spatial translations preserving the law of $V$. Write $Q=[-1/2,1/2]^4$, $\lc=[1,2]\times Q$ and
+\[
+ \lc_s(z)=[s,2s]\times (z+\sqrt{s}\,Q),\qquad
+ V_{s,z}(u,x)=V(su,z+\sqrt{s}\,x).
+\]
+All scale assumptions are uniform in $s,z$ with $2s<T$. Averages use Lebesgue measure divided by the volume. Norms $\|\cdot\|_{p,q}$ are $L^p(\PP)$ norms of $L^q(\lc)$ norms, without interchanging the two.
+
+\head{Regularity and size.}
+Almost surely $V,V_t,\nabla V,\nabla^2 V$ are locally square integrable. Assume
+\begin{align}
+ V_t&=b\Delta V,\qquad 1\le b\le K\quad\text{almost everywhere},\tag{1}\\
+ \|V_{s,z}-c(s)\|_{p,2}&\le C_p,\quad 2\le p<\infty,\qquad
+ \|\nabla_{u,x}V_{s,z}\|_{2,2}\le C .\tag{2}
+\end{align}
+Here $c$ is deterministic with $|c(v)-c(s)|\le C$ for $s\le v\le2s$, $v<T$. Bounds and independence assertions involve the field $V$ alone.
+
+\head{Separation of restrictions.}
+Whenever $z_1,\ldots,z_m$ have pairwise distances at least $L\sqrt s$, $L\ge 8$, the joint restrictions $V_{s,z_i}|_\lc$ admit a coupling with independent restrictions $V_i^*$ of the respective marginal laws, such that for each $i$
+\[
+              \|V_{s,z_i}-V_i^*\|_{2,2}\le C e^{-c_* L^2},\qquad c_*>0 .
+ \tag{3}
+\]
+The coupling may depend on the finite list. The estimate holds, for instance, if the field is a function of spatial white noise and resampling beyond $L/3$ in scaled units has that cost. Retain the noise on the disjoint balls and use mutually independent fresh exteriors, also independent of the original noise.
+
+\head{Theorem A.}
+Under (1)--(3), $V$ is almost surely equal almost everywhere to a deterministic constant.
+
+We prove this first. The construction of $V$ for the application and the compactness argument are independent of the details of the proof of Theorem A.
+
+\parttitle{hit}{2. Hitting a ball in reversed time}
+\noindent In a fixed realization use first a smooth coefficient with bounded derivatives in $[1,K]$. Run the diffusion from $(t,x)$ toward earlier times with generator $b(t-u,\cdot)\Delta$ at elapsed time $u$. Its position $X_u$ has Gaussian displacement tails
+\[
+                 \PP_x(|X_u-x|>r)\le C e^{-c_*r^2/u}
+\]
+by the exponential martingale in each coordinate. Probability here is over the diffusion with the coefficient fixed. For any ball $B(z,r)$ and $u>0$,
+\begin{align}
+ \PP_x(X_u\in B(z,r)) &\le C\big(r^2/(r^2+u)\big)^{2/K},\tag{4}\\
+ \PP_x(X_u\in B(z,r)) &\ge c_A\big(r^2/(r^2+u)\big)^{2K+1}
+                   \quad(u\ge r^2,\ |x-z|\le A\sqrt{r^2+u}) .\tag{5}
+\end{align}
+Constants may depend on $K$ and, in (5), on fixed $A$.
+
+\head{Upper comparison.}
+For $h=r^2$, the function
+\[
+ e^{1/(4K)}\left(\frac{h}{h+v}\right)^{2/K}
+            \exp\left(-\frac{|y-z|^2}{4K(h+v)}\right)
+\]
+dominates the indicator at $v=0$ and has nonnegative $(\partial_v-d\Delta_y)$ for all $1\le d\le K$. After division by the function and multiplication by $h+v$ the result is $2(d-1)/K+(1-d/K)|y-z|^2/(4K(h+v))$. Use $v=u-\text{elapsed time}$.
+
+\head{Lower comparison.}
+Use $\alpha=1/(2K)$ and $f(w)=e^{-w}-a e^{-\alpha w}$ from \emph{Relative-Locality}, Section 3. Decrease $a>0$ as needed. For $B=2K+1$ that proof gives
+\[
+              d(w f''+2 f')+w f'+B f\ge0,\qquad 1\le d\le K .
+\]
+Thus $(h/(h+v))^B f(|y-z|^2/(4(h+v)))$ is a subsolution. For $u\ge r^2$, choose $a$ so $f$ is bounded below by a positive constant on $[0,A^2/2]$, then $h=c r^2$ small enough that the initial function is nonpositive outside the ball. Indeed the support of $f_+$ ends at $w_*=\log(1/a)/(1-\alpha)$. Take $c\le 1/(4w_*)$ and $c\le1$. At the starting point $|x-z|^2/(4(h+u))\le A^2/2$ and $h/(h+u)\ge c r^2/(r^2+u)$. It\^o's formula with decreasing $v$ gives (5). We use this lower comparison only at elapsed times at least the squared radius.
+
+\parttitle{positive}{2.1. Averaging a weak solution}
+\noindent Fix an earlier interval $I=[s_0,s_0+l^2]$ with $s_0>0$ and a terminal time $t>s_0+2l^2$. For smooth solutions It\^o's formula expresses $V(t,x)$ as the average of $V(v,X_{t-v})$ over $v\in I$ and diffusion paths. Condition on the position $y$ at physical time $s_0+2l^2$. In units $l,l^2$ the conditional averaging density has $L^2$ norm on $I\times(z+lQ)$ in rescaled coordinates at most
+\[
+                       C\exp(-c_*|y-z|^2/l^2).
+ \tag{6}
+\]
+Indeed the elapsed time after conditioning lies in $[1,2]$ in these units. Apply (3)--(4) of \emph{Relative-Locality} to the forward equation of the reversed diffusion, $\partial_u\mu=\Delta(d\mu)$, $1\le d\le K$. Those bounds use only this equation and the displacement estimate.
+
+\head{Extension to (1).}
+Inequalities for these averages uniform over smooth coefficients pass to almost every terminal point for (1). On a fixed compact positive strip the space-time $L^2$ norms of $V$ and its indicated derivatives on unit cubes grow at most polynomially in their centers, almost surely. For second spatial derivatives use $\Delta V=V_t/b$ and the localized identity $\|\nabla^2 f\|_2=\|\Delta f\|_2$ for compactly supported $f$. Apply (2), stationarity and summation with polynomial weights.
+
+Smooth $b$ by bounded mollifications $b_n$ in $[1,K]$ converging almost everywhere, and $V$ separately to $V_n$. Then $G_n=(V_n)_t-b_n\Delta V_n$ tends to zero in local $L^2$ with a uniform polynomial bound on cube norms. The early average of $V_n-V$ tends to zero by (6), conditioning and the displacement estimate, uniformly on compact terminal sets above $s_0+2l^2$. It remains to remove the expected path integral of $|G_n|$.
+
+Integrate over terminal points of a compact cylinder. For fixed $t$ the starting density is now a ball indicator. Its time-evolved density has bounded exponentially weighted space-time $L^2$ norm through the strip, uniformly in $n,t$. Indeed the energy inequality before frequency splitting in the proof of Relative (3) starts at bounded energy for this density. Use finitely many nonzero axial tilts. Cauchy--Schwarz and integration over $t$ give convergence to zero. A subsequence proves the assertion. We only use countably many deterministic intervals at a time.
+
+\parttitle{step}{3. One step for rare large values}
+\noindent Both signs obey (1). Use $V$ for the chosen sign, also changing $c$. Set
+\[
+ A_{s,z}(h)=\rms{\lc_s(z)}{(V-h)_+},\quad
+ \gamma=1/(4K),\quad \kappa=1/(100K),\quad \eps_R=c_0 R^{-\gamma}
+\]
+for a small $c_0>0$ depending only on $K$. For $R$ sufficiently large, $s'=R^{1/2}s$, $2s'<T$, $R'=R^{5/4}$, we claim
+\begin{align}
+ \PP\{A_{s,0}(h)>\eps_R\}\le R^{-40}
+ \quad\Longrightarrow\quad
+ \PP\{A_{s',0}(h+R^{-\gamma})>\eps_{R'}\}\le (R')^{-40}.
+ \tag{7}
+\end{align}
+Here the lower requirement on $R$ depends only on the constants of (1)--(3).
+
+\head{Ruling out two separated boxes.}
+Scale $s$ to one and call $j\in\bbZ^4$ bad if $A_j=A_{s,\sqrt s\,j}(h)>2\eps_R$. Restrict first to $|j|\le R^{1/2}$, at most $CR^2$ indices. For a pair at distance $\ge R^\kappa$, (3), the Lipschitz property of $A$ in $L^2$, and Chebyshev give joint probability at most
+\[
+                     R^{-80}+ C\eps_R^{-2}e^{-c_*R^{2\kappa}} .
+\]
+Thus except with probability $o(R^{-50})$ all the bad indices in this region lie within distance $R^\kappa$ of one of them, or there are none.
+
+\head{Controlling the height.}
+The premise of (7) and (2) imply $(c(s)-h)_+\le C$. Indeed with positive probability $A_{s,0}\le\eps_R$ while the local root mean square of $V-c(s)$ is at most $2 C_2+1$. Hence $\|A_j\|_{L^p(\PP)}\le C'_p$. Except with probability $o(R^{-50})$,
+\[
+                   A_j\le R^\kappa(1+|j|/R^{1/2})^6
+                         \quad\text{for every }j .
+\]
+Use a union bound and any fixed $p$ with $p\kappa>53$. Indeed the probability cost is at most
+\[
+ C_p R^{-p\kappa}\sum_j (1+|j|/R^{1/2})^{-6p}
+                       \le C'_p R^{2-p\kappa}.
+\]
+The moment order can be large at high contrast. For each fixed $K$ it is fixed before starting the iteration. All these estimates are uniform in $s,h$.
+
+\parttitle{weights}{3.1. How much one cluster can contribute}
+\noindent Keep the scale $s$ set to one. For $(t,x)\in [R^{1/2},2R^{1/2}]\times R^{1/4}Q$, average over $[1,2]$, conditioning at time three. By (6) the contribution to the upper bound for $(V(t,x)-h)_+$ is at most
+\[
+              C \sum_j A_j w_j,\qquad
+              w_j=\EE_x\exp(-c_*|X_{t-3}-j|^2).
+ \tag{8}
+\]
+This is used uniformly over the smooth diffusions in Section 2.1. The sum of the $w_j$ is bounded by a constant since the Gaussian lattice sum is bounded uniformly in its center.
+
+\head{Three regions.}
+Outside $|j|\le R^{1/2}$, the displacement estimate and $|x|\le R^{1/4}$ give $w_j\le C\exp(-c_*|j|^2/R^{1/2})$, decreasing $c_*$ as necessary. With the height bound of Section 3 this part of (8) is smaller than any inverse power of $R$.
+
+Inside that radius all good indices together cost at most $C_1\eps_R$. Take $c_0$ so this is at most $R^{-\gamma}/3$. In the remaining cluster choose one bad index $j_0$. Outside $B(j_0,2R^\kappa)$ the sum of its Gaussian weights before expectation is bounded by $C e^{-c_*R^{2\kappa}}$. Inside use the lattice sum bound and (4). Thus the bad contribution is at most
+\[
+ C R^\kappa\left[\left(\frac{R^{2\kappa}}{R^{1/2}}\right)^{2/K}
+                         +e^{-c_*R^{2\kappa}}\right]
+       =o(R^{-\gamma}) .
+\]
+Indeed $\kappa+(4\kappa-1)/K\le-0.95/K$. Consequently on the retained event the next box has $V\le h+R^{-\gamma}$ almost everywhere by Section 2.1. In particular the height increases by at most $R^{-\gamma}$ regardless of the sign of $h$. This uses positivity and preservation of constants to discard negative excess before applying (6). The next positive excess has zero norm. The exceptional probability is $o(R^{-50})\le(R')^{-40}$, proving (7).
+
+\head{Why the time average matters.} No pointwise density bound on the transition kernel is needed. The weighted $L^2$ estimate applies on the last short interval. The probability of a longer displacement into a cluster is estimated for the entire cluster at once.
+
+\parttitle{bound}{4. A bounded range at the entrance}
+\noindent Fix $R_0$ large and iterate
+\[
+                R_{i+1}=R_i^{5/4},\qquad s_{i+1}=R_i^{1/2}s_i.
+\]
+The cumulative increase in $h$ from (7) is at most $2R_0^{-\gamma}$ after enlarging $R_0$. Fix any target scale $u$ with $2u<T$. For each $n$ choose $s_0$ so $s_n=u$.
+
+\head{Removing a possibly divergent center.}
+Use (2) with $p\kappa>53$. Both signs at $s_0$ satisfy the premise of (7) with respective heights $\pm c(s_0)+R_0^\kappa$. Thus, with $H=R_0^\kappa+2R_0^{-\gamma}$, each of the two norms
+\[
+    \rms{\lc_u(0)}{(\pm (V-c(s_0))-H)_+}
+\]
+is at most $\eps_{R_n}$ except on an event of probability at most $R_n^{-40}$. On a common event of positive probability the root mean square of $V-c(u)$ is also at most $2C_2+1$. Hence $|c(u)-c(s_0)|\le H+2C_2+3$ deterministically. Send $n$ to infinity in the probability bounds to obtain
+\[
+              |V-c(u)|\le 2H+2 C_2+3
+                  \quad\text{almost everywhere on }\lc_u(0),\ \text{a.s.}
+\]
+For instance the positive excess beyond this new bound is at most the sum of the previous excesses. By spatial stationarity the bound holds on the whole strip, using a countable cover. The constant on the right, denoted $H_1$, is independent of $u$.
+
+\head{Propagation of the range.}
+The averaging argument of Section 2.1 preserves any constant bounds on a complete strip $[u,2u]$ for all times beyond $3u$. Fix one reference strip $[u_*,2u_*]$. For $u<u_*/4$ the bounds about $c(u)$ and $c(u_*)$ must therefore overlap, so $|c(u)-c(u_*)|\le2H_1$. Using a countable sequence $u\downarrow0$ and propagation again, $V$ is bounded on the entire domain by deterministic constants.
+
+\parttitle{seed}{5. A strict improvement with high probability}
+\noindent Let $m,M$ be the essential infimum and supremum of $V$ in probability, time and space together. Suppose $W=M-m>0$. At any scale $s$, after choosing one of the two signs, write $V$ again for the signed field and $M$ for its upper endpoint. We can choose the sign so
+\[
+                    \EE\int_{\lc} (M-V_{s,0})\ge W/2 .
+\]
+This follows by adding the two deficits. We first show that with probability at least $p_0>0$ there is a deficit throughout a small box in the averaged sense below.
+
+\head{A fixed test for each scale.}
+Normalize $s=1$ and use scaled coordinates. For some fixed $l=1/N$, $N\in\mathbb N$, and a deterministic interval $I=[a,a+l^2]\subset[1,2]$ which can depend on $s$ and the chosen sign, we have
+\[
+ D_z=\rms{I\times(z+lQ)}{(V-(M-W/8))_+},\qquad
+                    \PP\{D_z\le\delta_0\}\ge p_0 .
+ \tag{9}
+\]
+Here $\delta_0>0$ can be chosen arbitrarily small before fixing $l$. The assertion holds at every $z$ with the same interval.
+
+Partition $\lc$ into boxes of spatial side $l$ and time length $l^2$. Choose a box uniformly and independently. Its average deficit lies in $[0,W]$ and has expectation at least $W/2$, so is at least $W/4$ with probability at least $1/3$. By Poincar\'e on each box, the expected averaged squared fluctuation about the box mean is at most $Cl^2$ by (2). Take $l$ small so that exceeding $\delta_0^2$ costs at most $1/6$. On the intersection $D_z\le\delta_0$. Some deterministic box works with $p_0=1/6$. Use stationarity to translate it.
+
+\head{Using that box.} Start the reverse diffusion at time $a+2l^2$ within distance $l$ of $z$. Its average probability over $I$ of being in $z+lQ$ is at least $c_1>0$ by (5) on the ball of radius $l/2$. The excess above $M-W/8$ on the box costs at most $C_1 D_z$ by (6), and $V\le M$ elsewhere. Fix $\delta_0$ so $2C_1\delta_0\le c_1W/16$. If $D_z\le2\delta_0$, the conditional average of $V$ is at most $M-c_1W/16$.
+
+\parttitle{improve}{5.1. Deficit boxes across a large region}
+\noindent Set $B=2K+1$ and choose $\beta>0$ so $2B\beta<\gamma$ and $\beta<1/4$. For large $R$ put $H=R^\beta$, keeping the coordinates of Section 5. Except with probability $o(R^{-40})$,
+\[
+ \text{every }y\in B(0,R^2)\text{ has some }z\text{ with }
+                    |y-z|\le H,\quad D_z\le2\delta_0 .
+ \tag{10}
+\]
+
+\head{Finding a deficit.}
+Cover $B(0,R^2)$ by at most $CR^8$ balls of radius $H/3$. Within each choose at least $cH^2$ and at most $CH^2$ centers separated by $\sqrt H$. For all centers in one ball apply (3) to the restrictions on the full unit boxes. The small-box norm changes by at most $l^{-3}$ times the full-box error in $L^2$. By (9) and independence of the copies, failure to find any $D_z\le2\delta_0$ has probability at most
+\[
+                (1-p_0)^{c H^2}+ C H^2 l^{-6}\delta_0^{-2}e^{-c_* H}.
+\]
+A union bound proves (10).
+
+\head{Averaging at a later scale.}
+Take $(t,x)\in[R^2,2R^2]\times RQ$ with this strip in the domain. In reverse time the position at physical time $H^2$ lies in $B(0,R^2)$ with probability at least $1/2$ by displacement. From every such position the probability of reaching the ball of radius $l$ around a corresponding $z$ at time $a+2l^2$ is at least $c_l H^{-2B}$ by (5), taking $A=2$.
+ Use the finite list of centers in (10) with any deterministic tie rule. The last average over $I$ now has the fixed deficit of Section 5 on reaching that ball. On its complement it never exceeds $M$. All estimates are uniform in the smooth approximations of Section 2.1. Hence on (10) we obtain
+\[
+                V\le M-c_2 R^{-2B\beta}
+          \quad\text{a.e. on } [R^2,2R^2]\times RQ . \tag{11}
+\]
+The positive constant $c_2$ is uniform in $s$ and in the choice of sign. The deficit decays more slowly than the total height spent in (7) starting at $R_0=R$.
+
+\parttitle{rigid}{6. Collapse of the range}
+\noindent Return to original coordinates. Fix $R_0$ so large that (7), (10)--(11) apply, the exceptional probability in (10) is at most $R_0^{-40}$, and
+\[
+               d_* = c_2 R_0^{-2B\beta}-2 R_0^{-\gamma}>0 .
+\]
+This choice is made once, regardless of the terminal scale $u$ or the number of steps $n$.
+
+\head{Iteration from a smaller scale.}
+Fix $0<3u<T$. Choose the sequence of $s_i$ as in Section 4 ending at $s_n=u$. Apply Sections 5--5.1 at scale $s=s_0/R_0^2$ and $R=R_0$. Equation (11) supplies the premise of (7) on the box at scale $s_0$, with height $M-c_2R_0^{-2B\beta}$ for the chosen sign. Along an infinite subsequence the same sign is chosen. Iterating (7) gives, for that sign,
+\[
+             \PP\{ A_{u,0}(M-d_*)>\eps_{R_n}\}\le R_n^{-40}.
+\]
+The norm inside the event is the same random variable for all these $n$. Send $n$ to infinity. By stationarity the entire strip has the improved bound almost surely. It propagates to every later time beyond $3u$, in the almost-everywhere sense of Section 2.1.
+
+Take $u$ decreasing to zero along a sequence retaining one sign. Its upper endpoint has decreased by at least $d_*$ throughout the domain, contradicting the definition of that endpoint. We conclude $W=0$, proving Theorem A. \hfill$\square$
+
+\head{Content of the argument.}
+The separation assumption enters twice. It squares a tail probability for separated pairs in Section 3 and produces a dense family of deficit boxes in Section 5.1. Neither argument conditions the coefficient on a partial realization of the noise. Once the event about boxes is verified, the averaging estimate is valid for any choice of coefficient. The scale change $s\mapsto R^{1/2}s$ in (7) is much smaller than the initial jump $s\mapsto R_0^2s$ in (11).
+
+\parttitle{test}{7. A stability test for a charge and its flux}
+\noindent We now use a different scaling for $P,F$, two real, jointly spatially stationary random fields on $0<t<\infty$. Write
+\[
+ \scal P(u,x)=sP(su,z+\sqrt s\,x),\qquad
+ \scal F(u,x)=sF(su,z+\sqrt s\,x).
+\]
+Use the previously defined norm $\|\cdot\|_{p,q}$ on $\lc$. Suppose
+\begin{align}
+    P_t&=\Delta F,\qquad P(0)=0,\tag{12}\\
+    \|\scal P\|_{p,2}+\|\scal F\|_{p,2}&\le C_p,\qquad 2\le p<\infty,\tag{13}\\
+ \|\scal P-(P')^{[s,z]}\|_{2,q}
+       +\|\scal F-(F')^{[s,z]}\|_{2,q}
+                    &\le C e^{-c_*L^2},\qquad L\ge8 .\tag{14}
+\end{align}
+Here (12) is distributional with zero trace in probability against smooth compactly supported spatial tests. The fields are functions of spatial white noise. The prime in (14) resamples the exterior of $B(z,L\sqrt s)$. One fixed $1\le q\le2$ suffices. The inequalities are uniform in all $s,z$. Define $d_K(p,f)$ as the distance of $f$ from the closed interval with endpoints $p,Kp$.
+
+\head{Theorem B.}
+For any sequence of such pairs with uniform constants and
+\[
+        \sup_{s,z}\|d_K(\scal P,\scal F)\|_{2,2}\longrightarrow0,
+\]
+we have $\sup_{s,z}\|\scal P\|_{2,2}\to0$ and likewise for $F$. In particular if $F=bP$, $1\le b\le K$, the only pair satisfying the hypotheses is zero.
+
+\head{Finite time version.} For pairs on $0<t<4$ with $\EE P=0$ assume the bounds and the small error only for $s<2$. Then the conclusion holds on $\lc$ itself. In this version the proof below omits the dilation of a counterexample. All compactness arguments take place on $0<t<4$. In (15) center at one before any change of units.
+
+\head{Proof plan.}
+Build the field with $\Delta V=P$, $V_t=F$, including its spatially constant part. Its centered version will have scale-uniform bounds. Then take a compactness limit, using a product identity to retain the scalar equation and its dissipation. Apply Theorem A to this limit. All constants in these arguments may depend on the bounds in (13)--(14).
+
+\parttitle{primitive}{8. Constructing the potential locally}
+\noindent On the full time interval the spatially constant mean of $P$ is constant in time by (12) and vanishes by (13) at large scales. In the finite version its vanishing is assumed. Put $\bar F(t)=\EE F(t,x)$ and $G=F-\bar F$. Let $T_h$ be convolution with $p_h(x)=(4\pi h)^{-2}e^{-|x|^2/(4h)}$. We will use
+\[
+       V(t)=c(t)+\int_0^t T_h G(v)\dd v-\int_0^h T_w P(t)\dd w,
+       \qquad c(t)=\int_1^t\bar F(v)\dd v,\quad h>0 .
+ \tag{15}
+\]
+We justify the improper integral, independence of $h$ and the claimed equations. The bound on $c$ in Section 1 follows by scaling from (13).
+
+\head{A spatial averaging estimate.}
+For $0<v\le1$, any subinterval $I\subset[v,2v]$ and fixed smooth rapidly decreasing $f$,
+\[
+          \left\|\int_I\!\!\int G(t,y) f(y)\dd y\dd t
+                       \right\|_{L^2(\PP)}\le C_f v .\tag{16}
+\]
+Partition into cubes $\sqrt v(j+Q)$. Each term has $L^p(\PP)$ norm at most $C_p v^2 d_j$ where $d_j=\sup_{\sqrt v(j+Q)}|f|$, by (13). For a separated pair of cubes replace both fields by independent copies, keeping the local noises within a third of the distance. By (14) and Cauchy--Schwarz the covariance is at most
+\[
+        C v^4 d_i d_j e^{-c_*|i-j|^2}.
+\]
+Enlarge $C$ for nearby cubes. The sum is at most $C v^4\sum_j d_j^2\le C_f^2 v^2$. This also proves (16) for bounded measurable tests with the same decay.
+
+The crude $L^{2p}$ estimate by direct summation is $O_p(1)$. Interpolation gives a summable power $v^{1/(p-1)}$ for every finite $p\ge2$. Both estimates are uniform under translations of the test, by shifting the grid. Apply to the heat kernel and its derivatives for $h$ in compact subsets of $(0,\infty)$. This constructs the first integral in (15) in all local $L^p$ norms, with its derivatives in space and $h$. The second integral exists locally in space-time $L^2$ by (13).
+
+\parttitle{inherit}{8.1. Localization passes to the potential}
+\noindent Integrating (12) on compact spatial tests and using (16) on their Laplacians gives $P(t)=\Delta\int_0^t G(v)\dd v$ distributionally. Indeed the initial term vanishes in probability and the integral converges in $L^2(\PP)$ on the tests. The identity extends to Schwartz tests by cutoff approximation using (16) and (13) on positive strips. Consequently
+\[
+             T_h P(t)=\Delta\int_0^t T_h G(v)\dd v.
+\]
+This makes the $h$ derivative of (15) zero. Taking $\Delta$ gives $\Delta V=P$, and a time derivative gives $V_t=F$ since $\int_0^h T_w\Delta F\dd w=T_h F-F$. These calculations are distributional on positive strips, using the heat identity on tests.
+
+\head{Bounds at a given scale.}
+Take $h=s$ on $\lc_s(z)$ and scale to $s=1,z=0$. The field $V_{s,z}-c(s)$ is exactly (15) in these units for $\scal P,\scal F$, with $h=1$. Equation (16) and interpolation bound the first integral in $\|\cdot\|_{p,2}$. For the second, use Minkowski for spatial translations of $P$, then integrate the heat kernels of mass one. Thus (2) holds, including the derivatives by $V_t=F$, $\Delta V=P$ and interior spatial integration by parts with a cutoff on a slightly larger cube. The spatial Hessian has a local $L^2$ bound as in Section 2.1.
+
+\head{Exterior resampling.}
+Measure lengths in units $\sqrt s$ and times in units $s$. Under this change the spatial heat kernel carries the factor $s^{-2}$ and the space-time volume carries $s^3$, as required for the scaling in Section 7. On the unit box resample outside radius $L$. In the first integral sum the changes in a strip $[v,2v]$ using the grid in (16). Within distance $L/2$ each term costs at most $C v^2 d_j e^{-c_*L^2/v}$ in $L^2(\PP)$, using (14). Indeed compare the two noises with a common third noise retaining only a ball of radius $L/3$ about the grid center, filling the rest independently of both. Outside, the Gaussian test pays $C e^{-c_*L^2}$ after summation. Constants allow for bounded $L$. Take the smaller of this bound and $Cv$ from (16), then the geometric mean. The resulting dyadic sum costs $Ce^{-c_*L^2}$, with a reduced exponent.
+
+\parttitle{compact}{9. Compactness on positive strips}
+\noindent For the second integral in (15) use Minkowski on the translated unit cubes. Translations of length at most $L/2$ allow (14) with radius $L/3$, again using the third noise. The remaining heat kernel mass is exponentially small uniformly in $0<w\le1$. Together the two integrals give a resampling error $Ce^{-c_* L^2}$ in $\|\cdot\|_{2,q}$ for $V$. For the first one, use whole early strips plus $[1,t]$ in (16) for each $1\le t\le2$ and integrate in $t$.
+
+On the five-dimensional unit box (2) gives a uniform $\|\cdot\|_{2,10/3}$ bound on $V-c(1)$ by the ordinary $H^1$ Sobolev inequality, also after resampling. Interpolation in space-time and H\"older in probability give the exponential bound in $\|\cdot\|_{2,2}$. This proves (3) at every scale.
+
+\head{A possible sequence of counterexamples to Theorem B.}
+By parabolic scaling and translation assume $\|P_n\|_{2,2}\ge d>0$ on $\lc$. The hypotheses are invariant under this change, with the corresponding dilation and translation of the underlying white noise. Choose the additive constants by (15), so $c_n(1)=0$. The $c_n$ are bounded in $H^1$ on compact time intervals. Pass to a subsequence converging locally uniformly to $c$.
+
+By (2) and compactness of $H^1$ into $L^2$ on bounded cylinders, the laws of $V_n$ are tight in $L^2_{\rm loc}$ on positive strips. The fields $P_n,F_n$ and spatial Hessians of $V_n$ are bounded in probability in local $L^2$, and hence tight in $H^{-1}$ on the same bounded cylinders. Include their local $L^2$ norms on a countable exhaustion as real coordinates. Take a joint subsequential limit and use a Skorokhod representation for these countably many separable metric coordinates. Distributional identities identify the limits on overlaps.
+
+Almost surely, locally on these strips, $V_n\to V$ strongly in $L^2$, and $P_n,F_n$ converge weakly in $L^2$ to $\Delta V,V_t$, since their norms are now locally bounded along the sequence. Spatial gradients converge strongly in local $L^2$ by integration by parts on $V_n-V$ with a cutoff. The limit retains spatial stationarity and (2) by lower semicontinuity.
+
+\parttitle{product}{10. Passing the scalar constraint}
+\noindent For each fixed finite list in (3) the relevant couplings are tight in the product of the strong $L^2$ spaces by their marginals. A weak limit of couplings gives the same estimate by lower semicontinuity, and the independent marginals remain a product. Separate extractions for different lists are allowed.
+
+\head{The product.}
+For any smooth compactly supported $\chi\ge0$ on a positive strip,
+\[
+ \int\chi P_n F_n
+  =\tfrac12\int\chi_t|\nabla V_n|^2
+                 -\int F_n\,\nabla\chi\cdot\nabla V_n
+    \ \longrightarrow\ \int\chi\,\Delta V\,V_t .
+ \tag{17}
+\]
+For a smooth field integrate $\int\chi(\Delta V_n)(V_n)_t$ by parts first in space, then in time. Mollification on a neighborhood of the support proves the identity at the stated regularity. Use the strong convergence of the gradients and weak convergence of $F_n$.
+
+Let $e_n=d_K(P_n,F_n)$. On each compact cylinder $e_n$ tends to zero in mean square by a finite cover using Theorem B's small-error hypothesis. Include these norms in the representation, or pass to a further subsequence with almost sure convergence to zero on the exhaustion. Projection onto the interval gives
+\[
+    F_n^2+K P_n^2-(K+1)P_nF_n
+                     \le (K-1)|P_n|e_n+e_n^2 .
+\]
+Use (17), lower semicontinuity of the two squares and Cauchy--Schwarz. The limit satisfies $(V_t-\Delta V)(V_t-K\Delta V)\le0$ almost everywhere. Thus (1) holds with $b=V_t/\Delta V$ off the zero set and $b=1$ elsewhere.
+
+\head{Excluding lost mass.}
+By Theorem A the limit is constant. Equation (17) with $\chi$ equal to one on $\lc$ and the last quadratic inequality now give $P_n,F_n\to0$ strongly in $L^2(\lc)$ almost surely. By (13) with $p=4$ the squared norms are uniformly integrable. This contradicts the chosen lower bound $d$. If only $F_n$ were large, use $|F_n|\le K|P_n|+e_n$. This proves Theorem B. \hfill$\square$
+
+\head{Checks.}
+The companion arithmetic and Lean files check selected algebraic implications. Their scope excludes the kernel, regularity, probability and compactness arguments.
+\end{document}
