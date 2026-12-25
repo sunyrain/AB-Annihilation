@@ -7,7 +7,7 @@ authors:
     given-names: Jiangjie
     orcid: "https://orcid.org/0009-0002-3658-4733"
     affiliation: "Department of Chemical Engineering, Tsinghua University"
-version: "2026.12.17"
+version: "3"
 repository-code: "https://github.com/sunyrain/AB-Annihilation"
 license: CC-BY-4.0
 keywords:
@@ -25,6 +25,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-3658-4733"
       affiliation: "Department of Chemical Engineering, Tsinghua University"
   year: 2026
-  doi: "10.5281/zenodo.25236620"
-  url: "https://doi.org/10.5281/zenodo.25236620"
-  notes: "Concept DOI for the preprint series. Specify the version DOI when citing a particular deposit and the Git commit for this source snapshot."
+  doi: "10.5281/zenodo.25628189"
+  url: "https://doi.org/10.5281/zenodo.25628189"
+  notes: "Version 3 includes a separate heat-potential addendum. Cite the Git commit for this source snapshot."

@@ -1,5 +1,9 @@
 # 两种粒子的湮灭，临界维数究竟还差哪一步
 
+**2026 年 12 月 25 日第三版**　[主文](../AB-Annihilation.pdf) · [增补证明](2026-12-25/AB-heat-potential-addendum.pdf) · [复算](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628189)
+
+主文第 14 条定理改引增补定理 1。三维下，$0<|r|\le1/100$ 时归一化振幅差超过 $r^2/200$，$1/100<|r|\le1/75$ 时超过 $r^2/1000$。12 月 20 日的研究稿已经给出前一区间上较弱的 $r^2/1000$。增补第 3、4 节另给热势算子的谱和精确范数。数值核验依赖旧稿列出的积分输入，解析推导仍待独立审读。一般对比度下的符号与四维一般唯一性仍未解决。以下保留早期审读。
+
 [项目首页](../README.md) · [研究笔记](README.md) · [正文](../source/main.tex) · [五页导读](../supplement/AB-Annihilation-Guide.tex) · [前一轮能量稿](Entrance-Energies.tex) · [验证记录](verification/README.md)
 
 2026 年 12 月 18 日，12 月 20 日增补扩散比、接触几何与释放时间 · [原稿版本 2bafa93](https://github.com/sunyrain/AB-Annihilation/tree/2bafa9395398ac59062ea3e74133c8aa19ebfea8) · 本次审读和补充稿由 OpenAI Codex 协助整理，新增论证尚待独立审阅。

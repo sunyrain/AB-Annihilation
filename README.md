@@ -1,11 +1,15 @@
 # Density asymptotics for two-species annihilation with unequal diffusivities
 
 **Jiangjie Qiu**<br>
-Department of Chemical Engineering, Tsinghua University · 16 December 2026 · Awaiting independent peer review
+Department of Chemical Engineering, Tsinghua University · 25 December 2026 · Awaiting independent peer review
 
 [Paper · 59 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf) · [Zenodo series](https://doi.org/10.5281/zenodo.25236620)
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
+
+**Version 3 · [Heat-potential spectrum and finite-contrast comparison](research/2026-12-25/AB-heat-potential-addendum.pdf)** · [Proof scope and executable checks](research/2026-12-25/README.md) · [Zenodo v3](https://doi.org/10.5281/zenodo.25628189) · [Earlier v2](https://doi.org/10.5281/zenodo.25314881)
+
+Theorem 14 of the main paper now cites the separate addendum for the wider range. In dimension three the normalized amplitude exceeds the Lee–Cardy prediction by more than $r^2/200$ for $0<|r|\le1/100$ and by more than $r^2/1000$ for $1/100<|r|\le1/75$. The addendum also identifies the spectrum of the heat-potential operator and derives exact norm formulas in dimensions one to three.
 
 **Each reaction removes two particles. What determines how many remain?**
 
@@ -85,13 +89,13 @@ R(r)=\frac{c_3(D_A,D_B)}{c_3(\bar D,\bar D)}
 
 ![The Lee–Cardy value 0.15625 and the certified interval from 0.1712 to 0.199, with both endpoints excluded.](docs/figures/coefficient.svg)
 
-The certified interval **$0.1712<\kappa<0.199$** puts the coefficient more than $0.01495$ above $5/32$. To compare the amplitudes at nonzero contrast, [Section 11.5](source/contrast.tex) controls the remainder separately and gives
+The certified interval **$0.1712<\kappa<0.199$** puts the coefficient more than $0.01495$ above $5/32$. To compare the amplitudes at nonzero contrast, [Section 11.5](source/contrast.tex) gives the original estimate retained in equation (56)
 
 $$
  R(r)-R_{\mathrm{LC}}(r)>r^2/500\qquad(0<|r|\le 10^{-3}).
 $$
 
-The comparison at arbitrary contrast remains open.
+See [Theorem 1 of the addendum](research/2026-12-25/AB-heat-potential-addendum.pdf) for the improved bounds above. The comparison at arbitrary contrast remains open.
 
 ## Reading the proof
 
@@ -163,7 +167,7 @@ The [18 December draft](research/Critical-Bands.pdf) proposes an explicit suffic
 
 The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 
-In dimension three the [comparison draft](research/output/pdf/Contrast-Gap.pdf) extends the explicit Lee–Cardy comparison to $0<|r|\le 1/100$, where it proposes $R(r)-R_{\rm LC}(r)>r^2/1000$. The sharper manuscript bound $r^2/500$ on $0<|r|\le1/1000$ still applies. Both estimates concern values. The radius for a derivative of fixed sign remains qualitative.
+The [20 December comparison](research/output/pdf/Contrast-Gap.pdf) reached $1/100$ with lower bound $r^2/1000$. The [version 3 addendum](research/2026-12-25/AB-heat-potential-addendum.pdf) strengthens the bound on that interval and extends the comparison to $1/75$. These inequalities concern values of the amplitude. A uniform sign for its derivative on the extended interval has not been established.
 
 ## Reproduce the bounds
 

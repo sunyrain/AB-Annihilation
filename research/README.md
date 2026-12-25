@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Version 3 addendum · 25 December 2026
+
+[The heat-potential spectrum and a wider contrast gap](2026-12-25/AB-heat-potential-addendum.pdf) · [Source](2026-12-25/AB-heat-potential-addendum.tex) · [Numerical checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628189)
+
+Sections 3–4 identify the weighted shift model on each positive Wiener chaos and give the spectrum and exact norm formulas. Theorem 1 gives the finite-contrast comparison through $1/75$ using the indicated particle-limit and numerical inputs from version 2. Earlier research drafts below retain their original bounds.
+
 ## Dimensions one to three
 
 The [subcritical response draft](output/pdf/Subcritical-Response.pdf) gives local $C^{1,\delta}$ dependence on both positive diffusivities for the charge on common noise and the balanced density amplitude $c(a,b)$. The expected gain $(a-b)c(a,b)/(1-d/4)$ increases in $a$ and decreases in $b$, both strictly. For $c$ itself the two partial derivatives are strictly negative near the diagonal. In three dimensions $R''(0)=2\kappa$ and the difference from the Lee–Cardy prediction increases strictly for sufficiently small positive contrast. The infinite-ratio limit has a Brownian stopping representation, with error $O(N^{-1/4}\sqrt{\log(2N)})$ for $N$ equal time steps. Its sign relative to the prediction is open.

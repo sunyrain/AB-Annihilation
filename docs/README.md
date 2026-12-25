@@ -1,5 +1,7 @@
 # Reproducing the paper
 
+**Version 3.** The proof of the wider interval in Theorem 14 and its numerical checks are in the [separate addendum](../research/2026-12-25/README.md). Run its local verification program from that directory. The root verifier checks file integrity for these additions. The earlier formal checks do not cover the new results.
+
 [Paper](../AB-Annihilation.pdf) · [Overview](../README.md) · [Citation](../CITATION.cff)
 
 The interval calculation bounds the three-dimensional small-contrast coefficient. Lean checks selected implications, including the comparison of coefficients from the stated inputs. The probabilistic limit and PDE arguments require separate review.

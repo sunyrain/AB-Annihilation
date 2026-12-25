@@ -1,0 +1,997 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{link}{HTML}{164658}
+\hypersetup{colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,
+ pdftitle={The heat-potential spectrum and a wider contrast gap in two-species annihilation},
+ pdfauthor={Jiangjie Qiu},
+ pdfsubject={Research addendum, 25 December 2026. Preprint awaiting independent peer review. CC BY 4.0.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Heat potentials and the three-dimensional annihilation amplitude}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\mini}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\LC}{R_{\mathrm{LC}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\D}{\Delta}
+\newcommand{\Ga}{\Gamma_{\mathrm E}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.04}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The heat-potential spectrum and a wider\\[3pt]
+contrast gap in two-species annihilation\par}
+\vspace{6pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 25 December 2026 \quad$\cdot$\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small\itshape \href{https://doi.org/10.5281/zenodo.25628189}{Version 3 addendum}
+to the \href{https://doi.org/10.5281/zenodo.25314881}{version 2 preprint}
+\quad$\cdot$\quad Awaiting independent peer review\par}
+\end{center}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
+In dimensions one to three we identify the Laplacian of the heat potential on each
+positive Wiener chaos with a weighted shift after an affine change of operator.
+This gives its spectrum, resolvent norm and exact norms of all affine combinations.
+In three dimensions a comparison over bounded multipliers bounds the annihilation
+amplitude from below. Subtraction of the spatial tangent at a sign change cancels a
+first-order loss. Together with a second Gaussian derivative estimate, this enlarges
+the contrast interval on which the Lee--Cardy prediction is strictly too small.\par\endgroup
+
+\section{The comparison and its scope}
+Each particle of species $i=A,B$ jumps to each nearest neighbour in $\mathbb Z^3$ at rate
+$D_i>0$. Opposite particles at the same site annihilate instantly or at a fixed positive
+rate per pair. For balanced initial counts that are independent and identically distributed
+across sites, write $v>0$ for the initial charge variance. Assume finite second moment of
+the total count after any immediate cancellation. The density of either species is
+asymptotic to $\sqrt v\,c_3(D_A,D_B)t^{-3/4}$ by \cite[Theorem 1]{Q}. Put
+\[
+ \bar D=(D_A+D_B)/2,\qquad r=\frac{D_A-D_B}{D_A+D_B},\qquad
+ R(r)=\frac{c_3(D_A,D_B)}{c_3(\bar D,\bar D)}.
+\]
+The prediction for the normalized amplitude, in the convention of \cite[(48)]{Q}
+with the initial parameter corrected as in \cite{LC,err}, is
+\[
+ \LC(r)=\left[\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}\right]^{1/2}.
+\]
+Both ratios are even and have value one at zero.
+
+\begin{theorem}[Finite-contrast comparison]\label{thm:gap}
+For the balanced three-dimensional model above,
+\begin{equation}\label{eq:gap}
+ \boxed{\quad\frac{R(r)-\LC(r)}{r^2}>
+ \begin{cases}
+  1/200 & 0<|r|\le1/100,\\
+  1/1000 & 1/100<|r|\le1/75.
+ \end{cases}\quad}
+\end{equation}
+\end{theorem}
+Version 2 gives $1/500$ through $1/1000$ \cite[(56)]{Q}. The 20 December
+research note \cite{gap} gives $1/1000$ through $1/100$ and already proves three
+sharp heat bounds and the multiplier comparison. We include proofs of those facts.
+The operator model below is independent of numerical estimates. The amplitude
+argument uses the particle limit, the mild equation and the specified estimates from
+\cite{Q}. The sign at arbitrary contrast remains open.
+
+\newpage
+\section{The exact heat-potential norm}
+Use $\bar D=1$ by changing time. Let $\wh$ be real spatial white noise on $\R^3$,
+$P_t=e^{t\D}$ and $p_t$ its kernel. A variable $F\in\cH=L^2(\wh)$ represents the field
+\[
+ f_t(x)=t^{-3/4}F(\wh_{t,x}),\qquad
+ \wh_{t,x}(\psi)=t^{-3/4}\wh\big(\psi((\cdot-x)/\sqrt t)\big).
+\]
+A multiplier uses the same convention without the prefactor in $f_t$. Thus products
+are always formed at a common time and point. We identify $f$ with $f_1(0)=F$ and
+write $\|f\|=\|F\|_2$. All spatial integrations by parts in expectation use stationarity,
+or equivalently expectation per unit volume. Set
+\begin{equation}\label{eq:pot}
+ v(t)=\int_0^t P_{t-s}f_s\dd s,\qquad Tf=\D v,\qquad Cf=\partial_t v=(I+T)f .
+\end{equation}
+Here and below a derivative in \eqref{eq:pot} denotes the corresponding scaling field.
+\begin{theorem}[Sharp bound]\label{thm:sharp}
+On $\cH$,
+\begin{equation}\label{eq:norm}
+ \|f\|^2\ge\|Cf\|^2+\|Tf\|^2-\tfrac23\|Cf\|\|Tf\|,
+ \qquad \|C\|=\|T\|=q:=3/\sqrt8.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take a polynomial in finitely many white-noise coordinates with smooth compactly
+supported kernels. These are dense, and positive-time derivatives are defined in mean
+square. The input norm at time $s$ is $s^{-3/4}\|f\|$, integrable at zero. Writing $v$
+without a time argument for $v(1,0)$, scaling gives
+\[
+ \E v(t,0)^2=t^{1/2}\E v^2,\qquad
+ \E|\nabla v(t,0)|^2=t^{-1/2}D_0,\quad D_0=\E|\nabla v(1,0)|^2.
+\]
+Differentiate at time one and integrate in space by parts to get
+\[
+ \ip{Cf}{v}=\|v\|_2^2/4,\qquad
+ \ip{Cf}{Tf}=D_0/4,\qquad \ip{v}{Tf}=-D_0 .
+\]
+Hence $\|Cf-v/2\|_2=\|Cf\|$ and $\ip{Cf-v/2}{Tf}=3D_0/4$.
+Cauchy--Schwarz and $\|f\|^2=\|Cf-Tf\|^2$ give the inequality. Completing the
+square in each variable gives both upper bounds. Extend by density. Since
+$\|v(t,0)\|_2\le4t^{1/4}\|f\|$, the extensions remain the distributional derivatives
+of the heat potential. In particular $T$ agrees with the bounded cutoff limit of
+\cite[(51)]{Q}, by agreement on the dense class.
+
+For equality, let $\Lambda=(-\D)^{1/2}$ and take
+\[
+ v(t)=\sqrt t\,P_{bt}\Lambda^{-1}\wh,\qquad f_t=\partial_t v(t)-\D v(t),
+ \qquad b>0 .
+\]
+The squared multiplier $|\xi|^{-2}$ is locally integrable in three dimensions.
+The field $f$ has the prescribed scaling and $\|v(t,0)\|_2=O(t^{1/4})$, so the heat
+formula from zero recovers $v$. The differentiated identities above apply directly.
+Now $Cf-v/2=bTf$, giving equality in the inequality and $\|Cf\|=b\|Tf\|$.
+The choices $b=1/3$ and $b=3$ attain the norms of $T$ and $C$, respectively.
+\end{proof}
+These extremizers establish sharpness on the whole space. The norm on a restricted
+class of physical inputs could be smaller.
+
+\newpage
+\section{A shift model on every positive Gaussian degree}
+In dimension $d=1,2$ or $3$ replace the exponent $3/4$ in the lift by $d/4$ and work
+on the complexification of $\cH$. Use $J=I+2T=C+T$ and $p=2-d/2$. A copy of an
+operator below may carry an arbitrary multiplicity Hilbert space.
+\begin{theorem}[Spectrum and powers]\label{thm:shift}
+On each homogeneous Wiener chaos of degree $n\ge1$, $J$ is a direct sum of copies
+of multiplication by $z$ on the analytic Hilbert space with reproducing kernel
+$(1-z\overline w)^{-p}$ on the unit disk. On the whole space one has
+\[
+ \operatorname{spec}(T)=\{\lambda:|1+2\lambda|\le1\},\qquad
+ \|J^k\|=
+ \begin{cases}
+  1 & d=1,2,\\
+  \sqrt{4^k/\binom{2k}k} & d=3
+ \end{cases}\quad (k\ge0).
+\]
+\end{theorem}
+\begin{proof}
+Represent the $n$th chaos by its symmetric Fourier kernel
+$F(\xi_1,\ldots,\xi_n)$ with Lebesgue measure, absorbing the constant of isometry.
+This identification follows by sending products of normalized Hermite polynomials
+to normalized symmetrized tensors in the one-particle Fourier space.
+The translation frequency is $\eta=\sum_i\xi_i$. At $x=|\eta|^2$ the operator is
+\[
+ (TF)(\xi)=-x\int_0^1 e^{-(1-s)x}s^{d(n-1)/4} F(\sqrt s\,\xi)\dd s.
+\]
+Indeed dilation of each white-noise coordinate contributes $s^{d/4}$, and the
+lift contributes $s^{-d/4}$. Use the direction of $\eta$ and the remaining $n-1$
+relative frequencies divided by $\sqrt x$ as variables $\theta$. For instance one can
+take the scaled deviations from $\eta/n$ with their sum zero. By polar coordinates
+the measure is a constant times $x^{dn/2-1}\dd x\,\dd\theta$. The permutation
+condition acts on $\theta$ alone. The exceptional plane $\eta=0$ is null.
+Writing $H(x,\theta)=x^{d(n-1)/4}F(\xi)$ leaves measure $x^{1-p}\dd x\,\dd\theta$.
+In each copy the substitution $y=sx$ gives
+\[
+ (TH)(x)=-\int_0^x e^{-(x-y)}H(y)\dd y .
+\]
+These identities may first be taken on smooth compactly supported kernels away from
+$\eta=0$. The convolution there is square integrable and the calculation below gives
+the bounded extension. The time integral without the Laplacian is continuous from
+the input norm into local mean square, so the extension still represents \eqref{eq:pot}.
+
+The Laplace transform $\int_0^\infty e^{-\zeta x}H(x)\dd x$ is injective for
+$\Re\zeta>0$ by Fourier uniqueness after exponential damping. With the transported
+norm its kernel is $\Ga(p)(\zeta+\overline\omega)^{-p}$ by the gamma integral.
+Here $\Ga$ denotes Euler's gamma function. The convolution makes $J$ multiplication
+by $z=(\zeta-1)/(\zeta+1)$. Substitution of $\zeta=(1+z)/(1-z)$ and multiplication
+of the transform by $2^{p/2}/[\sqrt{\Ga(p)}(1-z)^p]$ give the asserted disk kernel.
+Use the branch positive at zero. The kernel determines the space since point
+evaluation vectors span a dense subspace.
+\newpage
+The monomials $\sqrt{(p)_j/j!}\,z^j$ form an orthonormal basis by the binomial
+series, where $(p)_j$ denotes the rising factorial. Thus the weights of $J$ are
+$\sqrt{(j+1)/(j+p)}$. Products of $k$ consecutive weights have supremum one
+for $p\ge1$ and attain their maximum at $j=0$ for $p=1/2$. This gives the formula
+for powers, including the constant chaos on which $J=I$. The spectral radius is
+one, and the adjoint has every point in the open disk as an eigenvalue by point
+evaluation. This proves the spectral assertion.
+\end{proof}
+
+\section{Exact affine and resolvent norms}
+For complex $a,b$ set $h=\Re(a\overline b)$ and define
+\[
+ K=\frac{9(|a|^2+|b|^2)+2h}{8},\qquad
+ \Lambda_\pm(a,b)=\tfrac12\big(K\pm\sqrt{K^2-4h^2}\big).
+\]
+\begin{theorem}\label{thm:pencil}
+For all $a,b$ and for $t=|1+2\lambda|>1$,
+\[
+\begin{array}{c|cc}
+ & d=1,2 & d=3\\ \midrule
+ \|aC+bT\| & (|a-b|+|a+b|)/2 & \sqrt{\Lambda_+(a,b)}\\[2pt]
+ \|(\lambda I-T)^{-1}\| & 2/(t-1)&
+  2/\sqrt{\Lambda_-(t-1,-t-1)}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+On each positive chaos the shift is invariant up to unitary equivalence under
+rotation. For $aC+bT=((a-b)I+(a+b)J)/2$ the norm therefore depends only on
+$|a-b|,|a+b|$. The same quantities determine $K,h$ and permit a real choice of
+$a,b$. Constants contribute $|a|$, already bounded by the disk supremum.
+For $d=1,2$ the contraction bound and the spectrum give equality for both entries,
+using the geometric series for the inverse.
+
+For real $a,b$ in dimension three write $x=\|Cf\|$, $y=\|Tf\|$ and
+$D=\Re\ip{Cf}{Tf}$. The second section gives $0\le D\le xy/3$, also on
+complex inputs by separating real and imaginary parts. The squared norm ratio is
+\[
+ \frac{a^2x^2+b^2y^2+2abD}{x^2+y^2-2D}.
+\]
+At fixed $x,y$ its extrema occur at the endpoints in $D$. At $D=0$ it lies
+between $a^2,b^2$. At $D=xy/3$ the unconstrained generalized eigenvalues are
+precisely $\Lambda_\pm$, bracketing $a^2,b^2$. The upper one has a nonnegative
+eigenvector since $\Lambda_++ab\ge0$. More explicitly the off-diagonal entry
+of the numerator matrix minus $\Lambda_+$ times the denominator matrix is
+$(ab+\Lambda_+)/3$. The equality family of Section 2 realizes every positive
+ratio $x/y$ at $D=xy/3$, with limiting ratios allowed. Its members lie in the
+first chaos. This proves the upper norm formula.
+
+For the inverse, rotate $1+2\lambda$ to $t$ on positive chaoses. The resulting
+pencil $tI-J$ has $a=t-1,b=-t-1$. Now $ab+\Lambda_-\le0$, so a nonnegative
+eigenvector realizes the lower bound in the same manner. The minimum modulus
+is positive. Constants have $|1+2\lambda-1|\ge t-1$, which cannot lower it.
+Invertibility follows from Theorem~\ref{thm:shift}. Since
+$2(\lambda I-T)=(1+2\lambda)I-J$, this proves the remaining entry.
+\end{proof}
+
+\newpage
+\section{Iteration and positive comparison}
+Set $G_t=(8\pi)^{3/4}P_t\wh$, $X=G_1(0)$, $S=\sgn X$, $\mu=\E|X|=\sqrt{2/\pi}$.
+Then $X$ is standard normal. We use the mild equation and amplitude identity
+from \cite[(51)]{Q},
+\begin{equation}\label{eq:mild}
+ u=G+rT|u|,\qquad \mu R(r)=\E|u|.
+\end{equation}
+For $q|r|<1$ the iteration $u_0=G$, $u_{j+1}=G+rT|u_j|$ is a contraction.
+With $Y=T|G|$ the geometric tail gives
+\begin{equation}\label{eq:picard}
+ \|u-u_j\|\le\frac{|r|\|Y\|(q|r|)^j}{1-q|r|},\qquad
+ |R(r)-\mu^{-1}\E|u_j||\le\mu^{-1}\|u-u_j\|.
+\end{equation}
+Here $\|Y\|\le q\sqrt{1-\mu^2}$ since $T$ annihilates spatial constants.
+The range $|r|<\sqrt8/3$ in \eqref{eq:picard} concerns convergence of the iteration.
+It does not give the sign of the amplitude gap.
+
+\begin{theorem}[Comparison over multipliers]\label{thm:compare}
+For $q|r|<1$ and each real noise multiplier $|\sigma|\le1$, let $u_\sigma$ be the
+unique solution of $u_\sigma=G+rT(\sigma u_\sigma)$ in $\cH$. Then
+\begin{equation}\label{eq:var}
+              \mu R(r)=\sup_{|\sigma|\le1}\E[\sigma u_\sigma] .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $w=|u|-\sigma u_\sigma$ and $d=|u|-\sigma u\ge0$. Thus
+$w=d+r\sigma Tw$. With $z$ the heat potential of $w$ we have
+\[
+ z_t=(1+r\sigma)\D z+d,\qquad \E z(1,0)=4\E w .
+\]
+We justify positivity for measurable $\sigma$ in the mean-square realization.
+
+On general spatially stationary fields use the norm
+$\|w\|_\alpha^2=\int_0^\infty t^\alpha\E|w_t(0)|^2\dd t$, $0<\alpha<1$.
+Then
+\begin{equation}\label{eq:weight}
+ \|\D z\|_\alpha\le q_\alpha\|w\|_\alpha,\qquad
+ q_\alpha=\frac{2-\alpha}{2\sqrt{1-\alpha}} .
+\end{equation}
+Indeed start with smooth time dependence supported in a compact subinterval of
+$(0,\infty)$ and spatial translation spectrum in a bounded annulus. Such inputs
+together with spatial constants are dense by spectral truncation of the translation
+group. Constants have zero Laplacian. For the annular inputs boundary terms vanish
+at both ends. Write $A=z_t$, $B_0=\D z$, $U=z/t$ and
+$D_\alpha=\int_0^\infty t^{\alpha-1}\E|\nabla z(t,0)|^2\dd t$. Integration by parts gives
+\[
+ \ip{A}{B_0}_\alpha=\tfrac\alpha2D_\alpha,\qquad
+ \ip{A}{U}_\alpha=\tfrac{1-\alpha}2\|U\|_\alpha^2,\qquad
+ \ip{U}{B_0}_\alpha=-D_\alpha .
+\]
+Thus $A-(1-\alpha)U$ has norm $\|A\|_\alpha$ and inner product
+$(1-\alpha/2)D_\alpha$ with $B_0$. Bound $D_\alpha$ by Cauchy--Schwarz in
+$\|w\|_\alpha^2=\|A-B_0\|_\alpha^2$ and complete the square to obtain
+\eqref{eq:weight}. Zero extension of the input gives the bound on $(0,1)$.
+Since $\alpha<1$, convergence in this norm there implies convergence of the
+potentials uniformly in time in mean square by integration and Cauchy--Schwarz.
+This identifies the extended Laplacian in distributions.
+
+
+\newpage
+Choose $\alpha>1/2$ sufficiently close to $1/2$ that $q_\alpha |r|<1$.
+Both $w$ and $d$ have finite weighted norm on $(0,1)$ by scaling. Approximate
+$d,\sigma$ by bounded, spatially stationary, smooth $d_j\ge0$, $|\sigma_j|\le1$,
+with bounded derivatives. One can cut off time near the endpoints, truncate $d$,
+extend by zero and convolve with nonnegative space-time mollifiers. Choose
+$d_j\to d$ in the weighted norm and $\sigma_j\to\sigma$ almost everywhere
+in time and probability space at the origin along a subsequence.
+
+For each realization solve
+$\partial_t z_j=(1+r\sigma_j)\D z_j+d_j$ with zero initial value.
+Smooth bounded coefficients with bounded derivatives and diffusivity bounded below
+by $1-|r|$ give a bounded classical solution with bounded derivatives for fixed $j$.
+Equivalently, start at $x$ and run the diffusion
+$\dd \Xi_\ell=\sqrt{2(1+r\sigma_j(t-\ell,\Xi_\ell))}\,\dd B_\ell$.
+The expectation over this Brownian motion of
+$\int_0^t d_j(t-\ell,\Xi_\ell)\dd\ell$ gives $z_j(t,x)$
+by the backward equation. In particular $z_j\ge0$ and the construction is translation
+covariant. With $w_j=\partial_t z_j-\D z_j$, its heat potential is $z_j$, and
+\[
+ (1-q_\alpha |r|)\|w_j-w\|_\alpha
+ \le \|d_j-d\|_\alpha+|r|\|(\sigma_j-\sigma)\D z\|_\alpha\longrightarrow0
+\]
+on $(0,1)$ by dominated convergence. It follows that $\E z(1,0)\ge0$.
+Taking $\sigma=\sgn u$ yields equality in the comparison, proving \eqref{eq:var}.
+\end{proof}
+
+\section{The test and the fixed inputs from version 2}
+Take $0<r\le1/75$. From here on $d=3$. Set
+\[
+ L=C^*,\qquad \Pp=LS,\qquad Y=T|X|,\qquad V=C|X|.
+\]
+Our $\Pp$ is the random variable called $L$ in \cite[Appendix B]{Q}. Replacing
+the standard normal coordinate $X$ by $g$ while fixing all orthogonal Gaussian
+coordinates gives the slice $F(g)$ of a variable $F$. Put $Y_*=Y(0)=V(0)$.
+The continuity and trace estimates below justify these slices.
+
+Use the test from \cite[Appendix A]{Q}. Write $R^\circ_\lambda=\lambda^{3/4}G_\lambda$
+and choose a Frobenius orthonormal basis $(E_j)_{j=1}^5$ of the symmetric
+trace-free $3$ by $3$ matrices. Each column $W_{\ell j}$ has two entries, indexed
+by $\lambda=1,1/2$ in that order. They are evaluated at zero and equal
+\[
+ (W_{1j})_\lambda=2\sqrt\lambda\,\partial_j R^\circ_\lambda,\qquad
+ (W_{2j})_\lambda=2\sqrt2\,\lambda\operatorname{tr}(E_j\nabla^2R^\circ_\lambda).
+\]
+Differentiating the heat covariance shows that these columns are independent
+of each other and of $X$. For degree $\ell$ the covariance matrix $\Sigma_\ell$
+has unit diagonal and off-diagonal $(2\sqrt2/3)^{3/2+\ell}$.
+
+\newpage
+Define the matrices and centered quadratics
+\[
+ A_1=\begin{pmatrix}7&-2\\-2&-2\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}5&-1\\-1&-2\end{pmatrix},\qquad
+ Q_{\ell j}=W_{\ell j}^{\mathsf T}A_\ell W_{\ell j}
+                  -\operatorname{tr}(A_\ell\Sigma_\ell).
+\]
+Let
+\[
+ Z_0=\mu\left(.8376+.0254\sum_{j=1}^3Q_{1j}+.0087\sum_{j=1}^5Q_{2j}\right),
+ \qquad m=\E Z_0=.8376\mu .
+\]
+The following numerical inputs are from \cite[(52)--(53), Appendices A--C]{Q}.
+All finite decimals in this paper denote rationals.
+\begin{equation}\label{eq:old}
+\begin{aligned}
+ \Gamma_0&=\E[Z_0Y_*]-\tfrac12\E Z_0^2>.2399,
+   & \tfrac12 \E Y_*^2&<.2549,\\
+ .83768&<\E Y_*/\mu<.8384,
+   & B&=\mu^{-1}\ip{S}{T(SY)}>-.0687,\\
+ \|Y\|&<.577, &\|\Pp\|&<.424 .
+\end{aligned}
+\end{equation}
+Here $\ip{\Pp}{SY}=\mu B$ since $\E Y=0$. The mean of any heat Laplacian vanishes
+by stationarity, first on smooth inputs and then by density.
+
+\subsection{An identity for the lower bound}
+Set $M=2$ and $Z=\min(M,\max(0,Z_0))$. Define the multiplier and its displacement by
+\[
+\sigma=\sgn(X+rZ),\quad \delta=\sigma-S=2\one_{\{-rZ<X<0\}},
+ \quad f=\delta(X+rY),\quad W=\sigma u_\sigma-|X|.
+\]
+The endpoints of the interval have zero probability by independence from $X$.
+Theorem~\ref{thm:compare} gives $\mu(R-1)\ge\E W$. The linear equation yields
+\[
+ W=rSY+f+r\sigma TW,\qquad \E[\sigma W]=-\E[\delta |X|].
+\]
+For the second equality use $\sigma^2=1$, $\E u_\sigma=0$ and $S|X|=X$.
+Since $SY$ is odd under simultaneous negation of the noise, $\E SY=0$. Hence
+\[
+ \E W=\E f+r\E[\delta|X|]+r\ip{\Pp+L\delta}{W}.
+\]
+Substitution of the equation for $W$ gives
+\begin{equation}\label{eq:decomp}
+\begin{aligned}
+ \frac{R-1}{r^2}\ge B
+ &+\frac{\E[\delta(X+rY+r|X|)]}{\mu r^2}
+   +\frac{\ip{L\delta}{SY}}{\mu}\\
+ &+\frac{\ip{L\delta}{f+r\sigma TW}}{\mu r}
+   +\frac{\ip{\Pp}{f}}{\mu r}
+   +\frac{\ip{\Pp}{\sigma TW}}{\mu}.
+\end{aligned}
+\end{equation}
+We estimate these five terms in order. The main positive contribution comes from
+the first term after $B$, where the extra $r|X|$ permits exact cancellation on
+a short heat interval.
+
+
+\newpage
+\linespread{1.16}\selectfont
+\setlength\parskip{2pt plus .7pt}
+\section{Moment and density estimates for the clipped test}
+Diagonalization gives $Z_0=m+\sum_i a_i(\xi_i^2-1)$ with independent standard
+normals $\xi_i$. The eigenvalues of $\mu c_\ell A_\ell\Sigma_\ell$ occur with
+multiplicity $2\ell+1$, where $c_1=.0254,c_2=.0087$. They lie in $(-.0305,.062)$.
+These matrices are similar to symmetric ones. Their two eigenvalues follow from
+the trace and determinant. Write $H(t)=\E e^{tZ_0}$. Then
+\[
+ H(t)=e^{t(m-\sum_i a_i)}\prod_i(1-2ta_i)^{-1/2},\qquad
+ \kappa_j=2^{j-1}(j-1)!\sum_i a_i^j\quad(j\ge2)
+\]
+when all $1-2ta_i$ are positive. The $\kappa_j$ are the cumulants and $\kappa_1=m$.
+
+\mini{The cost of clipping.}
+With density $e^{tZ_0}/H(t)$ the $\xi_i$ remain independent with variances
+$(1-2ta_i)^{-1}$. Use $(t,u)=(7.2,M)$ for the upper tail and $(-14.3,0)$ for
+the lower tail. Let $a$ be the eigenvalue of the gradient block having the sign
+of $t$. Its three copies contribute a translated multiple $a/(1-2ta)$ of a
+chi-square variable with three degrees of freedom. The density of that chi-square
+variable has maximum $\phi(1)$ at one, with $\phi$ the standard normal density.
+Convolution with the remaining variables cannot increase the density supremum.
+Undoing the tilt and integrating on the relevant half-line gives
+\[
+ \E[(\sgn(t)(Z_0-u))_+^j]\le H(t)e^{-tu}
+  \frac{(1-2ta)\phi(1)}{|a|}\frac{j!}{|t|^{j+1}},\qquad j\ge1 .
+\]
+In particular $\|Z-Z_0\|<.00167$. Compute $m_n^0=\E Z_0^n$ from
+$m_0^0=1$ and $m_n^0=\sum_{j=1}^n\binom{n-1}{j-1}\kappa_j m_{n-j}^0$.
+For the upper clipping loss expand $(M+(Z_0-M))^n-M^n$ on $Z_0>M$.
+For the lower tail subtract the signed contribution on $Z_0<0$. This gives
+\begin{equation}\label{eq:mom}
+\begin{array}{c|rrrrrr}
+ j&1&2&3&4&5&6\\ \midrule
+ \ell_j\le\E Z^j &.6682&.4793&.369&&&\\
+ u_j\ge\E Z^j &.6685&.480&.371&.308&.277&.271
+\end{array}
+\end{equation}
+Put $E_*=Y_*-Z$ and $\Gamma=\E[ZY_*]-\E Z^2/2$. By \eqref{eq:old},
+$\|Y_*-Z_0\|<\sqrt{2(.2549-.2399)}$. Expanding
+$\Gamma-\Gamma_0=\ip{Z-Z_0}{Y_*-Z_0}-\|Z-Z_0\|^2/2$ now gives
+\begin{equation}\label{eq:gain}
+\begin{gathered}
+ \Gamma>\gamma:=.23960,\qquad \|E_*\|<e_0:=.175,\qquad |\E E_*|<.001,\\
+ \|Y_*-m\|<.253,\qquad \|Y_*\|<.715 .
+\end{gathered}
+\end{equation}
+For the centered estimate use $\E Y_*\ge .83768\mu$ in the square.
+The mean estimate uses \eqref{eq:mom} and $.6682<\E Y_*<.6691$.
+
+\newpage
+\subsection{A Gaussian layer with a correlated threshold}
+If $U$ is any standard normal linear coordinate orthogonal to $X$, then
+\begin{equation}\label{eq:tilt}
+ \E[Z|U|]<.587,\qquad
+ \E[Z(\lambda Z-\rho |U|)_+]\le .210\,\lambda^2/\rho
+ \qquad(\lambda\ge0,\ \rho>0).
+\end{equation}
+Indeed $\E[Z_0|U|]=\mu(m+\sum_i a_i(\E[\xi_i U])^2)$ by Gaussian regression,
+so the first inequality follows from the clipping bound.
+For $\lambda>0$ substitute $U=\lambda y/\rho$. After division by $\lambda^2/\rho$
+the second expectation becomes
+\[
+ \int_{-M}^M\phi(\lambda y/\rho)
+ \E[Z(Z-|y|)_+\mid U=\lambda y/\rho]\dd y .
+\]
+Tilt as before with positive $t$. Under this tilt $U$ has variance at least
+$(1+2t\cdot .0305)^{-1}$. On the positive support of the integrand $Z_0\ge Z$.
+Thus the integrand is at most
+\[
+ \phi(0) H(t)\sqrt{1+2t\cdot.0305}
+ \max_{z\ge |y|} z(z-|y|)e^{-tz}.
+\]
+The maximum occurs at $(|y|+2/t+\sqrt{y^2+4/t^2})/2$ and decreases with
+$|y|$. For $|y|\in[j/10,(j+1)/10)$ take $100t$ from the following list in order,
+starting with $j=0$,
+\[
+\begin{array}{rrrrrrrrrr}
+250&265&285&305&335&370&415&460&505&540\\
+575&600&625&645&660&670&680&690&700&705 .
+\end{array}
+\]
+Doubling a left sum of mesh $1/200$ on $[0,2]$ gives an upper bound below $.20670$.
+This bound does not require independence between $Z$ and $U$.
+
+\section{Gaussian derivatives and traces}
+Write $\Pi_n$ for the projection onto total Hermite degree $n$, and $D$ for the
+gradient in the standard normal coordinates, with
+$\|DF\|^2=\sum_n n\|\Pi_nF\|^2$. The derivative in the $X$ direction is
+$\partial_X$. These identities hold for polynomials by differentiation of normalized
+probabilists' Hermite polynomials and extend by completion. In slice norms we
+integrate over the orthogonal noise. We will use
+\begin{equation}\label{eq:deriv}
+\begin{gathered}
+ \|D\Pp\|<d_P:=1.301,\quad \|D(CS)\|<d_S:=1.590,\quad \|DV\|<d_V:=.525,\\
+ \|\Pp(0)\|<p_*:=1.08,\qquad
+ \sup_{g\in\R} e^{-g^2/4}\|(\partial_X V)(g)\|<h_*:=1.16 .
+\end{gathered}
+\end{equation}
+The last bound allows a linear loss in the width of a crossing when translating
+$V$. A first derivative in mean square alone gives a square-root loss.
+
+
+\newpage
+\subsection{Computing the derivative estimates}
+Let $b_j=4^{-j}\binom{2j}j$, $w_{2j+1}=\mu^2 b_j/(2j+1)$ and
+$w_{2j+2}=w_{2j+1}/(2j+2)$. For $n\ge1$ write
+\[
+ g_n(v)=(1+nv)^{-3/2},\qquad f_n(v)=(1-v^2)^{3(n-1)/4}\sqrt{1+v},
+ \qquad I_n=\int_0^1(-g_n') f_n\dd v .
+\]
+Use $J_n=\int_0^1(-g_n') f_n\mathcal R_n\dd v$ with the two kernels from
+\cite[(58)]{Q},
+\[
+\begin{array}{c|cc}
+ &a&\mathcal R_n\\ \midrule
+ \text{odd } n &(1+nv)/(1+n)& 1+(a+4a^2-8a^3)/3\\[2pt]
+ \text{even } n &(1+nv)/(n(1+v))&1+\dfrac{a(1+2\sqrt a)}{3(1+\sqrt a)^2}.
+\end{array}
+\]
+Let $J_n^\to$ use the second row also for odd $n$. The forward convolution
+calculation in \cite[Appendix B.2]{Q} uses only the covariance of normalized
+Hermite polynomials of the same degree, so it applies without a parity restriction.
+The second kernel is at most $1+a/3$, whence $J_n^\to-I_n\le1/n$ by
+$f_n/(1+v)\le1$ and $\int_0^\infty(-g_n')(1+nv)\dd v=3$.
+
+Write $l_n=w_n(1-I_n)^2$ and $v_n=w_n(J_n-I_n^2)$. These are the squared
+norms of the scalar part (conditional expectation on $X$) and the perpendicular
+part of $\Pi_n\Pp$ for odd $n$, and of $\Pi_nV$ for even $n\ge2$. This follows
+from the shift by the identity in $C$ and \cite[(58)]{Q}. Hence upper bounds for
+the first three squared norms of \eqref{eq:deriv}, respectively, are
+\[
+ \sum_{n\ \mathrm{odd}}n(l_n+v_n),\qquad
+ \sum_{n\ \mathrm{odd}}nw_n(1-I_n+1/n),\qquad
+ \sum_{\substack{n\ \mathrm{even}\\n\ge2}}n(l_n+v_n).
+\]
+Let $\Pp^\perp=\Pp-\E[\Pp\mid X]$. Define
+\[
+\begin{aligned}
+ A_0&=\sum_{n\ \mathrm{odd}} v_n,& A_1'&=\sum_{n\ \mathrm{odd}}(n-1)v_n,\\
+ B_0&=\sum_{n\ \mathrm{even},\,n\ge2}[nl_n+(n-1)v_n],&
+ B_1&=\sum_{n\ \mathrm{even},\,n\ge2}(n-1)[nl_n+(n-2)v_n].
+\end{aligned}
+\]
+Then $A_0=\|\Pp^\perp\|^2$ and $A_1'\ge\|\partial_X\Pp^\perp\|^2$.
+Likewise $B_0,B_1$ bound $\|\partial_X V\|^2,\|\partial_X^2 V\|^2$ from above.
+Indeed every perpendicular coefficient has $X$ degree at most $n-1$. Two
+successive derivatives of degree $j$ cost $j(j-1)$ in squared norm.
+
+\newpage
+\subsection{Summation and evaluation at a slice}
+For $n>N=128$, put $k=3n/4$. Integrating by parts with
+$f_n\ge(1-v^2)^k$, and keeping $g_n(v)\le(nv)^{-3/2}$, gives
+\[
+ 1-I_n\le \frac{2k}{n^{3/2}}\int_0^\infty v^{-1/2}e^{-(k-1)v^2}\dd v
+ =\frac{k\Ga(1/4)}{n^{3/2}(k-1)^{1/4}}<3n^{-3/4}.
+\]
+Use $J_n-I_n\le1.51/n$ for odd $n$ and $1/n$ for even $n$
+\cite[Appendix B.3]{Q}. Wallis' inequality yields $w_n\le.511n^{-3/2}$
+and $w_n\le.520n^{-5/2}$ on these respective parities. Thus
+$\sum_{n\ \mathrm{even},\,n\ge2}n^2(l_n+v_n)$ converges, since
+$l_n+v_n=w_n(1-2I_n+J_n)$. For each parity separately use
+$\sum_{n>N}n^{-a}\le N^{1-a}/(2(a-1))$ for $a>1$ by midpoint integration.
+For $A_0$ use the tail for $\sum n(l_n+v_n)$ divided by $N$. The finite sums
+are evaluated by ball integration after $v=1-x^4$ as in \cite{Q}.
+
+For a variable $F$ with $\partial_X F$ in $L^2$ let $H_F(g)=\sqrt{\phi(g)}F(g)$.
+Integration of the derivative of $\|H_F\|^2$ on both half-lines starting at $g$
+and averaging gives
+\[
+ \phi(g)\|F(g)\|^2\le \|H_F\|_{L^2(\dd x)}\|H_F'\|_{L^2(\dd x)}
+ \le \|F\|\sqrt{\|\partial_X F\|^2+\|F\|^2/2}.
+\]
+The second step expands $\partial_X F-XF/2$ and uses Gaussian integration by
+parts, dropping $-\E[X^2F^2]/4$. Prove it first on polynomials, then extend by
+their density in the derivative norm. This gives locally absolutely continuous
+versions in the slice variable, also on almost every orthogonal fiber by Fubini.
+Since $\E[\Pp\mid X]$ is odd its trace at zero vanishes. Applying the inequality
+to $\Pp^\perp$ and $\partial_X V$ gives the two remaining bounds in
+\eqref{eq:deriv}, with their fourth powers bounded respectively by
+\[
+ \frac{A_0(A_1'+A_0/2)}{\phi(0)^2},\qquad
+ \frac{B_0(B_1+B_0/2)}{\phi(0)^2}.
+\]
+The continuous version of $Y(g)=V(g)-|g|$ agrees in mean square with the
+regression in \cite{Q} at every fixed $g$, since both versions are continuous.
+
+\mini{Random slices.}
+In what follows we substitute $g=-rzZ$, $0\le z\le1$. On each orthogonal
+fiber with $Z>0$ this is an invertible change of variable. Every affected
+integrand vanishes when $Z=0$. Thus equality for almost every $g$ suffices
+inside all the displaced integrals, whereas the trace at zero is fixed as above.
+
+
+\newpage
+\section{Cancellation at a crossing}
+We show that the first term following $B$ in \eqref{eq:decomp} satisfies
+\begin{equation}\label{eq:first}
+ \frac{\E[\delta(X+rY+r|X|)]}{\mu r^2}
+ \ge \Gamma-.39r^{4/3}-.56r^2 .
+\end{equation}
+Put $\lambda=rz$, $g=-\lambda Z$, $b=e^{-g^2/2}$. The left side equals
+\[
+ \int_0^1 \E[Z(V(g)-zZ)b]\dd z .
+\]
+In the contribution with $V(g)$ replaced by $Y_*$, use $1-b\le g^2/2$.
+The term $-zZ$ improves the bound, so the loss relative to $\Gamma$ is at most
+$r^2\|Y_*\|\sqrt{u_6}/6$. We must estimate the contribution of $V(g)-Y_*$.
+
+Let $h=1-s$ and regress $G_s(y)=U_s(y)+\beta X$ with
+\[
+ \beta=\left(\frac2{1+s}\right)^{3/2}\exp\left(-\frac{|y|^2}{4(1+s)}\right),
+ \qquad \rho^2=\E U_s(y)^2=s^{-3/2}-\beta^2 .
+\]
+Both $Z$ and $b$ are even under negation of the orthogonal noise. Averaging
+the change in absolute value over this reflection gives
+$D_h(y)=(\lambda\beta Z-|U_s(y)|)_+$. Hence the integrand of the remaining
+contribution equals
+\begin{equation}\label{eq:avg}
+ \E\left[Zb\left(\lambda Z+
+ \int_0^1\int_{\R^3}\D p_h(y) D_h(y)\dd y\dd h\right)\right].
+\end{equation}
+One can first truncate the heat integral away from both endpoints. For $s\ge1/2$
+subtract the value at $y=0$ under the Laplacian. The mean-square spatial
+increments of $U_s$ and the increments of $\beta$ are bounded by $C|y|$ from
+the heat covariance. The positive-part map is Lipschitz and $|g|\le2/75$.
+This gives an integrable bound of order $h^{-1/2}$ after spatial integration.
+For $s<1/2$ use an integrable multiple of $s^{-3/4}$. This justifies the
+limit in \eqref{eq:avg}.
+
+\subsection{The short heat interval}
+For $\lambda>0$ let $\tau=\lambda^{4/3}/3<.0015$.
+Put $A(y)=\nabla G_1(0)\cdot y$ and $D^0(y)=(\lambda Z-|A(y)|)_+$.
+With slope and $Z$ fixed, the heat equation gives the pathwise identity
+\begin{equation}\label{eq:tangent}
+ \lambda Z+\int_0^\tau\int_{\R^3}\D p_h(y)D^0(y)\dd y\dd h
+       =(P_\tau D^0)(0)\ge0 .
+\end{equation}
+This removes the entire first-order loss on the short interval. The identity
+uses only continuity at zero and $\partial_h p_h=\D p_h$.
+The case $\lambda=0$ in \eqref{eq:avg} contributes zero.
+
+\newpage
+Under $p_h$ the variable $\theta=|y|^2/(4h)$ has the gamma law of shape
+$3/2$ and rate one. Then $h\D p_h/p_h=\theta-3/2$. Direct differentiation and
+integration of the Gaussian covariance give $\E A^2=h\theta$ and
+$\E[U_s(y)A(y)]=\beta h\theta/(1-h/2)$. In particular
+\[
+\begin{aligned}
+ \int p_h(y)\E(U_s(y)-A(y))^2\dd y
+ &=(1-h)^{-3/2}-(1-h^2/4)^{-3/2}-3h/2,\\
+ \int p_h(y)(\beta-1)^2\dd y&=(1-h^2/4)^{-3/2}-1 .
+\end{aligned}
+\]
+Here $\int p_h\beta=1$ and $\int p_h\beta\theta=(3/2)(1-h/2)$ by the
+gamma integral. On $0<h\le h_0=.0015$ Taylor's formula bounds the two lines
+by $a h^2$ and $c h^2$, respectively, with
+\[
+ a=\tfrac{15}8(1-h_0)^{-7/2}-\tfrac38,\qquad
+ c=\tfrac38(1-h_0^2/4)^{-5/2}.
+\]
+Use $|D_h-D^0|\le|U_s-A|+\lambda Z|\beta-1|$. The first bound in
+\eqref{eq:tilt} applies to the normalized Gaussian difference $U_s-A$, with
+a zero contribution when its variance vanishes. Cauchy--Schwarz in $\theta$
+and $\operatorname{Var}(\theta)=3/2$ bound the cost of the replacement in
+\eqref{eq:tangent} by
+\[
+ \tau\big(.587\sqrt{3a/2}+\lambda u_2\sqrt{3c/2}\big)<.9\tau .
+\]
+
+\subsection{The remaining heat interval}
+For $\tau\le h<1$ only $\theta<3/2$ can give a negative contribution.
+Equation~\eqref{eq:tilt} yields $\E[ZbD_h]\le.210\lambda^2\beta^2/\rho$.
+On this region
+\[
+ \frac{\beta^2}{\rho}
+ \le\frac{(1-h/2)^{-3}(1-h)^{3/4}\sqrt{1+h\theta}}{\sqrt{h\theta}}
+ \le\frac{1+4.25h}{\sqrt{h\theta}} .
+\]
+Indeed $s^{3/2}\beta^2\le e^{-h\theta}$ and $1-e^{-x}\ge x/(1+x)$.
+Next use $1-h\le(1-h/2)^2$, $(1-h/2)^{-3/2}\le1+2h$ by convexity, and
+$\sqrt{1+h\theta}\le1+.75h$. Since
+\[
+ \E_\theta[(3/2-\theta)_+/\sqrt\theta]
+       =\frac{1/2+e^{-3/2}}{\Ga(3/2)},
+\]
+integration against $h^{-3/2}(1+4.25h)$ bounds the loss by
+$.344\lambda^2(\tau^{-1/2}+4.25)$. Combining with the short interval and
+integrating over $z$ proves \eqref{eq:first}. The coefficients are at most
+$(.9/3+.344\sqrt3)3/7$ and $.344(4.25)/3+.715\sqrt{u_6}/6$.
+
+
+\newpage
+\section{Estimating the odd part of the displacement}
+Write $\delta_o=-S\one_{\{|X|<rZ\}}$ for the odd part of $\delta$ under
+negation of all noise, $d_n=\|\Pi_n\delta_o\|$ and $H_0=\sqrt{\mu u_3/3}$.
+Then
+\begin{equation}\label{eq:negative}
+ \sum_n d_n^2\le \mu r u_1,\qquad
+ \sum_{n\ge1}d_n^2/n\le H_0^2r^3 .
+\end{equation}
+The first inequality uses the maximum normal density. For the second, fix the
+orthogonal noise and put $a=rZ$. The primitive of $\delta_o\phi$ starting at
+$-\infty$ equals $\one_{\{|x|<a\}}\int_{|x|}^a\phi(t)\dd t$. Divided by
+$\phi(x)$ it is bounded by $(a-|x|)_+$. Integration by parts gives
+$|\ip{\delta_o}{F}|\le H_0 r^{3/2}\|\partial_XF\|\le H_0r^{3/2}\|DF\|$.
+Duality on finite Hermite sums and passage to the limit give the claim.
+
+Use the decomposition $SY=mS-X+S(V-m)$. The lift preserves total Gaussian
+degree because the noise transformations are orthogonal, so $C$ commutes with
+$\Pi_n$. The $X$ projection of $CX$ is $(1-I_1)X=X/4$, and its orthogonal
+linear part pairs to zero with $\delta$ by reflection of the orthogonal noise.
+Thus $-\ip{\delta}{CX}\ge0$. For $mCS$ the cost is at most
+$m d_S H_0r^{3/2}$ by \eqref{eq:negative}.
+
+\mini{The boundary term.}
+Let $U=V-m$. For a multi-index $\alpha=(j,\alpha')$ of degree $n$ with the
+first coordinate corresponding to $X$, denote normalized Hermite coefficients
+by subscripts and the polynomials by $h_j$. Then
+\[
+ n(SU)_\alpha=\sum_{\ell:\alpha_\ell>0}
+ \sqrt{\alpha_\ell}(S\partial_\ell U)_{\alpha-e_\ell}
+       +\mu\sqrt j\,h_{j-1}(0)U(0)_{\alpha'} .
+\]
+The final term is omitted for $j=0$. Indeed integrate by parts separately on
+the two half-lines in $X$ and in the usual way in other directions. The
+boundary term uses $2\phi(0)=\mu$. Polynomial approximation in the derivative
+norm is valid by the trace estimate. Divide the two parts by $n$ and call
+the resulting degree-$n$ vectors $F_n$ and $J_n'$. Cauchy--Schwarz in $\ell$
+and Parseval give
+\[
+ \sum_n n\|F_n\|^2\le
+ \sum_{\ell,\alpha:\alpha_\ell>0}
+   |(S\partial_\ell U)_{\alpha-e_\ell}|^2
+ =\|DU\|^2\le d_V^2 .
+\]
+Since
+$h_{2k}(0)^2=b_k$ and $(2k+1)b_k$ increases with $k$, we have
+\[
+ \|J_{2k+1}'\|\le\mu\|Y_*-m\|\sqrt{\frac{b_k}{2k+1}}.
+\]
+Only odd $j$ contribute, and at fixed total degree each $\alpha'$ specifies
+at most one $j$.
+
+\newpage
+\mini{Summing without a degree cutoff.}
+For any $t>0$ Cauchy--Schwarz and \eqref{eq:negative} give
+\[
+ \left(\sum_{k\ge0}d_{2k+1}\sqrt{b_k/(2k+1)}\right)^2
+ \le(H_0^2r^3+t\mu r u_1)
+             \sum_{k\ge0}\frac{b_k}{1+t(2k+1)} .
+\]
+The binomial series and positive integration give
+\[
+ \sum_{k\ge0}\frac{b_k}{1+t(2k+1)}
+   =\int_0^\infty\frac{e^{-x}}{\sqrt{2\sinh(tx)}}\dd x
+   \le\sqrt{\frac{\pi}{2t}} .
+\]
+Take $t=r^2u_3/(3u_1)$ and set $j_*=(2\mu\sqrt{u_1u_3/3}\sqrt{\pi/2})^{1/2}<.76$.
+The original sum is at most $j_* r$. Apply $\|C\|\le q$ on each degree,
+using \eqref{eq:negative} for the regular part. We have proved
+\begin{equation}\label{eq:odd}
+ \frac{\ip{L\delta}{SY}}{\mu}\ge
+   -r\left[q\cdot .253\,j_*+
+        \sqrt r\,H_0(m d_S+q d_V)/\mu\right].
+\end{equation}
+
+\section{Crossing norms and the shifted adjoint}
+Continue to use $g=-rzZ$, $b=e^{-g^2/2}$. For $0\le z\le1$,
+\begin{equation}\label{eq:reg}
+ \|\sqrt b\,(\Pp(g)-\Pp(0))\|\le d_P\sqrt{rzM/\mu},\qquad
+ \|\sqrt b\,(V(g)-Y_*)\|\le h_*rzM.
+\end{equation}
+For the first inequality use Cauchy--Schwarz on the segment $[g,0]$, pull out
+its length bounded by $rzM$, and use $b\le e^{-x^2/2}$ there. Extend the integral
+to the negative half-line, which by symmetry contributes half of the squared
+derivative norm. For the second inequality integrate $\partial_X V(-x)$ over
+$0<x<rzM$ with indicator $x\le rzZ$. Use $\sqrt b\le e^{-x^2/4}$ on this
+support, Minkowski's inequality and the uniform trace in \eqref{eq:deriv}.
+
+\subsection{Two choices of center}
+For $i=0,1$, division of $\|f-ir\delta/2\|^2$ by $2\mu r^3$ gives
+\[
+ \int_0^1 \E[Z(Y(g)-zZ-i/2)^2 b]\dd z .
+\]
+First replace $Y(g)$ by $Y_*$ and drop $b\le1$. Writing $Y_*=Z+E_*$, this
+last integral becomes
+\[
+ \frac{\E Z^3}3-\frac i2\E Z^2+\frac i4\E Z
+       +\E[ZE_*^2]+\E[(Z^2-iZ)E_*] .
+\]
+
+
+\newpage
+Put $a=3/2$. The moment estimates give
+\[
+ \operatorname{Var}(Z^2-aZ)\le v_0:=u_4-3\ell_3+a^2u_2-(a\ell_1-u_2)^2
+\]
+since $a\ell_1>u_2$. Separate the term $(a-i)\E[ZE_*]$ and center the
+remaining quadratic. By Cauchy--Schwarz,
+\[
+ \E[(Z^2-aZ)E_*]\le e_0\sqrt{v_0}+.001(a u_1-\ell_2).
+\]
+Now $\E[ZE_*]=\Gamma-\E Z^2/2$ and $\E E_*^2=\E Y_*^2-2\Gamma$.
+Use $\E[ZE_*^2]\le M\E E_*^2$ and combine the coefficients of $\Gamma$
+before using its lower bound. Since $a-i-2M<0$, the integral after replacement
+is at most $b_\circ+i(u_1/4-\gamma)$, where
+\[
+ b_\circ=\frac{u_3}3-\frac{a\ell_2}2+2M\cdot.2549+
+        (a-2M)\gamma+e_0\sqrt{v_0}+.001(a u_1-\ell_2).
+\]
+Finally $Y(g)=V(g)-|g|$, so \eqref{eq:reg} and the triangle inequality give
+\begin{equation}\label{eq:U}
+ \begin{aligned}
+ \|f-ir\delta/2\|&\le\sqrt{2\mu r^3}\,U_i,\quad i=0,1,\\
+ U_i&=\sqrt{b_\circ+i(u_1/4-\gamma)}
+       +r\left(h_*\sqrt{M^3/3}+\sqrt{u_3/3}\right).
+ \end{aligned}
+\end{equation}
+The equation $W=\delta X+r\sigma Y+r\sigma TW$ and
+$\|\delta X\|^2\le2\mu r^3 u_3/3$ also give
+\begin{equation}\label{eq:w}
+ \|W\|\le r w_r,\qquad w_r=\frac{.577+\sqrt{2\mu r u_3/3}}{1-qr}.
+\end{equation}
+
+\subsection{Using the affine norm}
+Theorem~\ref{thm:pencil} at $a=-.6$, $b=-1$ gives
+$\|I-1.6C\|^2\le1+3.2\cdot.134$. Taking adjoints and expanding the square
+gives $\ip{L\delta}{\delta}\ge.8\|L\delta\|^2-.134\|\delta\|^2$.
+Extract $r\delta/2$ from $f$. Put $x=\|L\delta\|$ and
+$y=\|f-r\delta/2\|+r q\|W\|$. Cauchy--Schwarz gives
+\[
+ \ip{L\delta}{f+r\sigma TW}
+ \ge .4r x^2-xy-.067r\|\delta\|^2
+ \ge -\frac{y^2}{1.6r}-.067r\|\delta\|^2.
+\]
+Since $\|\delta\|^2\le2\mu r u_1$,
+\eqref{eq:U} and \eqref{eq:w} give
+\begin{equation}\label{eq:shift}
+ \frac{\ip{L\delta}{f+r\sigma TW}}{\mu r}
+ \ge-r\left[\frac{(U_1+qw_r\sqrt{r/(2\mu)})^2}{.8}+.134u_1\right].
+\end{equation}
+
+\newpage
+\section{The two remaining pairings}
+First,
+\[
+ \frac{\ip{\Pp}{f}}{\mu r^2}=
+ \int_0^1 \E[Z\Pp(g)(Y(g)-zZ)b]\dd z.
+\]
+By parity $\Pp(0)$ is odd in the orthogonal noise while $Z$ and $Y_*$ are even.
+Subtract $\Pp(0)(Y_*-zZ-|g|)$ from the product after $Z$ inside the expectation.
+The result is
+\[
+ [\Pp(g)-\Pp(0)][E_*+(1-z-rz)Z]+\Pp(g)[V(g)-Y_*].
+\]
+For the first part, express the displacement of $\Pp$ by integration along the
+segment and interchange the segment integral with that in $z$. On a fixed
+orthogonal fiber put $x=ryZ$, so $0<y<z$. Since $b\le e^{-x^2/2}$, the
+absolute value after integration in $z$ and inclusion of the factor $Z$ is at most
+\[
+ Z\int_0^{rZ} |(\partial_X\Pp)(-x)|e^{-x^2/2}
+ \left[(1-y)|E_*|+
+    \left(\frac{(1-y)^2}2+r\frac{1-y^2}2\right)Z\right]\dd x .
+\]
+Cauchy--Schwarz in the joint integral over $x$ and the orthogonal noise with
+weight $e^{-x^2/2}$ bounds the derivative factor by $d_P/\sqrt\mu$ by parity.
+In the other factor set $\dd x=rZ\dd y$ and bound the weight by one. The three
+norms in $L^2[0,1]$ are $1/\sqrt3$, $1/\sqrt{20}$ and $\sqrt{2/15}$.
+For the second part use \eqref{eq:reg} for both factors. This proves
+\begin{equation}\label{eq:four}
+\begin{aligned}
+ \frac{|\ip{\Pp}{f}|}{\mu r}\le r\bigg[
+ &d_P\sqrt{r/\mu}
+  \left(\frac{M^{3/2}e_0}{\sqrt3}+
+    \sqrt{u_5}\left(\frac1{\sqrt{20}}+r\sqrt{\frac{2}{15}}\right)\right)\\
+ &+h_*r M^2\left(\frac{p_*}{2}+\frac25 d_P\sqrt{rM/\mu}\right)\bigg].
+\end{aligned}
+\end{equation}
+For the final term write $W=rSY+f+r\sigma TW$. In the leading part both
+$\Pp$ and $T(SY)$ are odd. Only the even part $\one_{\{|X|<rZ\}}$ of
+$\sigma$ contributes. By reflection and \eqref{eq:reg},
+\[
+ \|\one_{\{|X|<rZ\}}\Pp\|\le\sqrt{\mu M r}
+         \big(p_*+d_P\sqrt{rM/(2\mu)}\big).
+\]
+Indeed the squared norm is $\mu r\int_0^1\E[Z\Pp(g)^2 b]\dd z$.
+Use $\|\sigma\Pp\|=\|\Pp\|$ on the rest. Then
+\begin{equation}\label{eq:five}
+ \frac{|\ip{\Pp}{\sigma TW}|}{\mu}
+ \le r\left[\frac{.424q}{\mu}(U_0\sqrt{2\mu r}+r q w_r)
+ +\frac{.577 q\sqrt{\mu M r}}{\mu}
+ \left(p_*+d_P\sqrt{\frac{rM}{2\mu}}\right)\right].
+\end{equation}
+
+
+\newpage
+\linespread{1.04}\selectfont
+\setlength\parskip{1.4pt plus .7pt}
+\section{Completing the comparison}
+After retaining $\Gamma$ in \eqref{eq:first}, divide each of the five error
+bounds by $r$. All resulting upper bounds increase with the endpoint of the
+interval. Evaluating them with outward rounding gives
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Upper bound on the cost divided by $r$ & $r\le1/100$ & $r\le1/75$\\
+\midrule
+Tangent subtraction \eqref{eq:first} & .0897 & .1000\\
+Odd part \eqref{eq:odd} & .2673 & .2772\\
+Shifted adjoint \eqref{eq:shift} & .3250 & .3433\\
+Crossing with $\Pp$ \eqref{eq:four} & .0880 & .1076\\
+Remainder with $\Pp$ \eqref{eq:five} & .1561 & .1841\\
+\midrule
+Sum & .9261 & 1.0122\\
+\bottomrule
+\end{tabular}
+\end{center}
+The binomial expansion yields
+$\LC^2\le1+5r^2/16+8(21/1024)r^4/(1-r^2)$ since the absolute binomial
+coefficients decrease from degree six onward. The tangent bound for the square
+root gives $\LC\le1+5r^2/32+.085r^4$. Calling the appropriate sum $c$,
+\eqref{eq:decomp} gives
+\[
+ \frac{R-\LC}{r^2}>.23960-.0687-\frac5{32}-cr-.085r^2 .
+\]
+The right side is at least $.0053805$ in the first column and exceeds $.001138$
+in the second. Symmetry gives the negative contrasts, proving
+Theorem~\ref{thm:gap}. The result concerns values of the limiting amplitude.
+The method gives no uniform derivative sign on these intervals.
+
+\mini{Reproducibility and disclosure.}
+The accompanying \texttt{verify.py} checks the finite inequalities with Arb
+\cite{Arb}. Its standard run takes the mixed quadrature sum from the supplied
+file. The \texttt{--full} option recomputes it. The checks supplement the analytic
+proofs and do not verify convergence of the particle system. OpenAI Codex
+assisted with derivations, code, numerical checks and typesetting.
+This preprint awaits independent peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength\itemsep{2pt}
+\bibitem{Q} J. Qiu. \emph{Density asymptotics for two-species annihilation with unequal
+diffusivities}. Version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.25314881}{doi:10.5281/zenodo.25314881}.
+\bibitem{gap} J. Qiu. \emph{A tenfold extension of the contrast interval in dimension
+three}. Research note, 20 December 2026.
+\href{https://github.com/sunyrain/AB-Annihilation/blob/afd8caa560e4490561cbdc5d93c7cb3f6918a8c1/research/Contrast-Gap.tex}{Source at commit \texttt{afd8caa}}.
+\bibitem{LC} B. P. Lee and J. Cardy.
+\href{https://arxiv.org/abs/cond-mat/9412063}{Renormalization group study of the
+$A+B\to0$ diffusion-limited reaction}. \emph{J. Stat. Phys.} 80 (1995), 971--1007.
+\bibitem{err} B. P. Lee and J. Cardy.
+\href{https://arxiv.org/abs/cond-mat/9612070}{Correction to the preceding paper}.
+\emph{J. Stat. Phys.} 87 (1997), 951--954.
+\bibitem{Arb} F. Johansson.
+\href{https://arxiv.org/abs/1802.07942}{Numerical integration in arbitrary-precision
+ball arithmetic}. \emph{LNCS} 10931 (2018), 255--263.
+\end{thebibliography}
+\endgroup
+\end{document}
