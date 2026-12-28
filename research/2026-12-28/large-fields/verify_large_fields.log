@@ -1,0 +1,6 @@
+PASS exact: mixed reaction, log Hessian, Hellinger, entropy and Kato loss
+PASS finite grid: signed overlap and Kato terms, 6912 cases
+PASS exact: local, separation, outer-path, bridge and dyadic exponents
+PASS exact: geometric averaging, including the terminal correction
+PASS exact: heat norm, physical scale, two-site cost and speed minimum
+PASS numerical: radial action and erfc formula, 4 cases

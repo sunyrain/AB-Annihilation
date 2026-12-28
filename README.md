@@ -43,6 +43,10 @@ For each four-dimensional particle limit and either species, the proposed negati
 
 At each fixed finite diffusivity ratio $K>1$, the common charge equation has sharp energy thresholds. For four-dimensional particle candidates on the same white noise the nonlinear equations give a strict improvement under the stated localization inputs. A time integral over any open diffusive frequency band of one centered linear combination of the density differences controls the joint difference. The constants are implicit. An upper estimate on the balanced residual is still missing for unrestricted uniqueness.
 
+**[Large fields, finite shifts and conditional depletion](research/2026-12-28/large-fields/Large-Fields.pdf)** · [中文导读与复算](research/2026-12-28/large-fields/README.md)
+
+Under the stated four-dimensional particle inputs at any fixed finite diffusivity ratio, one candidate map has a sharp entropy identity for Gaussian shifts and a joint large deviation principle for the noise, densities and reaction measure. In physical units the high-density log cost at one point is asymptotic to $32\pi^2 D_i^2 t^2\lambda^2/v$. Given density at least $\lambda$ there, the other species has negative logarithm asymptotic to $2\sqrt{\pi k_* D_i t\lambda/D_j}$ in conditional probability. A separate comparison forces at least power-law divergence at the entrance if two candidates differ. Unrestricted uniqueness remains open.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.
