@@ -18,6 +18,8 @@
 
 **哪些热平均能确定残差**　[有限观测的充要条件](matched-heat/Matched-Heat.pdf) · [中文导读](matched-heat/README.md)。在平衡线性化类中，两处热参数恰差 $K-1$ 且都含二阶导数时足够，其余任意有限列表都有高斯反例。
 
+**四维单物种极低密度**　[30 页论文](depletion/Deep-Depletion.pdf) · [中文导读](depletion/README.md)。正扩散系数下的任一粒子子列极限，密度低于 $e^{-R}$ 的负对数概率渐近于 $8\pi^2D_i^2 R^4/(v k_*^2(\log R)^3)$。该事件下另一物种呈反平方空间轮廓。反应速率低值由较小扩散系数控制。
+
 **几何平均归一化**　[英文 PDF](geometric/Geometric-Contrast.pdf) · [中文导读](geometric/Proof.zh-CN.md) · [复算](geometric/README.md)。新稿用两级投影和 29 个闭区间把正差推至 $2/25$，并给出常数参考扩散率与常数移项这一族的最优性和适用上限。小区间内仍可用原来的较强余量。
 
 **局部单调性另稿**　[英文 PDF](response/AB-slope-windows.pdf) · [中文证明与复算](response/README.md)。$R$ 在 $[0,1/500]$ 上严格递增，$R-R_{\rm LC}$ 在 $[0,1/5000]$ 上严格递增，采用 v2 的混合积分数值时可延至 $1/4500$。下表列的是超额的符号与大小，未把单调性延至 $1/25$。

@@ -1,0 +1,700 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=32mm,top=23mm,bottom=23mm,headheight=16pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{sea}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Deep depletion at criticality},pdfauthor={Jiangjie Qiu},pdfsubject={Rare events and the initial charge in four dimensions},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Deep depletion at criticality}
+\fancyhead[R]{\small\color{muted}Two-species annihilation}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt plus .4pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.51}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\grad}{\nabla_W}
+\newcommand{\M}{\textup{[M]}}
+\newcommand{\Tr}{\textup{[T]}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\E}{\mathbf E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sh}{\widetilde}
+\newcommand{\rev}{\par\smallskip{\small\color{muted}Working supplement for independent review. OpenAI Codex assisted with proofs, code and typesetting.}}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 1pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Deep depletion at criticality}{title}
+{\color{navy}\LARGE\bfseries Deep depletion at criticality\par}
+\vspace{5pt}
+{\color{sea}\large\bfseries A sharp probability and the initial charge in four dimensions\par}
+
+Consider any subsequential particle limit for $A+B\to\varnothing$ in dimension four from \M, with
+\[
+  a_t=D_A\Delta a-kab,\qquad b_t=D_B\Delta b-kab,\qquad
+  (a-b)(0)=\sqrt v\,W-\theta .
+\]
+Here $W$ is standard spatial white noise, $D_A,D_B,v,k=k_*$ are strictly positive constants, and the critical bias $\theta$ is fixed. No common map of the noise across subsequences is assumed.
+
+\head{Theorem 1} Let $Q$ be any nonempty fixed compact subset of $(0,\infty)\times\R^4$. Write $Y=a$ or $b$, and use its own diffusivity $D_i$. For either $Z=\inf_Q Y$ or $Z=\sup_Q Y$,
+\begin{equation}
+ \boxed{\displaystyle
+  -\log\PP\{Z\le e^{-R}\}
+      \ \sim\ \frac{8\pi^2 D_i^2}{v k^2}\,
+                       \frac{R^4}{(\log R)^3}.}
+                   \label{main}
+\end{equation}
+The same law holds for $Y=ab$ with $D_i=\min(D_A,D_B)$. In particular it holds at a single point. All inverse moments are finite.
+
+\head{What causes the event} For depletion of $A$, the conditional mean of the initial charge is large and negative. Its leading profile is proportional to $-|x|^{-2}$ on a growing range of distances. Theorem~2 specifies this statement in $L^2$ for the centered charge. Theorem~3 also gives the spatial density of the other species in this event, in a growing ball at positive times. A spatially distributed Gaussian shift gives the probability lower bound. For the other direction we transport Brownian paths through the same range of radii and use the exact Gaussian concentration constant.
+
+\rev
+\topic{shape}{1. Conditional charge and inverse moments}
+Throughout let
+\[
+    S=2\pi^2,\qquad \ell=\tfrac12\log R,\qquad
+    g_R(y)=\frac{\e_{\{1<|y|<\sqrt R\}}}{\sqrt{S\ell}\,|y|^2},
+    \qquad
+    M_i=\sqrt{\frac S v}\frac{D_i R^2}{k\ell^{3/2}} .
+\]
+Here $S$ is the area of the unit three-sphere, $\|g_R\|_2=1$ and the right side of \eqref{main} is $M_i^2/2$. All logarithms are natural.
+
+\head{Theorem 2} Take $Y=a$ or $b$ and either event $E_R$ in Theorem~1. Set $\sigma_A=-1,\ \sigma_B=1$. Represent the conditional mean of the standard noise by $h_R$, so that
+\[
+        \EE[W(f)\mid E_R]=\langle h_R,f\rangle,\qquad f\in L^2(\R^4).
+\]
+Then
+\begin{equation}
+        \|h_R/M_i-\sigma_i g_R\|_2\longrightarrow0 .
+            \label{shape}
+\end{equation}
+For every deterministic $f_R$ of norm at most one,
+\[
+         W(f_R)/M_i-\sigma_i\langle f_R,g_R\rangle
+                          \longrightarrow0
+           \quad\text{in conditional probability on }E_R .
+\]
+These conclusions concern the initial charge after centering and division by $\sqrt v$. White noise itself is not an $L^2$ function. Translating the profile by any fixed vector leaves \eqref{shape} unchanged. The proof also gives relative entropy $o(M_i^2)$ from the conditional noise law to the Gaussian law with mean $\sigma_i M_i g_R$ and unchanged covariance.
+
+\head{Corollary} With $C_i=8\pi^2D_i^2/(v k^2)$ and any of the choices of $Z$ in Theorem~1, including the product,
+\begin{equation}
+    \log\EE Z^{-p}\sim\frac{3}{4(108 C_i)^{1/3}}\ p^{4/3}\log p
+                \qquad (p\to\infty).
+          \label{moments}
+\end{equation}
+\topic{road}{2. The two costs}
+We prove the single-species assertions for $a$, with $D=D_A$ and $d=D_B$. Interchanging the species and replacing $W$ by $-W$ gives the other case. Enclose $Q$ in
+\[
+      \CC=[t_-,t_+]\times\overline B(0,H),
+            \qquad 0<t_-<t_+<\infty,\quad H\ge1 .
+\]
+Upper bounds on the probability of a small infimum and lower bounds for a small supremum on $\CC$ suffice. Constants in the proof may depend on this box and the fixed physical parameters.
+
+\head{Heuristic for the constant} At a large radius $r$ suppose the killing field $b$ is about $A/r^2$. The sum of the kinetic cost and killing for a path moving outwards satisfies
+\[
+       \frac{\dot r^2}{4D}+\frac{k A}{r^2}
+                      \ge \sqrt{k A/D}\ |\dot r|/r .
+\]
+From radius one to nearly $\sqrt R$ this costs about $\sqrt{kA/D}\,\ell$. The Gaussian cost of putting this excess in the initial $B$ charge on the same annulus is about $S A^2\ell/(2v)$. To achieve depletion $e^{-R}$ take
+\[
+       A=\frac{D R^2}{k\ell^2}.
+\]
+This gives $M_A^2/2$ as in Theorem~1. Equality in the path inequality suggests $r^2$ linear in elapsed time with slope
+\begin{equation}
+              B=\frac{4DR}{\ell} .                            \label{slope}
+\end{equation}
+The capital $B$ as a numerical variable denotes this scale.
+
+\head{Two issues} An atypically small value of $a$ might already have been present earlier. We therefore go back to time $s=R^{-1}$ and show that many starting points are available. Conversely, an imposed initial shift need not go entirely into $b$. A comparison in the signed coordinates will show that this makes a negligible error even when the two diffusivities are very different.
+\topic{inputs}{3. Inputs from the particle limit}
+We list here the probabilistic inputs used for the species estimates. The extra input for the total is given separately on page~\pageref{pg:floor}. We use the properties of each limit separately throughout.
+
+\head{The field} By \M, Theorems 7 and 9 and (U2)--(U5), $a,b$ are stationary in space, smooth and nonnegative at positive times. They are functions of $W$. For each $0<u\le t_++1$,
+\begin{equation}
+       \frac c u\le\EE a(u,0),\,\EE b(u,0)\le\frac C u,\qquad
+       \EE[(a+b)^2(u,0)]\le C u^{-2}.                       \label{mean}
+\end{equation}
+The lower bounds follow from (I2). On compact positive strips the fields have polynomial spatial growth almost surely by the local supremum bounds. We use heat domination, for instance
+\[
+              b(t)\le P_{d(t-u)} b(u),\qquad 0<u<t,
+\]
+with $P_\beta=\exp(\beta\Delta)$.
+
+\head{Signed tests} For a smooth compactly supported real test $f$, and either $F=\int f a(u)$ or $F=-\int f b(u)$, we use
+\begin{equation}
+           \grad F(y)=\sqrt v\,H_0(y).                        \label{weak}
+\end{equation}
+Here $\grad$ is the weak Gaussian derivative. Start a switching motion at $y$ at time $\delta>0$ in either species. It diffuses with the indicated diffusivity and switches from $A$ to $B$ at rate $k b$ and back at rate $k a$. The expected payoff $f(X_u)$ in the selected final state, zero otherwise, converges in $L^2(\PP\times\dd y)$ as $\delta\downarrow0$ to $H_0(y)$. This is the common adjoint used in (U2).
+
+For every $z>0$ the motion satisfies
+\begin{equation}
+         \Prob_y\{|X_u-y|\ge z\}
+               \le 8\exp[-z^2/(16u\max(D,d))].                 \label{displ}
+\end{equation}
+Use the exponential martingale in each coordinate. This bound is independent of the switching rates.
+\topic{noise}{4. Gaussian calculus and the range of the inputs}
+\head{Ellipticity} The identities on the preceding page apply at every fixed $D,d>0$. In \M, the motion and loss of the starting state are proved for both speeds positive, before (I6). The passage from (I6)--(I7) to (U2) uses Gaussian integration by parts and no smallness of the contrast. In the kernel and moment estimates through (U5) one uses lower and upper diffusivities $\min(D,d),\max(D,d)$ as in [B], first page. Constants can depend on both. No estimate of a difference of two particle limits is used here.
+
+\head{Concentration} If a real Gaussian Sobolev variable $F$ has $\|\grad F\|_2\le L$ almost surely, then
+\begin{equation}
+      \PP\{F-\EE F\ge z\},\ \PP\{F-\EE F\le-z\}
+                     \le\exp[-z^2/(2L^2)]\quad(z>0).           \label{conc}
+\end{equation}
+To see the factor two, condition on the first $m$ Gaussian coordinates. The gradient of the conditional expectation is the conditional projection and obeys the same bound. The finite-dimensional function has a Lipschitz representative by smoothing. For a smooth function $f$ with this bound, write $G$ for a standard Brownian motion in $\R^m$. The martingale $\E[f(G_1)\mid G_u]$ has integrand the spatial gradient of the Gaussian convolution at variance $1-u$, hence quadratic variation at most $L^2$. The exponential martingale gives \eqref{conc}. Smoothing and then passage in $L^2$ give the assertion, using slightly smaller thresholds before passing to the limit.
+
+\head{Order on tests} For $f\ge0$ the derivative in \eqref{weak} is nonnegative. For the sum of the two signed tests with the same payoff $f$ the derivative is $\sqrt v$ times the limiting expectation of $f(X_u)$ irrespective of the final state. The order bounds extend by approximation to bounded measurable tests of compact support. In particular, a test bounded by one on a ball of radius $L\ge\sqrt u$ and zero outside has gradient norm at most $C L^2$ by \eqref{displ}.
+\topic{estimates}{5. Three consequences of the derivative}
+\head{Clipped integrals} If $\Lambda$ is a ball of radius $L\ge\sqrt u$, then $\int_\Lambda\min(a(u),h)$ has gradient norm at most $C L^2$ for any $h>0$. First partition into small cells and clip the cell averages. For smooth approximations of the clipping function with derivative in $[0,1]$, the Gaussian chain rule and positivity in \eqref{weak} bound the derivative between zero and the derivative for the whole ball without clipping. Approximate the indicators by nonnegative smooth functions, using a common partition of unity or convolution with the same positive mollifier. Passing in $L^2(\PP)$ preserves these order bounds by weak closure of the derivative graph. Smoothness in space and \eqref{mean} justify the limit of clipped cell averages. The same argument applies to $b$ with reversed sign.
+
+\head{Broad weights} For fixed $C_0$ and $B$ from \eqref{slope}, let
+\[
+                p_B(y)=C_0 B^{-2}\exp(-|y|^2/(C_0B)).
+\]
+For $0<u\le t_+$ the gradient of $\int p_B b(u)$ has norm $O_{C_0}(B^{-1})$. Indeed \eqref{displ} bounds its modulus by $C B^{-2}\exp(-|y|^2/(CB))$ by splitting at displacement $|y|/2$. When $p_B$ is replaced by $L^{-4}\exp(-|y-x|^2/(C_0L^2))$ and $u\le C_0 L^2$ the bound is $O_{C_0}(L^{-2})$. Use truncation and \eqref{mean} to pass to the full weights.
+
+\head{Time integrals} We use these bounds also after integration in $u$. One may integrate the Gaussian integration by parts identity against finite coordinate tests and apply Fubini. On intervals away from time zero the displayed bounds and \eqref{mean} are integrable. This gives the same weak derivative as integrating the individual derivatives. Equivalently one can pass from sums by weak closure, retaining the deterministic bounds.
+\topic{growth}{5.1. Bounds on space and time boxes}
+Set $n=a+b$. For $0<u\le t_+$ there are $c,C>0$ such that for $z\ge1$,
+\begin{equation}
+ \PP\left\{\sup_{[u,2u]\times B(x,\sqrt u)} u n>C z\right\}
+                   \le C e^{-c z^2}.                          \label{sup}
+\end{equation}
+Here and below one can enlarge the fixed terminal time in the inputs. Heat domination from $u/2$ bounds the supremum by
+\[
+        C u\int u^{-2}e^{-|x-y|^2/(C u)} n(u/2,y)\dd y .
+\]
+Its mean is bounded by \eqref{mean} and its gradient norm by Section 5. Use \eqref{conc}.
+
+\head{A common event} With probability at least $3/4$ we have for $0<u\le t_+$ and all $y$,
+\begin{equation}
+          n(u,y)\le \frac{C_*}{u}
+                    \sqrt{1+|\log u|+\log(2+|y|)}.            \label{env}
+\end{equation}
+Indeed take $u_j=t_+2^{-j-1}$, $j\ge0$. Cover each unit cube at $m\in\mathbb Z^4$ by $C(1+u_j^{-2})$ balls of radius $\sqrt{u_j}$. Apply \eqref{sup} with $z$ a large multiple of $\sqrt{1+j+\log(2+|m|)}$ and sum the probabilities.
+
+\head{Local derivatives} On a fixed compact positive box the first space and time derivatives are bounded by a polynomial in the supremum of $n$ on a slightly larger box. For example, localize the heat equation from a fixed earlier time with a cutoff and differentiate its kernel once. The first derivative costs an integrable power of the time lag. In the term involving the gradient of the cutoff move derivatives onto the kernel, at a positive spatial distance. Next differentiate $ab$ once using the bound just obtained and repeat on a smaller box. The equations give the time derivatives. Thus the probability of a derivative exceeding $z$ is at most $C\exp[-c z^\alpha]$ for some $\alpha>0$.
+\topic{start}{6. Many starting points at a short time}
+We begin the probability upper bound. Fix a terminal $(t,x)\in\CC$ and put $s=1/R$. We will use the same set of earlier points for every such $(t,x)$. Let
+\[
+            \Lambda=B(0,\sqrt B),\qquad |\Lambda|=(S/4)B^2 .
+\]
+For suitable $c_0,c_1>0$, outside a bad event $\mathcal N_R$ with
+\begin{equation}
+      \PP(\mathcal N_R)\le\exp[-c B^2/s^2]
+                              =\exp[-\omega_R M_A^2],
+                 \qquad \omega_R\longrightarrow\infty,         \label{bad}
+\end{equation}
+the set
+\[
+              U=\{z\in\Lambda:a(s,z)\ge c_0/s\}
+\]
+has volume at least $c_1|\Lambda|$.
+
+\head{Proof} By \eqref{mean}, for $J$ a large fixed constant
+\[
+       \EE\min(a(s,z),J/s)\ge c/s
+\]
+since the discarded mean is at most $s\EE a(s,z)^2/J$. The integral over $\Lambda$ has gradient norm at most $CB$ by Section 5. Thus it is at least $c|\Lambda|/(2s)$ except on the event in \eqref{bad}. Take $c_0=c/4$. On the complement of $U$ the integrand is at most $c_0/s$, and on $U$ at most $J/s$. This gives the volume bound. The last comparison in \eqref{bad} follows from $B^2/s^2\asymp R^4/\ell^2$. \sq
+
+\head{Reason for the short time} The heat equation run backwards from $(t,x)$ will use $U$ as an endpoint set. Its volume makes the cost of reaching a point in $U$ small compared with $R$. Taking $s$ small makes the cost of a failure of the volume estimate large compared with the scale of the desired probability.
+\topic{path}{7. A distribution of Brownian paths}
+Use elapsed time $\tau$ backwards from $t$ and set
+\[
+          a_0=t_-/4,\qquad T=t-s.
+\]
+For $R$ large, $T-a_0$ is bounded above and away from zero. Conditional on the environment, let $\Prob_0$ denote free Brownian motion with generator $D\Delta$ started at $x$. On $\mathcal N_R^c$ construct a path law $\Prob_*$ on $[0,T]$ in two stages.
+
+\head{First stage} Fix $0<\eta<1/8$. Independently choose $\xi$ uniform on the unit sphere and $\lambda$ uniform on $[1,1+\eta]$. To the motion on $[0,a_0]$ add the deterministic displacement $\lambda \xi r(\tau)$ with
+\[
+        r(\tau)=\begin{cases}
+               B\tau,&0\le\tau\le B^{-1},\\
+               \sqrt{B\tau},&B^{-1}\le\tau\le a_0 .
+                \end{cases}
+\]
+Let $y$ be the resulting position at $a_0$.
+
+\head{Second stage} Choose $z$ uniformly in $U$, independently of the first path. Complete the path by a Brownian bridge of diffusivity $D$ from $y$ to $z$ in time $T-a_0$. We write $X_\tau$ for the coordinate on path space. Only the choice of $U$ uses the field.
+
+\head{Cost} With $\Ent(P\mid Q)$ denoting relative entropy, the first stage costs at most
+\[
+       \frac{(1+\eta)^2}{4D}
+           \left[B+\frac B4\log(Ba_0)\right]
+                     =\left(\frac{(1+\eta)^2}{2}+o(1)\right)R .
+\]
+For each deterministic displacement use its squared velocity integral divided by $4D$. This follows by Gaussian translation for step velocities and $L^2$ approximation, or from the normal increments on nested partitions. Averaging the paths only decreases the upper bound by convexity. The factor $1/2$ uses $\log B\sim 2\ell$.
+\topic{bridge}{7.1. A bridge to the earlier set}
+Conditionally on $y$, the second entropy cost is just
+\[
+       \frac1{|U|}\int_U
+               \log\frac{1}{|U|\,p_{D(T-a_0)}(z-y)}\dd z,
+\]
+where $p_\beta$ is the density kernel of $P_\beta$. The bridge given its endpoints is unchanged. Since $|z|^2\le B$, $\E_*|y|^2\le C B$ and $|U|\ge c B^2$, this step costs $O(B)=o(R)$ after averaging. By the entropy chain rule we have
+\begin{equation}
+      \Ent(\Prob_*\mid\Prob_0)
+             \le\left((1+\eta)^2/2+o(1)\right)R.              \label{cost}
+\end{equation}
+
+\head{Density in the second stage} The law of $y$ is bounded by
+\[
+          C_\eta B^{-2}\exp[-|y|^2/(C_\eta B)] .
+\]
+Indeed before the fixed Gaussian convolution and translation by $x$, the radius has a uniform distribution on $[\sqrt{B a_0},(1+\eta)\sqrt{B a_0}]$. The random multiplier was used precisely for this purpose. The endpoint $z$ has a density with the same bound by the volume of $U$.
+
+At fraction $u\in[0,1]$ of the bridge the law is that of
+$(1-u)y+u z$ plus independent centered Gaussian noise of covariance $2D(T-a_0)u(1-u)I$. Each of $y,z$ has a density dominated by a constant times a centered Gaussian with covariance $C_\eta B I$. By independence and $(1-u)^2+u^2\ge1/2$, the entire second stage has an upper bound of the form $p_B$ from Section 5 with a sufficiently large constant.
+
+In what follows denote this broad bound by $w_B$ to distinguish it from the heat kernel. In particular, it is deterministic and independent of $U$.
+\topic{action}{8. Turning a small value into a Gaussian deviation}
+The heat equation for $a$ and the change of path law give
+\begin{align}
+ -\log a(t,x)
+    &=-\log\E_0\left[a(s,X_T)
+                  e^{-k\int_0^T b(t-\tau,X_\tau)\dd\tau}\right]\notag\\
+    &\le\Ent(\Prob_*\mid\Prob_0)-\log(c_0/s)
+             +k\int_0^T \E_* b(t-\tau,X_\tau)\dd\tau .        \label{path}
+\end{align}
+The first equality follows by stopping the killed heat representation in balls and using polynomial growth on the strip. For the inequality, restrict the free expectation to the support of the changed law and apply Jensen there with its likelihood ratio. Every such terminal point has $a(s,X_T)\ge c_0/s$ almost surely under the changed law. We always work on $\mathcal N_R^c$ here.
+
+For $0\le\tau\le a_0$, bound $b(t-\tau)$ by its heat propagation from $a_0$. Writing $\pi$ for the law of $(\xi,\lambda)$, define the deterministic function
+\begin{equation}
+ f_{t,x}(y)=\int_0^{a_0}\int
+     p_{\beta(\tau)}(y-x-\lambda \xi r(\tau))\,\pi(\dd\xi\dd\lambda)\dd\tau,
+ \quad \beta(\tau)=D\tau+d(t-\tau-a_0).                     \label{weight}
+\end{equation}
+Here $0<c\le\beta(\tau)\le C$. Combining the two stages bounds the last term of \eqref{path} by
+\[
+     J_{t,x}= k\int f_{t,x}(y)b(a_0,y)\dd y
+             + k\int_s^{t_+}\int w_B(y)b(u,y)\dd y\dd u .
+\]
+By \eqref{mean}, $\EE J_{t,x}=O_\eta(\log R)$. Consequently on $\mathcal N_R^c$ we have the implication
+\begin{equation}
+    a(t,x)\le 2e^{-R}
+       \ \Longrightarrow\
+     J_{t,x}-\EE J_{t,x}\ge
+              \left(1-(1+\eta)^2/2-o(1)\right)R .             \label{event}
+\end{equation}
+All estimates are uniform for $(t,x)\in\CC$.
+\topic{kernel}{9. The leading norm of the path weight}
+We need an upper estimate with leading constant one after applying the adjoint in \eqref{weak}. Write
+\[
+   f^0_R(y)=\frac{2}{S B |y|^2}\e_{\{1<|y|<\sqrt R\}},
+       \qquad
+   L_R=\sqrt v\, k\|f^0_R\|_2
+              =\frac{2\sqrt v\,k\sqrt\ell}{\sqrt S B}.
+\]
+We will prove
+\begin{equation}
+    0\le -\grad J_{t,x}\le L_R g_R+e_{t,x},
+       \qquad \|e_{t,x}\|_2=o_\eta(L_R)                       \label{major}
+\end{equation}
+with deterministic nonnegative errors, uniformly on the box at fixed $\eta$. The second stage already has gradient norm $O_\eta(B^{-1})$ by Section 5, with a deterministic pointwise majorant of this norm.
+
+\head{The radial integral} In \eqref{weight} the part $\tau\le B^{-1}$ is at most $C B^{-1}e^{-c|y|^2}$. For fixed $\lambda$ use $z=\lambda\sqrt{B\tau}\,\xi$ in the rest. Its contribution is
+\begin{equation}
+   \frac{2}{S B\lambda^2}
+      \int_{\lambda<|z|<\lambda\sqrt{B a_0}}
+         \frac{p_{\beta(|z|^2/(B\lambda^2))}(y-x-z)}{|z|^2}\dd z .
+                          \label{radial}
+\end{equation}
+All heat kernels are bounded by $C e^{-c|y-x-z|^2}$. Thus, for $m=|y|$ and some fixed $C_1$,
+\begin{equation}
+  f_{t,x}(y)\le \frac C{B(1+m)^2},
+       \qquad
+  f_{t,x}(y)\le \frac C B e^{-c m^2}\quad(m>C_1\sqrt B).
+                          \label{coarse}
+\end{equation}
+For the first bound split at $|z-y|=m/2$. The second follows from the support of the radial integral.
+\topic{envelope}{9.1. The adjoint preserves the leading constant}
+For $m=|y|\to\infty$, $m\le C_2\sqrt B$ with $C_2$ fixed, we have
+\[
+                f_{t,x}(y)\le
+                 \frac{2}{S B m^2}
+                     \left[1+C_{2}'(m^{-1/2}+B^{-1/4})\right] .
+\]
+Indeed restrict \eqref{radial} to $|z-y|\le\sqrt m$. The omitted part has a Gaussian tail $O(e^{-c m})$ inside the integral. Replace $|z|^{-2}$ by $m^{-2}(1+O(m^{-1/2}))$ and freeze the time parameter at $\beta(m^2/(B\lambda^2))$, extending $\beta$ by constants beyond its interval. The time change is $O(m^{3/2}/B)=O_{C_2}(B^{-1/4})$. Its cost follows by integration of the bound $C e^{-c|y-x-z|^2}$ on the time derivative of the kernel in this compact time range. The frozen kernel integrates to at most one on the retained set. Finally $\lambda^{-2}\le1$.
+
+\head{Passing through the motion} For a motion ending at time $a_0$ with initial position $y$, split its displacement at $\sqrt m$. On the small-displacement event use the last estimate with a larger fixed $C_2$, and on its complement use \eqref{displ} and $\|f_{t,x}\|_\infty\le C/B$. The same estimate therefore holds with altered error constants for $\E_y f_{t,x}(X_{a_0})$. Beyond $2C_1\sqrt B$ split instead at $m/2$ and use the Gaussian tail in \eqref{coarse}. All bounds are uniform in the start time and state.
+
+For large $R$, $2C_1\sqrt B<\sqrt R$. On the bounded inner ball the error $O(B^{-1})$ suffices. The other squared errors have integral at most
+\[
+    \frac C{B^2}\left[1+
+       \int_1^{2C_1\sqrt B}(m^{-1}+B^{-1/2})\frac{\dd m}m\right]
+        =O(B^{-2}).
+\]
+Pass to the limiting adjoint in \eqref{weak}. Multiplying by $\sqrt v\,k$ and including the second stage proves \eqref{major}.
+\topic{concentration}{10. Probability upper bound}
+An identity for the scales is
+\[
+                  L_R M_A= R/2 .
+\]
+Apply \eqref{conc} with \eqref{major} to \eqref{event}. Uniformly over the fixed box,
+\[
+ \PP\{a(t,x)\le2e^{-R},\,\mathcal N_R^c\}
+       \le \exp\left[-\frac{M_A^2}{2}
+                    \left(2-(1+\eta)^2-o_\eta(1)\right)^2\right].
+\]
+Take a net of mesh $e^{-3R}$ in $\CC$ of size at most $C e^{15R}$. Except on an event of probability at most $C\exp[-c e^{\alpha R}]$, the derivatives cost at most $e^R$ by Section 5.1. A value $\le e^{-R}$ anywhere in $\CC$ thus gives a net value $\le 2e^{-R}$. Include \eqref{bad}, take the union bound and send $\eta$ to zero after the large $R$ limit. We get
+\begin{equation}
+      \liminf_{R\to\infty}\frac{-\log\PP\{\inf_\CC a\le e^{-R}\}}
+                                   {M_A^2/2}\ge1.           \label{upper}
+\end{equation}
+
+\head{A deviation in a prescribed direction} Fix $0<\delta<1$. We also claim
+\begin{equation}
+     \liminf_{R\to\infty}
+        \frac{-\log\PP\{\inf_\CC a\le e^{-R},\
+             W(g_R)\ge-(1-\delta)M_A\}}{M_A^2/2}>1 .         \label{strong}
+\end{equation}
+Indeed apply the same argument to $J_{t,x}/L_R+W(g_R)/2$. Its gradient norm is at most $1/2+o_\eta(1)$, since pointwise the gradient lies between $-g_R/2-e_{t,x}/L_R$ and $g_R/2$. At the relevant net point its centered value is at least
+\[
+           (2-(1+\eta)^2-(1-\delta)/2-o_\eta(1))M_A .
+\]
+Choose $\eta$ small enough that the limiting multiplier exceeds $1/2$. This proves \eqref{strong}.
+\topic{shift}{11. A signed initial perturbation}
+We turn to the lower bound for the probability. Let $h\ge0$ be a fixed smooth compactly supported function. Denote by $\sh a,\sh b$ the same fields evaluated at $W-h/\sqrt v$. All almost sure positive-time equations continue to hold by absolute continuity. Put
+\[
+        u=a-\sh a,\qquad w=\sh b-b,\qquad q=u+w .
+\]
+We claim simultaneously at positive times
+\begin{equation}
+          0\le u\le a,\quad w\ge0,\quad \int q(t)\le\int h,\qquad
+          q(t)\ \longrightarrow\ h\quad\text{in distributions at zero}.
+                                                        \label{shift}
+\end{equation}
+
+\head{Integration along a single coordinate} If $h$ is not zero, condition on the coordinates orthogonal to $h$. For any of the test variables in \eqref{weak}, the conditional function in the remaining Gaussian coordinate has a locally absolutely continuous version. Indeed Gaussian integration by parts with tensor tests gives the one-dimensional weak derivative on almost every line. On compact intervals the normal density is bounded above and away from zero. The fundamental theorem on these lines therefore gives
+\[
+     F(W)-F(W-h/\sqrt v)=
+       \int_0^1\langle \grad F(W-\lambda h/\sqrt v),h/\sqrt v\rangle
+                              \dd\lambda .
+\]
+Both endpoints have the prescribed values almost surely by equivalence of translated Gaussian laws. Fubini suffices at intermediate shifts.
+
+For the tests of $a$ and $-b$ with $f\ge0$ the two resulting differences are nonnegative by \eqref{weak}. In their sum the payoff is $f$ in either final state, so for every compact smooth $f$,
+\[
+       \left|\int f q(t)-\int f h\right|
+                  \le C\sqrt t\,\|\nabla f\|_\infty\int h
+\]
+by \eqref{displ}, and $|\int f q(t)|\le\|f\|_\infty\int h$. Use countable dense tests at rational times and local continuity to pass to all positive times. Exhaustion proves \eqref{shift}.
+\topic{force}{12. A truncated inverse square shift}
+Fix $0<\eps<1/8$ and set
+\[
+      A=(1+\eps)^2\frac{D R^2}{k\ell^2},
+           \qquad L=\sqrt R/\ell^2,\qquad
+      h(y)=\frac{A}{m^2+|y|^2}\chi(y/L).
+\]
+Here $m\ge1$ is a sufficiently large constant depending on $\eps$ and the fixed parameters. The smooth function $0\le\chi\le1$ is one on the ball of radius two and zero beyond radius three. Then
+\begin{equation}
+      \int h\le C A L^2\le R^3,\qquad
+      \|h/\sqrt v\|_2^2=(1+o(1))(1+\eps)^4 M_A^2 .            \label{cameron}
+\end{equation}
+Indeed $\int_0^{2L} r^3(m^2+r^2)^{-2}\dd r=\log L+O_m(1)$, the transition contributes $O(1)$, and $\log L\sim\ell$.
+
+\head{The propagated field} On the event \eqref{env}, we claim, for all sufficiently large $R$,
+\begin{equation}
+     \sh b(t,y)\ge
+          \frac{(1-\eps/4) A}{m^2+|y|^2}
+      \qquad (t_-/2\le t\le t_+,\ |y|\le L).                   \label{kill}
+\end{equation}
+The equality of the two reaction losses gives the useful cancellation
+\[
+       q_t=d\Delta q+(D-d)\Delta u,\qquad
+       q(t)=P_{dt}h+(D-d)\int_0^t
+                               \Delta P_{d(t-z)}u(z)\dd z .     \tag{*}
+\]
+For the integral identity, work first from a positive time and test against smooth compact functions. Send the starting time to zero using \eqref{shift}. Its mass bound allows heat tests by truncation and gives integrability at zero. We next justify a pointwise estimate at the other endpoint. Since $u\le a$, the error will depend on the original environment even though the perturbation is large.
+\topic{duh}{12.1. The error when the speeds differ}
+On the range of \eqref{kill} the contribution of $0<z<R^{-5}$ in $(*)$ is $O(R^{-2})$ by the mass bound and a fixed positive time lag. For $z\ge R^{-5}$ with $t-z\ge R^{-12}$ use
+\[
+  |\Delta p_{d(t-z)}|\le C(t-z)^{-1}p_{2d(t-z)},\qquad u(z)\le a(z).
+\]
+The heat average of $a(z)$ at these positions is at most $C z^{-1}\sqrt{\log R}$ by \eqref{env}. This follows by translation in the Gaussian integral, since $|y|\le L\le\sqrt R$ and $|\log z|\le C\log R$. Thus this middle part costs at most
+\[
+     C\sqrt{\log R}\int_{R^{-5}}^{t-R^{-12}}\frac{\dd z}{z(t-z)}
+                              \le C(\log R)^{3/2}.
+\]
+
+\head{Last time lags} On $[t_-/8,t_+]\times B(0,L+4)$,
+\[
+       \sh a\le a\le C\sqrt{\log R},\qquad \sh b\le C R^3 .
+\]
+For the second bound use heat domination from $t_-/16$, where $\sh b\le b+q$, then \eqref{env} and \eqref{shift}. The first derivative argument of Section 5.1 now gives $|\nabla u|\le C R^4$ on $[t_-/4,t_+]\times B(0,L+2)$, using $\sh a\sh b\le C R^3\sqrt{\log R}$ and unit spatial cutoffs. At lag $\tau<R^{-12}$ subtract $u(z,y)$ inside the convolution against $\Delta p_{d\tau}$. Within distance one this costs $C R^4\tau^{-1/2}$, and beyond one use \eqref{env} and the Gaussian tail. Integration costs $O(R^{-2})$. This also justifies the continuous pointwise version of $(*)$.
+
+Consequently $|q-P_{dt}h|\le C(\log R)^{3/2}$ on the whole indicated range, for either sign of $D-d$.
+\topic{barrier}{13. Killing throughout the box}
+For $|y|\le L$, $0\le t\le t_+$ one has
+\[
+       P_{dt}h(y)\ge(1-\eps/8)A/(m^2+|y|^2)
+\]
+by choosing $m$ large. Indeed restrict the Gaussian displacement to a large fixed ball and use $|\nabla\log(m^2+|y|^2)|\le1/m$. On these displacements the cutoff is one for large $R$. Now $\sh b=b+q-u\ge q-a$, while $A/(m^2+L^2)\asymp R\ell^2$. Section 12.1 and \eqref{env} prove \eqref{kill}.
+
+\head{Two supersolutions} Put
+\[
+    p=(1+\eps/2)R/\ell,\qquad
+    \phi(y)=\left(\frac{m^2+|y|^2}{m^2+L^2}\right)^{p/2},
+       \qquad \lambda_*=\frac{k(1-\eps/4) A}{m^2+L^2}.
+\]
+For $R$ sufficiently large, $p\ge2$ and
+\[
+     \frac{D\Delta\phi}{\phi}
+       =D\left(\frac{4p}{m^2+|y|^2}
+            +\frac{p(p-2)|y|^2}{(m^2+|y|^2)^2}\right)
+       \le \frac{D p(p+2)}{m^2+|y|^2}\le k\sh b .
+\]
+Here $(1+\eps/2)^2<(1-\eps/4)(1+\eps)^2$. Both $\phi$ and $\exp[-\lambda_*(t-t_-/2)]$ are supersolutions for the equation of $\sh a$ on the cylinder of \eqref{kill}. Their sum dominates one on its initial and lateral boundaries. Since $\sh a\le a\le C\sqrt{\log R}$ there, comparison gives on $\CC$
+\[
+      \sh a\le C\sqrt{\log R}\left[
+          \exp\{-p(\log L-O_{m,H}(1))\}+e^{-\lambda_* t_-/2}\right]
+                 \le e^{-(1+\eps/4)R}.
+\]
+Indeed $\log L/\ell\to1$ and $\lambda_*/R\to\infty$.
+\topic{lower}{13.1. The probability of the shift}
+On the same event \eqref{env}, $\sh b\le C R^3$ on $\CC$ by Section 12.1. It follows that
+\[
+       \sup_\CC\sh a\le e^{-R},\qquad
+       \sup_\CC\sh a\sh b\le e^{-R}
+\]
+for all sufficiently large $R$. Thus for $A_R$ the joint event for the two original fields, and $f=h/\sqrt v$,
+\[
+                      \PP\{W-f\in A_R\}\ge3/4 .
+\]
+Each shift is deterministic. All the assertions for that shift were made outside null sets which may depend on it. No single version is needed for uncountably many shifts.
+
+\head{Gaussian cost} Translation of one standard normal coordinate gives
+\[
+ \PP\{W\in A_R\}=\EE\left[\e_{\{W-f\in A_R\}}
+                       \exp(W(f)-\|f\|_2^2/2)\right].
+\]
+Restrict to $|W(f)|\le2\|f\|_2$, an event of probability at least $3/4$. We obtain
+\[
+           \PP(A_R)\ge\frac12
+                        \exp(-2\|f\|_2-\|f\|_2^2/2).
+\]
+Together with \eqref{cameron}, and sending $\eps$ to zero at the end, this gives
+\begin{equation}
+        \limsup_{R\to\infty}\frac{-\log\PP(A_R)}{M_A^2/2}\le1 .
+                                                    \label{problo}
+\end{equation}
+Combined with \eqref{upper} this proves the assertion of Theorem~1 for $a$. The argument is symmetric under interchanging $a$ and $b$ and reversing the sign of the centered charge. In particular the same reasoning for $b$ proves the asserted probability lower bound for the product with the smaller of the two constants.
+
+Only smooth perturbations with spatially bounded support for each $R$ were used. No change in the spatially constant bias was required.
+\topic{mean}{14. Identification of the conditional charge}
+For $a$ let $E_R$ be as in Theorem~2, $M=M_A$ and $g=g_R$. Theorem~1 for the species gives $-\log\PP(E_R)\sim M^2/2$. Since $E_R$ implies $\inf_\CC a\le e^{-R}$, the stronger estimate \eqref{strong} shows
+\[
+         \PP\{W(g)>-(1-\delta)M\mid E_R\}\to0
+\]
+for every fixed $0<\delta<1$. The probability of $W(g)<-(1+\delta)M$ is also negligible conditionally by the ordinary Gaussian tail. Hence $W(g)/M\to-1$ in conditional probability. The conditional absolute values are uniformly integrable for large $R$, by integrating the Gaussian tail divided by $\PP(E_R)$ beyond $2M$.
+
+\head{Controls in every direction} The map $f\mapsto\EE[W(f)\mid E_R]$ is bounded and linear on $L^2$. Its representing vector satisfies
+\[
+     \langle h_R,f\rangle\le \tfrac12\|f\|_2^2+\log(1/\PP(E_R)),
+        \qquad \|h_R\|_2^2\le 2\log(1/\PP(E_R))
+\]
+by Jensen on the exponential, followed by $f=h_R$. Since $\langle h_R,g\rangle/M\to-1$, expansion of the squared norm proves $\|h_R/M+g\|_2\to0$.
+
+For a deterministic $L^2$ unit-ball test $f_R$ write $f_R=\langle f_R,g\rangle g+f^\perp_R$. For any $\alpha>0$ the ordinary probability of
+\[
+           W(g)\le-(1-\delta)M,\qquad |W(f^\perp_R)|\ge\alpha M
+\]
+is at most $2\exp[-((1-\delta)^2+\alpha^2)M^2/2]$ by independence. For small enough $\delta$ this is negligible compared with $\PP(E_R)$. This proves the conditional probability assertion.
+\topic{entropy}{14.1. Entropy and logarithmic radii}
+\head{Relative entropy} Let $\mu_R$ denote the conditional white noise law and $\gamma_R$ the Gaussian law of $W-Mg$. The event is measurable in the white noise, by \M. Translation of its coordinate along $g$ therefore gives
+\[
+         \Ent(\mu_R\mid\gamma_R)
+            =\log(1/\PP(E_R))+M\langle h_R,g\rangle+M^2/2
+            =o(M^2).
+\]
+A translation of $g_R$ by a fixed vector changes its $L^2$ norm of difference by $O(\ell^{-1/2})$. Indeed on the overlap outside a fixed inner ball the pointwise change before normalization is $O(|y|^{-3})$, and the outer symmetric difference has bounded squared cost as well. The assertions for $b$ follow by reversing the sign. This proves Theorem~2. \sq
+
+\head{Where the charge is measured} For $0\le u<w\le1$ put
+\[
+                g_R^{u,w}=\e_{\{R^{u/2}<|y|<R^{w/2}\}}g_R .
+\]
+Then $\|g_R^{u,w}\|_2^2=w-u$ by radial integration. On the event for species $i$,
+\[
+         W(g_R^{u,w})/M_i\longrightarrow \sigma_i(w-u)
+                 \quad\text{in conditional probability.}
+\]
+Thus every fixed fraction of the logarithmic range contributes. Tests supported in a fixed ball with bounded $L^2$ norm converge to zero at this normalization. A single fixed spatial scale would miss the leading signal.
+
+\head{Interpretation} For the $A$ event the centered physical charge has conditional mean $-\sqrt v\,M_A g_R+o_{L^2}(M_A)$. The main term on the displayed annulus is
+\[
+                    -\frac{D_A R^2}{k\ell^2}\frac1{|y|^2}.
+\]
+The error estimate is over the whole space. It gives no pointwise relative error near either end of the annulus.
+\topic{physical}{14.2. The other species in physical space}
+The leading charge also has a direct interpretation at positive times. The following uses the conditional law of Theorem~2. It concerns actual spatial densities.
+
+\head{Theorem 3} Suppose $E_R$ is either event for $Y=a$. For every fixed $0<t_0<T<\infty$, put $g=g_R$, $M=M_A$, $\Lambda_R=B(0,2\sqrt R)$. Then
+\begin{equation}
+ \sup_{t_0\le u\le T}
+ \left(\left\|\frac{b(u)}{\sqrt v\,M}-g\right\|_{L^2(\Lambda_R)}
+     +\left\|\frac{a(u)}{\sqrt v\,M}\right\|_{L^2(\Lambda_R)}\right)
+                  \ \longrightarrow\ 0                         \label{physical}
+\end{equation}
+in conditional probability and in each fixed finite positive conditional moment. For the $b$ event interchange the species and use $M_B$. There is no requirement that the observation times coincide with those in $Q$.
+
+\head{Proof strategy} First evaluate the original map at $W-Mg$. We will show that the probability of a fixed tolerance failure in \eqref{physical} for this map is at most $\exp(-c M^2)$ with $c>0$ allowed to depend on the tolerance. The entropy estimate on page~\pageref{pg:entropy} will then give the conditional result.
+
+Take $h=\sqrt v\,M g$ in \eqref{shift}. The proof there works verbatim since $h$ is nonnegative, integrable and square-integrable. We use the integral identity for two more payoffs. For the bounded compactly supported $g$ use a smooth minorant with transitions near the two radial cuts, as detailed below. For a heat kernel use smooth truncations, with passage by the mass bound. Take countably many times and centers first. The estimates extend by continuity at positive times.
+
+It will be important to use the species heat equation for the upper estimate. A displacement bound on the switching motion alone does not give a pointwise density bound.
+\topic{signpay}{14.3. Two estimates for the signed perturbation}
+Use $u,w,q$ as in Section 11, with argument $t$ in place of the time variable $u$. Uniformly on $[t_0,T]$ we have
+\begin{equation}
+     \int g q(t)\ge\sqrt v\,M(1-O(1/\ell)).                     \label{pay1}
+\end{equation}
+Indeed take a smooth nonnegative $g_*\le g$ equal to $g$ on $2\le |y|\le\sqrt R/2$, with $|\nabla g_*|\le C\ell^{-1/2}(1+|y|)^{-3}$. This uses two fixed smooth cutoffs, rescaling the outer one. Then $\int g_*g=1-O(1/\ell)$. The motion obeys
+\[
+    \E_y|g_*(X_t)-g_*(y)|\le C\ell^{-1/2}(1+|y|)^{-3}
+\]
+by \eqref{displ}, splitting at displacement $|y|/2$. Integration against $g(y)\dd y$ gives $O(1/\ell)$ by radial integration. Use \eqref{weak} for the sum of signed tests and integrate along the shift as on page~\pageref{pg:shift}. This proves \eqref{pay1}.
+
+\head{A smoothed upper bound} Set $\delta=\ell^{-2}$. Uniformly for $\beta$ in a fixed compact subinterval of $(0,\infty)$,
+\begin{equation}
+   P_\beta q(\delta)\le \sqrt v\,M
+              \left(P_\beta g+C\sqrt\delta\,P_{C}g\right).      \label{pay2}
+\end{equation}
+For the heat kernel test centered at $z$, the pointwise error of the switching expectation relative to its initial value is bounded by
+\[
+     \E_y |p_\beta(z-X_\delta)-p_\beta(z-y)|
+                           \le C\sqrt\delta\, e^{-c|z-y|^2}.
+\]
+Use the mean value bound with $C|X_\delta-y|\exp(-c|z-y|^2+C|X_\delta-y|^2)$ and \eqref{displ} at the short time. Integrate against $h(y)$ as before. This proves \eqref{pay2}.
+\topic{physicalcost}{14.4. Control on the growing ball}
+For a sufficiently large fixed $c_0$ put
+\[
+          F_\delta=\|P_{c_0}n(\delta)\|_{L^2(\Lambda_R)}.
+\]
+Its expectation is $O(R/\delta)$ by \eqref{mean} and the volume of the ball. Its gradient norm is bounded by a constant independent of $R$.
+
+To see the latter assertion, take a deterministic test $f$ of $L^2$ norm at most one on the ball, extended by zero elsewhere. For $\int f P_{c_0} n(\delta)$ the derivative has absolute value at $y$ at most
+\[
+                  C (P_{C}|f|)(y).
+\]
+Indeed the terminal payoff is bounded by $P_{c_0}|f|$ in either state in absolute value, and convolution with the switching displacement admits this Gaussian majorant by \eqref{displ} for small $\delta$. Its $L^2$ norm is bounded. Take the supremum over a countable dense set of tests, first using a finite maximum. Only the uniform $L^2$ bound on gradients is used here. It is preserved by smooth maxima with convex gradient weights and then by weak closure as in Section 5. Hence
+\begin{equation}
+      \PP\{F_\delta>C R/\delta+z\}\le e^{-c z^2}.                \label{bigball}
+\end{equation}
+
+\head{Heat domination} For $t_0\le t\le T$ and $\beta=d(t-\delta)$ we have
+\[
+ \sh a(t)\le a(t)\le C P_{c_0} n(\delta),\qquad
+ \sh b(t)\le C P_{c_0} n(\delta)+P_\beta q(\delta).
+\]
+Use heat domination from $\delta$ and increase $c_0$ to dominate all the indicated fixed-scale kernels. Also
+$\int g\sh b(t)\ge\int gq(t)-\int g a(t)$ since $\sh b=b+q-u$.
+With $f_t=\sh b(t)/(\sqrt v\,M)$, estimates \eqref{pay1}--\eqref{pay2} and $L^2$ heat contraction therefore give
+\[
+   \|f_t\|_{L^2(\Lambda_R)}\le1+C/\ell+C F_\delta/M,\qquad
+   \int g f_t\ge1-C/\ell-C F_\delta/M.
+\]
+\topic{pass}{14.5. Returning to the conditional law}
+Since $\|g\|_{L^2(\Lambda_R)}=1$ and $R/\delta=o(M)$, expansion of $\|f_t-g\|^2$ and \eqref{bigball} show that for every fixed $\alpha>0$ the left side of \eqref{physical}, computed at $W-Mg$, is $\le\alpha$ except on an event of probability at most $e^{-c_\alpha M^2}$ for $R$ large. All the estimates involve the same $F_\delta$ for the entire time interval.
+
+\head{Transfer} Write $D_R$ for the failure event for the original map at threshold $\alpha$. We have just shown $\gamma_R(D_R)\le e^{-c_\alpha M^2}$. For any probability laws $\mu,\gamma$ and event $D$,
+\[
+     \Ent(\mu\mid\gamma)\ge
+            \mu(D)\log(1/\gamma(D))-\log 2 .
+\]
+This follows by Jensen on each part of the partition and the entropy bound for two probabilities. The estimate on page~\pageref{pg:entropy} now gives $\mu_R(D_R)=o(1)$.
+
+For moment convergence use heat domination at the original noise, so the left side of \eqref{physical} is bounded by $1+C F_\delta/M$. Divide the tail in \eqref{bigball} by $\PP(E_R)$, using $-\log\PP(E_R)\sim M^2/2$. Beyond a sufficiently large fixed threshold $z_0$, the conditional probability of exceeding $z$ is bounded by $e^{-c' z^2 M^2}$ for $z\ge z_0$. This gives uniform integrability to every fixed power. The proof of Theorem~3 is complete. \sq
+
+\head{Spatial consequence} On each of the annuli on page~\pageref{pg:entropy}, the integral of $b(t)^2/(vM^2)$ converges to $w-u$ on the $a$ event, uniformly in the indicated times in conditional probability. Indeed the $L^1$ difference between the squares is bounded by the $L^2$ difference of the functions times the sum of their norms.
+\topic{floor}{15. A different bound for the total}
+We now use one additional input from \Tr. Set $K=\max(D,d)/\min(D,d)$ and $n=a+b$. We claim that for $K>1$ and $z$ large,
+\begin{equation}
+       \PP\{\inf_\CC n\le z^{-1}\}
+              \le C\exp[-c z^{1/(K-1)}].                       \label{ntail}
+\end{equation}
+For $K=1$ there is a deterministic positive lower bound. The estimate \eqref{ntail} is sufficient here. We do not assert a sharp exponent for the total.
+
+\head{A deterministic local inequality} Scale the space coordinate by $\sqrt{\min(D,d)}$ and multiply the fields by $k$. Work in these units until the end of the section. Then losses are $-ab$, and the faster species has diffusivity $K$. In particular, by \Tr, Theorems 1--3 and Section 12,
+\[
+   n(t,y)\ge c_K V(t,y)/t,\qquad
+   V_t=\Delta(\gamma V),\quad V(0)=1,\qquad
+   \gamma=\frac{Ka_{\rm fast}+a_{\rm slow}}{n}.
+\]
+Here $a_{\rm fast}$ and $a_{\rm slow}$ name the rescaled species. The entrance condition of \Tr\ holds separately for each particle limit. The densities are positive everywhere on positive strips by the species result just proved, applied on an exhaustion.
+
+For $0<r\le1$ and $t$ in a fixed compact positive interval,
+\begin{equation}
+       \int_{B(y,r)}V(t,z)\dd z\ge c r^{4K}.                   \label{mass}
+\end{equation}
+Indeed the weighted mass with weight $\exp(-|z-y|^2/(4r^2))$ is bounded above by a constant times this ball mass by \Tr, Section 3. A lower bound for that weighted mass follows by a direct comparison on the next page. At $K=1$ one simply has $V=1$.
+\topic{floor2}{15.1. Propagation over a short time}
+For remaining time $\tau$ set
+\[
+       F(\tau,z)=\left(\frac{r^2}{\tau+r^2}\right)^{2K}
+                          e^{-|z-y|^2/(4(\tau+r^2))}.
+\]
+For $1\le\kappa\le K$ one has $F_\tau-\kappa\Delta F\le0$, by the factor $-2K+2\kappa+(1-\kappa)|z-y|^2/(4(\tau+r^2))$. Pair $F(t-u)$ against $V(u)$ up to $u=t$. The weighted mass is at least
+\[
+        \int F(t,z)\dd z=(4\pi)^2 r^{4K}(t+r^2)^{2-2K}.
+\]
+Both this argument and the Gaussian-to-ball comparison may first use the smooth approximants in \Tr, Section 8.1. Their estimates pass in local spacetime $L^2$, with the Gaussian tails controlled by the exponential weight there. Continuity at positive times then gives \eqref{mass} for the indicated field.
+
+Let $H_0'\ge1$ bound $n$ on a fixed enlargement of the rescaled $\CC$, extending in time to $t_-/2$ and in space by at least two. For $(t,y)$ in the box choose $r^2=c_*/H_0'$ with $0<c_*<\min(1,t_-/2)$. On the time interval of length $r^2$ ending at $t$, both killing rates in $B(y,2r)$ are bounded by $H_0'$. Keeping only paths in this ball gives
+\[
+        n(t,y)\ge c r^{-4}\int_{B(y,r)}n(t-r^2,z)\dd z
+                  \ge c r^{4K-4}\ge c'(H_0')^{-2(K-1)} .
+\]
+For the first step use the positive minimum of each scaled Dirichlet kernel from the center to the unit ball at time one, with survival factor at least $e^{-c_*}$. The second uses \eqref{mass}. Taking $H_0'$ to be one plus the enlarged supremum and applying \eqref{sup} on a finite cover proves \eqref{ntail} after undoing the change of units.
+\topic{product}{16. Reaction rates and large inverse moments}
+\head{Product} If $ab\le e^{-R}$ somewhere in $\CC$ and $n\ge e^{-\delta R}$ throughout $\CC$, the smaller species at that point is at most $2e^{-(1-\delta)R}$. By \eqref{ntail} the excluded event has probability negligible on the scale of \eqref{main} for each fixed $\delta>0$. Use the species bounds and let $\delta\downarrow0$. Together with \eqref{problo} and its counterpart for $b$ this proves Theorem~1 for the product. Multiplication by a fixed positive reaction constant does not change the leading probability. When $D_A\ne D_B$, depletion of the slower species has the lower cost.
+
+\head{Inverse moments} Put $X=-\log Z$. By \eqref{main} its right tail has negative logarithm asymptotic to $C_i R^4/(\log R)^3$. This implies finiteness of $\EE e^{pX}$ for each finite positive $p$. For $p>1$ set $a_p=p^{1/3}\log p$ and $b_p=p a_p$. Then uniformly on fixed compact positive intervals of $z$,
+\[
+       b_p^{-1}\log\left(e^{p a_p z}\PP\{X\ge a_p z\}\right)
+                           \longrightarrow z-27 C_i z^4 .
+\]
+Each $z$ gives a lower bound for the normalized logarithmic moment. For an upper bound use
+\[
+       \EE e^{pX}\le 1+b_p\int_0^\infty
+                             e^{b_p z}\PP\{X\ge a_p z\}\dd z .
+\]
+The part below $\eta$ costs at most $\eta$ in the normalized logarithm. For $z\ge1$ and $p$ large the exponent in the integrand is at most $b_p(z-cz^3)$ since $(1+\log z)^3\le C z$. Thus the far tail is negligible. On the remaining compact interval take the supremum and then send $\eta$ to zero. The maximum of $z-27 C_i z^4$ is $3/[4(108 C_i)^{1/3}]$, proving \eqref{moments}. \sq
+\topic{side}{16.1. Which species is depleted in a small product?}
+For either product event of Theorem~1, conditioning has a simple description. If $D_A\ne D_B$, Theorems 2 and 3 apply with the sign and the assignment of species corresponding to depletion of the slower species. If $D_A=D_B$, choose the sign $\sigma=\sgn W(g_R)$, using depletion of $a$ when it is negative and of $b$ when it is positive. The conditional probability conclusions of both theorems hold with $M=M_A=M_B$ and that random choice, and \eqref{physical} still holds in conditional moments. At balance and equal diffusivity the two signs have equal probability by the equal-speed uniqueness and reflection in \M.
+
+\head{Proof} In \eqref{strong} one may replace the threshold $e^{-R}$ by $e^{-(1-\gamma)R}$ for all sufficiently small fixed $\gamma>0$ depending on $\delta$. In the very same proof with the same $B,M_A,g_R$ the centered threshold in \eqref{event} decreases by $\gamma R$, and the last multiplier on page~\pageref{pg:concentration} decreases by $2\gamma$. The strict inequality survives. This applies to either species with its proper sign.
+
+Choose $\gamma$ sufficiently small. The total and species estimates of Section 16 show that under product conditioning, except with conditional probability tending to zero, some species crosses this threshold. For unequal speeds the faster species crossing has strictly higher cost, by taking $\gamma$ sufficiently small for the fixed speeds. Thus \eqref{strong} gives the required sign and projection in that case, and the proofs of Sections 14--14.5 apply without change.
+
+For equal speeds this argument gives $|W(g_R)|/M\to1$ in conditional probability and mean. Orthogonal tests work with either sign as on page~\pageref{pg:mean}. The relative entropy to the equal mixture of the two shifted noise laws is $o(M^2)$ since its log density relative to the original Gaussian law is
+\[
+                   -M^2/2+\log\cosh(M W(g_R)).
+\]
+Under each shifted law a wrong sign costs at most $e^{-M^2/2}$. Thus the exponential failure bound used in Section 14.5 holds also for this mixture with the sign chosen as stated. Transfer and the moment argument there finish the proof.
+\topic{sources}{17. Dependencies and checks}
+\head{Source texts} We use the following files of the \href{https://github.com/sunyrain/AB-Annihilation/tree/8a9a863c5eef931ae6c73a5c25a028e3b077f60d}{28 December 2026 repository snapshot}. The indicated proofs, including those in this supplement, await independent mathematical review.
+\begin{itemize}
+ \item \M\ The main \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/AB-Annihilation.pdf}{particle manuscript}, Theorems 7, 9 and (I1)--(I7), (U2)--(U5). Sources are \texttt{critical.tex}, \texttt{influence.tex} and \texttt{uniqueness.tex} under \texttt{source/}.
+ \item \textup{[B]} \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Critical-Bands.tex}{Critical bands}, first page, on the range of the inputs. See also \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Unfrozen-Measure.tex}{Unfrozen measure}, Section 7.2, on translations along one coordinate.
+ \item \Tr\ \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/2026-12-28/transport/Quadratic-Transport.pdf}{Quadratic transport}, Theorems 1--3 and Sections 3, 8, 12. This input is used only in Section 15, hence for the total and the upper probability bound for the product.
+\end{itemize}
+
+\head{Finite checks} The accompanying \texttt{check\_depletion.py} verifies the radial and time identities, the two independent cost calculations and the inverse-moment constant. It checks the effect of the two radius cutoffs on the leading costs. It does not certify the stochastic estimates.
+
+\head{Scope} All limits are taken in the four-dimensional continuum particle limits with fixed strictly positive parameters. No assertion is made about rare events of the discrete process uniformly before that limit. We have not assumed uniqueness of the coupled entrance at arbitrary diffusivity ratio, nor obtained that uniqueness here.
+\end{document}

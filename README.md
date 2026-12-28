@@ -35,6 +35,10 @@ For $V_t=\Delta(\gamma V)$ started at one with measurable $1\le\gamma\le K$ in f
 
 In the stationary linearized class with the charge identity and zero charge trace, a finite list of smoothed fields and spatial derivatives detects the residual precisely when two heat parameters differ by $K-1$ and both include derivatives through order two. Gaussian counterexamples cover every other finite list. The required sign for nonlinear differences remains open.
 
+**[Deep depletion at criticality](research/2026-12-28/depletion/Deep-Depletion.pdf)** · [中文导读与复算](research/2026-12-28/depletion/README.md)
+
+For each four-dimensional particle limit and either species, the proposed negative logarithm of the probability of density below $e^{-R}$ is asymptotic to $8\pi^2 D_i^2 R^4/(v k_*^2(\log R)^3)$. This holds at one point, somewhere in a fixed positive-time compact set, or throughout it. The other species acquires an inverse-square profile on growing balls in conditional spatial $L^2$. The product follows the slower species. All speeds are strictly positive. The result concerns continuum limits and awaits independent mathematical review.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.

@@ -1,0 +1,10 @@
+PASS independent path, radial, shift and Gaussian constants 12
+PASS barrier, heat comparison, inverse moments. Total identities 20
+ell     path/(R/2)    radial_L2_sq    shift_integral/ell    logL/ell
+   16    1.03835660      0.91335660            0.53553301  0.65342641
+   64    0.99875873      0.96750873            0.84056155  0.87003490
+  256    0.99698208      0.98916958            0.94930996  0.95667830
+ 1024    0.99856862      0.99661549            0.98461988  0.98646197
+ 4096    0.99947293      0.99898465            0.99547807  0.99593859
+16384    0.99982593      0.99970386            0.99870029  0.99881542
+PASS six finite scales (diagnostic only)
