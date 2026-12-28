@@ -1,0 +1,870 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Damping across scales at critical annihilation},
+pdfauthor={Jiangjie Qiu},pdfsubject={Working paper for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}Damping across scales}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working paper}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.40}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_damping.py}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\newcommand{\HH}{\dot H^{-1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vag}{\mathrm{vag}}
+\newcommand{\sg}{\varsigma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathbb E_{\!B}}
+\newcommand{\PB}{\mathbb P_{\!B}}
+\newcommand{\Kill}{\mathsf U}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\dt}{\partial_t}
+\newcommand{\pd}{\partial}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{Damping across scales at critical annihilation}{title}
+{\color{navy}\LARGE\bfseries Damping across scales at critical annihilation\par}
+{\color{sea}\large A strict gain over the inverse-time entrance singularity\par}
+\vspace{3pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+In dimension four consider two subsequential particle limits for $A+B\to\varnothing$ with the same parameters and initial white noise. Use the faster species first. In normalized units their equations are
+\[
+ (\partial_t-K\Delta)a_i=(\partial_t-\Delta)b_i=-a_i b_i,
+          \qquad 1\le K<\infty .
+\]
+Take any fixed positive finite fluctuation strength. Put
+\[
+      c=(a_1+a_2)/2,\qquad e=(b_1+b_2)/2,\qquad n=c+e.
+\]
+
+\head{A power gain}
+Let $\Kill_D^n(t,s)$ be heat propagation with diffusivity $D$ and killing rate $n$. For every $1\le p<\infty$ there is $\eps_p>0$ such that
+\[
+   \boxed{\displaystyle
+      \big\|[\Kill_D^n(t,s)1](x)\big\|_{L^p(\PP)}
+                 \le C_p(s/t)^{1+\eps_p},\qquad D\in\{1,K\}.}
+\]
+The estimate is uniform over $0<s<t\le T$ and $x\in\R^4$. The exponent one matters because the incoming densities have size $1/s$. Killing the fast component with $b_i$ alone, or the slow component with $a_i$ alone, gives exactly one as the limiting exponent.
+
+\head{Mechanism and scope}
+We control the sum of the squared logarithms of rescaled densities on any sequence of dyadic boxes. The extra cost of a Gaussian translation in the upper bound is square summable across the sequence, even when the boxes are nested. This yields strict damping of both incoming components and a scalar integral equation for the charge difference.
+
+\head{An obstruction to iteration}
+In the same particle environments, the positive operator of that equation has exponentially growing iterates on a class of centered tests vanishing near time zero. We give an upper bound of exponential order using a larger fixed input moment. The test fields need not be actual charge differences. Uniqueness for all strengths and ratios remains open.
+\topic{inputs}{1. Inputs and normalization}
+In the notation of [M], let $d$ be the smaller diffusivity, $K$ the ratio of the larger to the smaller one, and $k_*$ the reaction coefficient. Use $x_{\mathrm{old}}=\sqrt d\,x$ and multiply both densities by $k_*$. The strength is $\sigma=k_*\sqrt v/d$ for initial charge variance coefficient $v>0$. A relabeling of species may reverse the noise and bias.
+
+Each candidate is a measurable map of standard spatial white noise $W$ on $\R^4$. Write $a,b$ for its nonnegative smooth fields, stationary in space. Put $L_D=\partial_t-D\Delta$ and $p_r(x)=(4\pi r)^{-2}e^{-|x|^2/(4r)}$. Use the following pre-uniqueness inputs from [M] for each fixed finite ratio, as discussed in [B] and [D].
+
+\head{Charge and moments}
+The initial trace is $\sigma W$ plus a fixed constant. On smooth compact tests $f$, the probability $L^2$ error for the charge at time $s$ is bounded by $Cs\|\Delta f\|_2$. Under
+\[
+          Y^{[r,z]}(u,y)=r Y(ru,z+\sqrt r\,y),\qquad Y=a,b ,
+\]
+the bounds on all finite moments of every fixed derivative supremum on compact positive cylinders are uniform for $0<r\le T$ and $z\in\R^4$. Include the fields themselves. Here $T$ is fixed and constants can depend on it and on the fixed input bounds. It suffices to use the rescaled bounds and trace estimate of (40), (U5) and the interior estimates of [M].
+
+\head{Translations}
+For smooth compact $f\ge0$, the Gaussian weak derivatives of $a(s)(f)$ and $-b(s)(f)$ are nonnegative. By (U2) their sum at $y$ is $\sigma$ times a limiting switching expectation of $f(X_s)$, starting at $y$ at a time tending to zero. The motion has diffusivity in $[1,K]$. The coordinate exponential martingales give
+\[
+             \Pr_y\{|X_s-y|>l\}\le 8e^{-l^2/(16Ks)} .
+\]
+This estimate is understood also before taking the limit. We use only the resulting bounds on the payoffs.
+\topic{boxes}{2. Uniform control on a sequence of boxes}
+Fix $R<\infty$. For $0<r\le T$ and $z\in\R^4$ let
+\[
+    Q(r,z)=[r/2,r]\times\overline B(z,R\sqrt r).
+\]
+For a fixed finite list of candidates define
+\begin{equation}
+   J(r,z)=\max_Y\ \sup_{(u,y)\in Q(r,z)}
+                     \left(rY(u,y)+|\log(rY(u,y))|\right) ,
+                   \label{J}
+\end{equation}
+where $Y$ runs over their species. Positivity follows in Section 4.
+
+\head{Theorem 1}
+For any finite sequence with $r_{j+1}\le r_j/2$ and arbitrary deterministic centers $z_j$, one has
+\begin{equation}
+       \boxed{\displaystyle
+       \EE\exp\!\left(\gamma\sum_{j=1}^N J(r_j,z_j)^2\right)
+                                      \le \exp(C N) .}           \label{boxes}
+\end{equation}
+Here $\gamma>0,C<\infty$ do not depend on the times, centers or length of the sequence. The same estimate holds after choosing the sequence independently of the noise, by conditioning.
+
+In particular for every $M>0$ and $\rho>0$ there is $a_0\in(0,1)$ such that with probability at least $1-e^{-MN}$ all but at most $\rho N$ of these boxes satisfy, for every listed species,
+\[
+                a_0\le r_j Y\le a_0^{-1}\quad\text{on } Q(r_j,z_j).
+\]
+Indeed each violating box has $J\ge|\log a_0|$. The assertion permits all the centers to coincide. The individual fields are then driven by strongly overlapping neighborhoods of the same white noise.
+
+Section 11 gives a version simultaneous over paths, including paths chosen using the noise, with an additional term for their spatial movements.
+\topic{power}{3. Consequences for heat propagation}
+Let $\Kill_D^V(t,s)$ denote the positive heat propagator with generator $D\Delta-V$, for a nonnegative potential $V$. We use Brownian motion independent of the environment and write $X_u=x+\sqrt{2D}\,\mathcal B_{t-u}$ for $s\le u\le t$, with $\mathcal B$ standard Brownian motion. Thus
+\begin{equation}
+  [\Kill_D^V(t,s)f](x)
+       =\B\left[e^{-\int_s^t V(u,X_u)\dd u} f(X_s)\right] .     \label{FK}
+\end{equation}
+The input may be random, held fixed in $\B$. All probability norms below use the environment alone unless specified otherwise.
+
+\head{Theorem 2}
+Choose $D=K$ and $(Y_i,Z_i)=(a_i,b_i)$, or $D=1$ and $(Y_i,Z_i)=(b_i,a_i)$. Put
+\[
+   V_0=\sum_i w_i Z_i,\qquad w_i\ge0,\qquad \sum_i w_i=1
+\]
+for a fixed finite list. Take any listed species $Y$ and any $\theta>0$. If $V\ge V_0+\theta Y$, there exists $\eta>0$ such that for $1\le p<\infty$,
+\begin{equation}
+           \EE\big([\Kill_D^V(t,s)1](x)\big)^p
+                                      \le C_p(s/t)^{p+\eta}.   \label{strict}
+\end{equation}
+Here and below $0<s<t\le T$ and $x\in\R^4$. The constant $\eta$ can be chosen independently of $p$. For $V=Z_i$ alone,
+\begin{equation}
+      \lim_{s/t\to0}
+          \frac{\log\|[\Kill_D^{Z_i}(t,s)1](x)\|_p}{\log(s/t)}
+                                              =1                \label{exact}
+\end{equation}
+uniformly on this range. We also obtain the almost sure exponent at fixed $(t,x)$.
+
+In particular use equal weights for the two candidates on the first page and $V=n$. For the fast motion take the additional term $a_1/2$, and for the slow one $b_1/2$. Sections 15--18 apply this estimate to their differences.
+\topic{positive}{4. Positive time and very early times}
+Each listed species is almost surely strictly positive everywhere at positive times. Indeed an interior zero would force that species to vanish at all earlier points by the strong minimum principle with locally bounded killing. The charge would have one sign at all earlier times. Take a nonzero nonnegative smooth compact test on countably many disjoint translates. By the trace bound, convergence on all these tests holds almost surely along the same dyadic sequence. Their limiting values are independent normal variables of positive variance with the same finite mean. They cannot all have one sign.
+
+We first need only the qualitative uniform assertion
+\begin{equation}
+    \lim_{q\downarrow0}\ \sup_{0<r\le T,\,z\in\R^4}
+                           \PP\{rY(r,z)<q\}=0.                  \label{qual}
+\end{equation}
+By stationarity take $z=0$. If this failed, extract a sequence $r$ tending to a limit in $[0,T]$. A positive limit is excluded by continuity and positivity. At zero, the bounds in Section 1 give tightness of the rescaled fields in the smooth topology on compact positive strips. Use one more derivative for each order of compactness and a diagonal extraction.
+
+Include the rescaled white noise $rW(\sqrt r\,\cdot)$ on the countable family of tests above. Its law is unchanged. On a fixed test $f$ the rescaling uses the original test $r^{-1} f(\cdot/\sqrt r)$, whose Laplacian norm is $r^{-1}\|\Delta f\|_2$. The rescaled trace estimate is therefore uniform, with bias multiplied by $r$. Each limit has the same trace estimate with zero bias by lower semicontinuity. The positivity argument just given applies to that limit. Convergence in law of the point value now excludes failure of \eqref{qual}.
+
+The growth on every fixed strip bounded away from zero is at most polynomial in space, almost surely, by the moment bounds and summation on unit boxes. Thus the ordinary killed heat representation applies on such strips. One can stop on large balls and use Brownian displacement tails to remove the boundary. These arguments apply after any fixed Gaussian translation by equivalence of laws.
+\topic{translate}{5. The effect of a translation on one box}
+Fix $r,z$ and for the next calculations write space and time in the units $Y^{[r,z]}$ of Section 1, dropping the superscript. A Cameron--Martin translation by $h\in L^2(\R^4)$ becomes $h_*(y)=r h(z+\sqrt r\,y)$ in the rescaled noise coordinates. We will use only a fixed countable set of smooth compactly supported translations. Let $Y'$ be the field at the translated noise.
+
+For any fixed sufficiently large $C_0$ there are constants $C,C_1$ such that for $0<u\le1$,
+    \begin{equation}
+    \int e^{-|y|^2/C_0}|Y'(u,y)-Y(u,y)|\dd y
+       \le C H_{r,z}(h),                                      \label{broad}
+    \end{equation}
+where
+\[
+ H_{r,z}(h)=\int e^{-|y|^2/C_1}|h_*(y)|\dd y
+       =\int r^{-1}e^{-|v-z|^2/(C_1r)}|h(v)|\dd v.
+\]
+The absolute values inside both integrals are important.
+
+\head{Proof}
+For each signed observable $F$ of Section 1, the ordinary integral along the segment gives
+\[
+          F(W+h)-F(W)=\int_0^1\lp{\nabla_W F(W+lh)}h\dd l .
+\]
+Indeed, condition on the coordinates orthogonal to $h\ne0$. The weak derivative gives a locally absolutely continuous representative on almost every line by one-dimensional integration by parts, since the Gaussian density is positive and smooth. Both endpoints agree almost surely with the given map by equivalence under translation of the line variable. Fubini in the interior justifies using the derivative.
+
+For a smooth compact test dominated in absolute value by the Gaussian weight in \eqref{broad}, the payoff bound for $Y$ is at most $C e^{-|y|^2/C_1}$ at a starting point $y$, by splitting at displacement $|y|/2$ and using Section 1. For a signed test use positivity and smooth domination on its support. Integrate against $|h_*|$ and take a countable dense family of such tests first on each compact set. Duality and exhaustion give \eqref{broad}. Take rational times first and use Fatou for all times. \sq
+\topic{bridge}{6. A bound from a thick earlier set}
+Work in the same units as in Section 5. Choose $C_0$ sufficiently large for all Gaussian bounds below, depending on the fixed $K,R$. Put
+\[
+       B(u)=\int e^{-|y|^2/C_0}\sum_Y Y(u,y)\dd y,\qquad
+       M=1+B(1/8),\qquad H=H_{r,z}(h) .
+\]
+By the moment bounds, $\|B(u)\|_p\le C_p/u$ for $0<u\le1$. The shifted version of $B(u)$ is bounded by $B(u)+C H$. For $1/2\le l\le1$ and $|x|\le R$ the heat comparison from time $1/8$ gives
+\begin{equation}
+                       Y'(l,x)\le C(M+H).                      \label{upper}
+\end{equation}
+
+Fix $0<s\le1/8$. If $Y'(s,\cdot)\ge1$ on a measurable $U\subset B(0,1)$ of volume at least $\frac14|B(0,1)|$, then throughout the same final box
+\begin{equation}
+               -\log Y'(l,x)\le C\left(M+H+\int_s^1 B(u)\dd u\right).
+                                                                    \label{bridge}
+\end{equation}
+To prove this, in the killed heat formula from $s$ start at $x$ at time $l$ and change the earlier endpoint to one uniform in $U$. Conditional on that endpoint use a Brownian bridge of diffusivity $D$ of the species. Relative to free Brownian motion the density is
+\[
+                        \frac{\mathbf1_U(X_s)}{|U|p_{D(l-s)}(X_s-x)} .
+\]
+It is bounded by a constant depending only on the box and speeds. Jensen's inequality bounds the negative logarithm by a constant and the new expected integrated killing rate.
+
+In the half of the bridge nearer $l$, the physical time is at least $1/4$. The killing field is bounded by free heat evolution from $1/8$. Averaging this bound against the bridge marginal yields at most $C(M+H)$, since the added Gaussian variance is bounded and all centers lie in a fixed ball. In the other half, the earlier endpoint has coefficient at least $1/2$ in the linear interpolation, with bounded density and bounded support. Gaussian blurring with bounded variance gives a density at most $C e^{-|y|^2/C_0}$. Hence the cost there is at most $C\int_s^1 B(u)\dd u+C H$. This proves \eqref{bridge}.
+\topic{separation}{7. Gaussian separation}
+Take a real orthonormal basis in $L^2$ obtained by orthogonalizing smooth compact tests, with finite rational span $\D_0$. The noise is represented by independent normal coordinates on the basis. We record the elementary separation estimate in the form used here.
+
+\head{Lemma}
+For measurable sets $G,D$ with $\PP(G)\ge1/2$ suppose that for each $h\in\D_0$ of norm less than $L$ the event
+\[
+                           \{W\in G,\ W+h\in D\}
+\]
+has probability zero. Then, with $c_0=\sqrt{2\log4}$,
+\begin{equation}
+                \PP(D)\le \exp[-(L-c_0)_+^2/2].                \label{sep}
+\end{equation}
+
+\head{Proof}
+Condition on all coordinates after the first $m$. Almost all such tails give two measurable sections in $\R^m$ obeying the exclusions for all their rational displacements of length below $L$. Lebesgue and Gaussian null sets coincide. The distance between their sets of density points is at least $L$. Otherwise take small balls around two density points separated by less than $L$, and translate one by a rational vector sufficiently close to the separation vector. The omitted parts in the two balls have smaller total volume than their overlap, a contradiction.
+
+When the probability of the first section is at least $1/4$, the distance to its density points is a one-Lipschitz function zero with probability at least $1/4$. Its mean is at most $c_0$ by the one-sided Gaussian concentration bound. Its opposite tail bounds the second probability by \eqref{sep}. To see the concentration constant, represent a smooth one-Lipschitz function of a standard Brownian endpoint at time one by its conditional expectation martingale. The spatial gradient after heat averaging has norm at most one. The quadratic variation bound and the exponential martingale give both tails $e^{-u^2/2}$ about the mean. Approximation gives the Lipschitz case.
+
+Finally the conditional probabilities of $G$ converge almost surely to $\PP(G)$ as $m\to\infty$, by reverse martingale convergence and independence of the coordinates. Integrate the finite-dimensional bound to conclude. \sq
+\topic{rough}{8. Uniform one-box tails}
+Here is a short proof of a rough bound sufficient for our purpose. It avoids any need for a uniform version of the precise one-box asymptotic in [D]. In the original coordinates,
+\begin{equation}
+            \PP\{J(r,z)>u\}\le C\exp(-c_* u^2),\qquad u\ge1,
+                                                                  \label{rough}
+\end{equation}
+uniformly in $r,z$.
+
+In rescaled coordinates take $L$ large, $s=L^{-2}$ and every rational translation of norm less than $L$. Then $H\le C L$ by Cauchy--Schwarz. By \eqref{qual} and Markov's inequality, for a fixed $\kappa>0$ sufficiently small, with probability at least $0.9$ each species has
+\[
+ Y(s,y)\ge \kappa/s\quad\text{on at least three quarters of }B(0,1)
+\]
+by volume, uniformly for all choices of box and sufficiently large $L$. This probability refers to any single such choice, and the sets of good points may differ by species. On the unit ball the change under each shift has spatial $L^1$ norm at most $C L$ by \eqref{broad}. Since $\kappa/s=\kappa L^2$, for all large $L$ every shift preserves a set of at least half the ball with shifted value at least one.
+
+Moreover $\EE M\le C$ and
+\[
+                     \EE\int_s^1 B(u)\dd u\le C\log L .
+\]
+Thus, with probability at least $1/2$, the preceding conditions hold together with $M+\int_s^1 B\le L$. Include the full-measure bounds for the countable list of shifts. By \eqref{upper} and \eqref{bridge}, every such shift gives $J(r,z)\le C L$. The separation lemma proves \eqref{rough}.
+
+Consequently for $p<\infty$
+\begin{equation}
+      \sup_{r,z}\ \EE\Big[\big(rY(r,z)\big)^{-p}
+                         +\big(rY(r,z)\big)^p\Big]<\infty .       \label{powers}
+\end{equation}
+We will use this both at individual times and to select earlier endpoints for translations of arbitrary size.
+\topic{envelope}{9. A bound for all translation sizes}
+On an event of probability one, for all $h\in\D_0$,
+\begin{equation}
+     J(r,z;W+h)\le F_{r,z}(W)+C H_{r,z}(h),\qquad
+            \sup_{r,z}\|F_{r,z}\|_p<\infty\quad(1\le p<\infty).
+                                                                  \label{env}
+\end{equation}
+We construct this bound separately for each prescribed box. Countably many boxes can then be treated simultaneously.
+
+Use the units of Section 5 and set $s_m=2^{-m}$, $m\ge3$. Put
+\[
+ L_* = 1+\sup_{m\ge3}
+       \frac{\int_{s_m}^1 B(u)\dd u}{(1+m)^2},\qquad
+ L_{**} = 1+\sup_{m\ge3} s_m^{1/2}
+        \max_Y \frac1{|B(0,1)|}\int_{B(0,1)}\frac{\dd y}{s_m Y(s_m,y)} .
+\]
+Both have uniform finite moments of all orders. For $L_*$ the numerator has norm at most $C_p(1+m)$ by Minkowski, so sum the $p$th powers for $p>1$. For $L_{**}$ use \eqref{powers} and the geometric factor. Thus each species exceeds $1/(4 L_{**}\sqrt{s_m})$ on at least three quarters of the unit ball, up to a possible equality at the threshold.
+
+Choose the first $m\ge3$ such that
+\[
+                1/(4 L_{**}\sqrt{s_m})\ge C_2(1+H)
+\]
+with sufficiently large fixed $C_2$. By \eqref{broad} at least half the ball still has shifted value at least one. Since $m\le C(1+\log L_{**}+\log(1+H))$, \eqref{bridge} now bounds the negative logarithm by
+\[
+      C\left(M+H+L_*\big[1+(\log L_{**})^2+(\log(1+H))^2\big]\right).
+\]
+Use $L_*(\log(1+H))^2\le C(L_*^2+H)$ and \eqref{upper}. This gives \eqref{env}. The random term is independent of the size and direction of the translation in this inequality.
+\topic{gram}{10. The cost is square summable across scales}
+For each box in Theorem 1 use the deterministic function
+\[
+            k_j(y)=r_j^{-1}\exp(-|y-z_j|^2/(C_1r_j)) .
+\]
+Completing the square in four dimensions gives
+\[
+\begin{aligned}
+  \lp{k_i}{k_j}
+    &=\pi^2 C_1^2\frac{r_i r_j}{(r_i+r_j)^2}
+                      \exp\left(-\frac{|z_i-z_j|^2}{C_1(r_i+r_j)}\right)\\
+    &\le \pi^2 C_1^2\,2^{-|i-j|}.
+\end{aligned}
+\]
+Thus the Gram matrix has operator norm at most $3\pi^2 C_1^2$ by its row sums. By duality
+\begin{equation}
+               \sum_j H_{r_j,z_j}(h)^2
+                    =\sum_j\lp{k_j}{|h|}^2
+                                      \le 3\pi^2 C_1^2\|h\|_2^2 .
+                                                              \label{gram}
+\end{equation}
+The constants are unchanged for overlapping or nested boxes.
+
+With probability at least $1/2$ one has $\sum_j F_{r_j,z_j}^2\le C N$ by \eqref{env} and Markov's inequality. On that event, after discarding one null set, every rational translation of norm below $L$ yields
+\[
+                  \left(\sum_j J(r_j,z_j;W+h)^2\right)^{1/2}
+                                \le C(\sqrt N+L).
+\]
+The separation estimate \eqref{sep} bounds the probability that the square root for the original sample exceeds this threshold by $\exp[-(L-c_0)_+^2/2]$. Equivalently its excess over $C'\sqrt N$, if positive, has a fixed Gaussian upper tail. Squaring and integrating the tail proves \eqref{boxes} for sufficiently small $\gamma>0$. \sq
+
+A bound for a single box followed by a union bound would give a logarithmic loss in the sum. It would not give \eqref{boxes} or the arbitrarily large exponential rate for a prescribed fraction of low boxes.
+\topic{simultaneous}{11. A simultaneous path estimate}
+Fix a terminal time $t\le T$ and center $x$. Write $r_j=2^{-j}t$ for $j\ge0$. For a continuous path also indexed backwards from $x$ at $t$ put
+\[
+       d_j=\sup_{r_j/2\le u\le r_j}|X_u-X_{r_j}|/\sqrt{r_j}.
+\]
+There is a nonnegative random variable $H_0$ with $\PP(H_0>l)\le C e^{-l}$, with constants uniform in $t,x$, such that for every $N\ge1$ and every such path,
+\begin{equation}
+ \sum_{j=0}^{N-1}\ \sup_{r_j/2\le u\le r_j}
+    \max_Y\left[r_jY(u,X_u)+|\log(r_jY(u,X_u))|\right]^2
+          \le C\left(N+H_0+\sum_{j=0}^{N-1}d_j^2\right).
+                                                                  \label{all}
+\end{equation}
+
+Indeed round each location at which the displayed supremum is attained to $x+\sqrt{r_j}\,k_j$, $k_j\in\ZZ^4$, at distance at most $\sqrt{r_j}$. The resulting indices satisfy
+\[
+   B(k)=|k_0|^2+\sum_{j=0}^{N-2}|k_{j+1}-\sqrt2\,k_j|^2
+                   \le C(N+\textstyle\sum_j d_j^2).
+\]
+This follows by comparing successive locations through $X_{r_j/2}$. Since $\sup_y\sum_{k\in\ZZ^4}e^{-|k-y|^2}$ is finite, $\sum_k e^{-B(k)}\le C_*^N$. Use \eqref{boxes} with $R=1$ for each sequence of rounded centers. Except on a set of probability $C e^{-l}$, for every $N,k$ the corresponding sum of squared box bounds is at most
+\[
+              \gamma^{-1}\big((C+\log C_*+1)N+B(k)+l\big).
+\]
+This follows by Markov and summing first over $k$ and then over $N$. Taking the positive part of the supremum of the excess in these inequalities gives $H_0$, with the factor $\gamma$ placed on the left. Thus \eqref{all} holds even for a path chosen after the environment is known.
+\topic{occupation}{12. Occupation along a moving point}
+Consider a path law, possibly dependent on the environment, for
+\[
+              X_u=x+M_{t-u}\quad(0<u\le t),
+\]
+where, conditionally on the environment, $M$ is a continuous martingale starting at zero, in a filtration in elapsed time. Require the quadratic variation of each coordinate to have rate at most $2K$. This includes the diffusions in \eqref{FK} and switching paths with these speeds.
+
+\head{Corollary}
+For every $m>0$ there are deterministic $\kappa_m>0$ and $C_m<\infty$ such that for $q=s/t$ and $l=\log(1/q)$,
+\begin{equation}
+    \Pr\left\{\int_s^t Y(u,X_u)\dd u\notin
+                    [\kappa_m l,C_m l]\right\}\le C_m q^m        \label{occ}
+\end{equation}
+under the joint law. One may require this simultaneously for each listed species. The constants are uniform over the specified path laws, for a fixed deterministic $t,x$.
+
+\head{Proof}
+Each $d_j$ has a Gaussian upper tail conditional on the past in elapsed time, with uniform constants by the coordinate exponential martingales. Thus for some $\lambda>0$,
+\[
+               \mathbb E_{\rm joint} e^{\lambda\sum_{j<N}d_j^2}
+                                            \le C^N .
+\]
+Use this and \eqref{all}. Except with probability at most $C e^{-m_1N}$, the left side of \eqref{all} is at most $C(m_1)N$, for any prescribed $m_1>0$. At least half the indices then have every $r_jY$ bounded below by $\exp(-\sqrt{2C(m_1)})$ throughout the interval along the path. Each such interval contributes at least half that lower bound to the integral. For the upper bound sum the individual upper bounds by Cauchy--Schwarz.
+
+Take $N=\lfloor l/\log 2\rfloor$ for the lower estimate and the ceiling for the upper estimate, with $m_1$ sufficiently large. The case $l\le2\log2$ is absorbed by increasing $C_m$. This proves \eqref{occ}. \sq
+\topic{critical}{13. The cost of one matching species}
+For the choices of $D,Y_i,Z_i$ of Theorem 2, the killed heat representation gives
+\[
+                       \Kill_D^{Z_i}(t,s)Y_i(s)=Y_i(t).
+\]
+Let $q=s/t$, $F_i=\int_s^t Z_i(u,X_u)\dd u$ and $F_0=\sum w_i F_i$. H\"older's inequality on paths gives
+\begin{equation}
+       \B\left[e^{-F_0}\prod_i(sY_i(s,X_s))^{w_i}\right]
+                       \le q\prod_i(tY_i(t,x))^{w_i}.             \label{geometric}
+\end{equation}
+Omit indices of weight zero. The terminal and earlier products in this formula have no singular powers of $s,t$ left when their moments are taken. In fact every positive and negative moment of each factor is uniformly bounded by \eqref{powers} and independence of the Brownian motion.
+
+Write $U=\prod_i(sY_i(s,X_s))^{w_i}$. For $0<\alpha<1$ a second application of H\"older gives
+\[
+   \B e^{-F_0}\le(\B e^{-F_0}U)^{1-\alpha}
+                       (\B U^{-(1-\alpha)/\alpha})^\alpha .
+\]
+Consequently, by \eqref{geometric} and the moment bounds, for every fixed $p\ge1$,
+\begin{equation}
+                 \|\B e^{-F_0}\|_p\le C_{p,\alpha}\,q^{1-\alpha}.
+                                                               \label{base}
+\end{equation}
+For a single species $Z_i$, the left side of \eqref{geometric} equals $q tY_i(t,x)$. Taking expectations there and using H\"older in the other direction yields
+\[
+         c_* q\le \EE\B e^{-F_i}sY_i(s,X_s)
+                      \le C_\alpha(\EE\B e^{-F_i})^{1-\alpha} .
+\]
+The positive lower bound on $\EE tY_i(t,x)$ follows from \eqref{powers}. Together with \eqref{base} this proves \eqref{exact} by letting $\alpha$ tend to zero.
+\topic{gain}{14. A strict exponent with any positive addition}
+Use \eqref{occ} with $m=4$ for the extra species $Y$ in Theorem 2. Let $G$ be the event in the environment that the Brownian probability of
+\[
+             \int_s^t Y(u,X_u)\dd u<\kappa_4\log(1/q)
+\]
+is at most $q^2$. By Markov, $\PP(G^c)\le C q^2$. Write $Z_0=\B e^{-F_0}$, $Z=[\Kill_D^V(t,s)1](x)$ and $d_0=\theta\kappa_4$. Then
+\[
+             0\le Z\le Z_0,\qquad Z\mathbf1_G\le q^{d_0}Z_0+q^2 .
+\]
+Consequently \eqref{base} gives
+\[
+\begin{aligned}
+   \EE[Z^p\mathbf1_G]&\le C_{p,\alpha}
+                          \left(q^{p(1+d_0-\alpha)}+q^{2p}\right),\\
+   \EE[Z^p\mathbf1_{G^c}]&\le \|Z_0\|_{2p}^p\,\PP(G^c)^{1/2}
+                                     \le C_{p,\alpha} q^{p(1-\alpha)+1}.
+\end{aligned}
+\]
+Take $\alpha=\min(d_0/2,1/(2p))$. This proves \eqref{strict} with $\eta=\min(d_0/2,1/2)$, as claimed. The exponent gain in the $p$th moment is independent of $p$. The gain in the norm is $\eta/p$.
+
+\head{At a fixed terminal point}
+Along $q=2^{-j}$ the bounds \eqref{base} and \eqref{strict} give almost sure upper bounds on the masses with any strictly smaller exponent by Markov and summation. For the lower bound on the single-species mass use
+\[
+  q\,tY_i(t,x)
+       \le (\B e^{-F_i})^{1-\alpha}
+                           (\B(sY_i(s,X_s))^{1/\alpha})^\alpha .
+\]
+The last factor has uniformly bounded moments. It is eventually at most $q^{-\eps}$ almost surely for any $\eps>0$, along the same sequence. Use positivity at $(t,x)$ and let $\eps,\alpha$ decrease along a sequence. Monotonicity of the masses in $s$ fills the gaps between dyadic times. This proves the almost sure version of \eqref{exact}. \sq
+\topic{force}{15. Incoming data and distributed forcing}
+Return to the two candidates of the first page, put $V=n$, and use one common $\eta\le1/2$ in \eqref{strict} for both diffusivities. For a random field $f$ at one time set
+\[
+                      M_p(f)=\sup_y \|f(y)\|_{L^p(\PP)} .
+\]
+For $p\ge1$, put $m_p=8p/\eta$ and $\beta_p=\eta/(4p)$. We have
+\begin{equation}
+       M_p\big(\Kill_D^n(t,s)f\big)
+                   \le C_p(s/t)^{1+\beta_p}\,M_{m_p}(f).
+                                                               \label{force}
+\end{equation}
+No independence between $f$ and the potential is needed. Indeed, with $Z=[\Kill_D^n(t,s)1](x)$, use H\"older on paths and then in probability to bound the left side by
+\[
+ \sup_x \|Z\|_{2p}^{1-1/m_p}
+                    \left\|(\B|f(X_s)|^{m_p})^{1/m_p}\right\|_{2p}.
+\]
+Because $m_p\ge2p$, the last norm is bounded by $M_{m_p}(f)$ using independence of the free Brownian motion. For the exponent on $s/t$ use
+\[
+                (1+\eta/(2p))(1-\eta/(8p))\ge1+\beta_p.
+\]
+
+\head{Consequences}
+If $M_{m_p}(f_s)\le C/s$, then
+\[
+         t M_p\big(\Kill_D^n(t,s)f_s\big)\le C_p(s/t)^{\beta_p}.
+\]
+If $M_{m_p}(g_s)\le C/s^2$, then for $0<\rho\le1$,
+\begin{equation}
+       t\int_0^{\rho t} M_p\big(\Kill_D^n(t,s)|g_s|\big)\dd s
+                                \le C_p \rho^{\beta_p}.          \label{tail}
+\end{equation}
+Here the integrand before multiplication by $t$ is bounded by $C_p t^{-1-\beta_p}s^{-1+\beta_p}$. The strict inequality in the exponent of \eqref{force} makes this time integral finite.
+\topic{renewal}{16. The charge is a fixed point}
+Let $A=a_1-a_2$, $B=b_1-b_2$, $P=A-B$ and $\delta=K-1$. The exact equations are
+\[
+          L_K A=-eA-cB,\quad L_1 B=-eA-cB,\quad
+          \partial_tP=\Delta(P+\delta A).
+\]
+In particular
+\begin{equation}
+            (L_K+n) A=cP,\qquad (L_1+n)B=-eP .                 \label{split}
+\end{equation}
+
+\head{Theorem 3}
+For each positive terminal point and every finite $p\ge1$ one has in probability $L^p$ and almost surely
+\begin{equation}
+ \boxed{\begin{aligned}
+           A(t)&=\int_0^t\Kill_K^n(t,s)\big(c(s)P(s)\big)\dd s,\\
+           B(t)&=-\int_0^t\Kill_1^n(t,s)\big(e(s)P(s)\big)\dd s .
+ \end{aligned}}                                                \label{eliminate}
+\end{equation}
+These integrals converge absolutely. The parts through $\rho t$ satisfy \eqref{tail}. In particular
+\begin{equation}
+    P=\mathcal R P,\qquad
+    (\mathcal R F)(t)=\int_0^t
+       [\Kill_K^n(t,s)(c F)(s)+\Kill_1^n(t,s)(e F)(s)]\dd s .
+                                                               \label{renewal}
+\end{equation}
+The positive operator $\mathcal R$ uses the same two environments for every input $F$.
+
+\head{Proof}
+Apply the usual heat formula with killing to \eqref{split} starting at $u>0$. The two incoming data have $M_q$ of order at most $1/u$ and both forcing terms have $M_q$ at time $s$ at most $C_q/s^2$ for each finite $q$ by Section 1. Apply Section 15, including \eqref{tail} to the absolute values. The incoming terms tend to zero in each stated norm. The integrals converge absolutely almost surely by Tonelli. This gives \eqref{eliminate}, and subtraction yields \eqref{renewal}. \sq
+\topic{uniform}{17. Simultaneous positive-time versions}
+The assertions of \eqref{eliminate} hold simultaneously on compact subsets of positive time and space, with locally uniform absolute convergence of the integrals. Here are details that also yield a converse to \eqref{renewal}.
+
+For a smooth source $g_s$ of polynomial spatial growth on positive strips satisfying $M_q(g_s)\le C_q s^{-2}$ at all finite orders, fix a compact set in $[l,T]\times\R^4$, $l>0$, and use $0<u<v<l/4$. The nonnegative functions
+\[
+               \int_u^v\Kill_D^n(t,s)|g_s|\dd s
+\]
+are heat subsolutions for $t>v$, by the semigroup property and nonnegative killing. On the given compact set their supremum is bounded by a constant times their space-time integral on a slightly larger compact set with times at least $l/2$. This is the local heat mean value estimate, obtained for example by applying the heat formula with a smooth cutoff around each point, moving spatial derivatives of the subsolution onto the cutoff and kernel, and using a finite covering. Use backward cylinders at the upper endpoint.
+
+The probability $L^p$ norm of this integral is at most $C_{p,l} v^{\beta_p}$ by \eqref{tail}. Monotone convergence along rational $u\downarrow0$ bounds the absolute tail on the compact set. Take dyadic $v$ and use summability. Positivity fills the gaps between the dyadic cutoffs. The integrals on each positive strip are continuous, so the limits are continuous. This argument applied to \eqref{eliminate} allows a countable dense set of terminal points to suffice. Exhaust space and positive time.
+
+Conversely suppose a smooth random field $P$ with $M_q(P(s))\le C_q/s$ for all finite orders and polynomial growth on positive strips solves \eqref{renewal}. Define $A,B$ by \eqref{eliminate}. Then Section 15 gives the same order of moment bounds for both. On any positive strip the semigroup property gives the two inhomogeneous heat equations of \eqref{split}. Indeed the tails just considered solve the homogeneous killed equation there and pass to the distributional limit. Interior regularity gives the classical equations. Since $A-B=P$, the original linear system and the charge equation follow. The zero trace condition still needs to be imposed separately.
+\topic{positiveop}{18. The positive operator alone}
+The term $n$ in \eqref{split} has a simple interpretation. For a nonnegative two-state evolution of $(A,-B)$, refresh the species at rate $n$, choosing the fast state with probability $c/n$ independently of the previous state. The rates of actual changes are $e$ out of the fast state and $c$ out of the slow one. The killed propagator describes paths without a refresh. Formula \eqref{eliminate} sorts the arrivals by their last refresh. It holds for signed differences as well.
+
+\head{A norm obstruction}
+Even in a constant spatial environment the strict incoming power does not make \eqref{renewal} a contraction in a natural norm. Take $c=e=1/t$. Then $n=2/t$ and
+\[
+ \mathcal R F(t)=t^{-2}\int_0^t s
+     \big[T_{K(t-s)}+T_{t-s}\big] F(s)\dd s,
+                           \qquad T_u=\exp(u\Delta).
+\]
+For the norm $\sup_{t\le1}t M_p(F(t))$, the triangle inequality bounds this operator by two. The same bound is optimal even on smooth centered stationary inputs that vanish near time zero. In this example both killed masses are $(s/t)^2$.
+
+Indeed choose $F(s,x)=s^{-1}\chi(s/\eps)X_L(x)$ with $0\le\chi\le1$ smooth, zero up to one and equal to one after two. Take
+\[
+ X_L(x)=c_p L^4 [\Delta T_{L^2}W](x),
+                            \qquad M_p(X_L)=1,
+\]
+where $c_p$ is independent of $L$ by scaling. The input has norm one for $2\eps\le1$. At $t=1$ the averaged fields $T_uX_L$ differ from $X_L$ in $M_p$ by at most $C_K L^{-2}$ for $0\le u\le K$. This follows by differentiating in $u$ and using the white noise isometry and Gaussian moments. Thus $M_p(\mathcal R F(1))\ge2(1-2\eps)-C_K L^{-2}$.
+
+The test inputs have zero charge trace. They are not claimed to solve the fixed point equation. For comparison the untruncated spatially constant input $s^{-\lambda}$, $0\le\lambda\le1$, has exact multiplier $2/(2-\lambda)$ per iteration by direct integration. The spatially constant environment corresponds to the deterministic balanced solution with zero fluctuation strength, outside the particle hypotheses here.
+\topic{actual}{19. An obstruction in the particle environments}
+We next work in the actual pair of environments of Section 1. We use joint spatial stationarity with the noise. Each candidate commutes almost surely with each fixed spatial translation by measurability and this stationarity. So does the pair. For a scalar input define the size
+\[
+                      \|F\|_{p,*}=\sup_{0<t\le T}t M_p(F(t)).
+\]
+
+\head{Theorem 4}
+There is a smooth nonnegative stationary entrance $(V_1,V_2)$ of the switching system
+\begin{equation}
+       L_K V_1=-nV_1+cV,\qquad L_1 V_2=-nV_2+eV,\qquad
+       V=V_1+V_2 ,                                              \label{entrance}
+\end{equation}
+with $V$ of initial trace one, $\EE V(t,x)=1$ and all finite moments uniformly bounded on $0<t\le T$. It is measurable in the original noise and $V=\mathcal R V$.
+
+There is $d>0$ such that for every $1\le p<\infty$ and every integer $m\ge1$,
+\begin{equation}
+            \sup_F \frac{\|\mathcal R^m F\|_{p,*}}{\|F\|_{p,*}}
+                                      \ge c_p e^{dm},\quad c_p>0 .
+                                                                  \label{growth}
+\end{equation}
+Take the supremum over nonzero smooth stationary inputs measurable in the same noise, centered at each time, vanishing in a neighborhood of zero, with finite $\|\cdot\|_{q,*}$ for each finite $q$. The same lower bound holds if the final output is centered before taking its size. No bounded operator extension to the completion of this class is assumed.
+
+In particular positivity, damping of unrefreshed paths and the zero initial trace of the input do not give an iteration contraction in this size. The test fields used for \eqref{growth} depend on $m$. They do not provide a second particle limit. In Sections 27--31 we also bound how far back the kernel can reach in $m$ iterations.
+\topic{unit}{20. Starting with unit charge at positive time}
+Start \eqref{entrance} at $u>0$ in state $(1,0)$ and denote the resulting densities by $V^u_i$, with total $V^u$. Use particle paths with diffusivities $K,1$ and the refresh rule of Section 18. On each positive strip the rates are locally bounded and smooth. One can construct the path up to exiting each ball with bounded rates by independent Poisson proposals and Brownian increments. The path cannot explode, by the Gaussian displacement bound for its continuous martingale part and bounded rates on each compact set. In particular the number of refreshes on this strip is almost surely finite.
+
+Start from Lebesgue measure and condition on the environment. The resulting locally finite measures solve the linear system by the ordinary weak evolution formula. Their total in any unit box for times in a bounded interval is bounded by a deterministic constant, by integrating the displacement estimate over the starting location. Their expected sum is Lebesgue measure by stationarity and conservation. Indeed for a nonnegative test one may integrate the annealed displacement law against the starting position. This law is the same at each starting position. The argument works as well with a stationary random starting density of finite mean by weighting the law at the origin by this density.
+
+\head{An integrated bound}
+After a space-time scaling to terminal time one, omit the density multiplier $r$ on $V^u$. This preserves the initial value one. Write $S$ for the rescaled total, $F$ for the corresponding $K V_1^u+V_2^u$. Then
+\[
+              \partial_t S=\Delta F,\qquad 0\le S\le F\le KS .
+\]
+For $\rho(x)=e^{-\sqrt{1+|x|^2}}$ and rescaled start $u_0<1$ we claim
+\begin{equation}
+                  \int_{u_0}^1\!\!\int\rho^2 S^2\le C_K.       \label{unitbound}
+\end{equation}
+The bound holds with any spatial translate of the weight. In particular the measures have local space-time densities. This deterministic estimate is uniform in the rates.
+\topic{unitbound}{21. Local bounds for the unit entrance}
+Mollify $S,F$ of Section 20 in space by the same smooth nonnegative compact mollifier. The bounds persist and the mollified total still starts from $S(u_0)=1$. Put $X=\rho S$, $J=(1-\Delta)^{-1}$. Then
+\[
+   \partial_t X=\Delta(\rho F)-2\nabla\cdot(F\nabla\rho)+F\Delta\rho .
+\]
+Pair this with $JX$. By the bounds on $F$ and the first two derivatives of $\rho$, we get
+\[
+   \tfrac12\frac{\dd}{\dd t}\|X\|_{H^{-1}}^2
+    \le-\int\rho^2 S F+C_K\|X\|_2\|X\|_{H^{-1}}
+    \le-\tfrac12\|X\|_2^2+C_K'\|X\|_{H^{-1}}^2.
+\]
+Here only the inhomogeneous norm is used. For fixed mollifier the unit box bounds give spatial integrability after weighting, and the equation gives the differentiation, or one can first project to bounded frequencies. Gronwall and weak $L^2$ compactness give \eqref{unitbound} on removing the mollifier.
+
+Both components now have smooth densities in the interior by the linear equations. More precisely on $[3/4,1]\times B(0,1)$ if $u_0\le1/2$, each fixed derivative supremum is bounded by a polynomial in finitely many coefficient derivative suprema on $[1/2,1]\times B(0,3)$, times a constant from \eqref{unitbound}. One proof uses nested interior cylinders. Apply spatial derivatives to the two heat equations and test each by that derivative times a squared cutoff. Absorb the gradient of the highest order using ellipticity. All right-hand terms through that order cost polynomial factors and the squared $L^2$ norms through that order. This controls the next spatial order in $L^2$ and the previous one uniformly in time in spatial $L^2$. Use difference quotients first, iterate, apply spatial Sobolev embedding, and recover time derivatives from the equations.
+
+In these units the coefficients are the rescaled particle fields of Section 1. Thus for $2u\le t\le T$ all finite moments of $V^u_i(t,x)$ are uniformly bounded, as are the derivative moments in rescaled coordinates.
+\topic{difference}{22. Energy for differences of unit entrances}
+Use a dyadic sequence of starting times. For $0<u'\le u/2$ take the difference of the two evolutions at times after $u$, writing
+\[
+    A=V^{u'}_1-V^u_1,\qquad B=V^u_2-V^{u'}_2,\qquad P=A-B.
+\]
+The sign on the second component makes the equations those of Section 16. For a centered stationary field $P$ let $\|P\|_{-1}^2$ be the integral of $|\xi|^{-2}$ against its translation spectral measure, with no atom at zero. The translation action on white noise is mixing, first for cylinder observables with compactly supported tests by independence at large distances, then by approximation in $L^2$. In particular centered fields measurable in that noise have no zero atom.
+
+\head{Initial energy}
+One has
+\begin{equation}
+      \|V^{u'}(u)-1\|_{-1}^2\le K^2(u-u').                    \label{initial}
+\end{equation}
+Indeed apply the total equation from $u'$ to $u$, first on bounded spectral bands separated from zero. The derivative of half the squared norm on the band is minus the inner product there of $S-1$ and $F$, in the original time units. The projected initial value is zero. The time integrals of the second moments are finite by \eqref{unitbound}, stationarity and rescaling. Thus remove the bands by monotone convergence for the norm and $L^2$ convergence for the inner product. The initial claim in the band equation follows also by integrating against spatial tests from $u'$ and then projecting, using this same time integrability. Now
+\[
+                -2(S-1)F\le -2S^2+2KS\le K^2-S^2
+\]
+pointwise. Integration proves \eqref{initial}.
+
+At $u$ the earlier evolution has uniform fourth moments by Section 21, while the new one is deterministic. Since $\|1/c(u)\|_2+\|1/e(u)\|_2\le C u$ by \eqref{powers}, we have
+\begin{equation}
+       \mathcal E(u)\le C u,\qquad
+       \mathcal E=\|P\|_{-1}^2+\EE(K A^2/c+B^2/e).               \label{energy}
+\end{equation}
+\topic{unitlimit}{23. Passage to the unit entrance}
+Set $m_0=(a_1b_1+a_2b_2)/2\le2ce$. The averages satisfy $L_K c=L_1 e=-m_0$. Thus
+\[
+   \tfrac12 L_K(A^2/c)
+       =-AB-(ce-m_0/2)(A/c)^2-Kc|\nabla(A/c)|^2.
+\]
+Interchange $A,c,K$ with $B,e,1$ for the other quotient. On each positive strip the expectations and integrations by parts are justified by \eqref{powers} and the derivative bounds. At the lower endpoint $u$ the new evolution has smooth constant initial data. The same local energy iteration as in Section 21 applies up to that endpoint by keeping the initial squared norms on the right, which are bounded at each spatial order. One may use spatial difference quotients there with the given initial data in weak form. Thus the quotients are continuous in expectation there as well.
+
+By stationarity the Laplacians disappear after expectation. The derivative of half the charge norm is $-\EE P(K A-B)$, by the same band calculation as in Section 22. Its mixed term cancels those from the quotients. Hence
+\[
+              \mathcal E(t)+2\int_u^t\EE(KA^2+B^2)\dd s
+                                       \le C u .
+\]
+This gives a Cauchy sequence at fixed positive times in $L^1$ by Cauchy--Schwarz with the averages. In fact the sequence is Cauchy locally uniformly with all fixed derivatives in every finite probability norm. On a larger positive cylinder the space-time $L^2$ norm of each difference tends to zero in probability $L^2$ by the last display and stationarity. Its higher moments stay bounded by Section 21. Interpolate and use the interior derivative estimates of that section on the difference system.
+
+The limit is smooth, nonnegative, measurable in the noise and stationary. It has the stated uniform moments, mean total one and trace one by \eqref{initial}, applied at any fixed time with an earlier start and passed to the limit by spectral truncation. On positive strips it propagates by the switching law. For example truncate the spatial domain in the forward path formula, then use the displacement estimate and the uniform local moments to pass to the limit in tests. Finally Section 15 applies to both equations in \eqref{entrance} with $V_i$ bounded in all probability norms. Dropping the initial terms gives $V=\mathcal R V$.
+\topic{mass}{24. The iterated kernel as a probability law}
+Write $D_1=K,\ D_2=1,\ w_1=c,\ w_2=e$. On a positive strip the switching law with rate $n$ and refreshed state probabilities $w_i/n$ admits the following decomposition. If $f$ is its incoming total at time $r$, the density of contribution at $(t,x)$ from refreshes at time $r$ in state $i$ followed by no further refresh is
+\[
+                        [\Kill_{D_i}^n(t,r)(w_i(r)f)](x)\dd r .
+\]
+Indeed $w_i(r) f\dd r$ is the intensity of particles placed in that state. Condition on their subsequent independent Brownian increments up to another refresh. The expression also follows by iterating the killed heat formula. On a strip bounded away from zero there are almost surely finitely many refreshes, including those keeping the same state.
+
+For fixed $t,x$ and $m\ge1$, expand
+\[
+                           [\mathcal R^m V](t,x)=V(t,x)
+\]
+as a positive multiple integral over times $0<r_m<\cdots<r_1<t$, positions and states. Average also over the environment. The resulting measure is a probability by $\EE V(t,x)=1$. Call $S_m=r_m$ under this probability. Restriction to $r_m>s$ gives precisely the annealed mass density arriving at $(t,x)$ with at least $m$ refreshes since $s$, when started from $(V_1(s),V_2(s))$. This follows by peeling off the last $m$ refreshes. At time $r_m$ the incoming total before that refresh is $V(r_m)$ by propagation from $s$.
+
+\head{Mass per unit volume}
+Equivalently this probability is computed at the starting location zero, weighting each initial state by $V_i(s,0)$ and averaging the forward path and environment. To see this integrate the arrivals against a nonnegative smooth test, shift the environment by the starting position and then integrate that position. A translation-invariant path event is unchanged and the integral of the translated test is its mass. The arriving expected density is constant by stationarity. We denote this weighted forward probability by $\PP_s^V$. Thus with $N(s,t)$ the number of refreshes,
+\begin{equation}
+              \Pr\{S_m>s\}=\PP_s^V\{N(s,t)\ge m\}.              \label{last}
+\end{equation}
+\topic{amplify}{25. Exponential growth on a critical input}
+The expected number of refreshes under the preceding law satisfies
+\[
+       \EE_s^V N(s,t)=\int_s^t \EE[n(r,0)V(r,0)]\dd r
+                                     \le C_3\log(t/s).
+\]
+Indeed the compensator is the time integral of the rate on the path. At time $r$ the two densities are $V_i(r)$ by Section 23. Use the mass calculation of Section 24 with the rate as weight, first truncated, and then monotone convergence. The bound follows by Cauchy--Schwarz and the uniform second moments.
+
+Choose $d=1/(2C_3)>0$ and $s=t e^{-dm}$. Markov and \eqref{last} imply
+\[
+                       \Pr\{S_m\le t e^{-dm}\}\ge1/2 .
+\]
+Now take the positive input $F_*(s,y)=V(s,y)/s$. By the same expansion used in Section 24,
+\begin{equation}
+        t\,\EE[\mathcal R^m F_*](t,x)
+                            =\mathbb E[t/S_m]\ge e^{dm}/2 .     \label{large}
+\end{equation}
+Each iterate has finite $\|\cdot\|_{p,*}$ for every finite $p$. To see this, \eqref{force} and \eqref{tail} give
+\[
+                  \|\mathcal R F\|_{p,*}
+                                  \le C_p\|F\|_{2m_p,*}
+\]
+by H\"older with the moments of $c,e$. Iterate for fixed $m$. The increasing moment orders in this upper bound do not enter the lower bound \eqref{large}.
+
+For $t=T$ cut off the input by multiplying by $\chi(s/\eps)$ as in Section 18, taking $\chi$ nondecreasing. Monotone convergence permits $\eps>0$ so small, depending on $m$, that the left side of \eqref{large} for this cutoff input $F_\eps$ is at least $e^{dm}/4$. Its $\|\cdot\|_{p,*}$ remains at most $\sup_t M_p(V(t))$, independently of $m,\eps$.
+\topic{center}{26. Centering on the original noise}
+Use the same $X_L$ as in Section 18, normalized at the given $p$. At any fixed $x$, $X_L(x)$ converges jointly with each fixed noise-measurable variable to an independent normal variable of the same variance. Indeed the deterministic kernel has constant $L^2$ norm and tends weakly to zero in $L^2$, by scaling and approximation by compact tests. First use Gaussian finite-dimensional distributions and then approximate noise-measurable variables by cylinder functions.
+
+For fixed $m,\eps$ take
+\[
+     F_L(s,y)=F_\eps(s,y)X_L(y)-\EE[F_\eps(s,0) X_L(0)].
+\]
+The fields satisfy all restrictions of Theorem 4. Smoothness of the deterministic centering term follows by the strip derivative bounds. At the input $\|F_L\|_{p,*}\le C_p$ independently of $m,\eps,L$ by H\"older. Also the centering term tends to zero for each $s$ by the joint convergence and uniform moments.
+
+At the output point $(T,0)$,
+\[
+     [\mathcal R^m F_L](T,0)
+            -X_L(0)[\mathcal R^m F_\eps](T,0)\longrightarrow0
+                                    \quad\text{in probability }L^p .
+\]
+For details, at each fixed $s,y$ the corresponding input error tends to zero in every finite order by the centering estimate and $\|X_L(y)-X_L(0)\|_q\to0$. Such convergence propagates through $\mathcal R$ on $[\eps,T]$. Indeed drop killing for an absolute upper bound, take the probability norm by Minkowski, and apply H\"older to $c,e$ times the error. The integrand tends to zero with domination uniform in space and $L$ on this strip. Thus ordinary dominated convergence against the free kernels applies. Iterate $m$ times. The random scalar $X_L(0)$ factors out of each kernel pathwise.
+
+By the independent normal limit the final norm tends to $\|[\mathcal R^m F_\eps](T,0)\|_p$ and the final mean tends to zero. This norm is at least the mean of the positive output. Section 25 now proves \eqref{growth}, also with final centering. \sq
+\topic{count}{27. Few refreshes across many scales}
+The following complementary estimate bounds the growth of the iteration from above without increasing the required input moment at every step. Put $r_j=2^{-j}t$, $s=r_N$, $0<t\le T$. For paths of the forward switching system, let $H(s,t)$ count the intervals $[r_j/2,r_j]$, $0\le j<N$, containing at least one refresh. Events exactly at an endpoint have probability zero. For a starting state $i$ let
+\[
+             \mathsf P_{s,t}^{i,E} f
+\]
+denote the total arriving density at $t$ from an initial density $f$ in state $i$, retaining only paths in an event $E$. This is forward propagation in the fixed environment. Omit $E$ for unrestricted paths.
+
+\head{Theorem 5}
+For $1\le p<\infty$ there are $\alpha,\kappa>0$ and $C<\infty$, allowed to depend on $p$, such that
+\begin{equation}
+        M_p\!\left(\mathsf P_{s,t}^{i,\{H(s,t)\le\alpha N\}}1\right)
+                                   \le C\,2^{-N}e^{-\kappa N}.
+                                                               \label{sparse}
+\end{equation}
+The estimate holds as well if $2^{-N-1}t<s\le 2^{-N}t$ and $H$ counts just the $N$ full intervals. Consequently for some fixed $q_p<\infty$ independent of $m$,
+\begin{equation}
+          \boxed{\displaystyle
+            \|\mathcal R^m F\|_{p,*}\le C_p e^{C_p m}
+                                     \|F\|_{q_p,*},\qquad m\ge1 .}
+                                                               \label{iterate}
+\end{equation}
+Here $F$ is jointly stationary with the two environments and may be signed. Use any measurable version for which the defining integral makes sense, or first use the positive integrals with $|F|$.
+
+The proof groups adjacent intervals without refresh. It uses the exact critical cost on each group. Paying that estimate separately on every interval would introduce a constant to the power $N$, possibly larger than the gain.
+\topic{forward}{28. Paths with controlled fields}
+For any $N\ge1$ in Theorem 5 define on a path
+\[
+ J_j^*=\sup_{r_j/2\le u\le r_j}
+     \max_Y\left[r_jY(u,X_u)+|\log(r_jY(u,X_u))|\right],
+ \qquad
+ G=\left\{\sum_{j<N}(J_j^*)^2\le C_4 N\right\}.
+\]
+Here $X$ is in forward physical time and $Y$ runs over the four fields in $c,e$. If $s<r_N$, also include in the sum the analogous squared supremum with scale $r_N$ over $[s,r_N]$. For any $M>0$ one can choose $C_4\ge1$ such that
+\begin{equation}
+                      \EE[\mathsf P_{s,t}^{i,G^c}1](x)
+                                     \le C_M e^{-M N}.          \label{bad}
+\end{equation}
+
+Indeed the expectation equals the annealed probability for a path started at zero, by the mass argument in Section 24. The bound of Section 11 applies with a forward anchor at time $s$. To be explicit, $\sqrt{r_j}\,k_j$ now approximates a maximizing location, and the index cost is
+\[
+                |k_{N-1}|^2+\sum_{j=0}^{N-2}
+                                   |k_j-k_{j+1}/\sqrt2|^2 .
+\]
+The sum of the negative exponentials is again at most $C_*^N$, by starting the summation at $k_0$. In the incomplete case include index $N$ as well. Bound the cost by $C N$ plus $C$ times the sum of the squared normalized displacements on the successive intervals, now each measured from its earlier endpoint. These increments have conditional Gaussian tails by the forward martingale property, regardless of the rates. Section 11 and the exponential moment argument of Section 12 prove \eqref{bad}.
+
+Moreover $M_q(\mathsf P^i_{s,t}1)\le C_q$ uniformly in $s,t$ for every finite $q$. This is Section 21 with the start in either state when $t\ge2s$, and the same argument with constant smooth initial data as in Section 23 for $s<t<2s$. Interpolation with the first moment in \eqref{bad} therefore makes $M_p(\mathsf P^{i,G^c}_{s,t}1)$ at most $C_p e^{-2N}$, by fixing $M$ sufficiently large depending only on $p$.
+\topic{norun}{29. The cost of intervals without a refresh}
+Restrict to $G$ and fix the set $I$ of full intervals that have refreshes, with $k=|I|\le N/4$. We always treat the initial incomplete interval separately, whether or not it contains a refresh. The remaining full intervals form at most $k+1$ maximal consecutive runs without refresh.
+
+For a run $[u,v]$ in state $i$, put
+\[
+ \begin{array}{c|ccc}
+ i & D_i & Q_i & H_i\\ \hline
+ 1 &K &e&\sqrt{a_1a_2}\\
+ 2 &1 &c&\sqrt{b_1b_2}
+ \end{array}
+ \qquad w_i=n-Q_i.
+\]
+Expand the forward path law against a terminal spatial test, using the densities $w_i$ at refreshes and Brownian propagation killed by $n$ between them. With Lebesgue measure in the initial spatial variable we may integrate backwards, since each free heat kernel is symmetric. For path-dependent restrictions this follows first at finitely many times by the product of the free kernels, and then by a monotone class argument on continuous paths. On the run replace the backward Brownian law by the measure of density
+\[
+                e^{-\int_u^v Q_i(l,X_l)\dd l}
+                              \frac{H_i(u,X_u)}{H_i(v,X_v)} .
+\]
+It has mass at most one by \eqref{geometric} with the factors of $u,v$ removed. Thus there remain the multipliers
+\[
+      \frac{H_i(v,X_v)}{H_i(u,X_u)}
+                              \exp\left(-\int_u^v w_i(l,X_l)\dd l\right).
+\]
+
+The ratio contributes $u/v$ times a factor whose logarithm is at most the sum of the two endpoint box bounds plus $2\log2$. Every full box is used at most twice for endpoints. By Cauchy--Schwarz the product of these ratios over all runs is at most
+\[
+                    2^{-N+k}\exp(C_5\sqrt{(k+1)N}).
+\]
+At most $N/4$ boxes have $J_j^*>2\sqrt{C_4}$. Thus at least $N/2$ full boxes are in the runs and have their $w_i$ bounded below by $r_j^{-1}e^{-2\sqrt{C_4}}$ along the path. The remaining exponentials contribute at most $e^{-c_5 N}$ with $c_5=e^{-2\sqrt{C_4}}/4$.
+\topic{run}{30. The cost of the refresh intervals}
+On each interval $j\in I$, and on the incomplete one if present, classify the restricted paths by the integer $b_j=\lceil J_j^*\rceil$. At a refresh the new state $i$ costs the density $w_i(l,X_l)\le b_j/r_j$. Drop the killing on these intervals. For fixed $b_j$, summing over any number of ordered refresh times and new states on that interval costs at most
+\[
+                   \sum_{h\ge0}\frac{(2 b_j/r_j)^h(r_j/2)^h}{h!}
+                                      =e^{b_j} .
+\]
+This argument also covers multiple refreshments that do not change the species. The starting state is fixed. Once the schedule of refresh times and new states is fixed, all run states are fixed. All remaining Brownian and modified run measures have conditional mass at most one in the backwards integration. Thus after the pointwise bounds are made we may drop the path restrictions in these integrations.
+
+The integer assignments have sum at most $C_6\sqrt{(k+1)N}$ by $G$ and the rounding error. Summing the preceding bounds over assignments costs at most $\exp(C_7\sqrt{(k+1)N})$. Indeed if the sum is at most $B$ use $e^{\sum b_j}\le e^{2B}e^{-\sum b_j}$ and sum the last factors over all positive integers. These bounds are deterministic. They apply against any nonnegative terminal test, so give a bound for the corresponding arriving densities almost everywhere.
+
+For $0<\alpha<1/4$ the number of sets with $k\le\alpha N$ is at most $\exp[N h(\alpha)]$ where $h(\alpha)=-\alpha\log\alpha-(1-\alpha)\log(1-\alpha)$. This follows by expanding $(\alpha+(1-\alpha))^N$. Sections 29--30 bound the contribution on $G$ by
+\[
+           2^{-N}\exp\left[-c_5 N + N h(\alpha)
+                  +\alpha N\log2+C_8\sqrt{(\alpha N+1)N}\right].
+\]
+Choose $\alpha$ small and then $N$ large. The extra factor is at most $e^{-c_5 N/2}$. Section 28 treats the complement of $G$. By translation stationarity the probability norm estimate at almost every spatial point holds for every fixed point, using the versions from the backward integrations. Adjust constants for bounded $N$. This proves \eqref{sparse}.
+\topic{iterate}{31. A fixed moment suffices for all iterates}
+For $b\ge 2p$, H\"older in the positive backward path measure and then in the environment gives
+\begin{equation}
+  M_p(\mathsf P_{s,t}^{i,E} f)
+    \le M_{2p}(\mathsf P_{s,t}^{i,E}1)^{1-1/b}
+                                   M_b(f).                      \label{forward}
+\end{equation}
+In fact the other factor in the path estimate is at most $(\mathsf P_{s,t}^{i}|f|^b)^{1/b}$. Its probability $L^{2p}$ norm is bounded by $M_b(f)$ by stationarity, mass conservation and $b\ge2p$. Use translation-invariant path events as in Theorem 5.
+
+Peel off the earliest of the $m$ refreshes in the defining positive integral. The remaining path has exactly $m-1$ refreshments, so
+\begin{equation}
+      \mathcal R^m |F|(t)
+        =\sum_{i=1}^2 \int_0^t \mathsf P_{s,t}^{i,\{N(s,t)=m-1\}}
+                                      (w_i(s)|F(s)|)\dd s .     \label{iteratepath}
+\end{equation}
+This identity follows by the positive path expansion, with no incoming boundary required. All integrals at this step are nonnegative.
+
+Use \eqref{sparse} at $2p$ and take $b$ large enough that
+\[
+                   (1+\kappa/\log 2)(1-1/b)>1+\beta
+\]
+for some $\beta>0$. If $N=\lfloor\log_2(t/s)\rfloor\ge m/\alpha$, the event in \eqref{iteratepath} implies $H(s,t)\le\alpha N$. By \eqref{forward} the integrand has $M_p$ bounded by
+\[
+                         C (s/t)^{1+\beta}s^{-2}\|F\|_{2b,*}.
+\]
+Here we used $M_{2b}(w_i(s))\le C/s$. For smaller $N$ drop the event and use the full unit bound of Section 28 instead. The integral of $s^{-2}$ on this remaining range is at most $C t^{-1}2^{m/\alpha}$. This proves \eqref{iterate} with $q_p=2b$ and hence Theorem 5. \sq
+\topic{times}{32. The time reached by many refreshments}
+We record the time scale under the probability on $S_m$ from Section 24. There exist $0<d_1<d_2<\infty$, $\zeta>0$, and $C,c_*>0$ such that
+\begin{align}
+       \Pr\{S_m>t e^{-d_1 m}\}&\le C e^{-c_* m},                \label{nearend}\\
+       \Pr\{S_m\le s\}&\le C (s/t)^{1+\zeta}
+                                  \quad(s\le t e^{-d_2 m}).    \label{farend}
+\end{align}
+Thus a typical $m$th earlier refresh is separated by a time ratio exponential in $m$, and the far tail has a power strictly larger than one.
+
+For \eqref{farend} use \eqref{last} with the complementary event $N(s,t)<m$. For $d_2$ sufficiently large apply \eqref{sparse} at $2p=2$ and \eqref{forward} to $V_i(s)$, taking $b$ large as in Section 31. The arriving expected mass of these paths is bounded by the right side of \eqref{farend}.
+
+For \eqref{nearend}, start at $s=t2^{-j}$, $j=\lfloor d_3 m\rfloor$ with $d_3>0$ small. For the paths from the unit entrance, the integral of $n$ is bounded by $C_9 j$ except on a set of weighted probability at most $C e^{-c_* j}$. This follows from $G$ in Section 28 by Cauchy--Schwarz over intervals and from \eqref{bad} by Cauchy--Schwarz with the incoming densities. Use the positive counting process exponential
+\[
+             \exp\!\left\{N(s,t)-(\exp(1)-1)\int_s^t n(r,X_r)\dd r\right\}.
+\]
+Its expectation is at most one by localization of the intensity and the exponential martingale for jumps of size one. Taking $d_3$ sufficiently small bounds the probability of $m$ or more refreshments by $C e^{-c_*'m}$. Use \eqref{last} and, for example, $d_1=(d_3\log2)/2$ for all large $m$. Adjust the constants for small $m$.
+\topic{cancellation}{32.1. A cancellation required of the actual charge}
+The positive unit entrance has $V(t,x)>0$ almost surely at every positive point simultaneously. Indeed at each rational positive time the event that the total is identically zero has probability zero by spatial ergodicity and its positive mean. Propagation from that time with no refresh gives strict positivity everywhere later, by positive heat propagation with locally bounded killing.
+
+Fix $t$ and terminal position zero. Normalize each single step of the expansion in Section 24 by dividing by $V$ at its terminal point and multiplying by $V$ at its incoming point. Each step has mass one since $\mathcal R V=V$. Start with noise law weighted by $V(t,0)$. This produces the same joint probability $\mathbb Q$ on the environment and successive points $(S_m,X_m)$ as in Section 24, now consistent in $m$ by the kernel construction. Put $(S_0,X_0)=(t,0)$.
+
+For the actual difference $P$ the sequence
+\[
+                   \frac{P(S_m,X_m)}{V(S_m,X_m)}
+\]
+is a martingale for the filtration observing the noise and the points so far. This follows by \eqref{renewal} and the one-step normalization. Its absolute expectation is $\EE[\mathcal R^m |P|](t,0)$, finite by \eqref{iterate}. Use the continuous versions in Section 17 for the fixed point identities.
+
+For each $m$, change the probability on the first $m$ points and environment to $\widehat{\mathbb Q}_m$ with density $(t/S_m)/\mathbb E_{\mathbb Q}[t/S_m]$ relative to $\mathbb Q$. The denominator is finite by Section 25. For any noise-measurable $\varphi$ with $|\varphi|\le1$,
+\[
+\begin{aligned}
+ \left|\mathbb E_{\widehat{\mathbb Q}_m}
+           \left[\varphi\, S_m\frac{P(S_m,X_m)}{V(S_m,X_m)}\right]\right|
+     &=\frac{|t\,\EE[\varphi P(t,0)]|}{\mathbb E_{\mathbb Q}[t/S_m]}\\
+     &\le C e^{-d m}.
+\end{aligned}
+\]
+Thus even tests of the entire original noise see exponentially small signed averages at this changed path law. No estimate of the absolute value inside the expectation is implied.
+\topic{closure}{33. The remaining uniqueness question}
+Two estimates involve different path ensembles. For one long interval with no refresh, the mass is small enough to remove incoming data of order $1/s$ from \eqref{split}. With many refreshes the sum of the times spent on different scales matters. In \eqref{large} the reciprocal of the time of the $m$th last refresh can be exponentially large in $m$ even after normalization by the terminal time. Formula \eqref{iterate} bounds the growth from above, at the expense of using a larger fixed moment of the input.
+
+\head{A time-weighted version}
+For $0<\lambda\le1$ replace the size in Section 19 by $\sup_t t^\lambda M_p(F(t))$. The proof of Theorem 4 works with $F_*(s)=s^{-\lambda}V(s)$, so the lower factor is now $e^{d\lambda m}$. Indeed \eqref{large} uses $(t/S_m)^\lambda$ and the cutoff and centering argument is unchanged. The upper estimate in Section 31 still holds since the source bound becomes $C s^{-1-\lambda}$ and $1+\beta>\lambda$. This family includes strictly smaller positive power weights.
+
+\head{What the test inputs do not require}
+The actual charge difference has zero initial trace, is jointly stationary with the two individuals, and satisfies
+\[
+                 P_t=\Delta(K A-B),\qquad A-B=P .
+\]
+It also comes from two full nonlinear solutions. Arbitrary test fields in Theorem 4 need not obey these identities with the two recovered components in \eqref{eliminate}. They may have long correlation lengths. In particular we have not imposed the estimates of [S] relative to each input's size at small spatial frequencies. Our result obstructs contraction by iteration on the indicated class. It gives no counterexample to uniqueness, nor to an argument exploiting low spatial frequencies, cancellation along paths or stronger relative estimates.
+
+The estimates here concern continuum candidates at fixed parameters. We make no claim uniform in the microscopic particle scale or as $K$ or $\sigma$ tends to infinity.
+\topic{sources}{34. Sources and finite checks}
+\head{Particle inputs}
+The works below by J. Qiu are preprints. The application to particle limits is conditional on the inputs of Section 1. The later estimates for the switching system use that system on positive strips in the fixed smooth environment.
+
+[M]\quad \href{https://doi.org/10.5281/zenodo.25628189}{Density asymptotics for two-species annihilation with unequal diffusivities, v3}, Theorems 7 and 9, (40), (U2)--(U5). See the source for \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/critical.tex}{the critical dimension}, \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/influence.tex}{influence} and \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/uniqueness.tex}{uniqueness}.
+
+[B]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Critical-Bands.tex}{Critical entrance energies from relative locality}, first page for the fixed-contrast scope of the inputs.
+
+[D]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/9b73d7ceec7fb5cefac335fc04c43355223bfb0f/research/2026-12-28/depletion/Deep-Depletion.tex}{Deep depletion at criticality}, 28 December 2026, Sections 3--4, 7--8 and 11 for the Gaussian perturbation and path arguments. We do not require the sharp one-box depletion rate.
+
+[L]\quad Large fields at critical annihilation, 28 December 2026, Sections 5, 18 and 26--34. Sections 4--8 above give the rough one-box version with uniform constants. The large deviation principle in [L] is not needed.
+
+[S]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/9b73d7ceec7fb5cefac335fc04c43355223bfb0f/research/2026-12-28/sharp-energy/Sharp-Energy.tex}{A sharp negative Sobolev identity for critical annihilation}, 28 December 2026, Sections 12--19 for a comparison with relative localization. Theorems 1--5 here do not require that comparison.
+
+\head{Finite checks}
+With Python 3.10 or later run \texttt{python -I -B verify\_damping.py}. The checks use the standard library. They cover the rescalings, Gram bound, entropy and exponent identities, ordering of jump times, deterministic model and some finite examples of the estimates. They cannot verify the continuum inputs, probability disintegrations or limiting arguments.
+
+\end{document}

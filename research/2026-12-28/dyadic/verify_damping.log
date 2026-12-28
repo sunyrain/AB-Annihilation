@@ -1,0 +1,5 @@
+PASS exact: scaling, Gaussian completion and 48 dyadic Gram rows
+PASS exact: reaction, charge, quotient, entropy and initial energy
+PASS exact: forcing margin and 30 moment examples
+PASS exact: jump integrals, scalar moments and 16382 block patterns
+PASS exact: independent last-refresh expansion, 3 sites and 8 steps
