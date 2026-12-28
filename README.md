@@ -19,6 +19,10 @@ In dimensions one through three, both the amplitude and its excess over the sing
 
 For the balanced continuum field on the line at speeds $1,\lambda$, the proposed slow-phase probability is $\lambda^{1/8+o(1)}$. At the threshold $\exp(-\lambda^{-\sigma})$ the exponent is $\max\{1/8,(1-\sigma)/4\}$ for $\sigma\ge0$. The draft gives moment exponents in dimensions one through three, with upper and lower sign bounds still separated in dimensions two and three. The continuum limit is taken first. Independent review is pending.
 
+**[Four-dimensional entrance uniqueness up to diffusivity ratio 7/3](research/2026-12-28/critical/Seven-Thirds.pdf)** · [Source](research/2026-12-28/critical/Seven-Thirds.tex) · [中文导读与复算](research/2026-12-28/critical/README.md)
+
+At every finite positive strength and fixed bias, the new draft identifies all particle subsequential limits driven by the same noise for $1\le K\le7/3$, using the pre-uniqueness inputs of the main manuscript. This extends the all-strength range beyond $2$. In the balanced case it gives the corresponding $t\rho(t)\to c_4>1/k_*$ conclusion. The proof is under review. Ratios above $7/3$ remain open at general strength.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.

@@ -10,6 +10,8 @@
 
 **慢相占比与质量**　[一维阈值指数](slow-power/Slow-Phase-Exponent.pdf) · [中文导读和复算](slow-power/README.md)。固定连续极限后令慢速 $\lambda\downarrow0$。一维慢相占比为 $\lambda^{1/8+o(1)}$，但超过固定正阈值的概率为 $\lambda^{1/4+o(1)}$。稿中给出两者之间的阈值公式和一至三维的固定正矩指数。二、三维精确符号指数仍开放。
 
+**四维入口唯一性**　[英文工作稿，31 页](critical/Seven-Thirds.pdf) · [中文导读与区间复算](critical/README.md)。在主稿粒子极限和共同白噪声表示下，把全部有限正强度的扩散率比范围从 2 推至 $7/3$。涵盖各固定偏置，平衡时每一物种满足 $t\rho(t)\to c_4>1/k_*$。更高比值的一般强度仍未解决。
+
 **几何平均归一化**　[英文 PDF](geometric/Geometric-Contrast.pdf) · [中文导读](geometric/Proof.zh-CN.md) · [复算](geometric/README.md)。新稿用两级投影和 29 个闭区间把正差推至 $2/25$，并给出常数参考扩散率与常数移项这一族的最优性和适用上限。小区间内仍可用原来的较强余量。
 
 **局部单调性另稿**　[英文 PDF](response/AB-slope-windows.pdf) · [中文证明与复算](response/README.md)。$R$ 在 $[0,1/500]$ 上严格递增，$R-R_{\rm LC}$ 在 $[0,1/5000]$ 上严格递增，采用 v2 的混合积分数值时可延至 $1/4500$。下表列的是超额的符号与大小，未把单调性延至 $1/25$。

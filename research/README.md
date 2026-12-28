@@ -16,6 +16,10 @@ In dimensions one through three, both the amplitude and its excess over the sing
 
 For the balanced continuum field on the line at speeds $1,\lambda$, the proposed slow-phase probability is $\lambda^{1/8+o(1)}$. At the threshold $\exp(-\lambda^{-\sigma})$ the exponent is $\max\{1/8,(1-\sigma)/4\}$ for $\sigma\ge0$. The draft gives moment exponents in dimensions one through three, with upper and lower sign bounds still separated in dimensions two and three. The continuum limit is taken first. Independent review is pending.
 
+**[Four-dimensional entrance uniqueness up to diffusivity ratio 7/3](2026-12-28/critical/Seven-Thirds.pdf)** · [Source](2026-12-28/critical/Seven-Thirds.tex) · [中文导读与复算](2026-12-28/critical/README.md)
+
+At every finite positive strength and fixed bias, the new draft identifies all particle subsequential limits driven by the same noise for $1\le K\le7/3$, using the pre-uniqueness inputs of the main manuscript. This extends the all-strength range beyond $2$. In the balanced case it gives the corresponding $t\rho(t)\to c_4>1/k_*$ conclusion. The proof is under review. Ratios above $7/3$ remain open at general strength.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.

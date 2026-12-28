@@ -1,0 +1,15 @@
+PASS sixth inverse and two-sample power mean [0.971428571 +/- 4.29e-10]
+PASS 128000 two-Gaussian intervals and two tails
+PASS shifted lower transport, retained fraction [1.3266778e-48 +/- 3.28e-56]
+PASS discarded volume [0.206296928 +/- 2.09e-10] small charge exponent 1/101
+PASS weighted adjoint, margin [0.060344597 +/- 2.50e-10]
+PASS mixed norms and relative recursion
+PASS high moment loop, B32/B2 < 1e42, B3^2/B2^2 < 1e30
+PASS exterior Cameron-Martin cost and scale summation
+PASS support estimates at radii 1100 and 13001
+PASS high-strength exceptional-set cost < 1e-10
+source maximum [0.7285801486 +/- 3.99e-11] heat integral [0.06343024198 +/- 9.61e-13]
+PASS 161322 quadratic intervals, 101 heat majorants, 4096 integration cells
+PASS moderate join gap [0.033189026 +/- 6.41e-11] spectral cost [0.028877463 +/- 3.71e-10] A and P margins [0.010833759 +/- 1.15e-10] [0.00019999922 +/- 2.46e-12]
+PASS high join gap [0.045361536 +/- 5.76e-11] spectral cost [0.0033248322 +/- 4.25e-11] A and P margins [0.036641918 +/- 3.70e-10] [0.00019999973 +/- 3.51e-12]
+PASS all scalar tests for 2 <= K <= 7/3
