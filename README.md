@@ -7,6 +7,10 @@ Department of Chemical Engineering, Tsinghua University · 25 December 2026 · A
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
+**[Geometric normalization and a finite-contrast inequality](research/2026-12-28/geometric/Geometric-Contrast.pdf)** · [Source](research/2026-12-28/geometric/Geometric-Contrast.tex) · [中文证明与复算](research/2026-12-28/geometric/README.md)
+
+For $0<|r|\le2/25$, the new bound is $R(r)-R_{\rm LC}(r)>10^{-4}r^2$ in three dimensions. This covers unequal diffusion rates with ratio through $27/23$. The proof uses the earlier particle limit and Gaussian comparison, with a new calculation of both projections. It bypasses the numerical mixed integral of v2. The geometric mean uniquely minimizes the worst one-step norm among the stated scalar changes of reference when $0<|r|<\sqrt8/3$. Independent review is pending.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.

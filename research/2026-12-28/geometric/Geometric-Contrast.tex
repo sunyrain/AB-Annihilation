@@ -1,0 +1,1248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{154659}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Geometric normalization and a finite-contrast inequality for two-species annihilation},
+ pdfauthor={Jiangjie Qiu},pdfsubject={Working paper. Independent review pending. CC BY 4.0.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Geometric normalization and finite contrast in three dimensions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength{\parindent}{1.25em}\setlength{\parskip}{1.5pt plus .7pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\per}{\perp}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\A}{\mathrm{a}}
+\newcommand{\F}{\mathrm{f}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tfracp}{\tfrac12}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Geometric normalization and a finite-contrast\\[3pt]
+inequality for two-species annihilation\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 28 December 2026\quad$\cdot$\quad
+ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small\itshape New working paper\quad$\cdot$\quad Independent mathematical review pending\par}
+\end{center}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
+In three dimensions we change the reference diffusivity in a variational
+formula to the geometric mean of the two rates. A fractional linear change of
+the multiplier replaces the heat potential by a centered operator of norm
+$1/\sqrt2$. This reference uniquely minimizes the worst norm over all
+constant reference diffusivities and scalar shifts in a natural family.
+For a fixed threshold in the heat coordinate, a common
+first- and second-order tail cancels at the switching point to leading order.
+Two nested Fourier--Hermite projections and an estimate of the omitted
+frequencies then give a lower bound above the Lee--Cardy prediction up to
+relative contrast $2/25$. The finite inequalities are certified by ball and
+integer arithmetic. We assume the particle limit, Gaussian representation
+and multiplier comparison in the preceding preprints. No previously evaluated
+mixed integral is an input.\par\endgroup
+
+\section{Statement and scope}
+
+Consider $A+B\to\varnothing$ on $\mathbb Z^3$ with the conventions of
+\cite[Theorem 1]{Q}. Initial count pairs are iid over sites. Dependence
+within a pair is permitted. The initial charge has mean zero and variance
+$v>0$. The total count after any prescribed instantaneous cancellation at
+time zero has finite second moment. Each particle jumps to each nearest
+neighbor at rate $D_A$ or $D_B$, both positive. Each opposite pair at
+the same site disappears at a fixed positive rate or reacts immediately.
+Let $\sqrt v\,c_3(D_A,D_B)$ be the limiting density of either species after
+multiplication by $t^{3/4}$. Use the same initial law at equal rates and set
+\[
+ \overline D=\tfrac12(D_A+D_B),\qquad r=\frac{D_A-D_B}{D_A+D_B},
+ \qquad R(r)=\frac{c_3(D_A,D_B)}{c_3(\overline D,\overline D)} .
+\]
+With the convention of \cite[(48)]{Q} for the corrected prediction of \cite{LC}, put
+\[
+ R_{\LC}(r)=\sqrt{\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}},
+ \qquad \Delta(r)=\frac{R(r)-R_{\LC}(r)}{r^2}.
+\]
+
+\begin{theorem}\label{thm:main}
+Under the inputs specified below, $\Delta(r)>10^{-4}$ for
+$0<|r|\le2/25$. Equivalently the unequal rates may have ratio of larger
+to smaller up to $27/23$.
+\end{theorem}
+
+We use the density identification and Gaussian mild equation of
+\cite{Q}, the heat-operator bounds and comparison of \cite[\S\S2--5]{H}
+and the one-dimensional moment formulas of \cite[Appendix B]{Q}.
+The earlier projection note \cite{P} obtained radius $1/25$ with a mixed
+integral from \cite[Appendix C]{Q} and $1/27$ without it. We use its
+radial projection method with both time branches at every order. We
+recompute the finite matrices and give all analytic tail bounds here.
+No coefficient in an asymptotic expansion of $R$ is needed. This paper
+does not address all contrasts or particle-limit uniqueness in dimension four.
+
+\section{Changing the reference diffusivity}
+
+Write $P_s=e^{s\Delta_x}$, $G_s=(8\pi)^{3/4}P_s\dot W$ for smoothed
+real spatial white noise, $X=G_1(0)$ and $\mu=\E|X|=\sqrt{2/\pi}$.
+Thus $X$ is standard normal. Work on real Gaussian $L^2$. At $(s,y)$
+the lift of $f$ is $s^{-3/4}f(\dot W_{s,y})$, with
+\[
+ \dot W_{s,y}(h)=\dot W\big(s^{-3/4}h((\,\cdot-y)/\sqrt s)\big).
+\]
+A multiplier uses the same lift without the outside prefactor. At $(1,0)$ set
+\[
+ T_a f=\left.\Delta_x\int_0^1P_{a(1-s)}f_s\,ds\right|_0,\qquad
+ T=T_1,\quad C=I+T,\quad L=C^*,\quad Q=\tfrac12 I+T .
+\]
+We use the mean-square interpretation of \cite{H}. These operators
+preserve homogeneous Wiener order. $T$ and $T^*$ kill constants, and
+\[
+ \|T\|=\|C\|=q_0=3/\sqrt8,\qquad \|Q\|=q=1/\sqrt2 .
+\]
+The comparison input, for $q_0|r|<1$, is
+\begin{equation}\label{eq:input}
+ \mu R(r)=\sup_{|\tau|\le1}\E[\tau u_\tau],\qquad
+ u_\tau=X+rT(\tau u_\tau).
+\end{equation}
+The multipliers are real measurable functions of the noise. Reversal of
+the noise makes $R$ even, so take $r\ge0$.
+
+\begin{proposition}\label{prop:geometric}
+For $b=2r/(1+\sqrt{1-r^2})$, $z=b^2/4$ and
+$\rho=(1+z)^{3/4}(1-z)^{1/4}$ one has
+\begin{equation}\label{eq:geometric}
+ \frac{\mu R(r)}{\rho}=\sup_{|\sigma|\le1}\E[\sigma w_\sigma],
+ \qquad w_\sigma=X+bQ(\sigma w_\sigma),\qquad r=b/(1+z).
+\end{equation}
+Here $qb<1$ is equivalent to $q_0r<1$ in this parameter range.
+\end{proposition}
+
+\begin{proof}
+Set $a=(1-z)/(1+z)=\sqrt{1-r^2}$, the geometric mean in units of
+$\overline D$. The unitary dilation $\mathcal U_a f=f(\dot W_{a,0})$
+respects multiplication, preserves expectation and satisfies
+\[
+ \mathcal U_a X=a^{3/4}G_a(0),\qquad
+ \mathcal U_a T\mathcal U_a^{-1}=aT_a,\qquad
+ (I-(a-1)T)T_a=T .
+\]
+For clarity, in order $n\ge1$ and frequencies $\xi_1,\dots,\xi_n$ let
+$x=|\sum_i\xi_i|^2$. The Fourier formula of \cite[\S3]{H} for $T_a$ reads
+\[
+ -x\int_0^1 e^{-a(1-s)x}s^{3(n-1)/4}F(\sqrt s\,\xi)\,ds .
+\]
+The dilation sends $F$ to $a^{3n/4}F(\sqrt a\,\xi)$, proving the second
+identity. In the iterated integral the intermediate factor is
+$\int_s^1 e^{-(1-t)x-a(t-s)x}\,dt$. This gives the third identity,
+first on compact frequency tests away from zero and then by boundedness.
+In the same way $(I-(a-1)T)G_a(0)=X$ in the first chaos.
+
+Put $\widetilde u=(1-b\sigma/2)w_\sigma$ and
+$d_\sigma=(1+b\sigma/2)/(1-b\sigma/2)$. Then
+$\widetilde u=X+T((d_\sigma-1)\widetilde u)$. Apply $a^{-3/4}\mathcal U_a$
+and then $I-(a-1)T$. The result is the equation of \eqref{eq:input} for
+$u_\tau=a^{-3/4}\mathcal U_a\widetilde u$, since
+\[
+ ad_\sigma=1+r\,\frac{\sigma-b/2}{1-b\sigma/2},\qquad
+ \tau=\mathcal U_a\left(\frac{\sigma-b/2}{1-b\sigma/2}\right).
+\]
+This bijection of the admissible multipliers preserves the two endpoint
+values under its scalar fractional linear part. Taking expectations in the
+equation for $w_\sigma$ gives $\E w_\sigma=(b/2)\E[\sigma w_\sigma]$.
+Consequently $\E[\tau u_\tau]=a^{-3/4}(1-z)\E[\sigma w_\sigma]$.
+This factor equals $\rho$. The stated contraction domains follow by direct
+substitution.
+\end{proof}
+
+The prediction in these variables has a particularly simple shape,
+\begin{equation}\label{eq:shape}
+ \frac{R_{\LC}(r)}{\rho}=\mathcal L(b)=
+ \sqrt{\frac{2}{(1+\sqrt{1+z})\sqrt{1-z}}}.
+\end{equation}
+Indeed $\sqrt{1\pm r}=(1\pm b/2)/\sqrt{1+z}$. As a function of $z$,
+$\log\mathcal L$ has positive increasing derivative
+$1/[4(1-z)]-1/[4\sqrt{1+z}(1+\sqrt{1+z})]$. Thus $\mathcal L$ is convex
+in $b\ge0$, and also convex in $z$. On the intervals used below $\rho\ge1$
+and $b\ge r$.
+
+\subsection{Optimality and a limit of scalar changes of reference}
+
+The coefficient $1/2$ in $Q$ can be characterized without choosing a
+test threshold. Allow any reference rate $a>0$ in units of $\overline D$
+and a real scalar $h$. In the dilated equation the relative diffusion
+coefficient $d$ ranges between $d_\pm=(1\pm r)/a$. Starting with
+$u'=X+T((d-1)u')$, change the unknown to $w=(1+h(d-1))u'$. The new
+equation is
+\[
+ w=X+(T+hI)\big(m_h(d)w\big),\qquad
+ m_h(d)=\frac{d-1}{1+h(d-1)}.
+\]
+Take only parameters for which the denominator has no zero on the closed
+interval. For fixed $a,h$ the largest operator norm over all such
+measurable coefficients $d$ equals
+$\|T+hI\|\max_{d_-\le s\le d_+}|m_h(s)|$. Constant coefficients
+attain the norm bound.
+
+\begin{proposition}\label{prop:minimax}
+Write $r_*=\sqrt8/3$. When $0<r<r_*$ the unique pair minimizing this
+worst norm is $h=1/2$, $a=\sqrt{1-r^2}$, with minimum $b/\sqrt2$.
+For $r_*\le r<1$ no member of this family gives a worst norm below one.
+\end{proposition}
+\begin{proof}
+A negative denominator gives $|m_h(d)|>1/|h|$, while
+$\|T+hI\|\ge|h|$ by the constants. On a positive-denominator interval the
+function $m_h$ increases strictly. With $h$ fixed, the optimum over $a$
+is reached when the two endpoint values are negatives of each other. In
+fact set
+\[
+ b_h(r)=\frac{2r}{1+\sqrt{1-4h(1-h)r^2}},\qquad
+ a_h=\frac{1-h^2 b_h(r)^2}{1+h(1-h)b_h(r)^2}.
+\]
+Then $\max(|h|,|1-h|)b_h<1$, since
+$(1+2|h-1/2|)r<1+\sqrt{1-r^2+4(h-1/2)^2r^2}$.
+Direct substitution gives $m_h((1\pm r)/a_h)=\pm b_h$ with positive
+denominators. At a smaller reference the upper endpoint increases, and
+at a larger one the lower endpoint decreases.
+
+Apply the exact affine norm in \cite[\S4]{H} to $hC+(1-h)T$. It gives
+\[
+ q_h=\|T+hI\|=\frac{3+\sqrt{1+32(h-1/2)^2}}{4\sqrt2}
+            =\frac1{b_h(r_*)}.
+\]
+Since $b_h(r)$ strictly increases with $r$, this proves the obstruction.
+For $0<r<r_*$ put $x=4(h-1/2)^2-1$. The best norm at fixed $h$ is
+\[
+ \frac{b_h(r)}{b_h(r_*)}=\frac{r}{r_*}
+ \frac{1+\sqrt{1+x r_*^2}}{1+\sqrt{1+x r^2}}.
+\]
+It strictly increases in $x$. Indeed the logarithmic derivative of
+$1+\sqrt{1+x s^2}$ with respect to $x$ equals
+$s^2/[2\sqrt{1+x s^2}(1+\sqrt{1+x s^2})]$, which strictly increases
+in $s>0$ on the stated range. Thus $h=1/2$ uniquely minimizes the norm.
+\end{proof}
+
+This limitation concerns uniform one-step norm contraction over the
+entire family of multipliers. It does not rule out other methods of
+comparison or uniqueness at larger contrasts.
+
+\section{A threshold with a polynomial lower bound}
+
+Choose $t\ge0$ and write
+\[
+ \sigma=\sg(X+t),\quad f=\sigma X,\quad A=L\sigma,\quad V=Cf,\quad
+ u=\sigma A-\tfrac12,\qquad v=\sigma V-X/2 .
+\]
+The letters $u,v$ in this section denote auxiliary vectors. In particular
+$u=\sigma Q^*\sigma$ and $v=\sigma Q f$. For this fixed threshold
+expand $\E[\sigma w_\sigma]=\sum_{j\ge0} b^j B_j$. With
+$U=Q^*u$ and $W=Qv$, the first terms are
+\begin{equation}\label{eq:terms}
+\begin{aligned}
+ B_0&=\E f,& B_1&=\ip{A}{f},\\
+ B_2&=\ip{A}{\sigma V}-\tfrac38 B_0,&
+ B_3&=\ip{u}{Qv},\qquad B_4=\ip{U}{\sigma W}.
+\end{aligned}
+\end{equation}
+In $B_1$ one uses $\ip{\sigma}{f}=0$. For $B_2$ expand
+$\ip{Q^*\sigma}{\sigma Qf}$ using $\E V=B_0$ and
+$\ip{A}{X}=B_0/4$. The latter follows from the scalar projection of
+$CX$ computed below. The remaining series satisfies
+\begin{equation}\label{eq:rest}
+ \left|\sum_{j\ge5} b^j B_j\right|
+ \le b^4\,\frac{bq}{1-bq}\,\|U\|\,\|W\| .
+\end{equation}
+
+The comparison will use a fixed $t$ throughout each of 29 closed
+intervals. We construct $J(b)=\sum_{j=0}^4 F_j b^j$ below the series there,
+with $F_2,F_3,F_4<0$. For any positive $\varepsilon$ it suffices to check
+\begin{equation}\label{eq:endpoint}
+ J(b)/\mu-\mathcal L(b)>\varepsilon b^2
+\end{equation}
+at the two endpoints. Indeed the left side minus $\varepsilon b^2$ is
+concave. The auxiliary multiplier need not optimize the comparison, or
+vary continuously between intervals.
+
+\section{One-dimensional data and the shared scalar tail}
+
+Let $h_n=\mathrm{He}_n/\sqrt{n!}$, $d_j=\binom{2j}{j}/4^j$ and
+$g_n(x)=e^{-x^2/2}h_n(x)$. A subscript $n$ on a scalar coefficient denotes
+the inner product with $h_n(X)$. With all Hermite values on the right
+evaluated at $-t$, one has
+\begin{align}
+ p_0&=\operatorname{erf}(t/\sqrt2),&
+ p_n&=\ip{\sigma}{h_n}=\mu g_{n-1}(-t)/\sqrt n,\quad n\ge1,\nonumber\\
+ f_0&=p_1=\mu e^{-t^2/2},&
+ f_n&=p_{n-1}/\sqrt n-tp_n,\quad n\ge1.\label{eq:p}
+\end{align}
+Multiplication by $\sigma$ on the scalar space is the symmetric orthogonal
+matrix $D=(D_{ij})_{i,j\ge0}$. Its entries are
+\[
+ D_{ij}=\mu e^{-t^2/2}
+ \frac{\sqrt i\,h_{i-1}h_j-\sqrt j\,h_{j-1}h_i}{i-j}\quad(i\ne j),
+ \qquad D_{ii}=p_0+\sum_{j=1}^i p_jh_j .
+\]
+A negative subscript gives zero. Integration of the Hermite differential
+equation on either side of $-t$ gives the off-diagonal formula. The
+diagonal follows by integrating the derivative of
+$e^{-x^2/2}h_i(x)h_{i-1}(x)$. The formulas for $p,f$ also follow by
+using the columns of degrees zero and one.
+
+For $n\ge1$ let
+\begin{align}
+ \pi_n(s)&=\frac{3n}{2}
+  \frac{(1-s^2)^{3(n-1)/4}\sqrt{1+s}}{(1+ns)^{5/2}},&
+ I_n&=\int_0^1\pi_n(s)\,ds,\qquad c_n=1-I_n,\nonumber\\
+ e_{\A,n}&=\int_0^1\pi_n(s)\frac{\alpha+4\alpha^2-8\alpha^3}{3}\,ds,
+ &\alpha&=\frac{1+ns}{1+n},\nonumber\\
+ e_{\F,n}&=\int_0^1\pi_n(s)
+ \frac{\lambda_0(1+2\sqrt{\lambda_0})}{3(1+\sqrt{\lambda_0})^2}\,ds,
+ &\lambda_0&=\frac{1+ns}{n(1+s)} .\label{eq:pi}
+\end{align}
+Set $I_0=e_{\A,0}=e_{\F,0}=0$, $c_0=1$.
+Use $D_{\A}=L$ and $D_{\F}=C$ for the adjoint and forward branches.
+The moment identities of \cite[(57)--(58)]{Q} read
+\begin{equation}\label{eq:norms}
+ D_i h_n=c_nh_n+Z_{i,n},\quad
+ \E[Z_{i,n}\mid X]=0,\qquad
+ \|Z_{i,n}\|^2=v_{i,n}=I_n+e_{i,n}-I_n^2 .
+\end{equation}
+Both branches apply at either parity. The covariance calculation uses
+only the homogeneous order of the two equal Hermite tests. In particular
+$I_1=3/4$, and $\|(D_i-I/2)h_n\|^2=1/4+e_{i,n}$.
+Here and below $i\in\{\A,\F\}$ indexes the branch.
+
+\subsection{Tails above the cutoff of 1024}
+
+For $n>N$,
+\begin{equation}\label{eq:nn}
+ -1/n\le c_n\le3n^{-3/4},\qquad e_{i,n}\le \kappa_i/n,\qquad
+ (\kappa_\A,\kappa_\F)=(1.51,1).
+\end{equation}
+Indeed for $g=(1+ns)^{-3/2}$ the prefactor $-g'$ in $\pi_n$
+has first moment $2/n$ on the positive half-line. Use
+$\sqrt{1+s}\le1+s/2$ for the lower bound on $c_n$. For its upper bound,
+replace the factor multiplying $-g'$ by $(1-s^2)^{3n/4}$ from below.
+Integrating by parts and using $g\le(ns)^{-3/2}$ bounds $c_n$ by
+$n^{-3/4}(3/4)\Gamma(1/4)/(3/4-1/n)^{1/4}$. For the adjoint use
+$1+4\alpha-8\alpha^2\le1.5$ and
+$\pi_n/(-g')\le\exp(1/(12(n-1)))$. For the forward branch the
+correction is at most $\lambda_0/3$ and $\pi_n\le(1+s)(-g')$.
+In both cases use $\int_0^\infty(1+ns)(-g')\,ds=3$.
+
+Put $a_\A=p$, $a_\F=f$ for the two scalar coefficient vectors.
+For $h\ge0$ write
+\[
+ P_m(h)=\frac{.511}{(2h+1)m^{h+1/2}},\qquad
+ E_\A(h)=P_N(h),\qquad
+ E_\F(h)=\big(\sqrt{P_{N-2}(h+1)}+t\sqrt{P_N(h)}\big)^2 .
+\]
+Then $\sum_{n>N}n^{-h}a_{i,n}^2\le E_i(h)$. To see this, note
+\[
+ g_{2j}^2+g_{2j+1}^2\le d_j,\qquad
+ |g_{2j+1}(x)|\le |x|\sqrt{(2j+1)d_j}.
+\]
+The derivative of the sum of squares is $-2xg_{2j+1}^2$. The second
+bound follows by integrating
+$g_{2j+1}'+xg_{2j+1}=\sqrt{2j+1}\,g_{2j}$.
+For $n=2j+1>N-2$ apply $d_j\le1/\sqrt{\pi j}$ to obtain
+$p_n^2+p_{n+1}^2\le \mu^2 d_j/n\le.511n^{-3/2}$.
+Midpoint integration over the omitted odd lattice proves the first bound,
+and \eqref{eq:p} gives the second by the triangle inequality.
+
+The scalar and perpendicular input tails in $A,V$ respectively have norms
+at most $\eta_i,H_i$, where
+\begin{equation}\label{eq:infinite}
+ \eta_i=3\sqrt{E_i(3/2)},\qquad
+ H_i=\sqrt{3E_i(3/4)+\kappa_i E_i(1)}.
+\end{equation}
+In the second formula use $v_{i,n}\le c_n+e_{i,n}$.
+The full norms of $u,v$ are bounded by $M_\A,M_\F$ with
+\[
+ M_i^2=\tfrac14+\sum_{n=1}^N e_{i,n}a_{i,n}^2+\kappa_i E_i(1).
+\]
+
+\subsection{Combining two scalar tails before bounding either}
+
+Truncate the next vectors to $0,\ldots,N$ and extend by zero when needed.
+Let
+\[
+ x_{i,n}=c_na_{i,n},\qquad y_i=\Pi_{\le N}D x_i,\qquad
+ l_i^2=\|x_i\|^2-\|y_i\|^2,\qquad
+ s_\A=y_\A-\tfrac12\mathbf e_0,\quad s_\F=y_\F-\tfrac12\mathbf e_1 .
+\]
+The vector $\mathbf e_j$ selects degree $j$. We use $\Pi$ for orthogonal
+projection by total Wiener order, which agrees with scalar degree here.
+The finite parts of $B_1$ and the scalar pairing in $B_2$ are
+$\ip{x_\A}{f}$ and $\ip{y_\A}{x_\F}$. The total loss in the series
+from these replacements is at most
+\begin{equation}\label{eq:joint}
+ b\eta_\A J_*(b)+b^2\eta_\F(l_\A+\eta_\A),\qquad
+ J_*^2(b)=1+2b x_{\F,1}+b^2\|x_\F\|^2-
+              \|\Pi_{\le N}f+b y_\F\|^2 .
+\end{equation}
+Indeed the omitted adjoint scalar vector first meets the high part of
+$f+bD x_\F$. Its norm is $J_*(b)$ since $Df=X$ in the full scalar
+space. The other error is the forward scalar tail paired with the high part
+of $D x_\A$ and with the rotated adjoint tail. The function $J_*$ is
+the norm of an affine vector, so its maximum is an endpoint value.
+This joint estimate takes advantage of the small jump of
+$\sigma(X+b x_\F(X))$ near a well-chosen threshold.
+
+\section{Two nested projections in the perpendicular noise}
+
+\subsection{Radial moments}
+
+Write $Z_{i,n}=\sum_{k=1}^n h_{n-k}(X)Z_{i,n,k}$, where $Z_{i,n,k}$
+has degree $k$ in the independent perpendicular noise. A spatial Fourier
+degree is a separate index. We recall the construction of \cite[\S3]{P}
+to specify the matrices fully.
+
+In the isometric symmetric Fourier tensor representation divide each
+frequency slot by the normalized kernel of $X$, proportional to
+$e^{-|\xi|^2}$. Its square makes $u_j=2\xi_j$ independent standard
+Gaussian vectors in three dimensions. The nonidentity term of $D_i h_n$
+corresponds to the integral of
+\[
+ -w^\gamma|\xi_*|^2
+   \exp\left((1-w)\sum_j|\xi_j|^2-|1-w||\xi_*|^2\right),\qquad
+ \xi_*=\sum_j\xi_j .
+\]
+The time variable $w$ ranges over $(0,1)$ with $\gamma=3(n-1)/4$
+on the forward branch and over $(1,\infty)$ with
+$\gamma=(3n-1)/4$ on the adjoint branch. The latter follows by changing
+variables in the adjoint of the Fourier formula in
+Proposition~\ref{prop:geometric}. Set $\epsilon=1$ forward and $-1$
+adjoint, $s=|1-w|/(1+w)$,
+\[
+ \lambda=\frac{1+\epsilon s}{1+ns},\qquad
+ \tau=\epsilon s,\qquad \beta_\ell=\tau-\ell s\lambda .
+\]
+The changed Gaussian has covariance
+$(1+\epsilon s)I-s\lambda\mathbf1\mathbf1^\top$ in each spatial component.
+The mass, the transformed mean $3n\lambda/4$ of $|\xi_*|^2$ and the
+Jacobian give $\pi_n(s)$.
+
+Retain $\ell$ slots and integrate out the others. For a Gaussian exponential
+test $\exp(t'\cdot u-|t'|^2/2)$ write $y=\sum_{j\le\ell}t'_j/\sqrt\ell$
+and let $y'$ be the remaining orthogonal variables. The displacement of
+the mean of $\xi_*$ is $\lambda\sqrt\ell\,y/2$. After removal of the
+common minus sign the remaining generating factor is
+\[
+ \left(1+\frac{\ell\lambda|y|^2}{3n}\right)
+ \exp\big((\beta_\ell |y|^2+\tau|y'|^2)/2\big).
+\]
+These computations may first be made on compact time subintervals and then
+passed to the mean-square limit. In the Fischer norm with
+$u^\alpha/\sqrt{\alpha!}$ orthonormal, the squared norm of
+$(|u|^2/2)^j/j!$ on $m$ coordinates is $(m/2)_j/j!$ by the binomial series.
+Here $(a)_j$ is the rising factorial. Hence the coefficient on spatial
+degree $2d$ with collective degree $2j$ is
+\begin{equation}\label{eq:radial}
+ K_{i,n,\ell,d,j}=
+ \sqrt{\frac{(3/2)_j(3(\ell-1)/2)_{d-j}}{j!(d-j)!}}
+ \int_0^1\!\pi_n(s)\,\tau^{d-j}
+ \left(\beta_\ell^j+\frac{2j\ell\lambda}{3n}\beta_\ell^{j-1}\right)ds .
+\end{equation}
+The second summand is zero when $j=0$. For $\ell=1$ only $j=d$ occurs.
+The phase of the real Fourier basis depends only on $2d$ and cancels in
+the inner products.
+
+\subsection{The two matrices}
+
+For a spatial cutoff $2D_*$ let $G_k$ denote the Gram matrix of the
+retained perpendicular coefficients $Z_{i,n,k}$ with their scalar
+$h_{n-k}(X)$ removed. Write $a=(i,n)$ and $b'=(i',n')$ as row labels.
+For $k\le\min(n,n')$ the formula is
+\begin{equation}\label{eq:gram}
+ G_k(a,b')=\sqrt{\binom nk\binom{n'}k}
+ \sum_{\ell=1}^k(-1)^{k-\ell}\binom k\ell
+ \sum_{d=1}^{D_*}\sum_{j=0}^d K_{a,\ell,d,j}K_{b',\ell,d,j}.
+\end{equation}
+Other entries are zero. Indeed project each of $k$ chosen slots off the
+reference direction. Expanding the product of these projections integrates
+out all but $\ell$ slots by inclusion and exclusion. The spatial constant
+disappears. Distinct choices of active slots are orthogonal before
+symmetrization, giving the square-root factors. Multiplication by $\sigma$
+never changes the active count $k$ or the retained spatial subspace.
+Its matrix on total orders $j,n$ in this sector is $D_{j-k,n-k}$.
+
+Use coarse cutoffs $N=1024$, $k\le12$, $D_*=24$ and fine cutoffs
+$m=128$, $k\le18$, $D_*=96$. Both branches and all integer orders
+through the indicated cutoff are present. Denote the coarse Gram by
+$G^0$ and the \emph{difference} of the fine Gram and the restriction of
+$G^0$ by $G^1$. On $13\le k\le18$ subtract zero. The difference is itself
+a Gram, on the additional perpendicular subspace. The total input order
+is truncated only after fixing the perpendicular subspaces, which remain
+defined in every order.
+
+Let $\mathcal P_0,\mathcal P_1$ be these disjoint perpendicular projections
+and let $\mathcal R=I-\mathcal P_0-\mathcal P_1$ on the perpendicular space.
+Define the finite diagonal remainders
+\[
+ T_{i,n}=v_{i,n}-\sum_k G^0_k((i,n),(i,n)),\qquad
+ S_{i,n}=T_{i,n}-\sum_k G^1_k((i,n),(i,n)).
+\]
+Here $T$ with indices is defined through $N$ and $S$ with indices through
+$m$. They are respectively the omitted squares after coarse and fine
+projection. When $i$ is a branch, $\bar i$ will denote the other one.
+
+\section{Locating the omitted frequencies}
+
+The product of the total omitted norms can be expensive. For example
+the missing first adjoint order lies entirely in sector $k=1$. That
+sector carries very little missing forward mass. We give an independent
+way to bound the missing mass in each of the first sectors.
+
+For $k\le\min(n,18)$ and $n\le m$, let $R_{i,n,k}$ be the squared
+norm left out in this sector after the fine projection. It is always at
+most $S_{i,n}$. If $k<n$, integrate out $n-k$ specified slots as in
+\eqref{eq:radial}, keep spatial degrees $2d$ with $d>D_*=96$ and
+project the $k$ remaining slots off the reference. Dropping this last
+projection only increases the norm. Consequently the following cap is valid,
+where $K'(s)$ denotes the integrand in \eqref{eq:radial} including its
+prefactors,
+\begin{equation}\label{eq:cap}
+ R_{i,n,k}\le\binom nk
+ \left[\int_0^1
+   \left(\sum_{d>D_*}\sum_{j=0}^d |K'_{i,n,k,d,j}(s)|^2\right)^{1/2}ds
+ \right]^2 .
+\end{equation}
+This is Minkowski's inequality. For $k=n$ we just use $S_{i,n}$.
+The forward branch at $n=k=1$ has no missing frequencies, since
+$\beta_1=0$ there.
+
+\subsection{Summing the tail at fixed time}
+
+Let $\mathsf N_{\alpha,q'}$ be the distribution on nonnegative integers
+with mass $(1-q')^\alpha(\alpha)_j(q')^j/j!$ and use a point mass at
+zero for $\alpha=0$. Its generating function is
+$((1-q')/(1-q' x))^\alpha$. These laws add in the shape parameter at
+fixed $q'$, and are stochastically increasing in $q'$ by the likelihood
+ratio. Their upper tail at $j\ge l$ equals
+$\mathcal I_{q'}(l,\alpha)$, the regularized incomplete beta integral,
+as is seen by differentiating the finite complementary sum.
+
+Set $\alpha=3/2$, $c=|\beta_k|$, $q'=c^2$, $p'=s^2$ and
+$\delta=2k\lambda/(3n)$. Define
+\[
+ W=\pi_n(s)(1-p')^{-3(k-1)/4}(1-q')^{-3/4},\qquad
+ D'=\delta/(1-q'),\qquad
+ P_*=\mathcal I_{\theta}(D_*-1,3k/2+2),
+\]
+where $\theta=\max(p',q')$ if $k>1$ and $\theta=q'$ for $k=1$.
+The integrand of \eqref{eq:cap} is at most
+\begin{equation}\label{eq:tail}
+ W\sqrt{B_*\big(1+(D')^2[\alpha(1-q')+\alpha(\alpha+1)q']\big)\,P_*},
+ \qquad B_*=1\ \text{adjoint},\quad B_*=2\ \text{forward}.
+\end{equation}
+To prove this, the square in \eqref{eq:radial} is bounded by
+$B_*[(q')^j+j^2\delta^2(q')^{j-1}]$ with the second term zero at $j=0$.
+The two unsquared summands have opposite signs on the adjoint branch.
+After removing $W^2$ the first part is the tail of a sum of two independent
+counts with shapes $\alpha$ and $3(k-1)/2$. In the second part split
+$j^2=j+j(j-1)$. Shifting the index by one or two raises the first shape
+by the same amount. The factors are $\alpha\delta^2/(1-q')$ and
+$\alpha(\alpha+1)q'\delta^2/(1-q')^2$. Increasing both parameters to
+$\theta$ when applicable and the combined shape to $3k/2+2$ bounds all
+three probabilities by $P_*$. Endpoints are interpreted by limits.
+
+\subsection{Outward sums}
+
+On the adjoint branch $c=s(1+k(1-s)/(1+ns))\ge s$ is increasing, since
+$1-c=(1-s)(1+(n-k)s)/(1+ns)$ is decreasing. Cancellation gives
+\[
+\begin{split}
+ W&=\tfrac{3n}2\sqrt{1+s}\,
+ \frac{(1-s^2)^{3(n-k-1)/4}}{(1+ns)^{7/4}}
+ \left(\frac{1+s}{(1+(n-k)s)(1+c)}\right)^{3/4},\\
+ D'&=\frac{2k}{3n(1+(n-k)s)(1+c)} .
+\end{split}
+\]
+Use 192 equal intervals and bound each nonnegative factor separately
+by its larger endpoint. On the forward branch, used for $k\le5$, take
+256 equal intervals. For an interval $[x,y]$ bound $c$ by
+$y\max(|1-k\lambda(x)|,|1-k\lambda(y)|)$ since $\lambda$ decreases.
+The program checks this is below one. In $W$ combine the powers of
+$1-s^2$ to obtain exponent $3(n-k)/4$. Use the upper bound on $q'$ in
+$1/(1-q')$ and in $\alpha\delta^2/(1-q')+
+\alpha(\alpha+1)q'\delta^2/(1-q')^2$. The probability increases with
+$\theta$. For a tiny argument it is enough to use
+$\mathcal I_x(l,a)\le (a)_l x^l/l!$ for $a\ge1$ by integration.
+These operations give upper bounds $\widehat R_{i,n,k}$, also capped by
+$S_{i,n}$. Use $S_{i,n}$ alone whenever a sector has no separate estimate,
+including $k>18$.
+
+\section{The perpendicular part of the quadratic coefficient}
+
+Use the following orthogonal decomposition \emph{before} multiplication
+by $\sigma$. For each branch $i$, split $\sum_n a_{i,n}Z_{i,n}$ into
+\[
+\begin{array}{ccl}
+ P_i^0 & n\le N & \mathcal P_0,\\
+ P_i^1 & n\le m & \mathcal P_1,\\
+ B_i'  & n\le m & \mathcal R,\\
+ Y_i'  & m<n\le N & I-\mathcal P_0,\\
+ H_i'  & n>N & \text{all perpendicular sectors}.
+\end{array}
+\]
+The first two vectors are computed. The last three have respective norm
+bounds
+\begin{equation}\label{eq:remnorm}
+ g_i=\sqrt{\sum_{n\le m} r_{i,n}^2},\quad
+ r_{i,n}=|a_{i,n}|\sqrt{S_{i,n}},\qquad
+ h_i'=\sqrt{\sum_{m<n\le N} a_{i,n}^2 T_{i,n}},\qquad H_i
+\end{equation}
+with sums on positive orders. We specify all the needed contractions.
+
+For $l=0,1$ let $n_0=N$, $n_1=m$. For each $j\le N$ set
+\[
+ z_{i,j}^l=\|\Pi_j\sigma P_i^l\|^2,\qquad
+ y_{i,j}^l=\ip{\Pi_j\sigma P_i^l}{\mathcal P_l Z_{\bar i,j}}
+ \quad (j\le n_l),
+\]
+and set $y_{i,j}^l=0$ for $j>n_l$. In particular this last convention
+does not assert vanishing of the unknown inner product in the extra
+subspace at $j>m$. Write $z_{i,j}=z_{i,j}^0+z_{i,j}^1$ and
+$y'_{i,j}=y_{i,j}^0+y_{i,j}^1$. In sector $k$, form the row
+\[
+ w_{i,j,k}(n)=a_{i,n}D_{j-k,n-k},\qquad k\le n\le n_l,\quad k\le j .
+\]
+Its contribution to $z_{i,j}^l$ is the quadratic form of the $ii$ block
+of $G_k^l$. For $y_{i,j}^l$ take the product of this row with the column
+$(\bar i,j)$ of that Gram. The two projected contributions to
+$\ip{A}{\sigma V}$ therefore sum to $\sum_{j=1}^N f_j y'_{\A,j}$.
+
+\subsection{Leakage past a cutoff}
+
+For $a=m,N$ let $L_i^l(a)^2$ be the sum
+$\sum_{n\le n_l}a_{i,n}^2\sum_k G_k^l((i,n),(i,n))$
+minus $\sum_{j\le a}z_{i,j}^l$. This is the energy of $\sigma P_i^l$
+above $a$. For $B_i'$ an upper bound $L_i'(a)$ on the corresponding norm
+is given by
+\begin{align}
+ D^k_{n,j}(a)&=\mathbf1_{n=j}-\sum_{v=0}^{a-k}D_{n-k,v}D_{j-k,v},
+ \qquad k\le\min(n,j),\nonumber\\
+ L_i'(a)^2&=\sum_{n=1}^m r_{i,n}
+  \max_{1\le k\le n}\sum_{j=k}^m |D^k_{n,j}(a)|\, r_{i,j}.
+ \label{eq:schur}
+\end{align}
+Indeed on sector $k$ the matrix $D^k$ is the Gram of the high parts
+of the sign columns. For residual vector norms $t_{n,k}$ including
+$|a_{i,n}|$, one has $\sum_k t_{n,k}^2=r_{i,n}^2$.
+Use $2t_{n,k}t_{j,k}\le t_{n,k}^2r_{i,j}/r_{i,n}
++t_{j,k}^2r_{i,n}/r_{i,j}$ in the absolute sum and then maximize in
+$k$. Zero rows can be omitted. The same bound holds with upper estimates
+for the $r_{i,n}$.
+
+\subsection{Quadratic loss}
+
+The two low remainders can meet only within common sectors. Thus a bound
+on $|\ip{\sigma B'_\A}{B'_\F}|$ is
+\[
+ P_*'=\sum_{k=1}^5\prod_i
+       \left(\sum_{k\le n\le m}a_{i,n}^2\widehat R_{i,n,k}\right)^{1/2}
+   +\prod_i\left(\sum_{5<n\le m}r_{i,n}^2\right)^{1/2}.
+\]
+In the last term every omitted sector needs at least six input slots.
+Put
+\[
+ b_i'=\sqrt{L_i^1(m)^2+L_i'(m)^2},\qquad
+ d_i'=\sqrt{L_i^0(N)^2+
+       \left(\sqrt{L_i^1(N)^2+L_i'(N)^2}+h_i'\right)^2}.
+\]
+An absolute error bound on the perpendicular contraction is
+\begin{equation}\label{eq:err2}
+ E_2=P_*'+\sum_i h_i'b_{\bar i}'+\prod_i h_i'
+              +\sum_i H_i d_{\bar i}'+\prod_i H_i .
+\end{equation}
+For a middle input $Y_i'$ the coarse projection is invisible. In orders
+above $m$, the rotated extra and low residual parts have orthogonal
+energies, giving $b_{\bar i}'$. For $H_i'$ above $N$ the rotated middle
+part may overlap both of those parts, but remains perpendicular to the
+coarse projection, giving $d_{\bar i}'$. The two products of norms account
+for equal ranges of omitted inputs on both sides. This proves
+\eqref{eq:err2} without any assumption of independence between orders
+after multiplication.
+
+Let
+\[
+ \widehat B_1=\ip{x_\A}{f},\qquad
+ \widehat B_2=\ip{y_\A}{x_\F}+\sum_{j=1}^N f_j y'_{\A,j}
+             -3 f_0/8,\qquad E_s=\eta_\F(l_\A+\eta_\A).
+\]
+Combining \eqref{eq:joint} and \eqref{eq:err2} gives
+\begin{equation}\label{eq:B12}
+ b B_1+b^2 B_2\ \ge\
+ b(\widehat B_1-\eta_\A J_*(b))+b^2(\widehat B_2-E_2-E_s).
+\end{equation}
+When $B_2$ is needed by itself, its absolute error about $\widehat B_2$
+is at most $E_2+E_s+\eta_\A l_\F$ by the same decomposition.
+
+\section{The cubic coefficient}
+
+Here the shift by $-I/2$ in $Q=C-I/2$ is useful twice. The two centered
+vectors have smaller norms, and a slowly decaying scalar pairing above
+the cutoff can be evaluated by $\sigma^2=1$. We first use just the
+scalar inputs through $N$, $P_i^0,P_i^1$ and $B_i'$. The central expression
+for $B_3$ is
+\begin{equation}\label{eq:cubic}
+ \widehat B_3=\sum_{j=0}^N
+ \left[(c_j-\tfrac12)s_{\A,j}s_{\F,j}
+             +s_{\F,j}y'_{\A,j}+s_{\A,j}y'_{\F,j}\right] .
+\end{equation}
+We now bound every omitted term. On the scalar space the finite input
+vectors after the sign and centering have entries $s_i$ through $N$
+and tails of norms $l_i$.
+
+\subsection{A low residual at each output order}
+
+Write $e'_{i,j}=\|\Pi_j\sigma B_i'\|$. We have
+$\sum_{j=0}^N(e'_{i,j})^2\le g_i^2$ and $e'_{i,0}=0$.
+For $j\ge1$ let $E_{i,j}$ be the smaller of
+\begin{align*}
+ &\sum_{n=1}^m r_{i,n}
+      \max_{1\le k\le\min(n,j)} |D_{j-k,n-k}|,\\
+ &\left[\sum_{k=1}^{\min(m,j)}
+   \left(\sum_{n=k}^m |a_{i,n}|\sqrt{\widehat R_{i,n,k}}
+                                   |D_{j-k,n-k}|\right)^2\right]^{1/2}.
+\end{align*}
+Both bound $e'_{i,j}$. The first uses the triangle inequality in input
+order first, the second in each sector first. Set $E_{i,0}=0$.
+
+The finite scalar/perpendicular terms involving a low residual have
+absolute sum at most $\sum_i \mathcal M_i$, where
+\[
+ d_{i,j}=|s_{\bar i,j}|
+ \begin{cases}
+ \sqrt{S_{\bar i,j}},&j\le m,\\
+ \sqrt{T_{\bar i,j}},&j>m,
+ \end{cases}\qquad
+ \mathcal M_i=\max_{\substack{0\le t_j\le E_{i,j}\\\sum t_j^2\le g_i^2}}
+     \sum_j d_{i,j}t_j+\sum_{j=m+1}^N d_{i,j}\sqrt{z^1_{i,j}} .
+\]
+At zero use $d_{i,0}=0$. The last sum pays for the extra subspace whose
+pairing is unknown beyond $m$. For any $\lambda>0$ the maximum is bounded by
+\[
+ \frac12\left(\lambda g_i^2+
+ \sum_j\frac{d_{i,j}^2-(d_{i,j}-\lambda E_{i,j})_+^2}{\lambda}\right).
+\]
+Subtract $\lambda t_j^2/2$ before maximizing separately. We can also
+use $g_i\|d_i\|$.
+
+For the perpendicular/perpendicular terms we need
+$\sum_{j=0}^N\prod_i\sqrt{z_{i,j}+(e'_{i,j})^2}$.
+For any positive weights $w_j$ and numbers $\alpha,\beta>0$ an upper
+bound $\mathcal Z$ is given by
+\begin{equation}\label{eq:young}
+\begin{split}
+ 2\mathcal Z={}&\alpha g_\A^2+g_\F^2/\beta+
+  \sum_{j=0}^N\big[
+   w_j z_{\A,j}+z_{\F,j}/w_j\\
+  &\hspace{26mm}+(w_j-\alpha)_+ E_{\A,j}^2
+              +(1/w_j-1/\beta)_+ E_{\F,j}^2\big].
+\end{split}
+\end{equation}
+This is Young's inequality followed by the two aggregate bounds for
+$e'$. Orthogonality of the three spatial subspaces persists within each
+output order. Since $Q$ preserves total order, its contribution to the
+absolute error here is at most $q\mathcal Z$.
+
+\subsection{Unseen output orders}
+
+Write
+\[
+ p_i'=\sqrt{L_i^0(N)^2+L_i^1(N)^2+L_i'(N)^2},\qquad
+ c_*=3(N+1)^{-3/4},\qquad d_*=\sqrt{c_*+1.51/(N+1)}.
+\]
+The $p_i'$ bound the perpendicular output tails of the three retained
+input pieces, including the low residual. The total contribution above
+$N$ for the current inputs has absolute value at most
+\begin{equation}\label{eq:cubictail}
+ \mathcal O=\tfrac12|\ip{x_\A}{x_\F}-\ip{y_\A}{y_\F}|
+       +c_*\prod_i l_i+d_*\sum_i l_i p_{\bar i}'+q\prod_i p_i'.
+\end{equation}
+The first term evaluates the scalar pairing of $-I/2$ on the tail because
+the centering terms have degrees zero and one and $D$ is orthogonal.
+For the diagonal scalar entry of $C$ use \eqref{eq:nn}. The scalar to
+perpendicular and reverse entries have norm at most $d_*$ there by
+\eqref{eq:norms}. For the final term use $\|Q\|=q$.
+
+\subsection{Putting the upper input orders back}
+
+The middle and high inputs can enter low output orders. Let $a=m$ or
+$N$. For any unit perpendicular input supported in orders $>a$, write
+$t_j$ for the norm in order $j$ of its sign product. Then
+\begin{equation}\label{eq:prefix}
+ \sum_{j\le l} t_j^2\le\gamma_l(a)=
+ \min\left(1,\max_{1\le k\le l}
+ \sum_{j=k}^l\left[1-\sum_{h=0}^{a-k}D_{j-k,h}^2\right]\right)
+ \qquad (1\le l\le a).
+\end{equation}
+Set $\gamma_l(a)=1$ for $l>a$ and $\gamma_0(a)=0$. For fixed $k$ the
+matrix from inputs above $a$ to outputs through $l$ acts on scalar
+Hermite indices tensor the identity on the perpendicular sector. Its
+scalar matrix norm squared is bounded by its sum of squares. Complete
+each row using $D^2=I$ and maximize over sectors. This proves
+\eqref{eq:prefix}, including for infinite-dimensional perpendicular noise.
+
+Define $\tau_{i,j}(m)=T_{i,j}$ and $\tau_{i,j}(N)=v_{i,j}$.
+For the output on the other branch put
+\[
+ d_j=|s_{\bar i,j}|\sqrt{\tau_{\bar i,j}(a)}
+              +q\sqrt{z_{\bar i,j}},\qquad
+ d_\infty=q\sqrt{l_{\bar i}^2+(p_{\bar i}')^2}.
+\]
+Again use $d_0=0$. Choose any positive nonincreasing weights $w_1,\ldots,w_N$.
+The absolute cost per unit omitted input in branch $i$ is bounded by
+\begin{equation}\label{eq:upper}
+ \mathcal H_i(a)=qg_{\bar i}+
+ \sqrt{\left[w_N+\sum_{j=1}^{N-1}(w_j-w_{j+1})\gamma_j(a)\right]
+       \left[\sum_{j=1}^N d_j^2/w_j+d_\infty^2/w_N\right]} .
+\end{equation}
+Indeed when $a=m$ the rotated input has no coarse spatial projection, so
+its pairing with the transformed scalar uses only the coarse remainder
+$T_{\bar i,j}$. At $a=N$ all perpendicular directions are allowed.
+The projected perpendicular term through $N$ costs $q\sqrt{z_{\bar i,j}}$.
+Pay separately for the low residual through $N$ by its norm $g_{\bar i}$.
+The last block above $N$ uses the whole output bound there.
+Weighted Cauchy and summation by parts now give \eqref{eq:upper}.
+The code takes the least bound over
+$w_j=\min(j+1,h)^{-s/8}$, $s=3,4,5,6$ and
+$h=16,32,64,128$ at $m$ or $128,256,512,1024$ at $N$.
+
+It follows that the remaining cost is at most
+\begin{equation}\label{eq:input3}
+ \mathcal I=\sum_i\big(h_i'\mathcal H_i(m)+H_i\mathcal H_i(N)\big)
+  +q\left[\prod_i(h_i'+H_i)+\sum_i\eta_i M_{\bar i}+\prod_i\eta_i\right].
+\end{equation}
+The first product pays for two omitted perpendicular inputs. For the
+scalar inputs, remove both tails from the full expression first. The
+two linear terms and their product give the last two bounds using the
+full $M_i$. Thus
+\begin{equation}\label{eq:b3low}
+ B_3\ge\widehat B_3-\sum_i\mathcal M_i-q\mathcal Z-\mathcal O-\mathcal I .
+\end{equation}
+
+\section{Retaining the constant part at order four}
+
+The constant projections in $B_4$ have the same sign and can be
+computed from data already used. In fact
+\[
+ \E U=\tfrac12\E u,\qquad \E[\sigma W]=B_2 .
+\]
+The second identity uses $v=\sigma Qf$. Upper bounds on these two
+means are
+\[
+ U_0=(s_{\A,0}+\eta_\A)/2,\qquad
+ V_0=\widehat B_2+E_2+E_s+\eta_\A l_\F .
+\]
+They are checked to be negative on each test. Since the norm of $Q$
+on constants is $1/2$, we can use $\|U\|\le A_\A$ and $\|W\|\le A_\F$
+where
+\[
+ A_i^2=M_i^2/2-(|s_{i,0}|-\eta_i)_+^2/4.
+\]
+For a contrast interval $b_-\le b\le b_+$, Cauchy after removing the
+two means and \eqref{eq:rest} give
+\begin{equation}\label{eq:b4low}
+ B_4+\sum_{j\ge5} b^{j-4}B_j\ \ge\
+ U_0 V_0-\sqrt{A_\A^2-U_0^2}\sqrt{A_\F^2-V_0^2}
+      -\frac{b_+q}{1-b_+q}A_\A A_\F .
+\end{equation}
+For instance on the final interval the product of the means is at least
+$.0217$. A bound on the entire fourth and higher series by operator
+norms would discard this positive contribution.
+
+\section{An analytic interval at the origin}
+
+A fixed nonzero threshold cannot be used down to $b=0$. In this section
+take $t=a b$ with $a=.668$ and $0<b\le b_* =.00171$. Use
+$S=\sg X$, $\delta=\sigma-S$, $P=LS$, $V_*=C|X|$.
+The computation at $t=0$ includes the separate scalar error in the
+last sentence after \eqref{eq:B12}. It gives
+\begin{equation}\label{eq:b20}
+ B_2(0)/\mu>-.18879 .
+\end{equation}
+We detail the additional one-dimensional estimates. Let
+$u_n^*=c_n+e_{\A,n}$ and define
+\[
+ h_A=\sum_{j\ge0}d_j\max(u_{2j}^*,u_{2j+1}^*),\quad
+ h_I=\sum_{j\ge0}d_j|c_{2j+1}|,\qquad
+ m_*=\mu\left(1-\sum_{j\ge0}\frac{d_j|c_{2j+2}|}{2j+2}\right).
+\]
+The following bounds are rounded outwards,
+\begin{align}
+ h_A&<3.25,\qquad h_I<2.2,\qquad m_*>.6684,\nonumber\\
+ \|P\|&\le p=.425,\quad \|V_*\|\le v_*=.9,\quad
+ \|D_G P\|\le d=1.45,\quad\|D_G V_*\|\le e=.55 .
+ \label{eq:smallinput}
+\end{align}
+Here $D_G$ is the Gaussian gradient. Sum the first $N/2$ pairs.
+For $h_I$ add $.8\cdot 6(N-1)^{-1/4}$ and for $h_A$ add this amount
+plus $.8\cdot1.51(N-1)^{-1/2}$. These follow from \eqref{eq:nn},
+$d_j\le .8/\sqrt{2j}$ and midpoint integration. For $m_*$ subtract
+$3\mu N^{-3/4}d_{N/2}$ by $d_j/(2j+2)=d_j-d_{j+1}$.
+For the norm squares sum $a_{i,n}^2(c_n+e_{i,n})$ at $t=0$ through $N$.
+The tail for $P$ is bounded by $H_\A^2$ in \eqref{eq:infinite}
+since $c_n+e_{\A,n}\le3n^{-3/4}+1.51/n$. The gradient square of $P$
+is at most $\mu^2 h_A$. For $V_*$ use
+$\sum_{n>N}n f_n^2\le P_N(0)$ at $t=0$ and $\|C\|^2=9/8$ to add
+$9P_N(0)/(8N)$ for the norm square and $9P_N(0)/8$ for the gradient
+square. In the latter finite sum include the factor $n$.
+
+\subsection{The first two moving coefficients}
+
+We have $B_0\ge\mu(1-t^2/2)$,
+$\|\delta X\|\le w=\sqrt{2\mu t^3/3}$ and
+$\|L\delta\|\le\mu t\sqrt{h_A}$. The last assertion follows by integrating
+the pair $(g_{2j},g_{2j+1})$ on $[-t,0]$ and using \eqref{eq:norms}.
+Expand
+\[
+ B_1(t)=\ip{\delta}{V_*}+\ip{P}{\delta X}+\ip{L\delta}{\delta X}.
+\]
+The unshifted term vanishes by parity. In the first pairing the scalar
+constant contributes at least $\mu^2(t-t^3/6)$. At degree $2j+2$ use
+$|f_{2j+2}(0)|\sqrt{d_{j+1}}=\mu d_j/(2j+2)$, where $f_n(0)$ denotes
+the coefficient at threshold zero. In the second pairing use the bound
+on $g_{2j+1}$ after \eqref{eq:nn}. Thus
+\[
+ B_1(t)/(\mu b)\ge a m_*-\mathcal E_1,\quad
+ \mathcal E_1=\mu a t^2(1/6+2.2/3)+a\sqrt{3.25}\,w .
+\]
+
+For $B_2$ use $V=V_*+C(\delta X)$ and the three errors
+$\ip{L\delta}{\sigma V}$, $\ip{P}{\delta V_*}$ and
+$\ip{P}{\sigma C(\delta X)}$. The change in $-3 f_0/8$ is favorable.
+To bound the middle term, write $F(x)$ for substitution at $X=x$
+with norm over the perpendicular noise. For $F=P,V_*$ and
+$C_*=\exp(1/4)/\sqrt\mu$,
+\[
+ \|F(0)\|\le C_*(\|F\|+\|D_GF\|),\qquad
+ \|F(x)-F(0)\|\le C_*\sqrt{|x|}\,\|D_GF\|,\quad |x|\le1 .
+\]
+Indeed on either unit half-interval the Gaussian density is at least
+$\mu\exp(-1/2)/2$. Reflection of all the noise gives half the norm
+square on each half-line for the function and its derivative. Apply
+absolute continuity and Cauchy, and integrate the bound at zero
+over the unit interval. Polynomial approximation gives the same estimates
+in the one-dimensional Sobolev representative. The two traces are orthogonal
+by parity of the perpendicular noise. It follows that
+\begin{align*}
+ B_2(t)/\mu&\ge-.18879-\mathcal E_2,\\
+ \mathcal E_2&=t\sqrt{3.25}(v_*+q_0w)+p q_0 w/\mu+
+ t^{3/2} C_*^2[(p+d)e+(v_*+e)d+de\sqrt t] .
+\end{align*}
+Use $\mathcal E_3=bq^3/(\mu(1-bq))$ for the remaining terms after
+division by $\mu b^2$. By convexity in $z$ and evaluation at $b_*$,
+$\mathcal L(b)\le1+.03126 b^2$ on this interval. Evaluating all three
+increasing errors at $b_*$ gives
+\[
+ \frac{\E[\sigma w_\sigma]/\mu-\mathcal L(b)}{b^2}
+ \ge a\cdot.6684-a^2/2-.18879-.03126-\sum_{i=1}^3\mathcal E_i
+ >.0004.
+\]
+This covers $0<r\le.0017$ since $b(.0017)<b_*$.
+
+\section{Numerical certificate and conclusion}
+
+\subsection{Spatial moments by ball quadrature}
+
+For $M_{j,h}=\int_0^1\pi_n(s)\lambda^j s^h\,ds$ compute the axes by
+quadrature and fill the rectangle using
+\[
+ n M_{j,h}=M_{j-1,h-1}+\epsilon M_{j-1,h}-M_{j,h-1}.
+\]
+Before multiplying by the square-root normalization in
+\eqref{eq:radial} the integral is
+\[
+ \sum_{a=0}^j\binom ja\ell^a\epsilon^d(-\epsilon)^a
+       \left(M_{a,d}-\frac{2a}{3n}M_{a,d-1}\right).
+\]
+This permits one set of moments for all retained-slot counts. The
+inclusion and exclusion in \eqref{eq:gram} is evaluated by triangular
+binomial inversion before the square-root weights are applied.
+
+Substitute $s=1-(1-x^4)^4$ and use Gauss--Legendre quadrature on $[0,1]$.
+For the Bernstein ellipse of parameter $\varrho=6/5$, the boundary is
+\[
+ x=\tfrac14\left(2+(\varrho+\varrho^{-1})\cos\theta+
+              \mathrm i(\varrho-\varrho^{-1})\sin\theta\right).
+\]
+On $32768$ equal intervals covering $0\le\theta\le\pi$ the program checks
+\[
+ \Re s>-.0006,\qquad |s|<1.02,\qquad |1-s^2|<1.004,\qquad
+ |ds/dx|<160 .
+\]
+Conjugation and the maximum principle give the interior bounds.
+Use $(1-x^4)^{3(n-1)}(1+s)^{3(n-1)/4}$ for the fractional power in
+$\pi_n$. All remaining fractional powers have arguments with positive real
+part. For $\lambda_0$ this follows by multiplying numerator and denominator
+by $1+\overline s$. If $n_*$ is the largest retained order and
+$\delta_*=1-.0006n_*$, the transformed density is bounded by
+\[
+ 160\,\frac{3 n_*}{2}\,
+   1.004^{3 n_*/4}\sqrt{2.02}\,\delta_*^{-5/2}<10^9 .
+\]
+We have $|\lambda|<6$, $|\alpha|,|\lambda_0|<3$ and each of the two
+corrections in \eqref{eq:pi} has modulus below 100. Thus
+$B=10^9(1.02\cdot6)^{D_*}$ bounds every integrand used for an axis or
+a correction. On the interval of length one, twice the uniform error
+of a polynomial of degree $2J-1$ bounds the quadrature error with $J$
+nodes. Truncating the Chebyshev series gives the bound
+$4B\varrho^{-2J}/(1-\varrho^{-1})$. The choices in the computation are
+\[
+\begin{array}{c|rrrrr}
+ &n_* &D_* &J &\text{precision in bits}&\text{added radius}\\ \hline
+ \text{coarse}&1024&24&768&288&10^{-88}\\
+ \text{fine}&128&96&1664&640&10^{-167}
+\end{array}
+\]
+The scalar kernels use the coarse run. Ball arithmetic includes the
+quadrature radii before moment recurrences, matrix products or
+subtractions. All retained diagonal sums are checked against the
+unprojected norms. The first forward order is allowed equality.
+
+\subsection{Integer compression and sign matrices}
+
+Let $P_{\rm int}=10^{15}$ and $\epsilon_0=1/P_{\rm int}$. Every scalar
+kernel and every entry of the original Gram matrices is enclosed within
+$\epsilon_0$ of its packed integer divided by $P_{\rm int}$. The additional
+Gram is a difference, costing $2\epsilon_0$. With $G$ denoting the
+\emph{packed integer} matrix in either calculation, a short integer
+factor $B$ is accepted only after exact integer multiplication verifies
+\[
+ \max_{i,j}|(BB^\top)_{ij}-P_{\rm int}G_{ij}|\le198P_{\rm int}.
+\]
+Thus $BB^\top/P_{\rm int}^2$ has entrywise error at most
+$200\epsilon_0$. Floating-point arithmetic selects trial factors only.
+The largest observed factor width is 30. The diagonal remainders use
+the original packed diagonals. In the same way, minimization proposals in
+the Young and scalar residual bounds are only used to choose positive
+numbers for proven inequalities.
+
+For sign data, $p_n,f_n$ and the diagonal of $D$ are packed within
+$\epsilon_0$. In the off-diagonal formula pack $h_i(-t)$ and
+$\mu e^{-t^2/2}\sqrt i\,h_{i-1}(-t)$ to within $10^{-19}$ and check
+that their magnitudes are below 2 and 50 respectively. Integer division
+then costs less than $\epsilon_0+105\cdot10^{-19}<2\epsilon_0$
+including the two products. The following estimates explain the radii
+in \texttt{shift\_data.py}.
+\begin{itemize}
+\item A packed sign block of size at most $1025$ has operator error at
+most $2050\epsilon_0$. The vector $x_i$ has norm at most one since
+$|c_n|\le1$. Its packed version has error below $100\epsilon_0$ in norm.
+Use $4\cdot10^{-12}$ on each scalar output entry.
+\item The row $w_{i,j,k}$ has $\ell^1$ norm at most one by Cauchy.
+Its packed version has $\ell^1$ error at most $100\epsilon_0$ since
+$2\sqrt{1024}+\sqrt{1024}+2048\epsilon_0<100$.
+The uncompressed Gram entries have magnitude at most one, as also
+checked by their full diagonal bounds. For each sector the errors
+of a quadratic form or a column contraction are below
+$500\epsilon_0$, including the factorization. Use $12\cdot10^{-12}$
+per output at each level of at most 18 sectors.
+\item For two truncated sign columns of length at most 1024 the dot
+product error is bounded by
+$4\sqrt{1024}\epsilon_0+4\cdot1024\epsilon_0^2<130\epsilon_0$.
+This supplies the radii in \eqref{eq:schur} and \eqref{eq:prefix}.
+The remaining row sums and maxima use integer upper bounds or ball
+arithmetic. The sector bounds in \eqref{eq:cap} are rounded up in
+units of $\epsilon_0$ and may be replaced by one because
+$S_{i,n}<1$ is checked separately.
+\end{itemize}
+The program uses integer products over $\mathbb Z$ for the contractions
+of the packed data. The finite output inequalities after packing use
+192-bit ball arithmetic. The calculations use \texttt{python-flint}
+with Arb \cite{Arb}.
+
+\subsection{Finite comparison}
+
+Let $F_0=B_0$. Take lower coefficients $F_1,F_2$ from
+\eqref{eq:B12} with the larger endpoint value of $J_*$,
+$F_3$ from \eqref{eq:b3low} and $F_4$ from \eqref{eq:b4low}.
+Round all five down to multiples of $10^{-12}$. The accompanying
+\texttt{cells.csv} contains every coefficient and the two outward floors
+of $(J(b)/\mu-\mathcal L(b))/b^2$ in millionths. The endpoint variable
+in the first two columns is $r$. A selection of rows is shown below.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r_-$ & $r_+$ & $t$ & left floor & right floor\\
+\midrule
+.00170&.00193&.001207&1139&1248\\
+.02010&.02330&.014406&2049&1855\\
+.04140&.04740&.029502&1465&1105\\
+.06030&.06660&.042248&908&482\\
+.06660&.07240&.046345&661&282\\
+.07240&.07700&.049852&459&146\\
+.07700&.08000&.052860&187&121\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the last interval the lower polynomial has coefficient vector
+\[
+ 10^{-12}\big(796770622738,\ 28156599022,\ -149521925061,\
+                -34759569452,\ -78308278559\big).
+\]
+The quadratic losses $E_2,E_s$ are below $.000644$ and $.000000487$
+respectively. The cubic loss in \eqref{eq:b3low} is below $.026667$.
+Here the combined first-order coefficient loss in \eqref{eq:B12}
+is below $.00000238$. Treating the first two scalar tails separately
+would lose appreciably more on this interval.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+All 29 intervals have $F_2,F_3,F_4<0$ and every endpoint floor is at
+least 121. Concavity in \eqref{eq:endpoint} gives the bound $10^{-4}$
+throughout $[.0017,.08]$. The analytic interval gives the stronger
+bound $.0004$ below its left endpoint. Now use
+\eqref{eq:geometric}, \eqref{eq:shape}, $\rho\ge1$ and $b\ge r$.
+Evenness gives the other half.
+\end{proof}
+
+\noindent\textbf{Reproduction.}
+From the supplied directory, \texttt{python -B rebuild.py} computes
+the two projections, verifies the factors and frequency caps, evaluates
+the small-contrast bounds and constructs the 29 polynomials. The command
+\texttt{python -B check\_cells.py} checks the supplied endpoint table
+with rational arithmetic, integer square-root enclosures and an
+alternating-series enclosure in Machin's formula for $\pi$. This short
+check takes the polynomial coefficients as inputs. It does not reconstruct
+the projection proof. No extrapolation outside the certified range is
+asserted.
+
+\subsection{Additional identities for checking the computation}
+
+The separate program \texttt{audit\_identities.py} verifies the first
+$20\times20$ sign entries for all 29 thresholds and zero from signed
+monomial integrals. If $m_j=\E[\sigma X^j]$ then for $j\ge2$,
+$m_j=(j-1)m_{j-2}+\mu e^{-t^2/2}(-t)^{j-1}$ by integration by parts.
+It also checks both projections against the independent mixed identity
+\[
+ \ip{Z_{\A,n}}{Z_{\F,n}}
+ =\int_0^1\pi_n(s)\frac{5ns}{2(1+ns)}\,ds-I_n^2 .
+\]
+Indeed $\ip{L h_n}{C h_n}=\ip{h_n}{C^2 h_n}$. The two heat kernels
+in $T^2$ combine by the semigroup property, leaving a factor $1-w$
+and one additional $|\xi_*|^2$ in the forward integral. The Gaussian
+fourth-to-second moment ratio is $5n\lambda/4$. Changing variables
+from $w$ to $s$ gives the displayed formula. The new integral uses
+896 nodes on the same ellipse. After subtracting the projected mixed
+diagonal, the residual must satisfy Cauchy with the two omitted norm
+squares. At $n=1$ the forward residual is zero and the exact projected
+mixed entry is $-3/32$. All 1152 diagonal tests pass. These identities
+serve only as checks.
+
+\par\medskip\noindent\textit{Disclosure.}\enspace
+OpenAI Codex assisted with the derivations, code, arithmetic checks and
+typesetting. This working paper is separate from versions 2 and 3 and
+the two earlier working papers of 28 December. Independent mathematical
+review is pending. Adaptations of formulas and code retain
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begingroup\small
+\begin{thebibliography}{Arb}
+\setlength\itemsep{2pt}
+\bibitem[Q]{Q} J. Qiu. \emph{Density asymptotics for two-species annihilation with unequal
+diffusivities}. Version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.25314881}{doi:10.5281/zenodo.25314881}.
+\bibitem[H]{H} J. Qiu. \emph{The heat-potential spectrum and a wider contrast gap in
+two-species annihilation}. Version 3 addendum, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25628189}{doi:10.5281/zenodo.25628189}.
+\bibitem[P]{P} J. Qiu. \emph{A common Fourier--Hermite projection and a crossing
+estimate for three-dimensional two-species annihilation}. Working addendum,
+28 December 2026. File \texttt{AB-projection-addendum.tex}.
+\bibitem[LC]{LC} B. P. Lee and J. Cardy.
+\href{https://arxiv.org/abs/cond-mat/9412063}{Renormalization group study of the
+$A+B\to0$ diffusion-limited reaction}. \emph{J. Stat. Phys.} 80 (1995), 971--1007.
+\href{https://arxiv.org/abs/cond-mat/9612070}{Correction}.
+\emph{J. Stat. Phys.} 87 (1997), 951--954.
+\bibitem[Arb]{Arb} F. Johansson.
+\href{https://arxiv.org/abs/1802.07942}{Numerical integration in arbitrary-precision
+ball arithmetic}. \emph{LNCS} 10931 (2018), 255--263.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\section*{Appendix. Polynomial coefficients and a check on three losses}
+
+This table reproduces \texttt{cells.csv}. The first two columns are $10^5r_-$
+and $10^5r_+$. The threshold column is $10^6t$. All five middle columns
+are integers $10^{12}F_i$ rounded down before evaluating the polynomial.
+The last two columns are floors in millionths of the endpoint score
+\[
+ S(b)=\frac{\sum_{i=0}^4F_i b^i/\mu-\mathcal L(b)}{b^2},\qquad
+ b=\frac{2r}{1+\sqrt{1-r^2}} .
+\]
+\begin{center}
+\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.19}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$r_-$&$r_+$&$t$&$F_0$&$F_1$&$F_2$&$F_3$&$F_4$&$S_-$&$S_+$\\
+\midrule
+170&193&1207&797883979604&641754103&-150537865643&-8495066414&-70851515884&1139&1248\\
+193&219&1370&797883812028&728741324&-150537869110&-8592340938&-70872931507&1352&1436\\
+219&249&1556&797883594909&828002721&-150537848252&-8703341579&-70897665310&1504&1567\\
+249&284&1771&797883309544&942740215&-150537791183&-8831638140&-70926553355&1633&1651\\
+284&326&2026&797882923275&1078823992&-150537677680&-8983777108&-70961263351&1684&1683\\
+326&376&2331&797882393128&1241590501&-150537476629&-9165695112&-71002654160&1738&1724\\
+376&435&2692&797881669727&1434241421&-150537146755&-9380923650&-71051591878&1810&1769\\
+435&505&3120&797880677348&1662646545&-150536626565&-9635947157&-71109786845&1847&1802\\
+505&590&3633&797879295305&1936410906&-150535818528&-9941369728&-71180633967&1824&1767\\
+590&690&4246&797877368497&2263538037&-150534589116&-10305923806&-71264275509&1883&1802\\
+690&807&4966&797874722485&2647761420&-150532778212&-10733470841&-71362521951&1936&1844\\
+807&943&5805&797871117349&3095481630&-150530167980&-11230690735&-71477245479&1997&1884\\
+943&1100&6778&797866233092&3614698374&-150526466857&-11805807370&-71610392868&2052&1929\\
+1100&1280&7898&797859675808&4212341451&-150521310417&-12465525375&-71763985763&2102&1972\\
+1280&1490&9192&797850853739&4902806958&-150514158682&-13224280626&-71944372203&2094&1950\\
+1490&1730&10687&797838998120&5700484370&-150504301964&-14095705581&-72152254057&2118&1959\\
+1730&2010&12412&797823103022&6620819651&-150490805151&-15094268596&-72396910312&2071&1893\\
+2010&2330&14406&797801771475&7684578578&-150472368161&-16238388750&-72679614332&2049&1855\\
+2330&2700&16697&797773347512&8906634293&-150447431128&-17537158277&-73010344882&1972&1754\\
+2700&3120&19323&797735618304&10307161205&-150413909797&-19002181047&-73391164070&1904&1659\\
+3120&3600&22314&797685946342&11902017654&-150369303851&-20636318566&-73833102656&1779&1501\\
+3600&4140&25707&797620963409&13710728185&-150310417020&-22441052058&-74339366267&1639&1323\\
+4140&4740&29502&797537409749&15733008994&-150234117697&-24393191745&-74913269615&1465&1105\\
+4740&5370&33611&797434003240&17921628228&-150139080796&-26424408143&-75530592642&1320&927\\
+5370&6030&37920&797311117332&20215520892&-150025541392&-28461223605&-76191973318&1097&670\\
+6030&6660&42248&797172808965&22518076345&-149897203802&-30413896379&-76841738325&908&482\\
+6660&7240&46345&797028148970&24696244298&-149762518552&-32155391642&-77455454720&661&282\\
+7240&7700&49852&796893716453&26559479330&-149637037414&-33579156396&-77957621230&459&146\\
+7700&8000&52860&796770622738&28156599022&-149521925061&-34759569452&-78308278559&187&121\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Sensitivity of the last row.}
+Hold $t=.05286$, $r=.08$ and all unrelated losses fixed. The final score
+is between $.00012112$ and $.00012113$. The program \texttt{diagnose.py}
+checks three separate changes. The score decreases by more than
+\begin{itemize}
+\item $.000219$ when $\eta_\A\max J_*$ in the first coefficient is replaced
+by $\eta_\A(\sqrt{E_\F(0)}+b_+ l_\F)$, estimating the two tails independently,
+\item $.000251$ when the sector bound $P_*'$ in \eqref{eq:err2} is replaced
+by $g_\A g_\F$, and
+\item $.000355$ when the fourth coefficient is replaced by
+$-A_\A A_\F/(1-b_+q)$, applying Cauchy before taking out the two means.
+\end{itemize}
+Each resulting polynomial has a negative score at the endpoint.
+This diagnoses the sensitivity of a fixed test and fixed truncations.
+It gives no upper bound on $R$ and says nothing about optimality of
+the certified radius.
+\end{document}

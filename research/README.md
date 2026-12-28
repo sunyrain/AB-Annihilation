@@ -4,6 +4,10 @@
 
 ## Three-dimensional finite contrast · 28 December 2026
 
+**[Geometric normalization and a finite-contrast inequality](2026-12-28/geometric/Geometric-Contrast.pdf)** · [Source](2026-12-28/geometric/Geometric-Contrast.tex) · [中文证明与复算](2026-12-28/geometric/README.md)
+
+For $0<|r|\le2/25$, the new bound is $R(r)-R_{\rm LC}(r)>10^{-4}r^2$ in three dimensions. This covers unequal diffusion rates with ratio through $27/23$. The proof uses the earlier particle limit and Gaussian comparison, with a new calculation of both projections. It bypasses the numerical mixed integral of v2. The geometric mean uniquely minimizes the worst one-step norm among the stated scalar changes of reference when $0<|r|<\sqrt8/3$. Independent review is pending.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.

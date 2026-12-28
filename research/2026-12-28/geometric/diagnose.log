@@ -1,0 +1,6 @@
+fixed threshold, contrast [0.05286000000000 +/- 3e-19] [0.08000000000000 +/- 3e-18]
+certified polynomial score [0.0001211234228853 +/- 1.88e-17]
+independent scalar tails score loss [0.0002199134431385 +/- 3.41e-17] remaining score [-9.879002025322e-5 +/- 4.76e-18]
+pooled low remainders score loss [0.0002519850956454 +/- 1.65e-17] remaining score [-0.0001308616727601 +/- 2.38e-18]
+Cauchy before fourth-order means score loss [0.0003550295449833 +/- 4.32e-18] remaining score [-0.0002339061220980 +/- 1.45e-17]
+PASS. Each of these three single changes breaks this fixed polynomial test.

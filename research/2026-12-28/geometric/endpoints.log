@@ -1,0 +1,3 @@
+PASS on 29 rational endpoint pairs, 0.00170 through 0.08000.
+Minimum outward floor is 121 millionths on cell 29.
+Assumes the five lower coefficients on each row. See verify.py.

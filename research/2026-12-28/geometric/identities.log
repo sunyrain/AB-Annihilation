@@ -1,0 +1,4 @@
+PASS on 12000 shifted Hermite entries by Gaussian monomial integration.
+Elliptic quadrature error [6.0454648657063e-126 +/- 4.19e-140] < [1.0000000000000e-110 +/- 3e-128]
+PASS on 1024 scalar triples, 1152 mixed diagonal checks and both first rows.
+Upper bound on largest mixed residual correlation [0.4630443091 +/- 2.28e-11]

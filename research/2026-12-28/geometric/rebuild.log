@@ -1,0 +1,151 @@
+RUN kernel_data.py --N 1024 --D 24 --K 12 --folder tmp/high
+Elliptic quadrature error [4.3636654198716e-93 +/- 2.82e-107] < [1.0000000000000e-88 +/- 3e-106]
+integral orders 128
+integral orders 256
+integral orders 384
+integral orders 512
+integral orders 640
+integral orders 768
+integral orders 896
+integral orders 1024
+block 1 retained slots
+block 2 retained slots
+block 3 retained slots
+block 4 retained slots
+block 5 retained slots
+block 6 retained slots
+block 7 retained slots
+block 8 retained slots
+block 9 retained slots
+block 10 retained slots
+block 11 retained slots
+block 12 retained slots
+PASS on the scalar data and finite coefficient matrices.
+completed after 309.5 seconds
+RUN kernel_data.py --enhanced --folder tmp/enhanced
+Elliptic quadrature error [2.4726401743630e-178 +/- 2.02e-192] < [1.0000000000000e-167 +/- 3e-185]
+integral orders 128
+block 1 retained slots
+block 2 retained slots
+block 3 retained slots
+block 4 retained slots
+block 5 retained slots
+block 6 retained slots
+block 7 retained slots
+block 8 retained slots
+block 9 retained slots
+block 10 retained slots
+block 11 retained slots
+block 12 retained slots
+block 13 retained slots
+block 14 retained slots
+block 15 retained slots
+block 16 retained slots
+block 17 retained slots
+block 18 retained slots
+PASS on the scalar data and finite coefficient matrices.
+completed after 242.6 seconds
+RUN factor_data.py
+base 1 rank 13 error in units of 1/P 24
+fine 1 rank 5 error in units of 1/P 4
+base 2 rank 22 error in units of 1/P 61
+fine 2 rank 11 error in units of 1/P 9
+base 3 rank 23 error in units of 1/P 46
+fine 3 rank 12 error in units of 1/P 42
+base 4 rank 25 error in units of 1/P 21
+fine 4 rank 13 error in units of 1/P 26
+base 5 rank 26 error in units of 1/P 21
+fine 5 rank 14 error in units of 1/P 27
+base 6 rank 26 error in units of 1/P 47
+fine 6 rank 15 error in units of 1/P 73
+base 7 rank 26 error in units of 1/P 52
+fine 7 rank 16 error in units of 1/P 16
+base 8 rank 27 error in units of 1/P 49
+fine 8 rank 17 error in units of 1/P 46
+base 9 rank 27 error in units of 1/P 65
+fine 9 rank 18 error in units of 1/P 20
+base 10 rank 27 error in units of 1/P 70
+fine 10 rank 18 error in units of 1/P 77
+base 11 rank 28 error in units of 1/P 66
+fine 11 rank 20 error in units of 1/P 27
+base 12 rank 28 error in units of 1/P 17
+fine 12 rank 20 error in units of 1/P 33
+fine 13 rank 28 error in units of 1/P 83
+fine 14 rank 28 error in units of 1/P 76
+fine 15 rank 29 error in units of 1/P 63
+fine 16 rank 29 error in units of 1/P 75
+fine 17 rank 30 error in units of 1/P 15
+fine 18 rank 29 error in units of 1/P 63
+omitted adjoint cap 1 first four [523162808111, 3202356316, 32523578, 482457]
+omitted adjoint cap 2 first four [1995593107464, 24927243096, 462894994, 11328475]
+omitted adjoint cap 3 first four [5227231860853, 122297530458, 3825390573, 144904203]
+omitted adjoint cap 4 first four [11113221362508, 449380694250, 22200692308, 1239353288]
+omitted adjoint cap 5 first four [20685295542993, 1352632608886, 100229997946, 7926228215]
+omitted adjoint cap 6 first four [35102008929028, 3516412067939, 374699217470, 40621748374]
+omitted adjoint cap 7 first four [55628461305779, 8167472808853, 1208626744574, 174738341950]
+omitted adjoint cap 8 first four [83603722866423, 17342026130856, 3461332187822, 651847942507]
+omitted adjoint cap 9 first four [120397790134559, 34210207702984, 8984657586315, 2159898192559]
+omitted adjoint cap 10 first four [167362842434810, 63440790702288, 21465025170507, 6472826091529]
+omitted adjoint cap 11 first four [225785173101272, 111575804078925, 47753264399254, 17790116895802]
+omitted adjoint cap 12 first four [296844040574085, 187373996167294, 99827625922080, 45335506138488]
+omitted adjoint cap 13 first four [381582010738802, 302078066294760, 197507681428555, 108058546151487]
+omitted adjoint cap 14 first four [480888835951629, 469566262382832, 371969457693932, 242604854405781]
+omitted adjoint cap 15 first four [595498390833260, 706364337168242, 670006911810324, 516017321085652]
+omitted adjoint cap 16 first four [725996317449018, 1000000000000000, 1000000000000000, 1000000000000000]
+omitted adjoint cap 17 first four [872835102455352, 1000000000000000, 1000000000000000, 1000000000000000]
+omitted adjoint cap 18 first four [1000000000000000, 1000000000000000, 1000000000000000, 1000000000000000]
+omitted forward cap 1 first four [1, 1, 1, 1]
+omitted forward cap 2 first four [3718845350, 71462706, 1868260, 60903]
+omitted forward cap 3 first four [5912532337, 168187121, 6242507, 277854]
+omitted forward cap 4 first four [8945509660, 356171983, 17853821, 1040850]
+omitted forward cap 5 first four [12868336505, 686751769, 44819710, 3315898]
+PASS on requested factor and omitted-mode checks.
+completed after 27.6 seconds
+RUN verify.py --out tmp/recomputed.csv
+small B2(0)/mu lower, m lower, hA and hI upper [-0.1887809494703 +/- 9.53e-15] [0.6685211148357 +/- 1.12e-14] [3.205112773293 +/- 2.41e-13] [2.083981159763 +/- 3.67e-13]
+norm bounds P,V, D P,D V [0.4238040653244 +/- 2.47e-14] [0.8683969074960 +/- 2.94e-14] [1.428439065605 +/- 4.06e-14] [0.5399858784631 +/- 3.45e-14]
+small losses and normalized gap [3.453383868989e-5 +/- 4.53e-18] [0.002121461017541 +/- 2.14e-16] [0.0007586413344009 +/- 2.13e-18] [0.0004145638093684 +/- 1.73e-17]
+cell 1 170 193 1207 1139 1248
+cell 2 193 219 1370 1352 1436
+cell 3 219 249 1556 1504 1567
+cell 4 249 284 1771 1633 1651
+cell 5 284 326 2026 1684 1683
+cell 6 326 376 2331 1738 1724
+cell 7 376 435 2692 1810 1769
+cell 8 435 505 3120 1847 1802
+cell 9 505 590 3633 1824 1767
+cell 10 590 690 4246 1883 1802
+cell 11 690 807 4966 1936 1844
+cell 12 807 943 5805 1997 1884
+cell 13 943 1100 6778 2052 1929
+cell 14 1100 1280 7898 2102 1972
+cell 15 1280 1490 9192 2094 1950
+cell 16 1490 1730 10687 2118 1959
+cell 17 1730 2010 12412 2071 1893
+cell 18 2010 2330 14406 2049 1855
+cell 19 2330 2700 16697 1972 1754
+cell 20 2700 3120 19323 1904 1659
+cell 21 3120 3600 22314 1779 1501
+cell 22 3600 4140 25707 1639 1323
+cell 23 4140 4740 29502 1465 1105
+cell 24 4740 5370 33611 1320 927
+cell 25 5370 6030 37920 1097 670
+cell 26 6030 6660 42248 908 482
+cell 27 6660 7240 46345 661 282
+cell 28 7240 7700 49852 459 146
+B0..B4 finite [0.7967706227383 +/- 3.17e-14] [0.02815897540535 +/- 4.10e-15] [-0.1488780879 +/- 4.53e-11] [-0.008093569 +/- 1.98e-10] [-0.07137159581802 +/- 8.58e-16]
+scalar, perpendicular high [0.001047132773476 +/- 2.61e-16] [8.214804102362e-5 +/- 4.72e-18] [0.01066339907380 +/- 3.43e-15] [0.0008035188245649 +/- 1.17e-17]
+omitted low, middle [0.1224977049670 +/- 4.41e-14] [0.003033569583323 +/- 1.80e-16] [0.01275502741724 +/- 2.42e-15] [0.001019567833521 +/- 1.12e-16]
+mixed loss: low-sector, low-middle, outer, scalar [0.0001705502944467 +/- 4.32e-17] [0.0002864307419107 +/- 1.47e-17] [0.0003569203324192 +/- 2.53e-17] [4.860408588085e-7 +/- 1.06e-20]
+cubic loss: perp, two mixed, output tail, input tails, sum [0.01746917671965 +/- 2.00e-15] [0.001565711900621 +/- 2.21e-17] [1.680135741915e-5 +/- 1.82e-18] [0.0025253278 +/- 2.83e-11] [0.005088982476253 +/- 3.46e-16] [0.0266660002 +/- 5.36e-11]
+fourth inputs [-0.1465757027227 +/- 2.14e-14] [-0.1481462592020 +/- 1.68e-14] [0.3018681138980 +/- 3.93e-15] [0.3825882334734 +/- 4.91e-14]
+cell 29 7700 8000 52860 187 121
+PASS 29 cells, minimum millionths 121 elapsed seconds 142.31
+completed after 142.5 seconds
+RUN check_cells.py tmp/recomputed.csv
+PASS on 29 rational endpoint pairs, 0.00170 through 0.08000.
+Minimum outward floor is 121 millionths on cell 29.
+Assumes the five lower coefficients on each row. See verify.py.
+completed after 0.0 seconds
+Identical decimal table to supplied reference: True
+PASS on both projections and all contrast intervals.
