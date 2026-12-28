@@ -55,6 +55,10 @@ In four dimensions, under the particle inputs of the paper, a single matching ki
 
 In four dimensions at each fixed ratio K > 1, two local trial pairs with a common charge trace and slightly different reaction rates can give exponentially large centered outputs even at finite square action. With centering at every step the block lower bound is proportional to the square root of the sum of squared amplitudes. Rates tending to one can still give a non-Cauchy series. These examples test iteration in one genuine environment. They leave uniqueness for a common reaction rate open beyond the proved range. Working papers for mathematical review.
 
+**[A finite snapshot criterion for four-dimensional particle limits](research/2026-12-28/snapshots/Finite-Snapshots.pdf)** · [中文与复算](research/2026-12-28/snapshots/README.md)
+
+Under the stated particle inputs at each fixed finite contrast, convergence of the paths is equivalent to convergence of finitely many bounded Laplace expectations. All tests can use one positive time and any one prescribed open ball. A second comparison uses a fixed finite list at dyadic times and is Lipschitz in both directions for histories of equal bias. Existence of the list does not establish convergence of its entries. Working paper for mathematical review.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.

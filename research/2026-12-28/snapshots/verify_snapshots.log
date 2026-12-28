@@ -1,0 +1,8 @@
+PASS common reaction, signed adjoint difference, both Laplacian signs
+PASS adjoint coercivity after clearing K(K+1)
+PASS weighted backward frequency identity and square completion
+PASS 500 regularity margins, dyadic refinement and L1-L4 interpolation
+PASS 1089 history rescalings, 3267 physical test factors
+PASS 24 exact three-site tests, four steps, forward and adjoint
+PASS early-charge derivative term in the joint observation
+PASS Laplace zeros with derivative strata of orders 1 through 24

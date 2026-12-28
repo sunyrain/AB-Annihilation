@@ -52,6 +52,10 @@ In four dimensions, under the particle inputs of the paper, a single matching ki
 
 In four dimensions at each fixed ratio K > 1, two local trial pairs with a common charge trace and slightly different reaction rates can give exponentially large centered outputs even at finite square action. With centering at every step the block lower bound is proportional to the square root of the sum of squared amplitudes. Rates tending to one can still give a non-Cauchy series. These examples test iteration in one genuine environment. They leave uniqueness for a common reaction rate open beyond the proved range. Working papers for mathematical review.
 
+**[A finite snapshot criterion for four-dimensional particle limits](2026-12-28/snapshots/Finite-Snapshots.pdf)** · [中文与复算](2026-12-28/snapshots/README.md)
+
+Under the stated particle inputs at each fixed finite contrast, convergence of the paths is equivalent to convergence of finitely many bounded Laplace expectations. All tests can use one positive time and any one prescribed open ball. A second comparison uses a fixed finite list at dyadic times and is Lipschitz in both directions for histories of equal bias. Existence of the list does not establish convergence of its entries. Working paper for mathematical review.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.

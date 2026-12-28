@@ -1,0 +1,614 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Finite observations for critical annihilation},
+pdfauthor={Jiangjie Qiu},pdfsubject={Working paper for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}Finite observations}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working paper}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.42}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_snapshots.py}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\newcommand{\HH}{\dot H^{-1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vag}{\mathrm{vag}}
+\newcommand{\sg}{\varsigma}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dl}{\delta_{\rm L}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\sep}{\mathsf{d}}
+\newcommand{\ddim}{\overline{\dim}_{\rm B}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HHs}{H^{\beta}}
+\pdfbookmark[0]{Finite observations for critical annihilation}{title}
+{\color{navy}\LARGE\bfseries Finite observations for critical annihilation\par}
+{\color{sea}\large Distinguishing four-dimensional entrances by one snapshot\par}
+\vspace{5pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+Consider the four-dimensional $A+B\to\varnothing$ particle model of [M], with two positive diffusivities, fixed positive charge variance coefficient and the critical bias allowed there. Every subsequential limit is a measurable map of the initial white noise. Whether the map is independent of the subsequence remains open in some parameter ranges.
+
+\head{Result}
+Fix the parameters, any observation time and any nonempty open spatial ball. There are finitely many smooth nonnegative test pairs $(f_j,g_j)$ supported in the ball such that convergence of the particle paths in law is equivalent to convergence of the finitely many numbers
+\[
+ \boxed{\displaystyle
+  \EE\exp\{-X_N^A(t)(f_j)-X_N^B(t)(g_j)\},\qquad 1\le j\le m .}
+\]
+Here $X_N^A,X_N^B$ are the rescaled particle measures. The tests use one time, ordinary marginal laws and no observation of the initial randomness. No upper bound on the finite diffusivity ratio or the finite strength is needed. The number of tests and their choice are existential.
+
+\head{Mechanism}
+After division by the size of the density difference, a difference of Gaussian gradients has a spatial Sobolev bound of every order below $3/4$. This yields strong compactness on the original Gaussian space even for vanishing differences. The family of past trajectories has finite upper box dimension. Spatial analyticity, backward uniqueness and a separation argument for random Laplace tests then give the assertion.
+
+\head{A quantitative variant}
+For a common bias a finite collection of single-time Laplace expectations sampled on a dyadic time grid controls the entire past in a weighted mean-square distance. For self-similar entrances this gives a bi-Lipschitz comparison at just one time. The results do not establish convergence of the finitely many particle expectations.
+\topic{models}{1. Model, scales and the common noise}
+Write $d$ for the smaller diffusivity, $K$ for the ratio of the larger to the smaller, $v$ for the charge variance coefficient and $k_*$ for the effective reaction coefficient. Use faster species first, multiply the densities by $k_*$ and use $x_{\rm old}=\sqrt d\,x$. The parameters below are fixed,
+\[
+                   1\le K<\infty,\qquad 0<\sigma=k_*\sqrt v/d<\infty .
+\]
+The sign of the noise and of the bias may change with the relabeling. Let $W$ be standard spatial white noise on $\R^4$. An entrance is a pair $U=(a,b)$ of nonnegative random fields, smooth on positive strips, satisfying
+\begin{equation}
+ \begin{aligned}
+     L_K a=L_1 b=-ab,\qquad L_D&=\partial_t-D\Delta ,\\
+                     (a-b)(0)&=\sigma W+\theta.
+ \end{aligned}                                                    \label{pde}
+\end{equation}
+Each is a measurable map of this same noise, stationary jointly with the noise. Thus for each fixed spatial translation it commutes with that translation almost surely. All collections of these maps on $W$ are jointly stationary for finite-dimensional distributions.
+
+\head{Rescaling}
+Write $S_rW(x)=r W(\sqrt r\,x)$ in distributional notation. These are unitary dilations on the Gaussian coordinates, with $S_rS_u=S_{ru}$. The rescaled map on the original Gaussian space is
+\begin{equation}
+       (\rt_r U)(t,x;W)=r\,U(rt,\sqrt r\,x; S_{1/r}W).
+                                                               \label{scale}
+\end{equation}
+Its bias is $r\theta$. Rescalings compose and preserve the joint laws of all fields under the corresponding space and time changes. We observe up to time one after a fixed rescaling.
+
+\head{History distance}
+Put $\rho=1/8$, write $\|\cdot\|_p$ for probability norms using Euclidean length on pairs, and set
+\begin{equation}
+       \sep(U,V)=\sup_{0<t\le1} t^{1+\rho}
+                              \|(U-V)(t,0)\|_2 .                 \label{metric}
+\end{equation}
+Stationarity and continuity make this a metric on histories modulo almost sure equality. Forward uniqueness on positive strips fixes the future as well.
+
+\topic{inputs}{2. Hypotheses on a family}
+The results hold for any family $\cA$ with the following uniform inputs. We include its smaller rescalings $\rt_r$, $0<r\le1$, when taking bounds. Biases may initially range in a bounded interval. The particle application is in Section 16.
+
+\head{Trace and positive strips}
+For each smooth compactly supported $f$ require
+\begin{equation}
+   \|(a-b)(t)(f)-\sigma W(f)-\theta\textstyle\int f\|_2
+                                 \le Ct\|\Delta f\|_{L^2(\R^4)} .\label{trace}
+\end{equation}
+Parentheses denote integration in space. On every fixed compact positive cylinder require uniform bounds on all finite moments of the suprema of each field and its derivatives of every fixed order. These bounds and stationarity give almost sure polynomial growth on positive strips, also on every smaller scale in the uniform moment sense.
+
+\head{Gaussian derivatives}
+For smooth compactly supported vector $f$, take the signed test of $(a,-b)$ at time $t$. Its weak Gaussian gradient $\Dg$ is $\sigma$ times the common limit of the two switching payoffs from time $s$ and position $y$, as $s\downarrow0$, in $L^2(\PP\times\dd y)$. The payoff is $f_i(X_t)$ in terminal state $i$. From state one the rate to state two is $b$, from two to one it is $a$. The position has generator $K\Delta$ or $\Delta$, respectively. The starting position $y$ is the Gaussian gradient variable. In particular, both signed species have nonnegative derivatives on nonnegative tests.
+
+\head{Sources of the bounds}
+These are the pre-uniqueness inputs of [M], Theorems 7 and 9, (40), (U2)--(U5), at each fixed ratio as discussed in [B]. We use the strip kernel and conditional resampling estimates (U3)--(U4) in their forms given in [S], Sections 14--16. Equivalently for this paper one may impose the precise consequences in Section 5 along with the trace, strip and derivative inputs above. No agreement across subsequences or joint scaling symmetry is hypothesized.
+\topic{theorems}{3. A finite set of observations at one time}
+Let $\cX$ be the closure in \eqref{metric} of $\{\rt_r U:U\in\cA,\ 0<r\le1\}$. For nonnegative $f,g\in C_c^\infty(\R^4)$ define
+\begin{equation}
+                 \cL_{f,g}(U)=\EE\exp[-a(1)(f)-b(1)(g)] .
+                                                                   \label{probe}
+\end{equation}
+
+\head{Theorem 1}
+The space $\cX$ is compact. It has finite upper box dimension
+\[
+          D_*=\limsup_{\eta\downarrow0}
+                  \frac{\log N(\cX,\sep,\eta)}{\log(1/\eta)} ,
+\]
+where $N$ counts balls of radius $\eta$ with centers in the space. For any nonempty open ball $O\subset\R^4$ and any integer $m>2D_*$ there are nonnegative $f_j,g_j\in C_c^\infty(O)$ such that
+\begin{equation}
+       U\longmapsto
+       \big(\cL_{f_1,g_1}(U),\ldots,\cL_{f_m,g_m}(U)\big)         \label{inject}
+\end{equation}
+is one-to-one on $\cX$. The forward map is Lipschitz and the inverse on its image is uniformly continuous. Section 14 gives a distribution of test pairs for which $m$ independent samples work almost surely.
+
+\head{Why the observation time is fixed}
+The dimension is for the entire history, with the noise held in common. At time one, a single realized pair on $O$ determines its earlier path by analyticity and backward uniqueness. The corresponding law therefore recovers the joint law with the initial noise through the trace. This law determines the map because the map is measurable in the noise. Sections 11--15 give the details, including the reduction from all local tests to finitely many.
+
+\head{Noise observable versus field observable}
+The comparisons in [S] use a common realization of the two candidate maps and their difference. Formula \eqref{inject} is evaluated on each candidate separately. It uses only bounded expectations of measured densities.
+
+\topic{quantitative}{4. A quantitative version with dyadic times}
+Now compare $U,V\in\cA$ with the same bias. For a fixed finite list $\mathcal F$ of nonnegative smooth compact test pairs put
+\[
+ \dl(U,V)=\max_{(f,g)\in\mathcal F}
+                   |\cL_{f,g}(U)-\cL_{f,g}(V)|.
+\]
+These are differences of expectations. For $r=2^{-j}$ the test on $\rt_r U$ observes just time $r$ in the original coordinates.
+
+\head{Theorem 2}
+There are such a list and $C<\infty$ for which
+\begin{equation}
+    \boxed{\displaystyle
+      C^{-1}\sep(U,V)
+        \le\sup_{j\ge0}2^{-\rho j}\dl(\rt_{2^{-j}}U,\rt_{2^{-j}}V)
+        \le C\sep(U,V).}                                         \label{dyadic}
+\end{equation}
+One can use the same list and constants for all common smaller rescalings of these pairs. The support of this list is some compact set. No assertion that it lies in an arbitrarily prescribed ball is needed here.
+
+\head{Self-similar entrances}
+If $\rt_{1/2}U=U$ and $\rt_{1/2}V=V$ as maps, the middle expression is just $\dl(U,V)$. This gives quantitative separation at a single time for a discretely self-similar family, including a fully self-similar one. Neither symmetry is required for Theorem 1.
+
+\head{Proof outline}
+We first divide by the distance of a pair. Strong compactness of these quotients retains their dependence on the noise even if the distance tends to zero. A limiting quotient is then either a genuine secant, or a tangent solving the linearized equation. To exclude an invisible tangent, start at an earlier observation time $u$, predict the fields at a later time, and multiply a predicted test by a function of the early charge. The first variation of the charge on any fixed smooth test is $O(u^{1-\rho})$. Passing to $u=0$ recovers the tangent conditionally on $W$. Sections 17--23 implement this argument.
+\topic{bounds}{5. Relative and absolute inputs used below}
+Write $U_i=(a_i,b_i)$ for two maps including smaller rescalings, and put
+\[
+ Z=(A,B)=(a_1-a_2,b_1-b_2),\quad X=|A|+|B|,\quad
+ P=A-B,\quad \lambda=\sep(U_1,U_2)>0 .
+\]
+Use $Q(r,z)=[r/2,r]\times B(z,\sqrt r)$, $0<r\le1$. Constants throughout may depend on the uniform data of Section 2. For every finite $p\ge2$ we use
+\begin{equation}
+ \begin{aligned}
+ \big\|\sup_{Q(r,z)} X\big\|_p &\le C_p\lambda r^{-1-\rho},\\
+ \big\|\sup_{Q(r,z)} (a_i+b_i)^{-1}\big\|_p &\le C_p r .
+ \end{aligned}                                                     \label{boxes}
+\end{equation}
+The first bound allows any fixed derivatives, with an extra $r^{-1}$ per time derivative and $r^{-1/2}$ per spatial derivative. Resampling the common noise outside $B(z,L\sqrt r)$, $L\ge8$, gives
+\begin{equation}
+    \|(Z-Z')(r,z)\|_2\le C e^{-c L}\lambda r^{-1-\rho}.
+                                                                 \label{resample}
+\end{equation}
+For an individual field use \eqref{resample} with $\lambda r^{-\rho}$ replaced by one.
+
+\head{Dependence on the earlier estimates}
+The first bound and \eqref{resample} follow from [S], Sections 14--18, with horizon one and reference scale $1/2$. Its weight is comparable to $r^\rho$ on $(0,1]$ and its $M_2$ is at most $C\lambda$ by stationarity and \eqref{metric}. These steps use the positive-strip switching equation for $(A,-B)$ with arithmetic mean rates and the individual resampling bounds. Equality of biases enters only when removing the initial charge below. The second bound follows already from the single-box estimate in [D], Sections 4--8, applied to either species. We use it for the original candidates, with constants uniform in the rescaled family.
+
+\head{When the biases agree}
+The last paragraph of [S], Section 18, gives
+\begin{equation}
+       \|P(u)(f)\|_2\le C\lambda u^{1-\rho}\|\Delta f\|_{L^2}.     \label{reltrace}
+\end{equation}
+Indeed \eqref{resample} gives an integrable covariance bound at spatial scale $\sqrt u$, so the spectral densities of the centered components are $O(\lambda^2 u^{-2\rho})$. Integrate $P_t=\Delta(KA-B)$ from zero using \eqref{trace}.
+
+\topic{adjoint}{6. An adjoint estimate down to the singular time}
+We give the deterministic estimate behind the relative Gaussian compactness. Let $U=(a,b)$ be either original map and $n=a+b$. Use $\mathcal D=\diag(K,1)$ and a vector source $f$ on a strip $[s,T]$, $0<s<T\le1$. Solve
+\begin{equation}
+  -H_t=\mathcal D\Delta H+(-b,a)^{\mathsf T} h+f,\qquad
+           h=H_1-H_2,\qquad H(T)=0.                           \label{back}
+\end{equation}
+If $f$ is smooth and compact the solution is the integrated switching payoff. Its spatial tails are Gaussian uniformly in $s$ by the displacement estimate of [M]. Below, norms without a probability subscript in the adjoint calculation are space-time $L^2$ on the strip. We claim
+\begin{equation}
+ \|nh\|+\|\Delta H\|+\|H_t\|+\|\nabla H(s)\|_{L^2_x}
+        + (T-s)^{-1/2}\|H(s)\|_{L^2_x}\le C_K\|f\| .          \label{backest}
+\end{equation}
+The important point is that the constant is independent of $s$ and of the size of the rates.
+
+\head{Proof}
+Set $\delta=K-1$. A direct adaptation of the two Laplacian signs in [R], Sections 7--7.1, gives
+\begin{align*}
+  -\tfrac12\frac{\dd}{\dd t}\int nh^2
+    ={}&-\int(Ka+b)|\nabla h|^2-\int(n^2-ab)h^2\\
+       &+\delta\int h(b\Delta H_1+a\Delta H_2)
+                    +\int nh(f_1-f_2).
+\end{align*}
+All integrals in this identity are spatial. In fact $n_t=\Delta(Ka+b)-2ab$ by the common reaction in \eqref{pde}; integrating $\Delta(Ka+b)$ onto $h^2$ produces both the gradient term and the displayed combination of Laplacians. With forcing $r=(-b,a)^{\mathsf T}h+f$, multiplication of each equation by $-d_i\Delta H_i$, $(d_1,d_2)=(K,1)$, gives
+\begin{equation}
+    \tfrac{d_i}2\|\nabla H_i(s)\|_{L^2_x}^2+\|d_i\Delta H_i\|^2
+                    =\langle-d_i\Delta H_i,r_i\rangle .       \label{lap}
+\end{equation}
+\topic{force}{7. The difference of two adjoints}
+From \eqref{lap} for the first component and then the second,
+\[
+  \langle bh,\Delta H_1\rangle
+   \le K^{-1}\big(\|bh\|^2+\|bh\|\|f_1\|\big),\qquad
+  \langle ah,\Delta H_2\rangle\le \|f_2\|^2/4 .
+\]
+The second inequality uses $-\|\Delta H_2\|^2-\langle\Delta H_2,f_2\rangle$. Since
+\[
+   n^2-ab-\delta b^2/K=a^2+ab+b^2/K\ge n^2/(K+1),
+\]
+integration of the identity in Section 6 gives $\|nh\|\le C_K\|f\|$. Use \eqref{lap} and \eqref{back} again, and integrate $H_t$ back to $s$ for the last term of \eqref{backest}.
+
+On each positive strip the polynomial growth of the rates and Gaussian payoff tails justify the calculation, first with spatial cutoffs. For clarity, the heat equation with right hand side $r$ has $H_t,\Delta H$ in $L^2$ even with any fixed polynomial weight. This follows by applying the heat formula first to the gradient with the integrable time kernel $C(t'-t)^{-1/2}$ and then using \eqref{lap} for the heat equation after multiplying by the weight. Thus the boundary terms under cutoff removal vanish. The estimate extends to square integrable sources by approximation. Uniqueness of the resulting solution in the class $H_t,\Delta H,nh\in L^2$ with the stated tails for smooth data also follows by the energy calculation, or the switching representation on that strip. \sq
+
+\head{An exact source for the difference}
+Fix $f$ smooth and compactly supported in $(0,1)\times\R^4$, and use it for each of $U_1,U_2$, ending at time one. Denote the solutions by $H^{(i)}$ and their state differences by $h^{(i)}$. Then $G=H^{(1)}-H^{(2)}$ solves \eqref{back} with the first rates and source
+\begin{equation}
+                S=(-B,A)^{\mathsf T} h^{(2)} .                 \label{source}
+\end{equation}
+This is where both Gaussian derivative formulas are used. The common multiplier and the two unchanged reaction rates ensure that the entire source contains the small difference $Z$.
+
+\topic{early}{8. A gain on early slabs}
+Write $J_r=(r/2,r]$, $r=2^{-j}$, $j\ge0$. For every finite $p\ge2$ and every $\epsilon>0$ we claim
+\begin{equation}
+    \left\|\| S\|_{L^2(J_r\times\R^4)}\right\|_p
+                      \le C_{p,\epsilon,f}\lambda r^{-\rho-\epsilon}.
+                                                                  \label{slab}
+\end{equation}
+
+\head{Near the source}
+Cover $B(0,r^{-1})$ by at most $C r^{-6}$ balls of radius $\sqrt r$. On each cylinder the supremum of $X/(a_2+b_2)$ has $L^q(\PP)$ norm at most $C_q\lambda r^{-\rho}$ by \eqref{boxes}. For $q\ge p$ with $6/q\le\epsilon$ the norm of the maximum costs at most $C r^{-\epsilon}$ times this bound. By \eqref{backest}, $(a_2+b_2)h^{(2)}$ has deterministic space-time $L^2$ bound on every strip with constant $C_K\|f\|_{L^2}$. Multiplication proves the required estimate there.
+
+\head{Far away}
+The switching displacement bound gives $|h^{(2)}(t,y)|\le C_f e^{-c_f |y|^2}$ uniformly down to time zero. Therefore the exterior contributes at most
+\[
+   C_{p,f}\lambda r^{-1/2-\rho}\exp(-c_f/r^2)
+\]
+by \eqref{boxes} and Minkowski's inequality. This proves \eqref{slab}.
+
+\head{Gaining regularity in the noise coordinate}
+Start at $s>0$ and use the part $S\mathbf1_{J_r}$ of the source, with zero payoff at time $r$, if $s<r$. Denote the resulting value at $s$ by $G_r(s)$, and use zero for $s\ge r$. Time cutoffs can be approximated by smooth ones on each strip. By \eqref{backest},
+\[
+ \|G_r(s)\|_{L^2_x}\le C_K\sqrt r\,\|S\|_{L^2(J_r\times\R^4)},\qquad
+ \|\nabla G_r(s)\|_{L^2_x}\le C_K\|S\|_{L^2(J_r\times\R^4)} .
+\]
+The first estimate uses the time length $r$ of this earlier problem. A bound over the full horizon for every source piece would lose the summable gain.
+\topic{compactness}{9. Compactness on the original white noise}
+Use the inhomogeneous Sobolev norm $H^\beta$ in the Gaussian gradient variable $y$. For $0\le\beta<1-2\rho=3/4$ interpolation, \eqref{slab} and summation over $r$ give
+\[
+ \left\|\|G(s)\|_{H^\beta}\right\|_p
+ \le C\lambda\sum_{j\ge0}
+       (2^{-j})^{(1-\beta)/2-\rho-\epsilon}\le C'\lambda .
+\]
+Take $\epsilon$ small enough for strict positivity of the exponent. Set $F=\int(f_1 A-f_2 B)$ in space and time. By Section 2, the Gaussian gradient $\Dg F$ is $\sigma$ times the common limit of the two components of $G(s)$. Indeed the limit can be taken under the time integral by the uniform displacement bound for compact tests. Weak lower semicontinuity gives
+\begin{equation}
+        \|\Dg F\|_{L^p(\PP;H^\beta)}\le C_{p,\beta,f}\lambda .
+                                                                 \label{gradient}
+\end{equation}
+For each individual candidate the same argument using only \eqref{backest} gives an absolute $H^1$ bound.
+
+\head{Strong compactness}
+The variables $F/\lambda$ are relatively compact in $L^2(\PP)$. To see this, condition on the noise in a large cube containing the source. By \eqref{resample} the error is uniformly small as the cube grows. Indeed on the support, comparison to resampling outside a concentric ball about each observation point costs at most a factor two by conditional projection on the smaller retained set. Inside the cube condition next on normalized white-noise integrals on subcubes of side $l$. The extra squared error is at most $C l^{2\beta}$ for $0<\beta<3/4$. Gaussian Poincar\'e in the omitted coordinates bounds it by the mean squared error of cell averaging $\Dg F/\lambda$ on the cube. The derivative after the first conditioning is the corresponding conditional mean. For the cell bound integrate squared differences within each subcube, or use the translation estimate in $H^\beta$.
+
+The finite Gaussian projection has a uniformly small Hermite tail. Above degree $m$ its squared norm is at most $C/(m+1)$ by the bound on the full gradient. These conditional gradient and Poincar\'e facts follow by differentiating Hermite expansions as in [M], (U2). The remaining approximation is finite dimensional and bounded. This proves the claim. The same proof applies to the individual maps.
+\topic{dimension}{10. Covering the histories}
+\head{Passage to fields}
+The individual fields and the normalized differences $Z/\lambda$ are relatively compact on every compact positive cylinder up to time one in $L^2(\PP;C^k)$ for every fixed $k$. Approximate point values of each derivative by smooth space-time averages, moving derivatives to the tests. One-sided averages handle the endpoint. The bounds in Sections 2 and 5 bound the error by $C$ times the averaging radius. A finite mesh and the next derivative bound give convergence in the asserted norms after extraction. All finite moments pass by the higher bounds. For individual maps the part of \eqref{metric} below time $\eta$ costs at most $C\eta^\rho$. Hence the closure $\cX$ is compact, still consisting of continuous maps in the space-time variables, measurable in $W$. The equations, stationarity and trace pass to this closure by local convergence and extraction of convergent biases. Section 9 and this argument apply before closure, which suffices for covering and for all secant arguments.
+
+\head{An earlier history controls the cost of proceeding}
+Take $\tau=2^{-24}$ and $\lambda_0=\sep(\rt_\tau U_1,\rt_\tau U_2)$. The part of the distance $\lambda$ up to $\tau$ is exactly $\tau^\rho\lambda_0$. At $t\ge\tau$, $\EE X(t,0)\le\EE X(\tau,0)\le C_\tau\lambda_0$ by the positive switching evolution of $(A,-B)$ dominated by the evolution from its absolute values. Integrate the domination using stationarity, or use the Kato inequality $\partial_t X\le\Delta(K|A|+|B|)$ and take expectations. By \eqref{boxes} the fourth moment norm of $X(t,0)$ is at most $C_\tau\lambda$. Interpolation gives $\lambda\le C_\tau\lambda_0$. These bounds pass to the closure by continuity, since $\rt_\tau$ is Lipschitz with constant $\tau^{-\rho}$.
+
+\head{One refinement}
+Cover $\cX$ by $N(r)$ balls of radius $r$ and group histories by a ball containing their earlier images under $\rt_\tau$. In one group, distances up to $\tau$ are at most $2\tau^\rho r=r/4$. On $[\tau,1]$ subtract a member of the group and divide by $r$. These differences are contained in a fixed compact subset of $C([\tau,1];L^2(\PP))$ at the origin by the two paragraphs above. Thus each group splits into at most $M$ sets of diameter $r/2$ in \eqref{metric}, for a fixed $M$. Taking a center in each gives $N(r/2)\le M N(r)$. Iteration proves $D_*<\infty$.
+\topic{backward}{11. Backward uniqueness on a positive strip}
+We need a pathwise fact for two deterministic trajectories. On a fixed strip $[u,1]$, assume the fields and their derivatives through order three have growth at most $C\langle x\rangle^{1/4}$, where $\langle x\rangle=(1+|x|^2)^{1/2}$. Almost surely this holds for each trajectory by summing sufficiently high moments over unit boxes. The same is true simultaneously for all strips starting at rational $u>0$.
+
+If the fields agree everywhere at time one then they agree throughout the strip. To prove this, put $Y=e^{-\langle x\rangle} Z$ with $Z$ the difference in the original two density coordinates. Write
+\[
+       Y_t=-L Y+R,\qquad L=-\mathcal D\Delta,\qquad
+            |R|\le C\big(|\nabla Y|+\langle x\rangle^{1/4}|Y|\big).
+\]
+This follows by expanding the weight derivatives, since the reaction in the difference is linear with coefficients given by the arithmetic averages. On any interval where $y=\|Y\|_{L^2_x}^2>0$ set
+\[
+       N=\langle LY,Y\rangle/y,\qquad G=\log(C_0/y).
+\]
+Choose $C_0$ exceeding the supremum of $1+\int e^{\langle x\rangle}|Y|^2$ on the strip. Jensen under $|Y|^2/y$ yields $\int\langle x\rangle |Y|^2/y\le G$. Hence $\|R\|_{L^2_x}^2/y\le C(N+G)$.
+
+\head{Frequency inequality}
+The weighted bounds justify differentiating and integrating by parts. Directly,
+\[
+ \begin{aligned}
+    N'&=\frac{-2\|(L-N)Y\|_{L^2_x}^2+2\langle (L-N)Y,R\rangle}{y}
+                                     \le \|R\|_{L^2_x}^2/(2y),\\
+    G'&=2N-2\langle Y,R\rangle/y\le C(1+N+G).
+ \end{aligned}
+\]
+Starting at a positive value of $y$, Gronwall bounds $1+N+G$ up to a hypothetical first later zero of $y$. This contradicts $G\to\infty$ at that zero. The assertion follows.
+
+\head{Scope}
+The argument starts strictly after time zero. It does not provide backward stability as the starting time decreases.
+
+\topic{analytic}{12. Spatial analyticity at the observation time}
+We include a local proof to avoid a uniform analyticity assumption at infinity. For every smooth solution of \eqref{pde}, $x\mapsto U(1,x)$ is real analytic. Fix a point, choose a smooth compact cutoff $\chi$ equal to one near it, and take a short strip $[u,1]$. For small real $z\in\R^4$ use the change of variables
+\[
+          \Phi_z(t,x)=x+(t-u)\chi(x) z,\qquad
+               w_z=U(t,\Phi_z(t,x))-U(t,x).
+\]
+The difference has compact support and zero initial data. Work on a large flat torus containing that support away from the edges. Write $\tilde U$ for $U$ multiplied by a cutoff equal to one on a neighborhood of the support of $\chi$, and extended periodically.
+
+\head{Transformed equation}
+Let $Q(V)=(-V_1V_2,-V_1V_2)$ and $L_0=\partial_t-\mathcal D\Delta$. Pulling $L_0$ through $\Phi_z$ gives $L_0-B_z$ where $B_z$ is spatial of order at most two, supported on $\supp\chi$, analytic in $z$ near zero with $B_0=0$. Indeed the coefficients use the inverse of $I+(t-u)z\otimes\nabla\chi$, its first derivatives and $\partial_t\Phi_z$. Thus
+\[
+      L_0 w_z=B_z(\tilde U+w_z)+Q(\tilde U+w_z)-Q(\tilde U).
+\]
+Use $E=L^2_t H^{m+2}_x\cap C_t H^{m+1}_x$, $m=4$. The zero-initial heat inverse maps $L^2_t H^m_x$ boundedly to $E$, uniformly on intervals of length at most one. Apply the Fourier mode energy identity as in \eqref{lap}, bounding the zero mode by time integration. The term $B_z w$ costs $C|z|\|w\|_E$ in the forcing norm. On the unit ball in $E$ the nonlinear difference has Lipschitz constant at most $C\sqrt{1-u}$ there by the Sobolev product estimate.
+
+Choose $1-u$ small, then $z$ sufficiently small. The inverse followed by iteration of this equation gives a contraction on the unit ball, also for complex $z$. Iteration from zero converges locally uniformly and is analytic. For real $z$ the actual difference belongs to this ball for small $z$ by smoothness, so agrees with the fixed point. Evaluate at time one and the chosen point using Sobolev embedding. This proves the claim.
+\topic{law}{13. The law of a restriction determines the map}
+Let $O_0$ be a ball with closure inside $O$. If two elements of $\cX$ have the same law of the two fields restricted to $O_0$ at time one, they are equal in \eqref{metric}.
+
+\head{Recovering the path law}
+On the set of smooth trajectories satisfying \eqref{pde} on positive strips and the growth bounds of Section 11 there, restriction at time one to $O_0$ is injective. Indeed Section 12 and the identity theorem for real analytic functions give agreement at time one everywhere. Section 11 then applies on each rational strip. This class is Borel in the space of smooth fields on $(0,1]\times\R^4$ with the compact-open topology on all derivatives. The equations can be checked on countably many points, and the polynomial growth constants may be taken to be integers.
+
+For the two path laws take compact subsets of this class exhausting their joint mass, using tightness and inner regularity of the sum of the two laws. The restriction, as a map to continuous fields on $O_0$ with local uniform topology, is continuous. Its inverse on each compact image is continuous, and these inverses agree on intersections. This gives a common measurable recovery of trajectories on the union of the images. Equal laws of the restrictions give equal path laws.
+
+\head{Recovering joint laws}
+The deterministic biases must agree by \eqref{trace} and passage to the limit in expectation. For any smooth compact $f$, the variable
+\[
+     \sigma^{-1}\big[(a-b)(u)(f)-\theta\textstyle\int f\big]
+\]
+converges in probability to $W(f)$ as $u\downarrow0$. Thus equal path laws imply equal joint laws of the paths and the white noise by using any finite list of such tests. These tests generate the Gaussian sigma field up to completion, by a countable dense choice. A map measurable in the noise is fixed almost surely by this joint law. For instance, the conditional expectations of bounded continuous functions on a countable determining family must agree. This proves the assertion.
+
+\head{All Laplace tests}
+In particular the local nonnegative test pairs in \eqref{probe} separate $\cX$. Equality for their nonnegative linear combinations determines all joint laws of local nonnegative spatial integrals by uniqueness of the Laplace transform. Equivalently use integer combinations and moments of their exponentials on unit cubes.
+
+\topic{sampling}{14. Analytic families of nonnegative tests}
+Fix a nonnegative $\chi\in C_c^\infty(O)$ equal to one on $O_0$. Choose a sequence of nonnegative test pairs $\psi_i$ supported in $O_0$ whose integrals determine continuous fields there. One choice is a countable collection of smooth mollifiers of shrinking radii at a countable dense set, each applied to one species at a time. Choose $\gamma_i>0$ decreasing so rapidly that
+\[
+   \sum_i\gamma_i\|\psi_i\|_{C^k}<\infty\quad(k\ge0),\qquad
+         \sum_i\gamma_i\|\psi_i\|_\infty\le1/4 .
+\]
+With independent uniform $p_i$ on $[-1,1]$ take the single pair
+\begin{equation}
+    H(p)=(\chi,\chi)+\sum_i\gamma_i p_i\psi_i .                   \label{random}
+\end{equation}
+This pair is smooth, supported in $O$, and nonnegative. Write $L_U(p)$ for \eqref{probe} with $H(p)$.
+
+\head{Nonflatness}
+For any $U\ne V$ and \emph{every} $p$ in the cube, some finite mixed derivative, possibly of order zero, of $L_U-L_V$ at $p$ is nonzero. Indeed the functions are analytic in any finite set of coordinates near the cube since the base weight is bounded below on $O_0$. If all derivatives agree, then all polynomial moments in the nonnegative coordinates $\langle\psi_i,U(1)\rangle$ agree under their respective finite measures tilted by $\exp[-\langle H(p),U(1)\rangle]$. For any finite list these measures have exponential moments near zero, by the positive base weight and boundedness of the list. Thus the tilted laws of the restrictions to $O_0$ agree.
+
+The base tilt outside $O_0$ also has to be removed. By the injectivity in Section 13 the full time-one field is a common measurable function of its restriction for the two laws. The tilting factor is therefore a strictly positive common measurable function of the restriction. Dividing by it gives equal original laws, a contradiction.
+
+\head{Uniformity}
+Each fixed derivative is bounded uniformly over $p,U$ and is Lipschitz in $U$ for \eqref{metric}. Indeed differentiation gives products of finitely many spatial integrals times the exponential. Use the bounded moments in Section 2, the Lipschitz bound of the exponential on the negative axis and stationarity with Cauchy--Schwarz.
+\topic{separate}{15. Finitely many random pairs separate all histories}
+Take $m>2D_*$ independent copies $p^{(j)}$ of the coordinates in \eqref{random}. For a fixed pair $U,V$ put $g=L_U-L_V$. If $U\ne V$ and every observation agrees, then for each $j$ some multi-index $\alpha_j$ of finite support and some coordinate $i_j$ satisfy, with a common positive integer $k$,
+\begin{equation}
+    \partial^{\alpha_j}g(p^{(j)})=0,\qquad
+ |\partial_{i_j}\partial^{\alpha_j}g(p^{(j)})|\ge 1/k .          \label{strata}
+\end{equation}
+Indeed take a derivative of minimal nonzero order in Section 14 and remove one differentiation. This use of the first nonzero derivative allows zeros of arbitrarily high multiplicity.
+
+\head{A one-dimensional bound}
+Fix these countably many labels one choice at a time. For any fixed pair of histories and row $j$, condition on every coordinate in that row except the chosen $i_j$. Write $q$ for the corresponding function $\partial^{\alpha_j}g$ of the remaining coordinate. On $[-1,1]$ the bound $|q''|\le M_j$ is uniform. Therefore
+\[
+     \Pr\{|q|\le l,\ |q'|\ge1/(2k)\}\le C_{k,M_j} l .
+\]
+Partition into intervals of length at most $1/(4k(1+M_j))$. On each meeting the derivative condition the derivative has constant sign and magnitude at least $1/(4k)$ throughout. The bound follows by summing the possible lengths.
+
+\head{Simultaneous separation}
+Choose $D_*<d'<m/2$. For sufficiently small $\eta$ take an $\eta$-net for $\cX$ with at most $\eta^{-d'}$ points. If any pair meets \eqref{strata}, its two approximating net points satisfy the same inequalities with $0$ relaxed to absolute value at most $C\eta$ and $1/k$ replaced by $1/(2k)$. The constant is uniform for the fixed labels by Section 14. For each pair of net points, the preceding probability bound and independence of the rows give cost at most $C'\eta^m$. A union bound gives $C'\eta^{m-2d'}\to0$. A countable union over the labels finishes the proof. The argument uses only measurable net events as covers.
+
+This proves injectivity almost surely. Lipschitz continuity follows from Section 14, and compactness gives uniform continuity of the inverse. \sq
+
+\topic{particles}{16. The particle convergence criterion}
+In the original units of [M] take its four-dimensional particle model at balance or with the stipulated critical sign bias. In the notation of (10) there,
+\[
+       X_N^i(t)=N^{-2}\sum_{x\in\mathbb Z^4}i_{N^2t}(x)\,\delta_{x/N},
+                                       \qquad i=A,B .
+\]
+Fix $t_0>0$ and an open spatial ball. By Theorem 1 there are finitely many nonnegative smooth test pairs in this ball for which convergence as $N\to\infty$ of
+\begin{equation}
+      \EE\exp[-X_N^A(t_0)(f_j)-X_N^B(t_0)(g_j)],\quad 1\le j\le m ,
+                                                                \label{particle}
+\end{equation}
+is equivalent to convergence of the rescaled field paths in law on compact positive time intervals in the topology of [M], Theorem 7.
+
+\head{Application}
+Use as $\cA$ all subsequential particle limits for this fixed problem, normalized as in Section 1 and rescaled by $t_0$. The uniform inputs in Section 2 follow from the stated fixed-parameter estimates of [M] and [B] on this horizon. In particular all smaller scales have bounded bias. The map realization and its weak derivative precede any comparison of two subsequences. The original test corresponding to $f$ in \eqref{probe} on the faster species is
+\[
+                 x\longmapsto\frac{k_*}{d^2t_0}
+                                    f\big(x/\sqrt{dt_0}\big).
+\]
+Use the analogous expression on the other species and reverse the labels if needed. Choose the ball in Section 3 so these tests are supported in the prescribed original ball. The measured exponent is dimensionless.
+
+Along every subsequence with a path limit, the bounded continuous observations converge to their counterparts on that limit, since the paths there are continuous. If the numbers in \eqref{particle} converge on the full sequence, Theorem 1 gives identical normalized past maps for all limits. Positive-strip uniqueness then gives identical future maps. Tightness from [M] proves path convergence. Conversely path convergence gives convergence of all these bounded observations.
+
+\head{Limitation}
+The argument does not identify numerical values of $m$ or of the tests. In particular it does not turn the infinitely many lattice scales into a finite computation. The assertion is that finitely many one-time scalar sequences suffice.
+\topic{selection}{17. Localization for the quantitative comparison}
+We prove Theorem 2. For the upper bound, each fixed test is Lipschitz at a snapshot in the mean-square distance at the origin by stationarity, integration and the Lipschitz bound of $e^{-x}$ on $x\ge0$. In particular
+\[
+  2^{-\rho j}\dl(\rt_{2^{-j}}U,\rt_{2^{-j}}V)\le C\sep(U,V) .
+\]
+For the converse take a countable list of nonnegative smooth compact test pairs dense for the $L^1$ norm in that class. Suppose no initial finite list gives the lower bound. We may then take pairs $U_n,V_n$ with matching biases within each pair, distances $\lambda_n^0>0$, and the ratio of the weighted supremum for the first $n$ tests to $\lambda_n^0$ tending to zero. We allow all the smaller rescalings in the starting family.
+
+\head{Choose an active time}
+For each pair pick $s_n=2^{-k_n}$ so the supremum in \eqref{metric} restricted to $[s_n/2,s_n]$ is at least $\lambda_n^0/2$. Replace the pair by $\rt_{s_n} U_n,\rt_{s_n} V_n$ and call its new distance $\lambda_n$. Then
+\[
+           \tfrac12 s_n^{-\rho}\lambda_n^0\le\lambda_n
+                                  \le s_n^{-\rho}\lambda_n^0 .
+\]
+After this replacement the new pair has
+\begin{equation}
+           \sup_{1/2\le t\le1} t^{1+\rho}
+              \|(U_n-V_n)(t,0)\|_2\ge\lambda_n/2 .              \label{active}
+\end{equation}
+For every fixed dyadic $u=2^{-j}$ and every test pair in the countable list the normalized observed difference satisfies
+\begin{equation}
+    \frac{\cL_{f,g}(\rt_u U_n)-\cL_{f,g}(\rt_u V_n)}
+                                                   {\lambda_n}\to0.
+                                                                  \label{invis}
+\end{equation}
+Indeed the old index was $j+k_n$, so for each fixed $j$ the ratio after the change is bounded by $2^{1+j\rho}$ times the original small ratio. We need no common bound for the unweighted ratios as $j$ grows.
+
+\topic{tangent}{18. A nonzero secant or tangent on the same noise}
+Pass to a subsequence along which $\lambda_n\to\lambda\ge0$, $U_n,V_n$ converge to $U,V\in\cX$, and
+\[
+           Z_n=(U_n-V_n)/\lambda_n\longrightarrow Z=(A,B).
+\]
+The convergence is strong on the original Gaussian space in $L^p(\PP;C^k)$ on each compact positive cylinder for fixed $p,k$, by Sections 9--10 and the higher moments. In particular $Z$ is a measurable function of the same $W$, and it is nonzero by \eqref{active}.
+
+If $\lambda>0$, equality at $u=1$ in \eqref{invis} passes to the limit for every test, by density and the moment bounds. Section 13 implies $U=V$, impossible since $\sep(U,V)=\lambda$. Hence $\lambda=0$ and $U=V=(a,b)$ in density notation. By the exact difference equations and \eqref{reltrace} the tangent satisfies
+\begin{equation}
+   L_K A=L_1 B=-bA-aB,\qquad
+         \|(A-B)(u)(f)\|_2\le C u^{1-\rho}\|\Delta f\|_{L^2} .
+                                                                  \label{linear}
+\end{equation}
+The tangent and all its derivatives have all finite local moments and almost sure polynomial growth on positive strips. We use both components with their original signs here.
+
+\head{First variation of the snapshot law}
+For every fixed dyadic $u\le1$ we obtain
+\begin{equation}
+     \EE\left[e^{-a(u)(h)-b(u)(l)}
+                      \big(A(u)(h)+B(u)(l)\big)\right]=0         \label{zero}
+\end{equation}
+for all nonnegative $h,l\in C_c^\infty(\R^4)$. Indeed in \eqref{invis} one can remove the noise dilation inside each expectation and use $h(x)=u^{-1}f(x/\sqrt u)$, and similarly for $l$. Apply the fundamental theorem of calculus on the segment between the two fields. Strong convergence of the differences after division and of the fields gives \eqref{zero} for the countable list. Extend by $L^1$ approximation using stationarity, the Lipschitz bound of the exponential on nonpositive arguments, and Cauchy--Schwarz.
+
+A vanishing first variation of a law at a single time need not in general make a random tangent zero. We will recover the pointwise information by going back along the dyadic sequence.
+\topic{cylinder}{19. Testing the entire first variation}
+Fix a dyadic $u>0$. Let $x_i$ be finitely many positive linear measurements of the two fields at time $u$, made with smooth compactly supported nonnegative tests. Let $z_i$ be the same linear measurements of the tangent. We claim
+\begin{equation}
+           \EE\, DF(x)z=0                                      \label{test}
+\end{equation}
+for $C^1$ functions on the closed nonnegative orthant with polynomial growth of their values and first derivatives. Use first derivatives continuous up to its faces.
+
+\head{Proof}
+By \eqref{zero}, \eqref{test} holds for $F(x)=\exp(-\sum n_i x_i)$ with $n_i$ nonnegative integers. Thus it holds for every polynomial in the variables $y_i=e^{-x_i}$. For compactly supported $F$ the corresponding function $F(-\log y)$ extends with one continuous derivative to the unit cube, since it vanishes close to each face $y_i=0$. Approximate in $C^1$ there by polynomials. For instance the tensor product Bernstein polynomials converge uniformly by continuity, and their first derivatives are Bernstein averages of the corresponding first difference quotients, converging uniformly to the derivatives. Since $|\partial y_i/\partial x_i|\le1$ and $\EE |z|<\infty$, this proves the compactly supported case.
+
+Multiply a general such $F$ by a smooth cutoff equal to one on $|x|\le R$ and zero on $|x|\ge 2R$, with gradient at most $C/R$. All polynomial moments of $x$ and $z$ are finite. Dominated convergence gives \eqref{test} as $R\to\infty$.
+
+\head{Point evaluations}
+The same assertion holds for a finite list of measurements including evaluations at spatial points. Approximate each point by smooth nonnegative mollifiers. Positive-strip continuity and moment bounds give convergence of all coordinates and tangent coordinates in every finite probability norm. Pass in \eqref{test} by uniform integrability. Complex-valued $F$ can be used by taking real and imaginary parts.
+
+\head{Plan for later observations}
+Fix a time $t>u$, a smooth compact spatial test $f$ and a component. We will observe the predicted integral of that component at $t$, possibly multiplied by a bounded function of the observed fields at $u$. The following approximation verifies that its derivative can be tested by \eqref{test}.
+
+\topic{prediction}{20. Finite initial data and prediction}
+Choose a smooth nonnegative partition of unity on a cubic lattice of mesh $1/m$ obtained by dilating translates of one compactly supported bump with positive sum and dividing by that sum. Include centers in $B(0,m)$ only. Replace the initial pair $U(u)$ by the finite sum $U_0^{m}$ of its values at these centers times the corresponding weights. Use the same interpolation for the possibly signed $Z(u)$ to get $Z_0^{m}$. These approximations converge locally uniformly almost surely, and all have a common random polynomial growth bound with coefficients having all finite moments. This follows by summing weighted unit-box suprema using Sections 2 and 5.
+
+\head{A deterministic statement}
+Allow the finitely many nonnegative sample values defining $U_0^m$ to vary. Starting at $u$, solve \eqref{pde} forward and observe the selected integral at $t$. Call the resulting function of these sample values $F_m$. It is $C^1$ on the closed orthant, has at most linear growth, and all its first derivatives are bounded by constants depending on the finite interpolation and $f$.
+
+Indeed the initial data are bounded compactly supported functions. The two semilinear heat formulas give local existence and $C^1$ dependence by contraction on bounded sets. Nonnegativity and domination by the separate heat flows extend the solution on the entire strip. For each fixed starting pair the contraction on finitely many short subintervals also gives differentiability for nearby signed perturbations. Differentiating the common reaction gives the linear equation in \eqref{linear}. With the second sign reversed this is precisely the conservative positive switching propagation. The absolute sum of the perturbations at the output is dominated by propagation of the absolute initial data.
+
+In particular, for perturbation $Z_0^m$ and any choice of nonnegative samples,
+\begin{equation}
+    |DF_m[Z_0^m]|\le C_{f,K,t-u}\int e^{-c|x|^2}|Z_0^m(x)|\dd x .
+                                                               \label{pred}
+\end{equation}
+Here $DF_m[Z_0^m]$ means the derivative in the direction of the sample values used in this interpolation. The estimate follows from the displacement bound for reaching the support of $f$. Applying it to one basis function at a time proves the deterministic bounded gradient assertion. For the random samples both $F_m$ and \eqref{pred} have uniform bounds in every probability moment by the common growth estimate.
+\topic{passage}{21. Passing the prediction and its derivative}
+Let $Y(t)(f)$ denote the chosen density test of $U$ and $Z_Y(t)(f)$ the corresponding tangent test. We have, almost surely and in all finite probability moments,
+\begin{equation}
+        F_m\to Y(t)(f),\qquad
+                DF_m[Z_0^m]\to Z_Y(t)(f).                       \label{both}
+\end{equation}
+
+\head{Fields}
+On $[u,t]$ the interpolated solutions are bounded by the separate heat evolutions, with uniform polynomial growth. On compact sets their free heat terms converge uniformly including the initial time by local uniform convergence of the initial data and Gaussian tails. The integrals of the products are uniformly bounded and equicontinuous there. For example, split the heat integrals into the last $\epsilon$ of time, at cost $C\epsilon$ on compact sets, and the remainder where the kernels and their first derivatives are dominated by integrable functions with polynomial weights. Extract locally uniform limits. Their heat formulas pass by the same bounds. The difference from $U$ has zero initial data and propagates by the switching equation with the two averaged rates. Localization using the displacement bound proves that it vanishes. This proves the first assertion.
+
+\head{Derivatives}
+Compute the derivative by integrating the initial tangent against the signed switching payoffs in the interpolated environment. These payoffs converge for each start in a fixed compact set. Couple the two motions until the first disagreement of their switching decisions. Before exit from a larger ball the disagreement probability costs at most a constant times the sup norm of the rate differences there, which tends to zero by the first assertion. The probability of exit tends to zero uniformly as the larger radius increases. For spatial integration, the Gaussian tail in \eqref{pred} and the common polynomial bound give domination. The limiting payoff paired with $Z(u)$ gives $Z_Y(t)(f)$ by the positive-strip linearized equation. This proves the second assertion.
+
+\head{Integrability}
+The uniform moment bounds at the end of Section 20 give convergence in every finite probability norm. The arguments use positive $u$ throughout. The number of samples and the constants of approximation are allowed to depend on it. We send $m$ to infinity for each fixed $u$ before taking the small-time limit.
+
+\topic{charge}{22. Recovering the tangent from the initial charge}
+For a real smooth compact test $h$ put $Q_h(u)=(a-b)(u)(h)$. Use \eqref{test} on the joint list of samples and early measurements, with the function
+\[
+                          F_m\,\exp\{i Q_h(u)\} .
+\]
+For signed $h$ write it as the difference of two smooth nonnegative compactly supported functions by adding a sufficiently large cutoff. Thus $Q_h(u)$ is a signed combination of allowed measurements. Sections 19--20 give the required $C^1$ property and growth. Pass to the limit in $m$ by \eqref{both}. We obtain
+\begin{equation}
+   \EE\!\left[e^{i Q_h(u)}
+       \left(Z_Y(t)(f)+i\,Y(t)(f)(A-B)(u)(h)\right)\right]=0 .
+                                                                 \label{joint}
+\end{equation}
+
+\head{The singular endpoint}
+The term with $(A-B)(u)(h)$ costs at most
+\[
+          C\|Y(t)(f)\|_2 u^{1-\rho}\|\Delta h\|_{L^2}
+\]
+by \eqref{linear}. It vanishes as dyadic $u\downarrow0$. By \eqref{trace} the other exponential converges in $L^2(\PP)$ to $\exp(i\sigma W(h)+i\theta\int h)$. Consequently
+\begin{equation}
+                \EE[e^{i\sigma W(h)} Z_Y(t)(f)]=0
+                 \quad(h\in C_c^\infty(\R^4;\R)).              \label{recover}
+\end{equation}
+Since $\sigma>0$, use arbitrary finite real linear combinations of the noise tests. Uniqueness of finite-dimensional Fourier transforms gives zero conditional expectation of $Z_Y(t)(f)$ on every such finite list. Increasing countably many tests to generate the whole noise then gives $Z_Y(t)(f)=0$ almost surely. The last step uses the strong compactness in Section 9. Weak convergence in law to a tangent carrying additional randomness would not suffice.
+
+All positive times up to one, both components and a determining family of spatial tests are available in this argument. Countable tests and continuity therefore make $Z=0$, contradicting \eqref{active}. This proves the lower bound of Theorem 2. \sq
+\topic{consequences}{23. Consequences and qualifications}
+\head{A finite observation window}
+A useful form of Theorem 2 applies at a scale where the relative distance is large. There are an integer $J$ and $c>0$ such that every same-bias pair with $\lambda=\sep(U,V)>0$ and
+\[
+      \sup_{1/2\le t\le1}t^{1+\rho}\|(U-V)(t,0)\|_2\ge\lambda/2
+\]
+satisfies
+\[
+           \max_{0\le j\le J}\dl(\rt_{2^{-j}}U,\rt_{2^{-j}}V)
+                               \ge c\lambda ,
+\]
+using some fixed finite list. If this failed, take $J=n$, use the first $n$ tests of Section 17 and force the displayed maximum below $\lambda/n$. The argument of Sections 18--22 applies directly. Thus the nonquantitative part of Theorem 2 lies in finding the list, its constants and the length of this window. The window can be placed at any smaller common rescaling.
+
+\head{Lipschitz encoding of the past}
+Write $b_j(U)$ for the finite vector of Laplace expectations in Theorem 2 evaluated on $\rt_{2^{-j}}U$. For fixed bias, the map
+\[
+                    U\longmapsto (2^{-\rho j} b_j(U))_{j\ge0}
+\]
+is bi-Lipschitz in the supremum norm on vector sequences. If a family is invariant pointwise under $\rt_{2^{-q}}$ for a common integer $q\ge1$, recording just the first $q$ vectors suffices, since every later vector repeats with a smaller weight. For general trajectories, one-time separation in Theorem 1 gives no such Lipschitz inverse.
+
+\head{What still requires proof}
+At fixed bias and arbitrary positive strength, equality of all candidate maps would imply a single point in \eqref{inject}. Finite upper box dimension permits many distinct points. Neither strong compactness of the normalized differences nor the prediction identity establishes that the finite limiting expectations in \eqref{particle} must exist. Theorems 1--2 apply under the stated Gaussian derivative and locality hypotheses. They do not classify arbitrary deterministic solutions having only a distributional charge trace.
+
+\topic{references}{24. Sources and verification}
+The particle application is conditional on the mathematical inputs in the following research manuscripts, which themselves require review. No uniqueness theorem for unequal diffusivities is used.
+
+[M]\quad \href{https://doi.org/10.5281/zenodo.25628189}{Density asymptotics for two-species annihilation with unequal diffusivities, v3}. Theorems 7 and 9, (10), (40), (U2)--(U5). The relevant source files are
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/critical.tex}{critical},
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/influence.tex}{influence} and
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/uniqueness.tex}{uniqueness}.
+
+[B]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Critical-Bands.tex}{Critical entrance energies from relative locality}. The first page specifies the fixed-ratio scope of the particle inputs.
+
+[R]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Relative-Locality.tex}{Relative locality for every finite diffusivity ratio}. Sections 7--7.1 motivate the signed adjoint calculation in Sections 6--7 here.
+
+[S]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/9b73d7ceec7fb5cefac335fc04c43355223bfb0f/research/2026-12-28/sharp-energy/Sharp-Energy.tex}{A sharp negative Sobolev identity for critical annihilation}. Sections 12--18 for relative moments, localization and the trace bound after division. Section 5 above identifies which of those steps use equal biases.
+
+[D]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/a04f9774e4620673a41185b5db0be1b38ea98525/research/2026-12-28/dyadic/Dyadic-Damping.tex}{Damping across scales at critical annihilation}, 28 December 2026, Sections 4--8 for the single-box estimate, using only the pre-uniqueness inputs and nonzero charge variance.
+
+\head{Reproducible checks}
+Run \texttt{python -I -B verify\_snapshots.py} with Python 3.10 or later. The standard-library script checks the reaction and adjoint identities, Sobolev and covering exponents, observation scalings and a finite model of the first-variation calculation. It does not compute separating tests for the particle model or verify infinite-dimensional compactness, analytic continuation or passage to the singular endpoint.
+
+\end{document}
