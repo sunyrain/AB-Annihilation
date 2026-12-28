@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=34mm,top=23mm,bottom=23mm,headheight=16pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{sea}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Slow-phase volume and local concentration},pdfauthor={Jiangjie Qiu},pdfsubject={Power laws near a vanishing diffusivity},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Slow-phase volume and local concentration}
+\fancyhead[R]{\small\color{muted}Balanced annihilation}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt plus .4pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fr}{f_\lambda}
+\newcommand{\nr}{n_\lambda}
+\newcommand{\Ur}{U^\lambda}
+\newcommand{\Dr}{D_\lambda}
+\newcommand{\mr}{m_\lambda}
+\newcommand{\Lh}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pow}{L^{C}}
+\newcommand{\lpr}[1]{\log(e/#1)}
+\newcommand{\rev}{\par\smallskip{\small\color{muted}Working supplement for independent review. OpenAI Codex assisted with proofs, code and typesetting.}}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 1pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Slow-phase volume and local concentration}{title}
+{\color{navy}\LARGE\bfseries Slow-phase volume and local\\concentration in balanced annihilation\par}
+\vspace{5pt}
+{\color{sea}\bfseries A power law in one dimension and two scales in higher dimensions\par}
+
+Take the balanced continuum field with fast speed one and slow speed $\lambda\downarrow0$. At time one let $q_\lambda$ be the probability of positive charge and $\nr$ the negative part of the charge. Write
+\[
+        \alpha=d/4,\qquad \beta=1-\alpha,\qquad d=1,2,3 .
+\]
+\head{Theorem 1} With the inputs on page \pageref{pg:data},
+\[
+ \boxed{\begin{aligned}
+    d=1\quad &1-q_\lambda=\lambda^{1/8+o(1)},\\
+    d=2,3\quad &c\,\lambda^{d/4}/\lpr{\lambda}
+            \ \le\ 1-q_\lambda\ \le\ \lambda^{d/8-o(1)} .
+ \end{aligned}}                                                   \tag{1}
+\]
+In dimension one the same exponent holds for the probability of \emph{strictly} negative charge. In all three dimensions, for every fixed real $0<p<\infty$,
+\[
+  \EE[\nr(1,0)^p]=\lambda^{-\alpha(p-1)+o(1)}.                    \tag{2}
+\]
+In dimension one, for each fixed $\sigma\ge0$,
+\[
+ \PP\{\nr(1,0)>e^{-\lambda^{-\sigma}}\}
+            =\lambda^{\max\{1/8,(1-\sigma)/4\}+o(1)}.
+\]
+The slow mass concentrates within $\lambda^{1/2-\eps}$ of the limiting contact set for each fixed $0<\eps<1/2$. On the line the volume of the slow phase thus has a different power from the volume carrying most of its mass.
+
+\head{Mechanism} We first bound the frequency of a small stopping premium. Two comparisons for the slow heat equation then turn this into a volume bound. In one dimension two surviving slow paths confine the fast heat flow between them. The costs for fast confinement and slow travel balance at distance $\lambda^{1/4}$.
+
+\rev
+\topic{data}{1. Model and inherited statements}
+Write $P_s=e^{s\Delta}$ and $\Lh_a=\partial_t-a\Delta$. Use the normalized white noise potential $H$, $\Delta H=c_d\mathcal W$, $c_d=(8\pi)^\alpha$, of the main manuscript [M]. Potentials may be changed by a common affine function. For $0<\lambda\le1/2$, the coupled fields of [S, Sections 1--6] satisfy
+\[
+ \Ur(0)=H,\quad \Delta\Ur=u^\lambda=\fr-\nr,\quad
+ w=\partial_t\Ur=\fr-\lambda\nr=\Phi(u^\lambda).
+                                                               \tag{3}
+\]
+Here $\fr,\nr$ are the positive and negative parts. They are continuous into local spatial $L^2$ on positive strips and
+\[
+          \Lh_1\fr=\Lh_\lambda\nr=-\mr\le0                         \tag{4}
+\]
+in distributions, with equality of the two residuals by (3). The nonnegative measure $\mr$ has no time atoms by testing in space. We use stationary values or, equivalently in all probability calculations, expected spatial averages.
+
+\head{The limit} The stopping value $U(t,x)$ is the supremum of $\EE_B H(x+B_\sigma)$ over Brownian stopping times $\sigma\le t$, for generator $\Delta$. The premium $V=U-H$ is nonnegative, continuous and nondecreasing in $t$. Write $Z_t=\{V(t)=0\}$. From [S, Sections 3--7, 10--15],
+\[
+ U_t=f\ge0,\qquad \Delta U(t)=f(t)-\nu_t,\qquad
+             \supp\nu_t\subset Z_t,\qquad \nu_s\ge\nu_t\ \ (s\le t).
+                                                               \tag{5}
+\]
+Here $\fr(t)\to f(t)$ locally in $L^1$ and $\nr(t)\dd x\to\nu_t$ vaguely at positive times, along any fixed deterministic sequence, almost surely. The mean measure of $\nu_t$ is $\EE f(t,0)\dd x$ with finite strictly positive density. All scaling and translation statements for these fields follow after affine compensation.
+\topic{scale}{2. Scales and high probability bounds}
+Fix a spatial box, which we may enlarge finitely many times. Put $L=\lpr{\lambda}$. A factor $\pow$ below allows a fixed positive power and a deterministic multiplier, changing from line to line. Except for probability $O(e^{-cL^2})$, on this box and $\lambda^2\le t\le1$,
+\begin{align}
+ &0\le\Dr=U-\Ur\le\pow\lambda^\beta,\qquad
+                  0\le V(t)\le\pow t^\beta, \notag\\
+ &\fr(t)+f(t)\le\pow t^{-\alpha},\qquad
+                  \nr(t)\le\pow(\lambda t)^{-\alpha}.           \tag{6}
+\end{align}
+The first bound follows from [S, (6)]. For the others, use [S, (8)--(9)] and the bound on $H$ on unit strips after parabolic scaling by each dyadic $\rho$ between $\lambda^2/2$ and one. For $t\in[\rho,2\rho]$ divide excesses by $\rho^\beta$ and multiply densities by $\rho^\alpha$. On each cube of side $\sqrt\rho$ the resulting estimates have the unit laws. At most polynomially many cubes and strips are needed. Use the Gaussian tails of the random constants at threshold $L$. These arguments require no independence.
+
+For $\lambda^2\le h\le1/2$, also use
+\[
+ |P_hH-H|\le\pow h^\beta,\qquad |\Delta P_h H|\le\pow h^{-\alpha}
+                                                               \tag{7}
+\]
+by [S, (5) and its proof]. With $t$ in a fixed compact positive strip, almost surely
+\[
+ \nu_t(B_r(x))\le C_*r^{d/2}\sqrt{\lpr r},\quad
+ \#\{\text{cubes of side }r\text{ meeting }Z_t\}
+                          \le r^{-d/2-o(1)} .                    \tag{8}
+\]
+These are [S, (17) and Section 15] on the fixed box. The constant $C_*$ may be random. The count follows for any grid by bounded overlap with comparable dyadic cells.
+\topic{mod}{3. Spatial estimates}
+On the event of (6), enlarged in its exceptional probability by $O(e^{-cL^2})$, the following bounds hold for $\lambda^2\le h\le1/2$ on the same box. For $d=2,3$, the oscillation of any of
+\[
+       H,\qquad U(t),\qquad \Ur(t),\qquad P_s H\ (0\le s\le1)
+\]
+on a ball of radius $h$ is at most $\pow h^{2\beta}$. In dimension one each has oscillation at most $\pow h$, and the oscillation of $H'$ is at most $\pow\sqrt h$.
+
+Indeed for $d=2,3$ the uncompensated high frequency contribution to the variance of a potential increment is bounded by
+\[
+ C\int_1^\infty \min(1,h^2 v^2)v^{d-5}\dd v
+        \le C h^{4\beta}\lpr h .
+\]
+The low frequencies in [M, (19)] contribute $C(1+|x|)^2h^2$. In dimension one $H'$ is a multiple of two-sided Brownian motion plus a random constant with Gaussian tails by the compensated formula at zero. As in [S, Section 2], take dyadic neighbors at mesh $2^{-j}$ and allow $CL\sqrt{1+j}$ times the deviation bound with extra weight $1+|x|^4$. Sum Gaussian tails over edges, then join successive meshes. This proves the claims for $H$ with that weight and logarithmic factors, including at all smaller separations within the indicated balls. Translate a fixed clock strategy before taking a supremum for $U,\Ur$ as in [S, Section 4.1]. Brownian maximal moments absorb the weight.
+
+We use the interior estimate on a ball of radius $h$,
+\[
+  |\nabla F(\text{center})|\le C\big(h^{-1}\osc F+
+                                          h\|\Delta F\|_\infty\big).
+                                                               \tag{9}
+\]
+Scale to the unit ball, subtract the Newton potential of the bounded source there and apply the harmonic gradient bound. The fundamental solution and its first derivatives are locally integrable.
+\topic{premium}{4. Frequency of near contact}
+\head{Proposition 2} For every fixed $s>0$ and real $A$, as $R\downarrow0$,
+\[
+   \PP\{V(s,0)\le R^{2\beta}(\lpr R)^A\}=R^{d/2+o(1)} .
+                                                               \tag{10}
+\]
+Equivalently the exponent of the small premium is $d/(4-d)$. Use $L_R=\lpr R$ and $z=R^{2\beta}L_R^A$ in this proof. The estimates on the preceding pages hold with $L_R$ for the limiting fields on a fixed positive strip, by the same proofs.
+
+\head{A one-dimensional transfer} In dimension one, if $U''(t)\le M$ in a neighborhood of $x,y$ containing $b=y+4(y-x)$ and the intervening interval, concavity after subtraction of $Mx^2/2$ gives
+\[
+ V(t,x)\le \tfrac54 V(t,y)
+             +C\big(M h^2+h\osc_{[x,b]} H'\big),\qquad h=|x-y|.
+                                                               \tag{11}
+\]
+Use $y=(4x+b)/5$, $V(t,b)\ge0$, and subtract the affine tangent to $H$ at $y$. We may take $M=\|f(t)\|_\infty$ on this interval by (5).
+
+\head{Lower bound in all dimensions} There is a fixed interior cube on which $\nu_s$ has mass bounded below by a fixed $c>0$ with positive probability. Restrict also to bounded $C_*$ in (8) and the high probability spatial and density bounds. For $h=R L_R^{-B}$ with fixed $B$ sufficiently large, at least $c' h^{-d/2}L_R^{-1/2}$ cubes of side $h$ carry mass there by (8). Each meets $Z_s$. The full cubes have $V(s)\le z$ by the spatial bounds for $d=2,3$, and by (11) when $d=1$. Integrate their volume in a fixed larger box and use stationarity.
+\topic{lift}{5. Upper bound at a fixed center}
+Here $d=2,3$. Take $\delta=R L_R^B$ with $B$ large enough that $z=o(a/L_R)$, where $a=\delta^{2\beta}/\sqrt{L_R}$. Raise $H$ by $\psi(x)=a\chi(x/\delta)$, with a smooth $0\le\chi\le1$ equal to one near zero and supported in the ball of radius three. As in [S, Sections 11--12], write tildes for the shifted fields and put $D=\widetilde U(s)-U(s)$. On $\{V(s,0)\le z\}$,
+\[
+       D(0)\ge a-z,\qquad 0\le D(x)\le a .
+\]
+At $5\delta\le|x|\le6\delta$, $D(x)\le a(1-c/L_R)$. Indeed the gain of any stopping rule is at most $a$ times the probability of hitting the support by time $s$. In three dimensions the ever-hit probability is at most $3/5$. In two dimensions the probability of exiting to radius one before reaching $3\delta$ is at least $\log(5/3)/\log(1/(3\delta))$ by the harmonic logarithm. After that exit there is a fixed positive chance of remaining within distance $1/2$ for time $s$.
+
+The annulus has heat mass bounded below at time $\delta^2$. Hence by (5) and the integrated heat identity [S, (17)],
+\[
+ c'a/L_R\le D(0)-P_{\delta^2}D(0)
+    \le\int_0^{\delta^2}\!\big(P_v f(s)+P_v\widetilde\nu_s\big)(0)\dd v .
+\]
+Each unshifted term has expectation $C_s\delta^2$ after integration. Markov bounds the probability of either exceeding $c'a/(2L_R)$ before translation by $C\delta^{d/2}L_R^{3/2}$. The noise shift $g=\Delta\psi/c_d$ satisfies $\|g\|_2^2\le C/L_R$. By H\"older on the Gaussian likelihood the shifted probability is at most $e^{(L_R-1)\|g\|_2^2/2}$ times the original probability to power $1-1/L_R$. This proves the upper bound.
+\topic{slope}{6. Approximate monotonicity on the line}
+Take $d=1$. Work on $[0,1]$ with an enlarged interval. Set $n=\lceil\log_2(1/R)\rceil$ and use (6) and the spatial estimates with $L_R$. Choose a deterministic $M=L_R^C$ dominating $f(s)$ there on the good event. At every $x$ with $V(s,x)\le z$, any supergradient $p(x)$ of $U(s,x)-Mx^2/2$ satisfies
+\[
+ |p(x)-(H'(x)-Mx)|\le z/R+MR/2+L_R^C\sqrt R
+                                          \le L_R^{C'}\sqrt R .
+\]
+Test the supporting line at $x\pm R$ using $U\ge H$. The $p(x)$ are nonincreasing. After subtracting a common constant, $H'(x)-Mx$ is a scaled Brownian motion with deterministic drift, denoted by $Y$.
+
+For $0\le i<j\le n$ let a dyadic parent at level $i$ have $N=2^{j-i}$ children at level $j$. Use vertical bins of width $w_j=2^{-j/2}$. Except for probability $O(e^{-cn^2})$, for every such pair, parent and attained bin, at most
+\[
+                    n^{C_1}\sqrt N                              \tag{12}
+\]
+children have graph meeting that bin. Indeed the oscillation in each child is bounded by $n^{C_2}w_j$ outside this exception, by reflection and the polynomial drift. Count left endpoints in the correspondingly enlarged bin. For a gap of $k\ge1$ indices the conditional visit probability is at most $C n^{C_2}/\sqrt k$ by the normal density, and at gap zero use one. Ordering the indices of the $p$th moment gives at most $p!(C'n^{C_2}\sqrt N)^p$, summing from the parent start and allowing repetitions. Use $p=n^2$ and Markov. A union bound suffices since $|Y|\le n^{C_3}$ outside the same type of exception, with only $e^{O(n)}$ choices. This is the finite-scale count of [S, Section 14.1].
+\topic{count}{7. From visits to volume}
+Let $E=\{x\in[0,1]:V(s,x)\le z\}$. Let $N_i$ be its count of occupied half-open cells at level $i$ (omit the right endpoint). The ranges of the selected slopes on different occupied parents are ordered, with sum of lengths bounded by $n^{C_4}$. Indeed they are within $L_R^{C'}\sqrt R$ of $Y$ after centering. This same error costs only polynomially many extra bins of width $w_j$ per parent since $j\le n$. Thus the total number of bins needed, counted separately on each parent, is at most
+\[
+                    n^{C_5}(N_i+2^{j/2}).
+\]
+By (12), for $A_i=2^{-i/2}N_i$,
+\[
+           A_j\le n^{C_6}\big(A_i+2^{(j-i)/2}\big).
+\]
+Iterate with increments at most $\lceil\sqrt n\rceil$, using at most $1+\sqrt n$ increments. This gives
+\[
+       N_n\le 2^{n/2}\exp\big(C\sqrt n\log(n+1)\big).
+\]
+Hence $|E|\le R^{1/2-o(1)}$ on our event. On its complement use $|E|\le1$. By stationarity $\EE|E|=\PP\{V(s,0)\le z\}$, completing (10).\sq
+
+\head{What remains for the phase bound} Small premium is a property of the limiting potential. Weak convergence of the slow phase gives no comparable rate for its support. Even an exponentially small density can make the charge negative. We next estimate the actual temperature and the loss measure in a region of positive premium, retaining the exponential scales.
+\topic{regular}{8. Fixed-speed regularity}
+Here constants can depend on $\lambda>0$. On compact interior cylinders,
+\[
+ \nabla u^\lambda,\ \nabla w,\ w_t,\ \Delta w\in L^2_{\rm loc},
+ \qquad \nabla w\in L^\infty_{\rm loc}(\dd t\,;L^2_{\rm loc}).
+                                                               \tag{13}
+\]
+To see this, let $F$ be a spatial or forward temporal difference quotient of $\Ur$. Then $F_t=a\Delta F$, with $\lambda\le a\le1$ given by the secant of $\Phi$ in (3). At each nonzero step, $F_t,\Delta F$ are locally bounded and $F$ has locally square-integrable second spatial derivatives. For the latter assertion, cut off after obtaining an interior gradient bound as in (9), and use the Fourier $L^2$ identity for the Hessian. For a smooth spatial cutoff $\eta$,
+\[
+ \tfrac12\partial_t\int\eta^2|\nabla F|^2+
+            \tfrac\lambda2\int\eta^2|\Delta F|^2
+       \le C_\lambda\int|\nabla\eta|^2|\nabla F|^2 .
+\]
+Integrate by parts against $F_t$, estimate the cross term using $|F_t|\le|\Delta F|$ and absorb. One may first mollify the integration-by-parts identity in time and pass in $L^2$ before using the equation.
+
+For spatial differences the space-time $L^2$ norm of $\nabla F$ is uniformly bounded on a slightly larger cylinder by the Hessian estimate for $\Ur$. With a time cutoff vanishing near the bottom we obtain a uniform $L^2$ bound for $\Delta F$, whence $\nabla u^\lambda\in L^2$ and so $\nabla w\in L^2$. For temporal differences $\nabla F$ is now a time average of $\nabla w$. Repeat and pass to the limit to obtain (13).
+
+In dimension one $w$ has a jointly continuous representative. Use its local $L^2$ time continuity from (3) and the uniform spatial $H^1$ bound at good times, then extend by spatial equicontinuity. Each phase is caloric with its own speed where strictly positive, by (4).
+\topic{compare}{9. Heat comparisons with a common loss}
+We record two consequences used below. First, on any bounded spatial cube with a compact positive time interval, let $g>0$ have first time and second spatial derivatives locally in $L^2$, with $\Lh_\lambda g\ge0$ almost everywhere where $\nr>g$. Then
+\[
+        \Lh_\lambda(\nr-g)_+\le0.
+\]
+Indeed $(\nr-g)_+=(-w/\lambda-g)_+$. Where $w<0$, $u^\lambda_t=w_t/\lambda$ almost everywhere by the Sobolev chain rule for $\Phi^{-1}$ and $\Delta w=u^\lambda_t$. Apply the convex chain rule to smooth approximations of the positive part with derivatives between zero and one, vanishing on the negative half-line. The gradient square has favorable sign. This proves the assertion using (13) and local spatial $H^2$ regularity of $w$. With initial and lateral domination, heat comparison gives $\nr\le g$. Below $g$ dominates in a lateral collar, and the initial inequality holds as a spatial trace.
+
+Second, let $v=\fr$ or $\nr$, with speed $a=1$ or $\lambda$, and let $D$ be an interior ball or interval. For $0<s<t$ and the zero-boundary heat operator $P^D$,
+\[
+ \int_D\big(P^D_{a(t-s)}v(s)-v(t)\big)_+\dd x
+                \le \mr([s,t]\times\overline D).                \tag{14}
+\]
+Indeed, smooth (4) in a larger cylinder, keep the nonnegative boundary data as a favorable term, and use $L^1$ contraction for the source. Shrink the smoothing by local time continuity into $L^2$ and upper semicontinuity of the mass on closed sets under local weak convergence.
+
+If $0\le\eta\le1$ is smooth, compactly supported and one near $\overline D$, (4) also gives
+\[
+ \mr([s,t]\times\overline D)\le
+         \int\eta v(s)+a\int_s^t\!\int |\Delta\eta|\,v.          \tag{15}
+\]
+Thus smallness of one phase bounds the loss of the other in integrated norm.
+\topic{barrier}{10. A comparison across two level sets}
+Fix $0<\kappa<1/2$. In Sections 10--12 use
+\[
+ R=\lambda^\kappa,\qquad z=R^{2\beta} L^A,\qquad
+ t_0=R^4,\qquad S=\Ur(t)-P_{R^2+\lambda t}H .
+\]
+Choose $A$ large and fixed. On (6)--(7), for $t_0\le t\le1$,
+\[
+ |S-V|\le z/10,\qquad V(t)\le z/10\quad(t\le R^2),\qquad
+              \Lh_\lambda S=(1-\lambda)\fr .                    \tag{16}
+\]
+A sufficiently large deterministic $N=\lambda^{-C_0}$ bounds both phases there. Take a cube $(-b,b)^d$ and its smaller concentric cube of radius $a<b$, with fixed sides. Let $0<l<h$ with $l\ge z$ and suppose
+\[
+             |\nabla S|\le G(t)\quad\text{where }l<S<h .
+\]
+Use a positive deterministic envelope, bounded for fixed $\lambda$. For $k>0$ set
+\[
+ g_0=N\exp\left(k^2\lambda\int_{t_0}^t G(s)^2\dd s\right)
+             \frac{\cosh(k(h-S)_+)}{\cosh(k(h-l))}.
+\]
+It dominates $\nr$ when $S\le l$, in particular initially. Wherever $\nr>g_0$ we have $\fr=0$, hence $\Lh_\lambda S=0$. On $l<S<h$, $\Lh_\lambda g_0$ there equals $k^2\lambda g_0(G^2-|\nabla S|^2)\ge0$, and on $S\ge h$ the time factor alone suffices. The scalar function is $C^{1,1}$ on bounded intervals, with vanishing first derivative at the upper join. The chain rule applies by (3), (9) and the local Hessian estimate. At the join the gradient of $S$ vanishes almost everywhere on the level set.
+
+\head{Optimization} At $S\ge h$ we have $g_0\le 2N\exp(k^2I-k(h-l))$ with $I=\lambda\int_{t_0}^1G^2$. Minimizing the quadratic in $k$ produces the exponent $-(h-l)^2/(4I)$. No information on the gradients outside the indicated layer enters this cost.
+\topic{rough}{11. The first comparison}
+For lateral control add the positive heat solution
+\[
+    g_1=2N\sum_{i=1}^d\sum_{\pm}
+          \exp\big(j(\pm x_i-b)+\lambda j^2(t-t_0)\big),
+                   \qquad j=(b-a)/(2\lambda).
+\]
+This covers a boundary collar. Apply Section 9 with $g=g_0+g_1$, write $I=\lambda\int_{t_0}^1G^2$ and take $k=(h-l)/(2I)$. Throughout the smaller cube where $S\ge h$,
+\[
+ \nr\le 2N\exp\big(-(h-l)^2/(4I)\big)
+                      +4dN\exp\big(-(b-a)^2/(4\lambda)\big).    \tag{17}
+\]
+At any fixed time this holds almost everywhere in space by continuity into local $L^2$ and continuity of the comparison functions.
+
+For $d=2,3$ first take $l=z,\ h=2z$. On a ball of radius $\rho=\sqrt{\lambda t}$,
+\[
+ |\Delta S|\le L^C\rho^{-2\alpha}
+\]
+by (3), (6)--(7) and $\lambda t\le R^2$. Here $\rho\ge\lambda^2$. Estimate (9) and Section 3 give $|\nabla S|\le L^C(\lambda t)^{\beta-1/2}$. Consequently $I\le L^C\lambda^{\min(1,2\beta)}$, using $2\beta-1>-1$. Since
+\[
+                 4\kappa\beta<2\beta=\min(1,2\beta),
+\]
+there is a constant $\gamma>0$ depending on $d,\kappa$ such that in the smaller cube
+\[
+       \nr\le\exp(-\lambda^{-\gamma})\qquad (S\ge2z) .            \tag{18}
+\]
+This preliminary estimate will remove the potentially large slow density from the source for a second gradient bound.
+
+In dimension one this argument with a global Lipschitz constant would only suffice for $\kappa<1/3$. We will use the upper bound for the second derivative of $\Ur$ directly on the second layer. It only involves the fast density.
+\topic{refine}{12. The second comparison}
+Use nested cubes, for $d=2,3$ take radii $6,5$ in the first comparison and $4,3$ in the second. Use just the latter pair in dimension one, with (6)--(7) on a larger box. Let $r=R L^{-B}$ with a sufficiently large fixed $B$. On the ball of radius $4r$ about any $x$ in the cube of radius four, for $t\ge R^2$,
+\[
+ \begin{split}
+     V(t,y)&\le\tfrac54 V(t,x)+z/10,\\
+     V(t,x)&\le\tfrac54 V(t,y)+z/10 .
+ \end{split}                                                    \tag{19}
+\]
+Here $d=2,3$ follow by the spatial modulus. In dimension one use (11) both ways with $M=L^C R^{-2\alpha}$. The errors are bounded by $C L^C(R^{-2\alpha}r^2+r^{3/2})$, as required by increasing $B$. Take $B$ fixed before the next estimates.
+
+On $4z<S(t,x)<6z$ we have $t>R^2$ by (16). On the full ball, (16) and (19) give
+\[
+                    2z<S(t,y)<9z .
+\]
+For $d=2,3$, (18) bounds $\nr$ there, and (3), (6), (7) give $|\Delta S|\le L^C R^{-2\alpha}$. In dimension one $S''\le L^C R^{-2\alpha}$ by (3) and (7), since $-\nr\le0$. An upper bound suffices. Probe both sides at distance $r$ with the tangent to $S$ plus the quadratic of this curvature. Since the oscillation is at most $9z$, this gives $|S'|\le 9z/r+L^C rR^{-2\alpha}$. Thus, using (9) for $d=2,3$, we can take
+\[
+ G=L^C R^{2\beta-1},\qquad I\le L^C\lambda R^{4\beta-2}
+\]
+for the layer $l=4z,\ h=6z$. From (17) it follows that for some fixed $C_1$ on the cube of radius three, at every time in $[t_0,1]$,
+\[
+           \nr\le E_\lambda:=\exp\big(-R^2/(\lambda L^{C_1})\big)
+                                      \quad\text{on }\{V\ge7z\}. \tag{20}
+\]
+As throughout, slice bounds on densities hold almost everywhere.
+\topic{activate}{13. Positive fast heat at output}
+In Sections 13--14 take $0<\kappa<1/4$. Suppose $x\in[-1,1]^d$ and $V(1/4,x)>40z$. Let $\tau$ be the first time $V(\tau,x)=20z$. Then $R^2<\tau<1/4$ by (16). By (19), on $B_{4r}(x)$,
+\[
+  7z<V(\tau,\cdot)<26z,\qquad V(1/4,\cdot)>31z.
+\]
+In particular (20) applies on this ball from $\tau$ to one by monotonicity. From (3), (6), with $\Dr=o(z)$, we obtain almost everywhere there
+\[
+     \int_\tau^{1/4}\fr(s,\cdot)\dd s
+             \ge\Ur(1/4,\cdot)-\Ur(\tau,\cdot)\ge 4z .           \tag{21}
+\]
+Here $\Ur$ is absolutely continuous into local spatial $L^2$ on compact positive strips by (3) and (6). Its integrated identity holds for every pair of times on the same pathwise event, hence also for these selected endpoints.
+
+Take $D=B_{2r}(x)$ and $\eta$ supported in $B_{3r}(x)$, equal to one on a neighborhood of $\overline D$, with $|\Delta\eta|\le C r^{-2}$. Apply (15) to $\nr$ to get
+\[
+            \mr([\tau,1]\times\overline D)
+                     \le C r^d (1+\lambda/r^2) E_\lambda .
+\]
+On $B_r(x)\times B_r(x)$, the Dirichlet heat kernel of $D$ at lag $1-s$, $s\le1/4$, is bounded below by $c r^{-d}\exp(-C/r^2)$. Scale to radius two and concatenate time steps of length between one and two, using a positive kernel minimum on the closed inner ball and integrating over that ball. Positivity follows also by conditioning a Brownian path on its endpoint and keeping its bridge within the available margin.
+
+Integrate (14) for $\fr$ over $s\in[\tau,1/4]$. By (21), on the zero set of $\fr(1)$ in $B_r(x)$ the integrated kernel contribution is at least $c z\exp(-C/r^2)$. Thus
+\[
+  |\{\fr(1)=0\}\cap B_r(x)|\le
+             C r^d z^{-1}(1+\lambda/r^2)E_\lambda\exp(C/r^2).   \tag{22}
+\]
+\topic{upper}{14. Upper bound and the relevant balance}
+Because $\kappa<1/4$,
+\[
+          \frac{R^2 r^2}{\lambda L^{C_1}}
+               =\lambda^{4\kappa-1} L^{-C_1-2B}\longrightarrow\infty .
+\]
+The right side of (22) is smaller than $r^d\lambda^m$ for any fixed $m$ and all sufficiently small $\lambda$. Cover $[-1,1]^d$ by a deterministic grid of $O(r^{-d})$ centers in the cube with covering radius $r$. For each center use (22) on the high probability event if $V(1/4,x)>40z$. Otherwise use the ball volume. Integrate and use stationarity of both fields. By (10) we have
+\[
+ \begin{aligned}
+     1-q_\lambda
+       &\le C\PP\{V(1/4,0)\le40z\}
+                      +O(e^{-cL^2})+O(\lambda^m)\\
+       &\le \lambda^{\kappa d/2-o(1)}
+ \end{aligned}                                                  \tag{23}
+\]
+for sufficiently large $m$. Constants in (10) inside the event may be absorbed by increasing the logarithmic power. Let $\kappa\uparrow1/4$ to prove the asserted upper bounds of (1).
+
+\head{Lower bound valid in every dimension} The strictly positive limit of $\EE\nr(1,0)$ and the bound $\nr(1)\le C\lambda^{-\alpha}L$ outside a set of negligible expected mass give $1-q_\lambda\ge c\lambda^\alpha/L$ as in [S, Section 16]. Below we give a stronger lower bound in dimension one.
+
+\head{Why a second layer was used} In dimension three the first comparison sees the worst Laplacian scale of a slow concentration. After crossing the first layer, the relevant radius for the second gradient estimate becomes $R$ up to logarithmic factors. Across dimensions the resulting cost exponent is $R^2/\lambda$ up to such factors. It is this improvement that permits the fast confinement comparison in (22).
+\topic{cells}{15. Many slow reservoirs on the line}
+Here $d=1$. Take $1/4<\xi'<\xi<1/2$ and dyadic lengths
+\[
+              r\asymp\lambda^{\xi},\qquad
+              R\asymp\lambda^{\xi'} .
+\]
+Thus $\sqrt\lambda\ll r\ll R$ and $rR\ll\sqrt\lambda$, with all separations by powers. Use nested grids in $[0,1]$. With probability bounded below, $\nu_1([0,1])\ge c_0>0$ and the constant in (8) is bounded by a deterministic constant. Work also on (6) and with counts at both scales bounded by $h^{-1/2-\eta}$, $h=r,R$. Here $0<\eta<1/4$ is fixed so small that
+\[
+             \xi'(1/2+\eta)<\xi/2,\qquad
+             \xi(3/2+2\eta)<3/4 .
+\]
+These extra conditions have probability tending to one by (6), (8). Endpoints have no mass by (8).
+
+Call an $r$-cell good if its $\nu_1$ mass is at least $r^{1/2+2\eta}$. The mass in the other cells is at most $r^{\eta}$. Each good cell carries at most $C\sqrt{rL}$ by (8). Thus there are at least $c(rL)^{-1/2}$ good cells. Within each occupied $R$-cell remove the first and last twelve good cells from the list of possible middle cells, removing all if necessary. At most $24R^{-1/2-\eta}=o((rL)^{-1/2})$ are removed.
+
+Every remaining middle cell therefore has good cells to its left and right, their centers at distance at least $12r$ and at most $R$ from its center. The removed cells remain available for these two choices. We need no independence between any of these cells or the fields.
+\topic{paths}{16. Two paths through positive slow density}
+For every good cell centered at $b$ and every $1/4\le s\le1$,
+\[
+         \int_{b-r}^{b+r}\nr(s,y)\dd y\ge r^{1/2+2\eta}/2 .            \tag{24}
+\]
+Indeed (3), (5) give $\nr=\fr-f+\nu_s+\Delta\Dr$. Test with $0\le\chi\le1$ supported in $(b-r,b+r)$, one on the cell, $|\chi''|\le C/r^2$. Use $\nu_s\ge\nu_1$, $\fr\ge0$, and (6). The error bound is
+\[
+        L^C\big(r+\lambda^{3/4}/r\big)=o(r^{1/2+2\eta}),
+\]
+since $3/4-\xi(3/2+2\eta)>0$.
+
+Take the two outer good cells chosen for a middle cell centered at $a$. In each, more precisely in its interval $(b-r,b+r)$, choose $y$ with $\nr(1,y)\ge r^{-1/2+2\eta}/4$ by (24). There exists a continuous path $x_b(t)$, $1/4\le t\le1$, from $y$ backwards to time $1/4$ with
+\[
+             |x_b(t)-y|<r,\qquad \nr(t,x_b(t))>0 .
+\]
+To prove it, run Brownian motion of generator $\lambda\Delta$ backwards in time, stopped at the first zero of $\nr$, exit from $(y-r,y+r)$ or time $1/4$. By Section 8 and optional sampling in the open positive phase, the expected stopped value is the starting value. One can exhaust by compact interiors and use continuity and boundedness to pass to the stopping time. The spatial exit contributes at most
+\[
+              C N \exp(-c r^2/\lambda)=o(r^{-1/2+2\eta})
+\]
+by reflection, with $N=\lambda^{-C_0}$ bounding the phases on the enlarged strip. The contribution reaching time $1/4$ with positive value before either exit is therefore positive. Select one such path for each side. This is a pathwise existence argument for fixed fields.
+\topic{trapped}{17. Confining the fast phase}
+Both slow paths are contained in $(a-2R,a+2R)$ and bracket $[a-8r,a+8r]$ at all times. For $1/2\le t\le1$ on this latter interval,
+\[
+                 \fr(t,\cdot)\le C N\exp(-c/R^2).               \tag{25}
+\]
+Indeed where $\fr$ is positive run a backwards Brownian path of generator $\Delta$ until it reaches zero fast density or time $1/4$. It cannot cross either continuous slow path before its first zero, since the two phases are disjoint. As in Section 16, optional sampling bounds the fast density by $N$ times the probability of remaining inside $(a-2R,a+2R)$ for duration $1/4$. In time steps of length $R^2$ the conditional chance of exiting is bounded below by a fixed positive constant. This proves (25).
+
+Let $D=(a-4r,a+4r)$. By (15) applied to $\fr$ with a cutoff supported in $(a-7r,a+7r)$, one near $\overline D$ and $|\eta''|\le C/r^2$,
+\[
+        \mr([1/2,1]\times\overline D)
+              \le C N (r+r^{-1})\exp(-c/R^2).                  \tag{26}
+\]
+On the other hand, for targets in the middle cell and sources in $(a-r,a+r)$, the Dirichlet heat kernel of $D$ at heat time $\lambda/2$ is at least
+\[
+               c\lambda^{-1/2}\exp(-C r^2/\lambda) .
+\]
+In fact the free kernel has this lower bound. Given the endpoint, the path is a linear interpolation plus a centered Brownian bridge. The probability that the bridge stays within $2r$ of zero tends to one since $r/\sqrt\lambda\to\infty$. Subtract the line to the final value from an unconditioned Brownian motion and use reflection for its maximum. This justifies the bound uniformly in the stated source and target ranges.
+\topic{opposite}{18. Reversing the volume comparison}
+By the last kernel bound and (24), for every point of the middle cell
+\[
+          P_{\lambda/2}^D\nr(1/2)\ge
+      J:= c r^{1/2+2\eta}\lambda^{-1/2}\exp(-C r^2/\lambda).
+\]
+Apply (14) to $\nr$ on $D$ and use (26). The part of that cell with $\nr(1)<J/2$ has length at most
+\[
+     2 C N(r+r^{-1})\exp(-c/R^2)/J=o(r).
+\]
+Indeed $R^2r^2/\lambda\to0$ by a power, so even all polynomial prefactors are absorbed. The bounds are uniform over the chosen cells on the event of Section 15. As the middle cells are disjoint, at least $c\sqrt{r/L}$ length in $[0,1]$ has slow density at least $J/2$. By stationarity and the uniform positive probability of this event,
+\[
+ \PP\{\nr(1,0)\ge J/2\}\ \ge\ c'\sqrt{r/L} .                   \tag{27}
+\]
+Sending $\xi\downarrow1/4$ proves the lower bound on the strict negative probability in dimension one. This completes (1).\sq
+
+\head{Two distinct uses of space} To bound the volume from above, (21) supplies a time integral of fast heat. Its survival until time one costs $\exp(-C/r^2)$ even in an isolated ball. In the reverse direction (25) turns that same rate into an upper bound by placing persistent slow paths on both sides. The ability to trap all paths between two curves is specific to the line. Neither a Hausdorff dimension nor a tube volume by itself supplies this separation in higher dimensions.
+\topic{threshold}{19. The threshold spectrum}
+Set $X_\lambda=\nr(1,0)$ and $b(\sigma)=\max\{1/8,(1-\sigma)/4\}$. For every $\sigma\ge0$,
+\[
+ \PP\{X_\lambda>\exp(-\lambda^{-\sigma})\}
+ \begin{cases}
+    =\lambda^{b(\sigma)+o(1)}, & d=1,\\
+    \le\lambda^{d b(\sigma)-o(1)}, &d=2,3 .
+ \end{cases}                                                    \tag{28}
+\]
+The same estimates hold for $\EE X_\lambda^{\lambda^\sigma}$ when $\sigma>0$.
+
+\head{Proof} The sign bound suffices for the upper probability estimate when $\sigma\ge1/2$. Otherwise take any $0<\kappa<(1-\sigma)/2$. Estimate (20) applies to this $\kappa$, and $E_\lambda<\exp(-\lambda^{-\sigma})$ for all sufficiently small $\lambda$. Thus (10) at time one bounds the probability up to the exceptional event of (6) by $\lambda^{\kappa d/2-o(1)}$. Let $\kappa$ increase to $(1-\sigma)/2$.
+
+For $d=1$ and $\sigma>0$, take any $\max\{1/4,(1-\sigma)/2\}<\xi<1/2$. Then $J/2>\exp(-\lambda^{-\sigma})$ because $1-2\xi<\sigma$. Apply (27) and decrease $\xi$ to the lower endpoint. For $\sigma=0$ the same power follows from the mean, sign and height estimates of Section 14. In detail, $\EE[X_\lambda\mathbf1_{X_\lambda\le1}]\le1-q_\lambda=o(1)$, leaving a fixed mean on $1<X_\lambda\le C\lambda^{-\alpha}L$ for large $C$ and small $\lambda$.
+
+For the varying moment use $X_\lambda^{\lambda^\sigma}\ge e^{-1}$ on the event in (28). For an upper bound split at the threshold with parameter $\sigma+\delta$, $\delta>0$. Below it pay $e^{-\lambda^{-\delta}}$. Above it use H\"older with the bounded first moment, then let $\delta\downarrow0$.\sq
+
+\medskip
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(336,114)
+\linethickness{.45pt}
+\color{muted}
+\put(38,16){\vector(1,0){276}}
+\put(38,16){\vector(0,1){88}}
+\put(319,13){\makebox(0,0)[l]{$\sigma$}}
+\put(26,103){\makebox(0,0)[r]{$b(\sigma)$}}
+\put(31,88){\makebox(0,0)[r]{\small$1/4$}}
+\put(31,52){\makebox(0,0)[r]{\small$1/8$}}
+\put(38,5){\makebox(0,0){\small$0$}}
+\put(164,5){\makebox(0,0){\small$1/2$}}
+\put(290,5){\makebox(0,0){\small$1$}}
+\multiput(38,52)(6,0){21}{\line(1,0){2}}
+\multiput(164,16)(0,6){6}{\line(0,1){2}}
+\put(290,16){\line(0,1){3}}
+\color{sea}\linethickness{1.7pt}
+\qbezier(38,88)(101,70)(164,52)
+\put(164,52){\line(1,0){140}}
+\put(164,52){\circle*{4}}
+\put(105,90){\makebox(0,0){\small$(1-\sigma)/4$}}
+\put(235,69){\makebox(0,0){\small sign exponent}}
+\end{picture}
+
+{\footnotesize\color{muted}Logarithmic exponent for the threshold probability on the line.}
+\end{center}
+\topic{moments}{20. Fixed moments and a shrinking tube}
+Let $\mathcal A_\lambda=\{X_\lambda>e^{-1}\}$. The preceding proof gives
+\[
+ \PP(\mathcal A_\lambda)\le\lambda^{\alpha-o(1)},\qquad
+         \EE[X_\lambda\mathbf1_{\mathcal A_\lambda}]\to m_*>0 .
+\]
+For $p>1$ this gives the lower bound in (2) by H\"older. For $0<p<1$ the bound $X_\lambda\le C\lambda^{-\alpha} L$ on a set carrying a fixed amount of mean gives the lower bound since $X_\lambda^p\ge X_\lambda(C\lambda^{-\alpha} L)^{p-1}$ there.
+
+For the upper bound if $p>1$ use this same height bound times the mean on the bounded part, raising the height to power $p-1$. Above it the $p$th moment is negligible on choosing $C$ sufficiently large depending on $p$, by the Gaussian tail in [S, (9)]. For $0<p<1$ split at $X_\lambda=\exp(-\lambda^{-\delta})$, $0<\delta<1/2$. Below it the contribution is negligible. Above it H\"older and (28) give at most $C\lambda^{\alpha(1-2\delta)(1-p)-o(1)}$. Let $\delta\downarrow0$. The mean covers $p=1$ and proves (2).
+
+\head{Mass near the contact set} Fix $0<\eps<1/2$ and let
+\[
+        T_\lambda=\{x:\operatorname{dist}(x,Z_1)
+                                      <\lambda^{1/2-\eps}\}.
+\]
+On every compact $K$, almost surely along each prescribed sequence,
+\[
+      \int_{K\setminus T_\lambda}\nr(1,x)\dd x\longrightarrow0 .
+                                                               \tag{29}
+\]
+It suffices to use a smooth nonnegative cutoff $\zeta\ge1$ on $K$, with the grid and the estimates on an enlarged box. This claim locates mass geometrically, complementing the one-point probabilities.
+\topic{tube}{21. Mass and volume}
+Take $h=c_d'\lambda^{1/2-\eps}$ with a sufficiently small fixed geometric constant. Cover $Z_1$ near $\supp\zeta$ by grid cubes of side $h$ as in (8). Choose $0\le\chi_h\le1$ equal to one on their union, supported on their triple enlargements inside $T_\lambda$, with $|\nabla^j\chi_h|\le C h^{-j}$ for $j=1,2$. One may sum smooth bumps with bounded overlap and compose with a smooth saturation. The support has volume at most $h^{d/2-o(1)}$. Since
+\[
+              \nr(1)=\nu_1+\fr(1)-f(1)+\Delta\Dr(1),
+\]
+integration against $\zeta\chi_h$ gives
+\[
+ \int\zeta\chi_h\nr(1)\ge
+      \int\zeta\dd\nu_1-O_*(h^{d/2-o(1)})
+                -O_*(\lambda^\beta\sqrt L\,h^{d/2-2-o(1)}).
+\]
+Use the pathwise bounds [S, (6), (9)] with random constants along the sequence. Both errors tend to zero since $2-d/2=2\beta$. Vague convergence against $\zeta$ proves (29). The same holds in mean by uniform integrability. Indeed the integral of $\zeta\nr$ is bounded using (3), integration by parts and the Gaussian bounds for $\fr$ and $\Ur$ in [S, (8)--(9)].
+
+In particular, $\EE |K\cap T_\lambda|$ for a fixed cube of positive side is $\lambda^{(1/2-\eps)d/2+o(1)}$. For a lower bound use (8) on positive mass in an inner cube, as in Section 4. For an upper bound, (11) or the spatial modulus at a contact within distance $\lambda^{1/2-\eps}$ gives premium at most $L^C\lambda^{(1-2\eps)\beta}$ outside a superpolynomial exception. Apply (10) and integrate. The two scales on the line can thus be compared directly by taking $\eps$ arbitrarily small.
+\topic{fast}{22. Small fast density at zero slow speed}
+The same two comparisons determine a different small-value exponent on the line. For $T\to\infty$,
+\[
+ \PP\{f(1,0)\le e^{-T}\}
+   \begin{cases}
+       =T^{-1/4+o(1)}, &d=1,\\
+       \le T^{-d/4+o(1)}, &d=2,3 .
+   \end{cases}                                                  \tag{30}
+\]
+For the upper bound use Sections 3--4 and 12--13 with $R=T^{-\theta}$, $0<\theta<1/2$, $L=\log(eT)$, and only the limiting fields. Outside an exception $O(e^{-cL^2})$, if $V(1/4,0)>40z$, then (19) again gives $V>7z$ on the cylinder from the first crossing of $20z$ to time one. In this cylinder $f$ is a nonnegative heat solution by [S, Section 4], with $\int_\tau^{1/4} f\dd s\ge4z$ by (5). The same Dirichlet kernel comparison now gives directly
+\[
+            f(1,0)\ge c z\exp(-C/r^2)>e^{-T}
+\]
+as $r=RL^{-B}$ and $2\theta<1$. Apply (10) and increase $\theta$ to $1/2$.
+
+For the lower bound take $d=1$ and dyadic $r\asymp T^{-\xi}$, $R\asymp T^{-\xi'}$ with $1/2<\xi'<\xi$. Repeat Section 15 with $L=\log(eT)$ and $0<\eta<1/4$ satisfying $\xi'(1/2+\eta)<\xi/2$. The second inequality there is unnecessary because we will send $\lambda$ to zero first. On an event of probability bounded below, at least $c(rL)^{-1/2}$ middle cells have the chosen two outer cells. Require in addition the bound $L^C$ for $f,\fr$ on the enlarged box and $[1/4,1]$ along a deterministic sequence $\lambda\downarrow0$ by [S, (9)].
+\topic{sources}{23. Passing through positive speeds}
+Fix a sufficiently large $T$ and work on the event just obtained. Since there are only finitely many cells at this scale, (24) holds eventually along the sequence, with the error bounded by
+\[
+                 C L^C r+O_*(\lambda^{3/4}\sqrt{\lpr\lambda}/r).
+\]
+The first term is smaller than a quarter of $r^{1/2+2\eta}$ for large $T$, and the second tends to zero at fixed $T$. The path argument of Section 16 now works for each sufficiently small speed. In the exit estimate a bound polynomial in $\lambda^{-1}$ is harmless. For the fast estimate (25) use the uniform $L^C$ bound instead. It follows that
+\[
+                 \fr(1)\le C L^C\exp(-c/R^2)
+\]
+on every selected middle cell. By the local $L^1$ convergence in Section 1 this holds for $f(1)$ almost everywhere there. Since $2\xi'>1$, the right side is below $e^{-T}$. Hence the expected length in $[0,1]$ with $f(1)\le e^{-T}$ is at least $c\sqrt{r/L}$. Let $\xi\downarrow1/2$ to obtain (30).\sq
+
+\head{Scope and sources} These are logarithmic exponents. The exact sign exponents for $d=2,3$, prefactors, and a particle limit in which diffusivity changes with the observation scale remain open here. We use the following project manuscripts, with their stated normalizations and hypotheses.
+
+{\small
+[M]\quad J. Qiu, \href{https://github.com/sunyrain/AB-Annihilation/blob/bd534bec42f797f92871796fc049e73548f52a29/source/main.tex}{balanced annihilation manuscript}, Theorem 4, Sections 3--4, equation (19).
+
+[S]\quad J. Qiu, \href{https://github.com/sunyrain/AB-Annihilation/blob/bd534bec42f797f92871796fc049e73548f52a29/research/Slow-Endpoint.tex}{\emph{Vanishing slow diffusivity and singular phase geometry}}, cited by section and equation number.
+
+The accompanying exact-arithmetic script checks scale choices, elementary inequalities and counting examples. Analytic arguments, including those in [M] and [S], require mathematical review.}
+\end{document}

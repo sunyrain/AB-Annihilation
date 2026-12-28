@@ -1,0 +1,9 @@
+d, beta, sign upper power, mass power 1 3/4 1/8 1/4
+d, beta, sign upper power, mass power 2 1/2 1/4 1/2
+d, beta, sign upper power, mass power 3 1/4 3/8 3/4
+barrier powers: 1533 exact checks
+layer endpoints and completed squares: pass
+nested exponent pairs: 3160
+outer and middle positions: 11480
+threshold powers: 1025 points, b(0) = 1/4, b(1/2) = b(2) = 1/8
+Finite scalar checks only. Analytic and probability inputs require review.

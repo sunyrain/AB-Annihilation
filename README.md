@@ -15,6 +15,10 @@ For $0<|r|\le2/25$, the new bound is $R(r)-R_{\rm LC}(r)>10^{-4}r^2$ in three di
 
 In dimensions one through three, both the amplitude and its excess over the single heat average are strongly convex near equal diffusivities. This statement has no numerical radius. The limiting one-point charge law is equivalent to Lebesgue measure for every pair of positive diffusivities. At equality its first density variation converges in each finite $L^p$ and has jump $\sqrt{2/\pi}$ at zero. The continuum inputs are listed in the draft. Independent review is pending.
 
+**[Slow-phase volume and local concentration](research/2026-12-28/slow-power/Slow-Phase-Exponent.pdf)** · [Source](research/2026-12-28/slow-power/Slow-Phase-Exponent.tex) · [中文导读与复算](research/2026-12-28/slow-power/README.md)
+
+For the balanced continuum field on the line at speeds $1,\lambda$, the proposed slow-phase probability is $\lambda^{1/8+o(1)}$. At the threshold $\exp(-\lambda^{-\sigma})$ the exponent is $\max\{1/8,(1-\sigma)/4\}$ for $\sigma\ge0$. The draft gives moment exponents in dimensions one through three, with upper and lower sign bounds still separated in dimensions two and three. The continuum limit is taken first. Independent review is pending.
+
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.

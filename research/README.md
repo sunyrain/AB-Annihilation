@@ -12,6 +12,10 @@ For $0<|r|\le2/25$, the new bound is $R(r)-R_{\rm LC}(r)>10^{-4}r^2$ in three di
 
 In dimensions one through three, both the amplitude and its excess over the single heat average are strongly convex near equal diffusivities. This statement has no numerical radius. The limiting one-point charge law is equivalent to Lebesgue measure for every pair of positive diffusivities. At equality its first density variation converges in each finite $L^p$ and has jump $\sqrt{2/\pi}$ at zero. The continuum inputs are listed in the draft. Independent review is pending.
 
+**[Slow-phase volume and local concentration](2026-12-28/slow-power/Slow-Phase-Exponent.pdf)** · [Source](2026-12-28/slow-power/Slow-Phase-Exponent.tex) · [中文导读与复算](2026-12-28/slow-power/README.md)
+
+For the balanced continuum field on the line at speeds $1,\lambda$, the proposed slow-phase probability is $\lambda^{1/8+o(1)}$. At the threshold $\exp(-\lambda^{-\sigma})$ the exponent is $\max\{1/8,(1-\sigma)/4\}$ for $\sigma\ge0$. The draft gives moment exponents in dimensions one through three, with upper and lower sign bounds still separated in dimensions two and three. The continuum limit is taken first. Independent review is pending.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
