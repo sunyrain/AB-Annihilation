@@ -21,7 +21,11 @@ For the balanced continuum field on the line at speeds $1,\lambda$, the proposed
 
 **[Four-dimensional entrance uniqueness up to diffusivity ratio 7/3](research/2026-12-28/critical/Seven-Thirds.pdf)** · [Source](research/2026-12-28/critical/Seven-Thirds.tex) · [中文导读与复算](research/2026-12-28/critical/README.md)
 
-At every finite positive strength and fixed bias, the new draft identifies all particle subsequential limits driven by the same noise for $1\le K\le7/3$, using the pre-uniqueness inputs of the main manuscript. This extends the all-strength range beyond $2$. In the balanced case it gives the corresponding $t\rho(t)\to c_4>1/k_*$ conclusion. The proof is under review. Ratios above $7/3$ remain open at general strength.
+At every finite positive strength and fixed bias, the new draft identifies all particle subsequential limits driven by the same noise for $1\le K\le7/3$, using the pre-uniqueness inputs of the main manuscript. This extends the all-strength range beyond $2$. In the balanced case it gives the corresponding $t\rho(t)\to c_4>1/k_*$ conclusion. The proof is under review. The heat-flow paper below continues this range.
+
+**[Heat flow and four-dimensional entrance uniqueness up to 11/4](research/2026-12-28/heat/Heat-Flux.pdf)** · [Source](research/2026-12-28/heat/Heat-Flux.tex) · [中文导读与复算](research/2026-12-28/heat/README.md)
+
+An auxiliary heat variable and twice the logarithmic mean extend the proposed all-strength theorem to $1\le K\le11/4$. This proof starts from the particle-limit and Gaussian derivative inputs of the main manuscript. It applies to the balanced data and fixed critical biases, and gives $t\rho(t)\to c_4>1/k_*$ at balance. The signed comparison has a margin greater than $0.00019$ in the charge term. Independent mathematical review remains pending.
 
 **28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
 

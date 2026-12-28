@@ -1,0 +1,16 @@
+PASS inverse trace bound [2.681804829e+9 +/- 0.363] small charge exponent 1/2
+PASS positive trace bound [112233514.5 +/- 0.0420] exponent 8/3
+PASS mixed norm
+PASS four-field product and tilted absorption [0.02986502732 +/- 2.41e-12]
+PASS moment transfer to 3, 8/3 and 4
+PASS candidate inverse fourth power [0.2276897144 +/- 1.54e-11]
+PASS candidate inverse fourth power [0.6877366038 +/- 1.73e-11]
+PASS derivative and exterior localization
+PASS projected support at radii 171 and 1101
+PASS 241482 quadratic intervals, 201 affine bounds, 4096 time cells
+PASS peak [0.8593068117 +/- 4.55e-11] heat sum [0.08872423293 +/- 2.34e-12]
+PASS high-strength cost below 1e-10
+PASS tail integral [0.2217096635 +/- 1.93e-12]
+PASS moderate matching gap [0.05324247352 +/- 4.49e-12] loss [0.03336587674 +/- 4.66e-12] A and P margins [0.006300461019 +/- 3.72e-13] [0.0001999991327 +/- 1.76e-14]
+PASS high matching gap [0.3324754996 +/- 3.01e-11] loss [0.01570465549 +/- 4.29e-12] A and P margins [0.02413829589 +/- 4.40e-12] [0.0001999994859 +/- 6.90e-15]
+PASS all scalar checks on 1 <= K <= 11/4
