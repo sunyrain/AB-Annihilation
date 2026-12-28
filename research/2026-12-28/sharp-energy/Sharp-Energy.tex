@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={A sharp negative Sobolev identity for critical annihilation},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent working supplement for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}An exact energy identity}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.42}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_energy.py}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\fS}{\mathcal S}
+\newcommand{\fK}{\mathcal K}
+\newcommand{\om}{\omega}
+\newcommand{\cent}[1]{#1^{\circ}}
+\newcommand{\Var}{\operatorname{Var}}
+\pdfbookmark[0]{A sharp negative Sobolev identity for critical annihilation}{title}
+{\color{navy}\LARGE\bfseries A sharp negative Sobolev identity\\[3pt]for critical annihilation\par}
+{\color{sea}\large A comparison at every finite diffusivity ratio and rigidity at equality\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+Let $K>1$ and $L_d=\partial_t-d\Delta$. Consider two four-dimensional candidates on the same initial charge noise, solving
+\[
+                 L_K a_i=L_1 b_i=-a_i b_i ,\qquad i=1,2 .
+\]
+Write $A=a_1-a_2$, $B=b_1-b_2$, $P=A-B$ and $m=\EE A=\EE B$. A circle means spatial ensemble centering. The residual of the balanced linearization is
+\[
+ R=t L_K A+A+B=(1-te)A+(1-tc)B,\qquad
+       c=(a_1+a_2)/2,\quad e=(b_1+b_2)/2 .
+\]
+
+\head{Proposed result}
+For particle candidates with the inputs of Sections 1 and 12, there are constants $\kappa,q_0>0$ such that for all $0<q\le q_0$,
+\begin{equation*}
+ \boxed{\begin{aligned}
+ &\int_0^T (t/T)^q
+ \bigg[\|\cent R\|_{-1}^2+t|\EE R|^2-t m^2\\[-2pt]
+ &\hspace{7mm}{}-(4K+2)t\|\cent A\|^2
+                 -\frac{2(K+1)}{K-1}t\|P\|^2\bigg]\dd t\\
+ &\qquad\qquad\ge\kappa\int_0^T(t/T)^q t\,\EE(A^2+B^2)\dd t .
+ \end{aligned}}
+\end{equation*}
+The negative norm uses the spatial spectrum. The integrals are finite. A nonpositive upper bound for the first would imply agreement. The constants can depend on the model, with no smallness imposed on $K-1$.
+
+The three subtractions are sharp for the common charge equation alone. For the nonlinear system a Gaussian classification of localized heat flows excludes even a normalized sequence tending to equality. Theorem 1 gives an unweighted identity and Theorem 3 the improvement above. Theorem 4 shows that a single scalar observation on an arbitrary open frequency band controls the difference.
+
+\head{What remains}
+We have no matching upper bound on the residual $R$. Uniqueness at all diffusivity ratios and strengths remains open.
+\topic{inputs}{1. Assumptions and norms}
+Work on $\R^4$ with $0<t\le T<\infty$. Use the following inputs for the nonlinear result. Section 12 relates these to the particle problem.
+
+\head{Equations and common trace}
+The two pairs are jointly spatially stationary, smooth at positive times and nonnegative. In the units of the first page, with $\delta=K-1$,
+\[
+   L_K a_i=L_1 b_i=-a_i b_i,\qquad
+         P_t=\Delta(P+\delta A),\qquad \EE P=0 .
+\]
+For a common standard spatial white noise $\Wh$, a strength $\sigma>0$ and a constant $\theta$, assume for Schwartz $f$
+\begin{equation}
+ \big\|(a_i-b_i)(t)(f)-\sigma\Wh(f)-\theta\textstyle\int f\big\|_{L^2(\PP)}
+                             \le Ct\|\Delta f\|_{L^2(\R^4)} .
+ \label{trace}
+\end{equation}
+Parentheses with $f$ denote spatial integration.
+
+\head{Positive strips}
+For $s>0$ write $F^{[s]}(t,x)=s F(st,\sqrt s\,x)$ for each density. For $s\le T/2$ assume uniform bounds on all finite moments of the supremum of each rescaled density and each fixed derivative on $[1,2]\times B(0,1)$. No joint scaling symmetry is required.
+
+\head{Spatial localization}
+Use common maps of the white noise. Resample the noise outside $B(x,L\sqrt t)$ with an independent copy, using the same replacement in both maps. At $(t,x)$ suppose each density changes by at most $C t^{-1}e^{-c_* L}$ in probability $L^2$, for $L\ge8$, with $c_*>0$. Only the resulting moment factorization and covariance decay will be used. All constants may depend on the model, ratio and time horizon.
+
+\head{Spectral convention}
+Use $\|\cdot\|$ and $\lp\cdot\cdot$ for the probability norm and inner product at a spatial point. On centered fields write $\Omega=-\Delta$ for the nonnegative operator of spatial translations, and
+\[
+ \|F\|_{-j}^2=\|\Omega^{-j/2}F\|^2
+          =\int_{\xi\ne0} |\xi|^{-2j}\dd\mu_F(\xi),\qquad j=1,2 .
+\]
+Here $\mu_F$ has total mass $\|F\|^2$. We only use these norms for fields without a spectral atom at zero. The associated real inner products have subscript $-j$.
+\topic{statement}{2. The criterion and the positive remainder}
+Choose any $0\le\ell\le1$. Set
+\[
+       a_\ell=2-\ell-\ell^2,\qquad b_\ell=2K(1+\ell)+2,\qquad
+       d_K=\frac{2(K+1)}{\delta}.
+\]
+Consider the signed quantity
+\begin{equation}
+ \begin{aligned}
+  \calG_\ell(t)={}&\|\cent R\|_{-1}^2+t|\EE R|^2-t m^2\\
+           &{}-a_\ell\|\cent A\|_{-1}^2
+              - b_\ell t\|\cent A\|^2 -d_K t\|P\|^2 .
+ \end{aligned}
+ \label{gap}
+\end{equation}
+Here $m=m(t)$ and $R$ is the residual on the first page. Define
+\begin{align}
+ \calE_\ell(t)={}& t\left[(1+\ell)\|\cent A\|_{-1}^2+\|\cent B\|_{-1}^2
+                         +\frac2\delta\|P\|_{-1}^2\right]
+             +\frac1\delta\|P\|_{-2}^2+t^2m^2,\label{energy}\\
+ \calN_\ell(t)={}&\|t L_K\cent A-\ell\cent A\|_{-1}^2
+                              + t |(tm)'|^2 .\label{remainder}
+\end{align}
+
+\head{Theorem 1}
+For any pair in Section 1 one has
+\begin{equation}
+     \boxed{\quad\lim_{s\downarrow0}\int_s^T\calG_\ell(t)\dd t
+                =\calE_\ell(T)+\int_0^T\calN_\ell(t)\dd t .\quad}
+    \label{criterion}
+\end{equation}
+Both sides may equal $+\infty$. The common value is zero precisely when the pairs agree almost surely on $(0,T]$. In particular, a nonpositive lower limit on the left suffices for uniqueness. The first page uses $\ell=1$.
+
+\head{Structure of the proof}
+On each positive strip there is an exact differential identity $\calG_\ell=\calE_\ell'+\calN_\ell$. The endpoint energy stays bounded as $t\downarrow0$, but need not tend to zero from the size and trace hypotheses alone. Section 5 gives sharp examples with positive constant energy and zero remainder for the charge equation.
+
+If $\calN_\ell$ is integrable at zero, a rescaling yields a possible equality case for all positive times. We show that its centered fast difference is Gaussian. Its sign relative to the charge then contradicts the nonlinear equation unless that difference vanishes. This rules out a positive limiting endpoint energy.
+\topic{algebra}{3. A difference of two squares}
+The identity on positive strips only uses $L_K A=L_1 B$, with the trace needed to identify the means. First take a bounded spectral band separated from zero, suppress the projections, and put $u=tA$. Then
+\[
+   R=u_t+K\Omega u+A-P,\qquad
+   tL_K A-\ell A=u_t+K\Omega u-(1+\ell)A .
+\]
+Take the difference of the squared $-1$ norms. Factoring it gives
+\begin{align*}
+ &2\lp{u_t}{(2+\ell)A-P}_{-1}
+   +2Kt\lp A{(2+\ell)A-P}\\
+ &\hspace{21mm}{} + \|B\|_{-1}^2-(1+\ell)^2\|A\|_{-1}^2 .
+\end{align*}
+Use $P_t=-\Omega(P+\delta A)$. The $u_t$ term is
+\begin{align*}
+ &\frac{\mathrm d}{\mathrm d t}\left[t(2+\ell)\|A\|_{-1}^2-2t\lp A P_{-1}\right]\\
+ &\hspace{16mm}{}+(2+\ell)\|A\|_{-1}^2-2t\lp A P-2\delta t\|A\|^2 .
+\end{align*}
+Upon collecting terms, the coefficients of $\|A\|_{-1}^2$ and $t\|A\|^2$ outside the derivative are $a_\ell$ and $b_\ell$. All remaining terms are
+\begin{align*}
+ &\|P\|_{-1}^2-2\lp A P_{-1}-2(K+1)t\lp A P\\
+ &\qquad=\frac{\mathrm d}{\mathrm d t}\left[
+      \frac1\delta\|P\|_{-2}^2+\frac{K+1}\delta t\|P\|_{-1}^2\right]
+                  + d_K t\|P\|^2 .
+\end{align*}
+Indeed substitute $-\delta A=\Omega^{-1}P_t+P$. The two derivatives together give the centered part of \eqref{energy} since $B=A-P$.
+
+\head{The mean}
+The scalar identity is
+\[
+     t|\EE R|^2=t|tm'+2m|^2
+        =(t^2m^2)'+t |(tm)'|^2+t m^2 .
+\]
+This proves the asserted algebra. The passage off the bands is made after integration on a positive strip, as justified on the next page.
+\topic{bands}{4. Removing the spectral cutoffs}
+Write $D_\ell=tL_K A-\ell A=R-(1+\ell)A-B$. In the estimates below $F$ denotes any of $A,B,P,R,D_\ell$.
+
+\head{Factorization}
+Each $tF$ has bounded moments of every fixed order and is a polynomial of degree at most two in the scaled densities. Consider a list of $k$ such variables at time $t$. If their locations split into two nonempty groups at distance at least $L\sqrt t$, then the joint moment differs from the product of the two group moments by at most
+\begin{equation}
+                         C_k e^{-c_k L} . \label{split}
+\end{equation}
+For $L\ge24$ resample outside the ball of radius $L\sqrt t/3$ about each point, using a separate independent exterior for each point. Variables in different groups are then independent. Interpolation with higher moments gives an exponentially small error for each factor in every fixed finite norm. Apply H\"older to telescope the products, both for the joint moment and within groups. For small $L$ enlarge the constant.
+
+\head{The two ends of the spectrum}
+In particular the covariance of $F$ is bounded by $Ct^{-2}e^{-c|x|/\sqrt t}$ in absolute value. With $\dd\nu(\xi)=(2\pi)^{-4}\dd\xi$,
+\[
+             \dd\mu_{\cent F}\le C\dd\nu,\qquad
+             \dd\mu_P\le C t^2 |\xi|^4\dd\nu .
+\]
+The first estimate follows by Fourier transformation, and the second by testing the trace difference in \eqref{trace} and using Plancherel. Thus $t\|\cent F\|_{-1}^2$ and $\|P\|_{-2}^2$ are uniformly bounded. Indeed, on $t|\xi|^2\le r\le1$ the respective contributions are at most $Cr$ and $Cr^2$. On $t|\xi|^2\ge H\ge1$ they are at most $C/H$ and $C/H^2$ by the pointwise second moments.
+
+This proves boundedness of $\calE_\ell$ and justifies passing term by term after integration in Section 3. Hence for $0<s<T$,
+\begin{equation}
+    \int_s^T \calG_\ell(t)\dd t
+       =\calE_\ell(T)-\calE_\ell(s)+\int_s^T\calN_\ell(t)\dd t .
+    \label{strip}
+\end{equation}
+The spectral norms are continuous on positive strips by the same cutoffs.
+\topic{sharp}{5. Sharpness for the charge equation}
+Retain $P_t=-\Omega(P+\delta A)$ with $P=A-B$ and zero charge trace. Do not impose a nonlinear realization by densities, or spatial localization. The algebra of Section 3 applies to the examples below.
+
+On a standard white noise use the following Fourier multipliers. Here $x=t|\xi|^2$ is a scalar spectral variable.
+\begin{align*}
+       A&:\quad x^\ell e^{-Kx},\\
+       P&:\quad -\delta x^{1+\ell}
+                 \int\limits_0^1 v^\ell e^{-(1+\delta v)x}\dd v,\qquad B=A-P .
+\end{align*}
+The second line is the heat solution for $P$ forced by $-\delta\Omega A$ with zero trace. The multiplier is bounded in absolute value by $C x$, giving $\|P(t)(f)\|_{L^2(\PP)}\le Ct\|\Delta f\|_2$. Both fields are nonzero at every positive time. All the required integrals are finite, by exponential decay at infinity and the displayed powers at zero.
+
+Here $m=0$ and $D_\ell=0$. The energy is a positive constant since the substitution $\xi\mapsto\sqrt t\,\xi$ removes $t$ in dimension four. Consequently $\calG_\ell=0$ everywhere. One may also add a common nonzero mean $\mu/t$ to $A,B$ without changing $\calG_\ell$. In an estimate requiring a nonnegative integrated gap for these profiles one cannot raise any one of $a_\ell,b_\ell,d_K$ or the coefficient of $tm^2$ with the others fixed. Fractional powers need not preserve exponential localization.
+
+\head{An exact example}
+For $K=2$, $\ell=1$ the multipliers are $A=x e^{-2x}$, $B=e^{-x}-e^{-2x}$ and $R=2A+B$. At $t=1$ the radial measure is $x\dd x/(16\pi^2)$. Hence
+\[
+ 16\pi^2\left( \|A\|^2,\|P\|^2,\|R\|_{-1}^2,\lp A P
+                         \right)
+      =\left(\frac3{128},\frac{97}{3456},\frac{29}{72},-\frac{67}{3456}\right).
+\]
+The third entry equals ten times the first plus six times the second. The sign of the last entry will also matter for the nonlinear problem.
+\topic{limit}{6. An equality case on all positive times}
+If $\int_0^T\calN_\ell=\infty$, then \eqref{criterion} already follows from \eqref{strip} and bounded energy. Suppose now that the integral is finite, and let $s_j\downarrow0$. Rescale both pairs as in Section 1. The rescaled white noise is $s_j\Wh(\sqrt{s_j}\,\cdot)$ in distributional notation and has the same white noise law.
+
+\head{Extraction}
+The moment bounds imply joint tightness for the four fields in the smooth topology on compact subsets of $(0,\infty)\times\R^4$, by finite coverings and compactness using one higher derivative. Include the noise evaluations on a countable dense real Schwartz family. Take a subsequential limit. The equations, stationarity and positivity persist. All fixed joint moments of the fields at finitely many points converge by uniform integrability. In particular \eqref{split} holds for the limit at every $t>0$ with the same constants. We do not require limiting maps of the noise.
+
+The rescaled trace estimate has unchanged constant and bias $s_j\theta$. Indeed the rescaled spatial test is $s_j^{-1}f(\cdot/\sqrt{s_j})$ and its Laplacian has norm $s_j^{-1}\|\Delta f\|_2$. Cut off Schwartz tails using the uniform pointwise bounds at each fixed time, and pass to the limit. Extension by continuity gives \eqref{trace} with zero bias and the same $\sigma$.
+
+\head{Vanishing remainder}
+At fixed $t$ the two end estimates in Section 4 are uniform. A smooth multiplier supported away from zero and infinity tests the covariance against a Schwartz kernel, so the middle integrals converge. Thus energy and remainder converge at each fixed time. The rescaled values equal
+\[
+                      \calE_\ell(s_jt),\qquad s_j\calN_\ell(s_jt).
+\]
+The second has integral tending to zero on each compact positive time interval. By Fatou and continuity, the limiting remainder vanishes identically. There is no atom at zero for the centered fields, by Section 4. Hence, retaining the notation in the limit, almost surely
+\begin{equation}
+      F=\cent A,\qquad L_K F=\ell F/t,\qquad m(t)=\mu/t
+             \quad (t>0) . \label{rigid}
+\end{equation}
+Here $\mu$ is a deterministic real number. Continuity extends the equations from a countable dense set of points.
+\topic{cumulants}{7. A heat equation with localized moments}
+\head{Lemma 2}
+Let $0\le\ell\le1$ and $0\le\rho\le1/8$. Write $W(t)=\max(t^\rho,t^{-\rho})$. Suppose $F$ is a real centered stationary field in space, smooth on all positive times, with $L_K F=\ell F/t$. Assume uniform bounds on all moments of $tF(t,x)/W(t)$ and \eqref{split} for these variables at each time. Then $F$ is jointly Gaussian. Its covariance spectral density has the form
+\[
+        t^{2\ell} e^{-2Kt|\xi|^2}H_2(\xi)
+\]
+relative to $\nu$, where $H_2$ is zero or a nonnegative homogeneous polynomial of even degree in $[4(\ell-\rho),4(\ell+\rho)]$. Thus at $\rho=0$ only $\ell=0,\frac12,1$ allow a nonzero field.
+
+\head{Propagation}
+Between $0<s<t$ we have
+\[
+           t^{-\ell} F(t)=s^{-\ell}\exp[-K(t-s)\Omega] F(s).
+\]
+For rigor, pair the equation against a backward heat test times a large spatial cutoff. Terms with derivatives of the cutoff vanish in each fixed probability norm by the moment bound and uniform Schwartz tails on the strip, after integration by parts. This proves the identity on tests and then at points by continuity. It suffices for the moment computations below.
+
+\head{Joint cumulants}
+For $k\ge2$ let $C_k(t;y)$ be the joint cumulant of the values at $y_1,\ldots,y_{k-1},0$, all at time $t$. We use the coefficient of $z_1\cdots z_k$ in
+\[
+        \log\EE\exp\left(\textstyle\sum_i z_i F(t,y_i)\right),
+           \qquad y_k=0,
+\]
+as a formal power series. This is a multilinear combination of products of moments. It vanishes if all sublist moments factor between two nonempty groups, since then the relevant coefficients of the logarithm are those of a sum of separate series.
+
+The list admits such a split up to the error of \eqref{split}. Join points at distance less than their diameter divided by $k$. The graph is disconnected for positive diameter, by the triangle inequality along a simple path. Apply \eqref{split} to sublists across one component and the rest. With adjusted constants,
+\begin{equation}
+              |C_k(t;y)|\le C_k^* t^{-k}W(t)^k
+                     \exp(-c_k |y|/\sqrt t). \label{cumbnd}
+\end{equation}
+\topic{spectra}{8. Polynomial spectra of the cumulants}
+Take the Fourier transform in the $4(k-1)$ relative coordinates, using $e^{-i\xi\cdot y}$. Write
+\[
+     Q_k(\xi)=\sum_{i<k}|\xi_i|^2+
+                   \left|\textstyle\sum_{i<k}\xi_i\right|^2 .
+\]
+Heat propagation and multilinearity give
+\begin{equation}
+       H_k(\xi)=t^{-k\ell}e^{KtQ_k(\xi)}\widehat C_k(t;\xi)
+                     \quad\text{independently of }t . \label{spec}
+\end{equation}
+Indeed, convolution in the first $k-1$ arguments contributes their separate heat factors. Convolution in the last argument translates all the relative positions together, giving the factor at the sum. The moment bounds and \eqref{cumbnd} justify Fubini.
+
+\head{Two scaling tests}
+For a multi-index $\alpha$, \eqref{cumbnd} gives
+\[
+    |\partial^\alpha\widehat C_k(t;\xi)|
+                 \le C_{k,\alpha}t^{k-2+|\alpha|/2}W(t)^k.
+\]
+Since $e^{KtQ_k(\xi)}$ is a smooth function of $\sqrt t\,\xi$, we have on any compact frequency set, for $0<t\le1$,
+\[
+      |\partial^\alpha H_k(\xi)|
+           \le C\,t^{k(1-\ell)-2+|\alpha|/2}W(t)^k.
+\]
+At $\xi=0$ this holds for all $t>0$. Put $d_k=4-2k(1-\ell)$. Sending $t$ to zero shows that all derivatives of order greater than $d_k+2k\rho$ vanish identically. Thus $H_k$ is polynomial. Sending $t$ to infinity at the origin eliminates all degrees less than $d_k-2k\rho$.
+
+By covariance positivity $H_2$ is real, even and nonnegative. Its range of degrees has length $8\rho\le1$, so there is at most one even degree. This proves the spectral assertion. For $\ell<1-\rho$ all sufficiently high cumulants vanish.
+
+\head{The issue at the endpoint}
+If $\ell\ge1-\rho$, the only possible degree in $H_2$ is four since $4(\ell-\rho)\ge3$ and $4(\ell+\rho)<5$. In four dimensions this allows compact cutoffs equal to one on a fixed ball with arbitrarily small limiting variance. We next use this in each argument of a cumulant.
+\topic{endpoint}{9. The endpoint and a critical cutoff}
+Take $\ell\ge1-\rho$. For smooth real compactly supported $f$ put $X_t(f)=t^{-\ell}\int F(t,y)f(y)\dd y$. By \eqref{spec} the cumulant of $X_t(f_1),\ldots,X_t(f_k)$ is
+\[
+ \int e^{-KtQ_k(\xi)} H_k(\xi)
+       \widehat f_k\left(\textstyle\sum_{i<k}\xi_i\right)
+          \prod_{i<k}\widehat f_i(-\xi_i)\dd\nu(\xi_i) .
+\]
+Here the product includes all differentials. This converges as $t\downarrow0$ by Schwartz decay. In particular all fixed moments of each $X_t(f)$ stay bounded, by the formal exponential relating moments to cumulants. For $k=2$ we also have
+\[
+                      \|X_t(f)\|_{L^2(\PP)}\le C\|\Delta f\|_2
+\]
+since $H_2(\xi)\le C|\xi|^4$. By Fourier inversion of the polynomial the limiting cumulant is of the form
+\begin{equation}
+  \sum_{\sum_{i<k}|\alpha_i|\le4+k/4}
+       c_\alpha\int f_k(y)\prod_{i<k}\partial^{\alpha_i} f_i(y)\dd y .
+       \label{jets}
+\end{equation}
+Each coefficient is the corresponding monomial coefficient in $H_k$ times a nonzero constant.
+
+Fix $f_k$ and a smooth cutoff $\psi$ equal to one on a ball centered at zero containing its support in the interior and zero outside the doubled ball. Set
+\[
+              \psi_N(y)=N^{-1}\sum_{j=1}^N\psi(2^{-j}y).
+\]
+The Laplacians in this sum have disjoint annular supports up to boundaries and equal norms in dimension four. Thus $\|\Delta\psi_N\|_2=N^{-1/2}\|\Delta\psi\|_2$.
+
+For any $i<k$ take $f_i=\psi_N$. The limiting cumulant is $O(N^{-1/2})$ by Cauchy--Schwarz in the moment containing this factor, using bounded higher moments for the others. In \eqref{jets}, only terms with $\alpha_i=0$ survive and their sum is independent of $N$. That sum must vanish. Vary $f_k$ freely and prescribe arbitrary finite jets of the remaining tests at any point with smoothly truncated polynomials. All coefficients with $\alpha_i=0$ vanish individually.
+\topic{gauss}{10. Gaussianity and the sign of the charge}
+Each surviving monomial in \eqref{jets} needs at least one derivative in every one of the first $k-1$ arguments. The degree bound $4+k/4$ makes this impossible for $k\ge7$. Thus in all cases $H_k=0$ for all sufficiently large $k$.
+
+\head{From moments to a law}
+For any linear combination $X$ of values of $F$ at one time the formal moment generating function is now $\exp q$ for a real polynomial $q$ with $q(0)=0$. This power series is entire. Its even terms at each real $r$ sum to $\EE\cosh(rX)$ by monotone convergence. Hence all exponential moments exist and the actual complex moment generating function is $\exp q$. On the real line $q$ is convex, by H\"older.
+
+If $\deg q=d>2$, convexity forces $d$ even with positive leading coefficient. Take $z=r\exp(2\pi i/d)$ with $r$ real and large. Then $\Re q(z)>q(\Re z)$ by the leading term, contradicting $|\EE e^{zX}|\le\EE e^{(\Re z) X}$. Thus $X$ is Gaussian, possibly degenerate. Heat propagation from a common earlier time gives joint Gaussianity across times by approximation in mean square. This proves Lemma 2. \sq
+
+\head{Back to the limiting pair}
+Apply the lemma to \eqref{rigid}. The charge equation implies, writing $w=|\xi|^2$,
+\begin{equation}
+          P(t)=-h_t(\Omega) F(t),\qquad
+ h_t(w)=\delta w\int_0^t (s/t)^\ell e^{\delta(t-s)w}\dd s .
+ \label{sign}
+\end{equation}
+To check this, project to a bounded spectral band away from zero. Propagate $P$ by heat from $\eps>0$ with source $-\delta\Omega F(s)$, and express $F(s)$ by reversing the bounded heat multiplier from $t$. The term at $\eps$ vanishes by the trace bound of Section 4. Exhaust the bands in mean square using the absence of atoms at zero and the finiteness of $\|P(t)\|^2$.
+
+In particular $(F(t),P(t))$ at a spatial point is jointly Gaussian. The band multipliers are mean-square limits of spatial convolutions. Whenever $F(t)$ has nonzero variance, $P(t)$ does too and $\lp{F(t)}{P(t)}<0$, since $h_t(w)>0$ for $w>0$.
+\topic{contradiction}{11. Excluding the equality profile}
+In the rescaled limit \eqref{rigid} gives $D_\ell=-(1+\ell)m$. On the other hand the nonlinear equation gives $L_K A=-e A-cB$. Thus, pointwise,
+\begin{equation}
+                    (\ell+t(c+e))A-tc P=(1+\ell)m .
+                    \label{reaction}
+\end{equation}
+Fix $t>0$. If $F(t)$ has nonzero variance, \eqref{sign} gives positive probability of $A>H$ and $P<0$ for every arbitrarily large $H>0$. Indeed either the Gaussian pair has full support or $P$ is a strictly negative multiple of $F=A-m$. On this event $2c\ge |A|$ and $e\ge0$ by nonnegativity of the densities. The left side of \eqref{reaction} is at least $tH^2/2$, an impossibility. Thus $F=0$ and $P=0$ at all times.
+
+\head{The remaining mean}
+If $\mu\ne0$, then \eqref{reaction} gives $c+e=1/t$. Since $A=B=\mu/t$, the two totals are spatially constant, $(1+\mu)/t$ and $(1-\mu)/t$. The common charge $a_i-b_i$ now solves the heat equation with diffusivity $(K+1)/2$. By testing the trace \eqref{trace} against a backward heat test, it is the heat flow of $\sigma\Wh$. At any fixed positive time this has a nondegenerate Gaussian marginal, whereas nonnegativity bounds the absolute charge by the deterministic total. This contradiction proves $\mu=0$. The assumption $\sigma>0$ matters. With zero trace the two pairs $(1/t,1/t)$ and $(0,0)$ realize a nonzero constant energy with $\calG_\ell=0$.
+
+\head{Conclusion of Theorem 1}
+Every sequence in Section 6 has a subsequence with $\calE_\ell(s_j)\to0$ by energy convergence at rescaled time one. Thus $\calE_\ell(s)\to0$ in the finite remainder case. Pass to the limit in \eqref{strip}. If the right side of \eqref{criterion} is zero, then $tm$ is constant and $\cent A/t^\ell$ solves the heat equation with zero terminal value at $T$. Injectivity of the heat multiplier on each bounded spectral band implies $\cent A=0$ earlier as well. The mean is zero by $\calE_\ell(T)=0$, and $P=0$ by heat propagation and zero trace. Continuity gives almost sure agreement throughout. The converse is immediate. \sq
+\topic{particles}{12. The particle inputs}
+We indicate the scope of the hypotheses before stating the stronger result. We refer to \textup{[M]} and \textup{[B]} on the last page. All results for particle limits are subject to these underlying preprint inputs.
+
+\head{Units and common noise}
+Take two subsequential candidates from Theorems 7 and 9 of [M] with common parameters, both diffusivities positive, the faster species first. Write $d_s,d_f$ for the speeds. In coordinates $x_{\rm old}=\sqrt{d_s}\,x$, multiply each density by the reaction coefficient $k_*$. Then $K=d_f/d_s$ and $\sigma=k_*\sqrt v/d_s$ by white noise scaling. Relabeling can reverse the sign of the noise and bias. The sign of the bias will play no role.
+
+Realize both measurable maps on the same standard white noise. Each map commutes almost surely with each fixed translation by joint stationarity with the noise. Hence the pair is jointly stationary. The trace is (40) of [M] and the positive strip hypotheses are (U5) and the derivative estimates following it.
+
+\head{Additional inputs for Theorem 3}
+Use (U3) for the positivity preserving two-state evolution in the average environment, and (U4) for each individual candidate, including the arbitrary retained set version without a distance gain. These are stated below in the form needed. The argument through (U5) applies at each fixed finite ratio, as discussed on the first page of [B]. In (U3) the ellipticity interval becomes $[1,K]$. The constants in (U4) can retain the fixed fluctuation strength. We do not use the comparison at small contrast in [M].
+
+For the localization in Section 1 use (U4) on an enlarged rescaled cylinder and then average over a box of side $\eta\le1/4$ in all five variables ending at time one. By (U5) for the first derivatives the error in replacing the point value by this average is $C\eta$ in probability $L^2$. The difference of the two averages costs $C\eta^{-5/2}e^{-cL}$ by (U4). Take $\eta=e^{-cL/5}/4$.
+
+The stronger argument below adapts (U7)--(U10) to moments of all finite orders and to weights centered on an arbitrary time scale. We include the details because the uniformity with respect to the size of the difference is essential.
+\topic{uniform}{13. A strict comparison relative to the difference}
+Fix $K>1$, $\sigma>0$, $\theta$ and a finite horizon $T_0>0$. Consider pairs satisfying Section 1 on $(0,T_0]$ with the additional inputs of Section 12, all input estimates uniform in the family. The constants below may depend on these data. Choose $0<T\le T_0$ and $0\le\ell\le1$. Write
+\[
+    H(t)=t\,\EE(A^2+B^2),\qquad
+    s_j=2^{-j-1}T,\qquad I_j=[s_j,2s_j]\qquad(j\ge0).
+\]
+For $\rho=1/8$ put $r=2^{-2\rho}$ and use the following nonnegative sequences and weighted supremum,
+\begin{align*}
+       x_j&=\int_{I_j} H(t)\dd t,\qquad
+       y_j=\int_{I_j} \calN_\ell(t)\dd t+\mathbf1_{\{j=0\}}\calE_\ell(T),\\
+       S_j(x)&=\sup_{k\ge0} r^{|k-j|}x_k .
+\end{align*}
+
+\head{Theorem 3}
+There is $C\ge1$, independent of $\ell$, $T$, the particular pair and the size of its difference, such that for every $j\ge0$,
+\begin{equation}
+  C^{-1}S_j(x)\le S_j(y)\le C S_j(x),\qquad
+      \sup_{I_j}\calE_\ell\le C S_j(x).                         \label{local}
+\end{equation}
+In particular there are $\kappa,q_0>0$, with the same uniformity, such that for $0<q\le q_0$,
+\begin{equation}
+  \boxed{\displaystyle \int_0^T(t/T)^q\calG_\ell(t)\dd t
+                 \ge\kappa\int_0^T(t/T)^q H(t)\dd t.}            \label{finite}
+\end{equation}
+For $q=0$ the analogous inequality holds with a limit of the signed integral as in Theorem 1. Both sides may then be infinite.
+
+\head{Why a relative estimate is needed}
+Compactness alone in Section 6 may give identical limiting candidates even at a scale where the difference is largest relative to its neighbors. We will divide this difference by $\sqrt{x_j}$ near a scale maximizing a weighted size. Its limiting equation still involves the unnormalized, nonnegative average environment. The next steps give compactness after this division without assuming any lower bound for $x_j$.
+\topic{weighted}{14. Weighted norms and propagation}
+Fix a reference scale $s_*\in(0,T/2]$. Put
+\[
+  w(t)=[W(t/s_*)]^{-1},\qquad W(u)=\max(u^\rho,u^{-\rho}).
+\]
+Thus $w(t)/w(s)\le W(t/s)$. Use $Z=(A,-B)$, $X=|Z|_1=|A|+|B|$, $B_t(z)=B(z,\sqrt t)$, and denote probability norms by $\|\cdot\|_p$. For $p\ge2$ define
+\[
+ M_p=\sup_{t\le T/2,\,z} w(t)t^{-1/2}
+         \left\|\|X\|_{L^2([t,2t]\times B_t(z))}\right\|_p .
+\]
+These quantities are finite by the strip bounds. For $s_*=s_j$ we have
+\begin{equation}
+                   C^{-1}S_j(x)\le M_2^2\le C S_j(x) .           \label{sizes}
+\end{equation}
+Indeed use stationarity, $A^2+B^2\le X^2\le2(A^2+B^2)$ and $|B_t|=|B_1|t^2$. Each $[t,2t]$ meets at most two dyadic intervals in positive length and the weights on neighboring scales are comparable. Conversely take $t=s_k$ in the supremum.
+
+\head{Switching}
+The signed vector $Z$ propagates by the forward two-state equation with diffusivities $K,1$, switching rates $e$ from state one and $c$ from state two. The total of the positive evolution on the absolute initial data dominates $X$. This representation on strips and its inhomogeneous form are the ones used in [M] before (U7) and in (U9). The displacement over time $t$ has tail at most $C e^{-c_* u^2/t}$ beyond distance $u$, by the exponential martingale in each coordinate. For the total transition density $p_{s,y}$ from either state, (U3) gives, for $0<s\le t/2$,
+\begin{equation}
+      \|p_{s,y}\|_{L^2([t,2t]\times B_t(z))}
+             \le C t^{-1/2}e^{-c_*|y-z|/\sqrt t}.                \label{holder}
+\end{equation}
+Here and below $c_*>0$ can decrease from line to line. Only constants for fixed $K$ are needed. The rates may depend on both candidates.
+\topic{source}{15. Resampling a signed difference}
+For $0<t\le T$ propagation from $s\in[t/4,t/2]$ gives
+\begin{equation}
+      w(t)\left\|t^{-1}\int_{B_t(z)}X(t)\right\|_p\le C M_p .
+                                                               \label{mass}
+\end{equation}
+Indeed the probability of reaching $B_t(z)$ from $y$ is bounded by $C b(y)$ with $b(y)=e^{-c_*|y-z|/\sqrt t}$. Average the resulting integral of $X(s,y)$ in $s$. After the two divisions by $t$, Cauchy--Schwarz on cylinders of volume $O(t^3)$ gives the claim, using the $O(\sqrt t\,M_p/w(t))$ bound for each local $L^2$ norm in probability $L^p$. The spatial weights are summable over cubes of side $\sqrt t/2$.
+
+\head{Effect of changing the rates}
+Resample outside $B(z,L\sqrt t)$, $L\ge8$, using the same independent copy for both candidates, and write primes for the results. Denote the retained noise by $\mathcal I$. Set $J=[t/32,t]$ and
+\begin{align*}
+       U^2&=t^{-1}\int_J\!\!\int b(y)X^2,\\
+       V^2&=t^{-1}\int_J\!\!\int b(y)
+           \sum_{i=1}^2 (|a_i-a_i'|+|b_i-b_i'|)^2 .
+\end{align*}
+Spatial and time measures are Lebesgue. In these two formulas $b(y)$ denotes the exponential weight alone. The key bounds are
+\begin{equation}
+     w(t)\|U\|_p\le C M_p,\qquad
+       \EE[V^{2p}\mid\mathcal I]^{1/(2p)}
+                          \le C_p e^{-c_* L} .                  \label{UV}
+\end{equation}
+For $U$ cover the five successive dyadic time intervals with their spatial balls. The weight ratios cost at most $32^\rho$. For $V$ use the conditional estimate (U4) on the inner ball of radius $L\sqrt t/2$. That estimate bounds the conditional probability $L^{2p}$ norm of each unweighted space-time $L^2$ norm there by $C_p\sqrt t\,e^{-c_*L}$. Outside, sum the same bound without the distance gain on balls of radius $\sqrt t$ with arbitrary retained set, using the weight $b$. These are the two forms of (U4) assumed here.
+\topic{sensitivity}{16. A relative estimate at fixed time}
+Define
+\[
+ D_p(L)=\sup_{t\le T,\,z}
+       w(t)\left\|t^{-1}\int_{B_t(z)}|Z(t)-Z'(t)|_1\right\|_p .
+\]
+We show $D_p(L)\le C_p e^{-c_*L} M_p$. Propagate $Z-Z'$ using either set of rates. The source is the rate matrix difference applied to the signed field for the other set of rates. Thus for $s\in[t/32,t/16]$ the quantity inside the norm is bounded by
+\[
+       \frac{C}{t}\int b(y)|Z(s,y)-Z'(s,y)|_1\dd y
+                     +C\min(U,U')V .
+\]
+Indeed the displacement bound applies to both representations. Cauchy--Schwarz on $J\times\R^4$ gives the source estimate. Conditionally on $\mathcal I$, $U,U'$ are independent with the same law. Thus
+\[
+   \EE[\min(U,U')^p V^p\mid\mathcal I]\le
+   \EE[U^p\mid\mathcal I]\,\EE[V^{2p}\mid\mathcal I]^{1/2}.
+\]
+By \eqref{UV} the source costs $C_p e^{-c_*L} M_p$ after weighting.
+
+For the initial term outside radius $L\sqrt t/2$ use \eqref{mass} on balls of radius $\sqrt s$ and sum the tails of $b$. Inside, cover by $C(1+L)^4$ such balls centered there. On the ball of radius $2L\sqrt s$ about each center the two noises agree. Compare each to a third noise with this common part and independent exterior. The smaller scale costs at most $2D_p(2L)$ per ball after its own normalization. The weight ratio is bounded by $32^\rho$. Therefore
+\[
+     D_p(L)\le C_p e^{-c_*L} M_p + C(1+L)^4 D_p(2L).
+\]
+There is also a preliminary bound $C_p e^{-c_*L}(1+M_p)$ by averaging the inner initial term in $s$ and using \eqref{UV} and Cauchy--Schwarz with $b$. Iterate the recursion. The factor after $j$ steps is at most $C^j(1+L)^{4j}2^{2j(j-1)}$. The preliminary bound kills the terminal term and the remaining sum decays exponentially in $L$. This proves the claim.
+\topic{higher}{17. All fixed moments relative to the second}
+We prove $M_p\le C_p M_2$ by induction over even integers $p\ge4$. Take $L\ge2$ large, $s=t/L^2$ and tile space by cubes $Q_i$ of side $\sqrt s$ centered at $z+\sqrt s\,i$, $i\in\mathbb Z^4$. Put
+\[
+        V_i=w(s)s^{-1}\int_{Q_i}X(s),\qquad b_i^*=e^{-c_*|i|/L}.
+\]
+By \eqref{holder}, Minkowski and $w(t)/w(s)\le L^{2\rho}$,
+\[
+  w(t)t^{-1/2}\|X\|_{L^2([t,2t]\times B_t(z))}
+                   \le C L^{-2+2\rho}\sum_i b_i^* V_i .
+\]
+In every moment $h\ge2$, $\|V_i\|_h\le C M_h$ by \eqref{mass}. The cubes fit in their concentric balls of radius $\sqrt s$. Replace $V_i$ by its conditional mean on the noise within $J_0\sqrt s$ of its center. By Section 16 and conditional Jensen this costs at most $C_p e^{-c_*J_0} M_p$ per term in $L^p$.
+
+\head{Independent groups}
+Center the conditional means. Split the lattice by residues modulo $\lceil2J_0+1\rceil$ in each coordinate, giving $O(J_0^4)$ classes. In each class the centered variables are independent. The weighted sum over one class has norm at most
+\[
+                  C_p\left[L^{4/p} M_p+ L^2 M_2\right].
+\]
+Indeed expand its $p$th power. Singletons vanish. One block costs $C_p L^4 M_p^p$ since $\sum_i b_i^*\le C L^4$. With at least two blocks their sizes are at most $p-2$, so induction bounds each moment of order $h$ by $C_p M_2^h$. There are at most $p/2$ blocks. This costs $C_p L^{2p} M_2^p$ in total. Apply first to finite sums and pass by summability.
+
+Include the means and the replacement error. Taking the supremum gives
+\[
+ M_p\le C_p L^{2\rho}\left[(L^2+J_0^4)M_2+
+        (J_0^4/L+L^2e^{-c_*J_0})M_p\right].
+\]
+Use $J_0=L^{1/8}$ and then fix $L$ large enough to absorb the last term since $2\rho=1/4$. This proves the bound, hence also all intermediate moments.
+\topic{pointwise}{18. Pointwise estimates and the normalized trace}
+For fixed $t\le T$, rescale by $t$ as in Section 1. On $[1/2,1]\times B(0,3)$ the space-time $L^2$ norm of $w(t)Z^{[t]}$ has probability norm at most $C_p M_2$ in each finite order, by Section 17 and a finite covering. On $[3/4,1]\times B(0,1)$ this holds also for the suprema of every fixed derivative.
+
+Indeed the rescaled linear system has coefficients given by the rescaled averages. Interior estimates bound a derivative supremum by the larger $L^2$ norm times a polynomial in finitely many coefficient suprema and derivative suprema. To see the polynomial dependence, test each spatially differentiated equation with that derivative times a cutoff squared. Time and spatial cutoff errors and lower order terms cost a polynomial multiple of the squared $L^2$ norms through the differentiated order. This controls the next spatial order in $L^2$ and the current order uniformly in time in spatial $L^2$ on a smaller cylinder. Iterate on nested cylinders, use spatial Sobolev embedding, and express time derivatives by the system. Apply H\"older with the individual strip moments.
+
+At a point, for resampling at radius $L\sqrt t$, average over a spatial ball of radius $\eta\sqrt t$ at that same time. Section 16 and the derivative bound give
+\[
+    \|w(t)t(Z-Z')(t,z)\|_p
+            \le C_p(\eta+\eta^{-4}e^{-c_*L})M_2
+            \le C_p e^{-c_*'L} M_2
+\]
+by taking $\eta=e^{-c_*L/5}$. Thus Section 4 applies to $w(t)tF/M_2$ for $F=A,B,P,R,D_\ell$ when $M_2>0$. For $R,D_\ell$ use their formulas in products and the individual localization estimate.
+
+\head{Zero charge after division}
+In particular $\dd\mu_{\cent F}\le C M_2^2 w(t)^{-2}\dd\nu$. Integrate $P_t=-\Omega(P+\delta A)$ from zero using the original trace to discard the initial term. Constants disappear against $\Delta f$. Therefore
+\[
+ \|P(t)(f)\|_2\le C M_2\|\Delta f\|_{L^2(\R^4)}
+              \int_0^t w(s)^{-1}\dd s
+   \le C M_2\, t\,w(t)^{-1}\|\Delta f\|_{L^2(\R^4)}
+\]
+by $\rho<1$. This relative trace estimate survives division by an arbitrarily small size.
+\topic{selection}{19. Selecting a scale}
+Use the two spectral estimates in Section 18 as in Section 4. The result is
+\begin{equation}
+        w(t)^2\big(\calE_\ell(t)+t\calN_\ell(t)\big)\le C M_2^2.
+                                                                 \label{up}
+\end{equation}
+If $M_2=0$ the pair agrees by stationarity and continuity. For $s_*=s_j$ use \eqref{sizes} in \eqref{up}. Taking the supremum on $I_j$ gives the last assertion in \eqref{local}. Integrating on each $I_k$ and using $w(t)^2\ge r^{1+|k-j|}$ there gives $S_j(y)\le C S_j(x)$.
+
+\head{Contradiction to the reverse inequality}
+Suppose along a sequence of pairs, endpoints, parameters $\ell$ and indices $j$ we have $S_j(y)/S_j(x)\to0$ with positive denominator. Pick $k$ attaining $S_j(x)=r^{|k-j|}x_k$, possible since $x$ is bounded. The triangle inequality gives
+\[
+                S_k(x)=x_k>0,\qquad
+                 \frac{S_k(y)}{x_k}
+                       \le\frac{S_j(y)}{S_j(x)}\to0 .
+\]
+Rescale by $s_*=s_k$, and divide the differences after rescaling by $\lambda=\sqrt{x_k}$. Leave the rescaled candidates and their averages undivided. In these coordinates the time domain ends at $L=2^{k+1}$. Write $A,B,P$ again for the normalized differences. They satisfy
+\[
+  L_K A=L_1 B=-eA-cB,\qquad
+                   \int_1^2 t\,\EE(A^2+B^2)\dd t=1 .
+\]
+The averages $c,e$ come from the undivided candidates. In general the normalized differences are no longer bounded by twice these averages.
+
+By \eqref{sizes} at $s_k$, $M_2\le C\lambda$. Sections 17--18 now give the same compactness as in Section 6 on every fixed positive strip in the rescaled domain, including the final endpoint if $k$ stays fixed. The moment and factorization estimates hold uniformly for $tA/W(t)$ and $tB/W(t)$ in these coordinates. The normalized charge trace is bounded by $C t W(t)\|\Delta f\|_{L^2(\R^4)}$, hence vanishes at zero.
+\topic{rigidity}{20. Rigidity after normalizing the difference}
+Extract a limit with $\ell$ convergent and with $k$ either fixed or tending to infinity. The equations and the unit integral on $[1,2]$ persist by moment convergence. By Section 19 the integrals of the normalized remainder tend to zero on every fixed positive strip. Indeed on each interval $[2^{-h},2^{1-h}]$ in the new variables this integral is at most $y_{k+h}/x_k$, which tends to zero for fixed integer $h$. Spectral convergence as in Section 6 gives \eqref{rigid} for the limit.
+
+If $k$ is fixed, the terminal energy tends to zero as well, since it is at most $y_0/x_k$. Heat injectivity and zero charge trace then give vanishing differences as in Section 11, contradicting the unit integral.
+
+\head{All positive times}
+If $k\to\infty$, then $s_k\to0$. The undivided candidates have the same nonzero white noise trace with zero bias, as in Section 6. Their average total $c+e$ is strictly positive at every positive point almost surely. Indeed for each species the equation is a heat equation with locally bounded killing on positive strips. An interior zero forces that species to vanish at every earlier point by the strong minimum principle on bounded cylinders. A zero total would force both species of a candidate to vanish earlier. Test the trace on one nonzero test along a deterministic sequence decreasing to zero with almost sure convergence, obtained from \eqref{trace}. Such vanishing would imply a nondegenerate Gaussian equals zero.
+
+Apply Lemma 2 with $\rho=1/8$. The argument of \eqref{sign} still holds by the normalized trace estimate. Also \eqref{reaction} holds for the normalized differences. If $F=\cent A$ has positive variance, both events
+\[
+              \{A>0,\ P<0\},\qquad\{A<0,\ P>0\}
+\]
+have positive probability by the Gaussian sign argument of Section 11. The left side of \eqref{reaction} is strictly positive on the first and strictly negative on the second, whereas the right side is constant. Thus $F=P=0$.
+
+Finally, $\mu\ne0$ would give $c+e=1/t$ by \eqref{reaction}. Now $c-e$ solves the heat equation with diffusivity $(K+1)/2$ and white noise trace, contradicting this deterministic bound. This excludes the last case and proves \eqref{local}. \sq
+\topic{integration}{21. Finite integrals and a strict improvement}
+For $0\le q\le\rho$ let $u(t)=(t/T)^q$. On $I_j$ this weight is between $2^{-q(j+1)}$ and $2^{-qj}$. For nonnegative sequences $z$,
+\[
+       \sum_{j\ge0}2^{-qj} S_j(z)
+                 \le C_\rho\sum_{j\ge0} 2^{-qj}z_j
+\]
+by bounding a supremum by a sum and using $\sum_{h\in\mathbb Z}2^{-\rho|h|}<\infty$. Hence \eqref{local}, with $S_j(x)\le C S_j(y)$, gives a fixed $C_0\ge1$ such that
+\begin{equation}
+   \int_0^T u(t)\left[H(t)+\calE_\ell(t)/t\right]\dd t
+       \le C_0\left(\calE_\ell(T)+\int_0^T u(t)\calN_\ell(t)\dd t\right).
+       \label{sum}
+\end{equation}
+All terms are finite for $q>0$ by Section 4. For $q=0$, combine \eqref{sum} directly with Theorem 1, allowing infinity. For $q>0$, integrate the identity of Section 3 by parts using bounded energy at zero,
+\[
+       \int_0^T u(t)\calG_\ell(t)\dd t
+        =\calE_\ell(T)+\int_0^T u(t)\calN_\ell(t)\dd t
+                 -q\int_0^T u(t)\calE_\ell(t)\frac{\dd t}{t}.
+\]
+Take $q_0=\min(\rho,1/(2C_0))$ and $\kappa=1/(2C_0)$. This proves \eqref{finite} and completes Theorem 3. \sq
+
+\head{Consequences}
+For the nonlinear problem the subtractions in \eqref{gap} may therefore be increased by $\kappa t\,\EE(A^2+B^2)$ while retaining a nonnegative weighted integral. For example at $\ell=1$ this strengthens both density coefficients in the sense of the first page, since $\|P\|^2\le2\EE(A^2+B^2)$. The linear equality profiles in Section 5 have zero signed integral with a strictly positive weighted difference norm, and so demonstrate why information beyond charge propagation is needed.
+
+No numerical value for $C_0$ follows from the compactness argument. The result alone does not show that the residual is small enough for uniqueness.
+\topic{observe}{22. One observation on an open frequency band}
+There is a related comparison that does not involve the terminal energy or any measurement of the mean. Retain the hypotheses and notation of Section 13. Fix a nonempty bounded open set $V\subset\R^4$. For a scalar field $Y$ put
+\[
+       J_Y(t)=t\int_{\sqrt t\,\xi\in V}\dd\mu_{\cent Y(t)}(\xi),
+       \qquad z_j=\int_{I_j}J_Y(t)\dd t .
+\]
+Only a fixed region in diffusive frequency coordinates is observed. It may be an arbitrarily narrow annulus away from zero.
+
+\head{Theorem 4}
+Use any of the following choices, with coefficients fixed throughout the observation,
+\begin{equation}
+ \begin{aligned}
+  &Y=uA+vB,\quad u^2+v^2=1,\qquad\text{or}\qquad Y=R,\\
+  &Y=\ell A+t(eA+cB),\qquad 0\le\ell\le1 .
+ \end{aligned}
+ \label{obs}
+\end{equation}
+Then for some $C_V\ge1$ independent of the choice and of $T$ and the pair,
+\[
+             C_V^{-1}S_j(x)\le S_j(z)\le C_V S_j(x)
+                         \qquad (j\ge0).
+\]
+Thus, for $0\le q\le1/8$,
+\begin{equation}
+      \int_0^T (t/T)^q H(t)\dd t
+               \le C'_V\int_0^T (t/T)^q J_Y(t)\dd t .          \label{bandobs}
+\end{equation}
+The reverse bound with another constant holds too. At $q=0$ allow infinite values. The case $\ell=0$ observes the centered reaction difference alone, with its natural time factor. For the last line of \eqref{obs}, $J_Y(t)\le(\sup_{\xi\in V}|\xi|^2)\|\cent{D_\ell}\|_{-1}^2$. Thus this one part of the remainder suffices for relative control.
+
+Equivalently one can observe $t$ times the variance of the convolution of $Y(t)$ with $t^{-2}f(\cdot/\sqrt t)$ for any fixed nonzero real $f\in L^1$. Its Fourier multiplier is bounded and bounded away from zero on some open set in the scaled coordinates. Use \eqref{bandobs} there and Section 18 for the upper estimate.
+
+\head{Scope}
+The constants depend on $V$ and the data of Theorem 3. This compares two candidates in the common-noise coupling. Equality in law of individual observations is insufficient for using the estimate directly. Nor does the estimate assert control from a measurement at a single time.
+
+\topic{obsproof}{23. Reduction to a centered heat equation}
+The upper estimate on $S_j(z)$ follows from Section 18 as in \eqref{up}. If the lower estimate fails, repeat the selection in Section 19 with $z$ in place of $y$. Pass to a subsequence with converging coefficients and fixed type of observation. In the normalized limit on $(0,L]$ or $(0,\infty)$ the observed variance vanishes on $V$ in diffusive coordinates. Indeed, test first with a nonnegative smooth frequency cutoff supported in $V$, bounded by one and positive on a smaller open set. Its integrated variance vanishes on each rescaled dyadic interval by selection, and convergence follows as in Section 6. Continuity gives vanishing at each time.
+
+Exponential covariance decay for $Y$ by Section 18 makes the spectral density real analytic at each fixed time. One can differentiate its Fourier integral or extend to a small complex strip. The density vanishes on the smaller open set after scaling, so vanishes everywhere. Hence $\cent Y=0$. Write $F=\cent A$. We still have the normalized charge trace of Section 19, the original equations for the undivided candidates, and
+\[
+        P_t=-\Omega(P+\delta F),\qquad
+        L_K A=-eA-cB,\qquad \cent B=F-P .
+\]
+
+\head{Density observations}
+Here $(u+v)F=vP$. If $u+v\ne0$, then $P$ solves a constant coefficient heat equation, possibly with negative diffusivity. On each bounded spectral band zero initial trace forces $P=0$ regardless of the sign. If $u+v=0$, we have $P=0$ directly. Then $\Omega F=0$ and absence of zero atoms gives $F=0$.
+
+\head{Balanced residual}
+If $\cent R=0$, then $t L_K F=-2F+P$. Restrict to a bounded spectral band away from zero. There $t^2 F(t)\to0$ in mean square by the relative spectral bound $O(W(t)^2)$ on the density. Propagation gives
+\[
+        F(t)=t^{-2}\int_0^t s\,e^{-K(t-s)\Omega}P(s)\dd s .
+\]
+This bounds $F$ by half the past supremum of $\|P\|$ on the band, finite by the normalized trace. The charge equation now forces $P=0$ by Gronwall. Exhaustion gives $F=P=0$.
+
+\topic{obsrates}{24. The mean and the small-time power}
+If $F=P=0$, then $m'=-(c+e)m$. Unless $m=0$ everywhere it never vanishes, by the equation for its expectation on each positive strip. The average total $c+e$ would then be deterministic and constant in space on the whole interval. As in Section 20 this contradicts the nondegenerate heat flow of the initial charge, even if it has constant bias. Vanishing differences contradict the unit integral on $[1,2]$.
+
+\head{The third observation}
+It remains to treat $\cent Y=0$ in the last line of \eqref{obs}. Then
+\begin{equation}
+       L_K F=\ell F/t,\qquad
+       (\ell+t(c+e))A-tcP=\ell m-tm' .                         \label{centereq}
+\end{equation}
+Suppose $F\ne0$. The formula \eqref{sign} holds. A new difficulty is that the time domain may be bounded above and $tm$ need not be constant.
+
+Use only the small-time half of Section 8 at $k=2$ with $\rho=1/8$. The spectral density of $F$ is $t^{2\ell} e^{-2Kt|\xi|^2}H_2(\xi)$, where $H_2$ is a nonzero, even, nonnegative polynomial of top degree $d\le4(\ell+\rho)$. In particular $d=0,2$ or $4$. With $\tau=\ell-d/4\ge-\rho$,
+\begin{equation}
+         t\|F(t)\|\asymp t^\tau,\qquad
+         t\|P(t)\|\le C t^\tau\qquad (t\downarrow0).           \label{pow}
+\end{equation}
+Indeed change variables to $\sqrt t\,\xi$. The leading homogeneous part is nonnegative and nonzero, and the multiplier $h_t$ in \eqref{sign} is bounded by $\delta t|\xi|^2 e^{\delta t|\xi|^2}$.
+
+\head{Mean bound}
+We claim $t|m(t)|=O(t^\tau)$. Otherwise take $s\downarrow0$ with $s|m(s)|/s^\tau\to\infty$. Rescale time and space by $s,\sqrt s$ and divide $A,B$ in the new coordinates by $m(s)$, without the factor $s$. By \eqref{pow} both centered fields then vanish in mean square uniformly on compact positive time intervals. The undivided environment is rescaled normally, with factor $s$. Extract its limit on all positive times by Section 6.
+
+\topic{obssecond}{25. A second rescaling}
+The deterministic means $M_s(u)=m(su)/m(s)$ have value one at $u=1$ and satisfy
+\[
+           M_s'=-\EE[c^{[s]}+e^{[s]}] M_s+o(1)
+\]
+locally uniformly by Cauchy--Schwarz and the vanishing centered fields. The coefficients converge locally uniformly by the strip estimates. Thus $M_s$ and its derivative converge on compact positive strips to $M,M'$ with $M$ nowhere zero. Passing at each point in the second identity of \eqref{centereq}, with the same division, gives $M'=-(c+e)M$ in the limiting environment. This again contradicts the white charge trace, proving the claim.
+
+\head{Uniform moment bounds at the new scale}
+At each small $s$ we need all fixed moments and the factorization estimate \eqref{split} for the normalized variables $s^{1-\tau}A(s),s^{1-\tau}B(s)$. We derive them from the approximating sequence of Section 23, since the extracted limit need not be given by maps of the noise.
+
+Use Sections 14--18 on that sequence with reference scale $s$, endpoint $2s$ in rescaled units and weight exponent $\rho'=3/16$ instead of $\rho$. Those estimates remain valid since $2\rho'+4/8-1<0$ in the absorption in Section 17 and $\rho'<1$ in Section 18. They scale linearly under division of the differences. In the rescaled and divided sequence put
+\[
+          h_n(v)=\int_v^{2v} t\,\EE(A_n^2+B_n^2)\dd t .
+\]
+Its new $M_2^2$ is bounded by $C\sup_{0<v\le s}(v/s)^{2\rho'}h_n(v)$ by stationarity. For fixed $s$, $h_n(v)\le C v^{-2\rho}$ for small $v$ by the original envelope, so the weighted tail tends to zero uniformly as $v\downarrow0$. On intervals bounded away from zero the integrals converge uniformly by dominated convergence for the integrands in $L^1$. By \eqref{pow} and the mean bound the limiting $h(v)$ is $O(v^{2\tau})$ near zero. Since $\rho'+\tau>0$, the upper limit of the new $M_2$ is at most $C s^\tau$, uniformly for small $s$. The assertion follows from the point estimates and factorization of Section 18 by moment convergence. The same reasoning gives the corresponding derivative bounds and the improved trace $\|P(s)(f)\|_2\le Cs^{1+\tau}\|\Delta f\|_2$.
+
+\topic{obsclose}{26. The observed reaction cannot disappear}
+Take $s\downarrow0$ again, this time rescaling the differences as $s^{-\tau} A^{[s]},s^{-\tau} B^{[s]}$ and the candidates as usual. Section 25 gives compactness on every positive strip, using a finite covering for the derivative bounds. Pass to a subsequential limit on all positive times. The new differences still satisfy \eqref{centereq} and the charge equation. The trace of $P$ is zero by the improved trace estimate since $1+\tau>0$. The new $F$ has nonzero variance at time one by \eqref{pow} and moment convergence.
+
+Now
+\[
+                 G(t)=t^{-\tau} F(t),\qquad
+                 L_K G=(d/4)G/t .
+\]
+The estimates of Section 25 give uniform bounds on the moments of $tG(t,x)$ and \eqref{split} for these variables at every time. Indeed, in the second rescaling the corresponding uncentered quantity at $(t,x)$ is $(st)^{1-\tau} A(st,\sqrt s\,x)$. Apply Lemma 2 with exponent $d/4$ and growth parameter zero. The new $F$ is therefore Gaussian. By \eqref{sign}, applied with the original $\ell$, the centered pair $(F,P)$ at time one is jointly Gaussian with negative covariance.
+
+The undivided limiting environment has strictly positive total as in Section 20. Hence the left side of the second equation in \eqref{centereq} has both signs with positive probability by the same Gaussian argument. This contradicts its deterministic right side. The lower bound for $S_j(z)$ follows in every case. Summation as in Section 21 gives \eqref{bandobs} and its reverse. \sq
+
+\head{Why the second rescaling is used}
+The heat classification for a single finite strip would not justify a fourth-order zero of the covariance polynomial at frequency zero. Section 24 first selects its highest degree from the behavior at small times. Section 25 then recovers localization relative to precisely that power. The new profile is defined at arbitrarily large as well as arbitrarily small positive times. This is what allows the two ends of the scaling argument in Section 8 to apply.
+
+\topic{checks}{27. Sources and checks}
+\head{Particle inputs}
+The following references by J. Qiu are working preprints. Links to source files are pinned to one revision of the research repository.
+
+\newcommand{\src}[2]{\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/#1.tex}{\emph{#2}}}
+[M]\quad \src{source/main}{Density asymptotics for two-species annihilation with unequal diffusivities}, \href{https://doi.org/10.5281/zenodo.25628189}{v3}. See \src{source/critical}{the critical dimension} for Theorem 7 and (40), \src{source/influence}{influence} for Theorem 9, and \src{source/uniqueness}{uniqueness} for (U2)--(U5) and the arguments of (U7)--(U10).
+
+[B]\quad \src{research/Critical-Bands}{Critical entrance energies from relative locality}, first page on the range of the inputs. For a distinct localization estimate with constants uniform in the fluctuation strength see also \src{research/Relative-Locality}{Relative locality for every finite diffusivity ratio}. Here constants may depend on the strength.
+
+\head{Relation to the earlier comparisons}
+The charge potential in [B] gives a first order energy estimate. The present calculation instead pairs two squares for the balanced residual, keeps the second inverse spectral power of the charge, and identifies all terms at the initial endpoint. The Gaussian argument uses the spatial localization of a possible equality profile. The stronger result requires localization of normalized differences, as in the weighted extension of [M] above.
+
+\head{Recomputation}
+Run \texttt{python -I -B verify\_energy.py} with Python 3.10 or later. The script uses rational arithmetic and a sparse polynomial implementation with standard library modules. It checks the identity of Section 3 after clearing $(K-1)|\xi|^4$, the mean calculation, and every integral in the example of Section 5. It also checks the degree and scaling inequalities used with $\rho=1/8$ and $\rho'=3/16$.
+
+These checks do not certify the analytic steps. In particular the compactness under division by a vanishing size, the cumulant argument and the transfer of the common trace to rescaled limits require mathematical review. The conjectured full uniqueness statement would still need a separate estimate or argument.
+\end{document}

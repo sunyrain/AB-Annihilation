@@ -1,0 +1,11 @@
+PASS polynomial identity for arbitrary K, ell, t and positive frequency
+PASS mean identity, polarization and centered reaction
+K=2, ell=1, t=1, after multiplication by 16*pi^2
+  A squared: 3/128  P squared: 97/3456
+  residual squared in order -1: 29/72
+  cross moment A,P: -67/3456
+PASS simultaneous equality and negative cross moment
+PASS covariance degree interval at ell >= 7/8: 3 to 9/2
+PASS high cumulant degree obstruction from k=7
+PASS absorption powers: -1/4 -1/8
+PASS second rescaling tail power margin: 1/8

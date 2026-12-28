@@ -36,6 +36,10 @@ In the stationary linearized class with the charge identity and zero charge trac
 
 For each four-dimensional particle limit and either species, the proposed negative logarithm of the probability of density below $e^{-R}$ is asymptotic to $8\pi^2 D_i^2 R^4/(v k_*^2(\log R)^3)$. This holds at one point, somewhere in a fixed positive-time compact set, or throughout it. The other species acquires an inverse-square profile on growing balls in conditional spatial $L^2$. The product follows the slower species. All speeds are strictly positive. The result concerns continuum limits and awaits independent mathematical review.
 
+**[A sharp negative Sobolev identity](2026-12-28/sharp-energy/Sharp-Energy.pdf)** · [中文导读与复算](2026-12-28/sharp-energy/README.md)
+
+At each fixed finite diffusivity ratio $K>1$, the common charge equation has sharp energy thresholds. For four-dimensional particle candidates on the same white noise the nonlinear equations give a strict improvement under the stated localization inputs. A time integral over any open diffusive frequency band of one centered linear combination of the density differences controls the joint difference. The constants are implicit. An upper estimate on the balanced residual is still missing for unrestricted uniqueness.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
