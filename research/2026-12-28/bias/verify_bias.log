@@ -1,0 +1,7 @@
+PASS exact four-field source and cross-product slack
+PASS signed adjoint, both Laplacians and full coercivity remainder
+PASS 625 rational score, likelihood, residual and coupling checks
+  charge variance = 3/2 ; unit bias score = 1/4, 1/4, 5/4, -3/4
+PASS fair sign conventions for both directions of bias
+PASS 729 binary masks and the extra Gaussian characteristic factor
+PASS 289 scale pairs, charge, history and particle normalizations

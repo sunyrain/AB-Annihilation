@@ -1,0 +1,685 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Bias transfer at critical annihilation},
+pdfauthor={Jiangjie Qiu},pdfsubject={Working paper for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}Bias transfer}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working paper}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.39}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_bias.py}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\newcommand{\HH}{\dot H^{-1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vag}{\mathrm{vag}}
+\newcommand{\sg}{\varsigma}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dl}{\delta_{\rm L}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\sep}{\mathsf{d}}
+\newcommand{\ddim}{\overline{\dim}_{\rm B}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HHs}{H^{\beta}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Wk}{\overset{*}{\rightharpoonup}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\hh}{\mathfrak h}
+\pdfbookmark[0]{Bias transfer at critical annihilation}{title}
+{\color{navy}\LARGE\bfseries Bias transfer at critical annihilation\par}
+{\color{sea}\large Spatially varying initial laws and a test using one species\par}
+\vspace{5pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+In the four-dimensional $A+B\to\varnothing$ model fix positive diffusivities, a reaction rule and a balanced reference law of finite second moment with positive charge variance. At each lattice site allow a bounded relative change in that law of order $N^{-2}$. The change may vary on the lattice scale and extend to infinity. Only the weak macroscopic profile $h$ of the induced charge bias survives in the limiting fields.
+
+\head{A reversible correspondence}
+The perturbed particle limits along each subsequence are obtained from the balanced ones by a deterministic translation of their white-noise input. For a bounded profile this is defined by local limits, since the two full noise laws can be mutually singular. The operation is invertible. In particular, for the fair-sign reference model,
+\[
+ \boxed{\begin{gathered}
+  \text{path convergence at balance}\\
+  \Longleftrightarrow\ \text{path convergence at any one fixed critical bias}\\
+  \Longleftrightarrow\ \text{path convergence at every fixed critical bias.}
+ \end{gathered}}
+\]
+Even the leading small-time scale of a possible difference between two candidate maps is preserved by bounded biases.
+
+\head{Finitely many local responses}
+Fix one nonzero nonnegative smooth compact density test of just one species. For finitely many initial perturbations, each applying the same arbitrarily small positive tilt on a finite union of boxes, convergence of this one mean is equivalent to convergence of the complete balanced particle paths. A version using only measurements on the unperturbed system is given as well.
+
+\head{Scope}
+These reductions apply at every fixed finite diffusivity ratio and positive finite strength. They leave the convergence of the required scalar responses open.
+\topic{model}{1. Reference model and allowed changes}
+Use the physical coordinates of [M]. In $\Z^4$ give each site an independent copy of a pair of counts $\eta=(A_0,B_0)$ with common law $\mu$. Use
+\[
+        \xi=A_0-B_0,\quad J=A_0+B_0,\qquad
+       \EE_\mu\xi=0,\quad \EE_\mu\xi^2=v>0,\quad \EE_\mu J^2<\infty.
+\]
+Species $i$ jumps to each nearest neighbor at rate $D_i>0$. Opposite pairs react at rate $\lambda_{\rm pair}>0$ per pair, with instantaneous annihilation also allowed. In the latter case use the post-cancellation law for $\mu$. Keep all motion, reaction and tie-breaking instructions unchanged in distribution, independent of the starting counts. Write
+\[
+           X_N^i(t)=N^{-2}\sum_{z\in\Z^4}i_{N^2t}(z)\,\delta_{z/N},
+                        \qquad i=A,B.
+\]
+
+\head{Local alternatives}
+For all large $N$ take independent initial pairs with laws
+\begin{equation}
+  \mu_{N,z}(\dd\eta)=(1+N^{-2}\ell_{N,z}(\eta))\mu(\dd\eta),\qquad
+  \EE_\mu\ell_{N,z}=0,\quad |\ell_{N,z}|\le M<\infty.           \label{law}
+\end{equation}
+The uniform bound ensures nonnegativity eventually. Define the deterministic step profile on $z/N+[0,1/N)^4$ by
+\begin{equation}
+    h_N(x)=\EE_\mu[\xi\ell_{N,z}]=N^2\EE_{\mu_{N,z}}\xi .
+                                                               \label{bias}
+\end{equation}
+It is uniformly bounded. Use weak-star convergence on bounded subsets of $L^\infty(\R^4)$, testing against $L^1(\R^4)$. Testing against smooth compact functions suffices by density. A subsequence with $h_N\Wk h$ always exists by a countable extraction and duality.
+
+\head{Meaning of convergence}
+Use the joint field paths at positive times, in the measure-valued topology of [M], Theorem 7. In particular locally uniform estimates on a countable determining family of compact spatial tests, including cutoffs of compact sets, control the required path topology. We also record the initial charge on each finite list of compact smooth tests.
+
+\topic{theorem}{2. Transfer of subsequences}
+For a subsequential limit of the reference problem use its realization $U(W)=(a,b)$ on standard spatial white noise $W$. Write $k=k_*>0$ for the effective reaction coefficient of [M]. We use
+\begin{equation}
+        L_{D_A}a=L_{D_B}b=-kab,\qquad (a-b)(0)=\sqrt v\,W,
+        \qquad L_D=\partial_t-D\Delta.                           \label{eq}
+\end{equation}
+For $h$ bounded define
+\begin{equation}
+     (\T_h U)(W)=\lim_{R\to\infty}
+             U\left(W+\frac{h\one_{B(0,R)}}{\sqrt v}\right).
+                                                                 \label{definition}
+\end{equation}
+
+\head{Theorem 1}
+The limit in \eqref{definition} exists on compact positive cylinders in all fixed smooth norms, in every finite probability moment. It is independent of the exhaustion and gives a measurable map of $W$ solving \eqref{eq} with trace $\sqrt v\,W+h$. It obeys $\T_g(\T_h U)=\T_{g+h}U$ for bounded $g,h$.
+
+Along any subsequence on which the reference paths converge to $U$ and $h_N\Wk h$, the perturbed paths converge in law to $\T_h U$. This holds jointly with convergence of the centered initial charge to $\sqrt v\,W$. First moments of compact smooth spatial tests at positive times converge. With the coupling of Section 11, finitely many such alternatives converge jointly on the same $W$.
+
+Consequently the perturbed paths converge on the full sequence if and only if both the reference paths converge and the profiles converge weak-star. For a fixed limiting profile $h$ the two sets of subsequential path laws are in bijection.
+
+\head{No change of the effective rate}
+The tilt changes only the initial law. No assumptions about a new reaction coefficient for inhomogeneous particle systems are needed. The local likelihood argument transfers the reference continuum equation itself. The theorem concerns the specified bounded relative changes. It need not compare two unrelated balanced initial laws of the same charge variance.
+\topic{other}{3. Relative stability and a finite reduction}
+For two reference candidates $U_1,U_2$ on the same noise put $Z=U_1-U_2$ and $Z^h=\T_h U_1-\T_h U_2$. Use Euclidean length and probability norms $\|\cdot\|_p$. For $0<T\le T_0<\infty$ write
+\[
+       d_T(F)=\sup_{0<t\le T,\ x\in\R^4}
+                (t/T)^\rho t\|F(t,x)\|_2,\qquad \rho=1/8 .
+\]
+
+\head{Theorem 2}
+For each finite $H$ there is $C_H\ge1$ such that for $T\|h\|_\infty\le H$,
+\begin{equation}
+ \begin{aligned}
+       d_T(Z^h-Z)&\le C_H T\|h\|_\infty\,d_T(Z),\\
+        C_H^{-1}d_T(Z)&\le d_T(Z^h)\le C_H d_T(Z).
+ \end{aligned}                                                     \label{stability}
+\end{equation}
+The constants may depend on the reference data and $T_0$. Thus whenever $Z$ is nonzero, the ratio $d_T(Z^h)/d_T(Z)$ tends to one for fixed bounded $h$ as $T\downarrow0$. No uniform claim is made for $T\|h\|_\infty\to\infty$.
+
+\head{Theorem 3}
+Choose one species $i$, a fixed nonnegative nonzero $f\in C_c^\infty(\R^4)$ and any $c>0$. Put
+\[
+          G(\eta)=\frac{\sgn\xi-\EE_\mu\sgn\xi}{\EE_\mu|\xi|}.
+\]
+There exist finitely many sets $E_j$, each a finite union of bounded half-open boxes with rational endpoints, with the following property. Use \eqref{law} with $\ell_{N,z}=c\,\one_{E_j}(z/N) G(\eta)$ for experiment $j$. Convergence of the scalar means
+\begin{equation}
+                 \EE_j[X_N^i(1)(f)]\quad\text{for every }j         \label{exp}
+\end{equation}
+is equivalent to path convergence for the balanced reference system. All experiments use exactly the same coefficient $c$, the same test, observation time and species. The list can depend on these choices and on the model. Section 25 gives a version using only balanced data.
+
+\topic{input}{4. Inputs before uniqueness}
+We use the following conclusions of [M], Theorems 7 and 9 and their proofs. The fixed-contrast use of the switching and resampling statements is as in [B].
+
+\head{Balanced limits}
+The reference paths are relatively compact in law and have smooth positive-time limits. Each joint limit with the initial charge has the form $(U(W),\sqrt v\,W)$, with $U$ a measurable map and stationary jointly with the noise. For smooth compact $f$ we have
+\begin{equation}
+      \|(a-b)(t)(f)-\sqrt v\,W(f)\|_2\le C t\|\Delta f\|_{L^2}.
+                                                                 \label{trace}
+\end{equation}
+On any fixed compact positive cylinder the rescaled fields
+\[
+                U^{[r,z]}(t,x)=r U(rt,z+\sqrt r\,x)
+\]
+have uniform finite moments of all orders of their suprema and each derivative for $0<r\le T_0$, $z\in\R^4$. These are (40), (U5) and the associated strip estimates. The initial noise in any joint limit is recovered from the path in probability by \eqref{trace}. Thus convergence of the reference path law suffices for convergence of its joint law with the initial charge. Tests on countable dense sets determine that joint law and the map up to a Gaussian null set.
+
+\head{Gaussian response}
+For the signed test of $(a,-b)$ at $t$ the weak Gaussian derivative at $y$ is $\sqrt v$ times the common limiting switching payoff in (U2). The motion from $(s,y)$ in either state diffuses with generator $D_i\Delta$ in that state. Its switch rates are $kb$ from $A$ and $ka$ from $B$. The payoff is the test assigned to its terminal state, and the limit is taken as $s\downarrow0$ in $L^2(\PP\times\dd y)$. On nonnegative tests the two signed responses are nonnegative. Their sum for a common spatial test is the payoff without a state restriction.
+
+We will use the bound, with $D_+=\max D_i$,
+\begin{equation}
+          \Pr_{s,y}\{|X_t-y|\ge l\}\le 8e^{-l^2/(16D_+ t)}       \label{displacement}
+\end{equation}
+from the coordinate exponential martingales. It holds for all the rates above.
+\topic{compact}{5. Compact deterministic translations}
+For bounded compactly supported $h$ write $U^h=U(W+h/\sqrt v)$. The input charge has shifted by $h$, in physical units. For two such profiles $h,g$, let $Q^h=a^h-b^h$ and put
+\[
+     B_{R,T,z}(y)=\min\{1,8\exp[-\operatorname{dist}(y,B(z,R))^2/
+                                                       (16D_+T)]\}.
+\]
+On an event of probability one,
+\begin{equation}
+    \sup_{0<t\le T}\int_{B(z,R)} |U^h-U^g|_1(t,x)\dd x
+                    \le\int B_{R,T,z}(y)|h-g|(y)\dd y .          \label{local}
+\end{equation}
+Here $|\cdot|_1$ sums the two absolute values. If $h\ge g$ then $a^h\ge a^g$ and $b^h\le b^g$.
+
+\head{Proof}
+On a fixed Cameron--Martin line the weak derivative gives the ordinary integral formula for increments, almost surely. Indeed condition on the orthogonal Gaussian coordinates. The one-dimensional weak derivative has a locally absolutely continuous representative, since the normal density is smooth and positive. The two endpoints agree almost surely with that representative by absolute continuity under translation. This is the argument in [D], Section 5.
+
+First take $h\ge g$. Integrate the nonnegative derivative on the segment from $g/\sqrt v$ to $h/\sqrt v$. For the sum of the two signed changes tested in the ball, \eqref{displacement} gives the bound by $B_{R,T,z}$. Use a countable family of smooth tests and then exhaust the ball. Order follows on the same type of determining tests. In general compare both translated fields to the translation by $\min(h,g)$. This gives exactly $|h-g|$ on the right. Rational times suffice before positive-time continuity. \sq
+
+For smooth compact $f$ one also has
+\begin{equation}
+ \big|(Q^h-Q^g)(t)(f)-\textstyle\int(h-g)f\big|
+                \le C_{f,T}\,t\|h-g\|_\infty,\quad 0<t\le T .
+                                                                   \label{tracechange}
+\end{equation}
+Indeed the payoff of $f$ in both states differs from $f(y)$ by at most $D_+t\|\Delta f\|_\infty B_{R,T,0}(y)$ by It\^o's formula when the ball contains the support. Integrate the same line formula.
+
+\topic{global}{6. Arbitrary bounded spatial biases}
+For $h\in L^\infty$ use compact truncations $h_R=h\one_{B(0,R)}$. By \eqref{local} the fields are Cauchy locally in spatial $L^1$, uniformly over $0<t\le T$. Any increasing compact exhaustion gives the same limit by dominated convergence. The estimate \eqref{local}, order and \eqref{tracechange} pass to the limits. In particular \eqref{trace} and \eqref{tracechange} give the required perturbed trace.
+
+\head{Regularity of the limit}
+In a rescaling by $r,z$ as in Section 4, the shift becomes
+\[
+                     h_{r,z}(x)=r h(z+\sqrt r\,x).
+\]
+This follows by the white noise dilation $W\mapsto rW(z+\sqrt r\,\cdot)$, which preserves the noise law. Work in these coordinates on fixed positive strips with $r\|h\|_\infty\le H$. On each unit ball the change of spatial $L^1$ norm up to a fixed time is at most $C H$ uniformly in the center and truncation. Both species are bounded above by their own free heat evolutions from an earlier positive time. Apply the heat kernels with lag bounded above and below, using the local mass bound on unit cubes and the summable Gaussian tails of the kernels. Thus the local suprema have uniformly bounded moments of every order. Interior heat estimates in the semilinear equations give the same bounds for all fixed derivatives.
+
+For a pathwise bound common to the countable truncations, use the sum of the unshifted earlier masses with the deterministic cube weights plus $C H$. This has all finite moments. Interior estimates can be taken polynomial in the larger suprema. For instance, localize a heat formula on nested cylinders and gain one spatial derivative at a time from the integrable kernel norm $C(t-s)^{-1/2}$, moving previously controlled derivatives onto products. Terms with cutoff derivatives are separated in space or time from the smaller cylinder. Express time derivatives with the equations.
+
+Local smooth compactness and the spatial $L^1$ limit now give almost sure smooth convergence locally at positive times and convergence in every finite probability moment. This also proves the equations, measurability and almost sure polynomial growth on positive strips by summing over cubes. The conclusions are for each prescribed profile or countable family. They do not require choosing versions that are valid on one event for every bounded measurable profile.
+\topic{inverse}{7. Composition, recovery and continuity}
+For compactly supported bounded $g$, evaluate the convergence in Section 6 at $W+g/\sqrt v$ by absolute continuity of this translated Gaussian law. It gives
+\[
+                (\T_h U)(W+g/\sqrt v)=(\T_{h+g}U)(W)
+\]
+almost surely. Indeed $h_R+g$ agrees with the truncation of $h+g$ for all large $R$. Exhausting space for $g$ as well and using Section 6 proves the composition rule. The same argument works for bounded $g\in L^2$ by compact approximation and absolute continuity, or by approximation of the translated field by finite Gaussian cylinders. Composition in particular recovers $U$ from $\T_h U$ by using $-h$.
+
+\head{Recovery from a law}
+The expectation of the initial charge on the tests is $h(f)$ by the trace. This recovers $h$ from a path law. Subtracting this profile, the coupled noise $W$ is recovered in probability on all these tests. Hence the joint law with the noise, and therefore the measurable map $\T_h U$, is determined. Its choice on a Gaussian null set does not affect the countable compact translations defining the inverse. This proves injectivity of the correspondence at the level of path laws.
+
+\head{Weak-star continuity}
+For any uniformly bounded sequence $g_j\Wk g$ one has
+\[
+       \T_{g_j}U\longrightarrow\T_g U
+\]
+in probability locally smoothly and in all fixed strip moments. First truncate the profiles to a fixed ball. There the translations in $L^2$ converge weakly with bounded norms. Expectations of the squares of their Cameron--Martin densities are bounded. For a finite continuous bounded function of noise coordinates convergence in probability under these translations follows from convergence of the coordinate shifts. Approximate each field test by such functions in probability, using Cauchy--Schwarz with the densities for a uniform error. Removing the large ball costs uniformly little by \eqref{local}. The regularity bounds of Section 6 upgrade convergence of tests to the claimed smooth convergence by compactness and uniform integrability.
+
+This argument allows oscillatory profiles. Their squared $L^2$ norms on a fixed region need not converge to that of the weak limit.
+
+\topic{tails}{8. Nonvanishing and lower tails after the bias}
+Each shifted species is strictly positive on positive strips almost surely. An interior zero forces that species to vanish everywhere at all earlier times by the strong minimum principle. This makes the initial charge one-signed. By the trace this is impossible on a countable collection of disjoint translates of one nonnegative nonzero test. Indeed use almost sure convergence along dyadic times on this countable set. The limiting normal variables are independent with common positive variance and bounded means.
+
+For use in Theorem 2 we record the quantitative estimate for either shifted species $Y^h$, any fixed $R_0$ and finite $p$,
+\begin{equation}
+   \left\|\sup_{[r/2,r]\times B(z,R_0\sqrt r)}
+                       (rY^h)^{-1}\right\|_p\le C_{p,H,R_0},
+      \qquad r\le T_0,\quad r\|h\|_\infty\le H.                 \label{negative}
+\end{equation}
+
+\head{Reduction to [D]}
+Work in the coordinates of Section 6. For a deterministic noise translation $l$ with compact support, $\|l\|_{L^2}\le L$, compare the unshifted field on $W$ to the biased field evaluated at $W+l$. For each $0<u\le1$ their difference in spatial $L^1$ on any unit ball costs at most $C(H+L)$ by \eqref{local} and Cauchy--Schwarz. The same estimate holds with a Gaussian weight in space by summing the ball bounds. Thus in the proof of [D], Sections 5--8, the deterministic shift cost there is replaced by $C(H+L)$.
+
+For detail take $s=L^{-2}$. By the unshifted bound from [D], Section 4, for a fixed $\kappa>0$ both unshifted species exceed $\kappa/s$ each on three quarters of the unit ball with joint probability at least $0.9$ for large $L$. For $L$ sufficiently large compared with $H$ the translated species then exceed one on at least half the ball. On an event of probability at least $1/2$ these conditions hold and the unshifted Gaussian-weighted mass at $1/8$ plus its integral from $s$ to one is at most $L$, since its expectation is $O(1+\log L)$. The Brownian bridge bound of [D], Section 6, bounds the negative logarithm on the final box by $C L$ for every translation in a countable rational dense family with norm at most $L$. Gaussian separation as in [D], Section 7, gives probability at most $C e^{-c L^2}$ of exceeding this bound for the biased field. This proves \eqref{negative}.
+\topic{likelihood}{9. Likelihoods inside a bounded region}
+First use \eqref{law} only at sites $z/N\in B(0,R)$ for fixed $R$. Write $h^{R}=h\one_{B(0,R)}$. Truncation of the step profiles at these sites preserves weak-star convergence to $h^{R}$ because the boundary has measure zero.
+
+Let $Q_N(f)=N^{-2}\sum_z \xi_z f(z/N)$ be the initial charge test and use the reference law throughout this calculation. Put
+\[
+  L_N=N^{-2}\sum_{z/N\in B(0,R)}\ell_{N,z}(\eta_z),\qquad
+  I_N=N^{-4}\sum_{z/N\in B(0,R)}\EE_\mu\ell_{N,z}^2 .
+\]
+If $\Lambda_N$ is the likelihood of the truncated alternative,
+\begin{equation}
+        \log\Lambda_N=L_N-I_N/2+o_{L^2}(1),\qquad
+                   \EE\Lambda_N^2\le e^{I_N}.                    \label{lik}
+\end{equation}
+Indeed the cubic Taylor cost is $O_R(N^{-2})$ by boundedness, the centered quadratic sum has variance $O_R(N^{-4})$, and the second bound follows by multiplication of $1+N^{-4}\EE_\mu\ell_{N,z}^2$. The variance parameter $I_N$ is bounded for fixed $R$. Take a further subsequence on which it tends to $I$.
+
+\head{The extra normal coordinate}
+By the triangular-array central limit theorem, jointly with any finite list of charge tests,
+\[
+               (Q_N,L_N)\Longrightarrow (\sqrt v\,W,L),
+\]
+where the limit is centered Gaussian, $\EE L^2=I$, and
+\[
+         \EE[\sqrt v\,W(f)L]=\int f h^R .
+\]
+The Lindeberg condition follows from bounded scores, the finite second moment of $\xi$, and the $O(N^{-2})$ coefficients with $O_R(N^4)$ sites for each fixed test list. The covariance follows from \eqref{bias} and the weak-star hypothesis. Using countably many charge tests,
+\begin{equation}
+       L=v^{-1/2} W(h^R)+L_\perp,\qquad
+       L_\perp\ \text{independent of }W,\quad
+       \EE L_\perp^2=I-\|h^R\|_{L^2}^2/v .                    \label{orthogonal}
+\end{equation}
+The last variance may be positive, even for a score depending only on the charge, if the score varies rapidly in space.
+
+\topic{pass}{10. Passage to a field on the shifted noise}
+Use the reference subsequence of Theorem 1. Include the reference paths in the tightness and extraction in Section 9. In every joint limit they are $U(W)$ by [M]. In particular they are measurable in $W$, so $L_\perp$ in \eqref{orthogonal} is independent of the paths as well. This is the precise point where the absence of other surviving randomness is needed.
+
+For a bounded continuous observation of the paths and finitely many initial tests, the expectation under the truncated alternative tends, by \eqref{lik} and uniform integrability, to the reference limit weighted by $\exp(L-I/2)$. Its conditional expectation given $W$ is
+\begin{equation}
+              \exp\!\left(v^{-1/2}W(h^R)
+                                  -\|h^R\|_{L^2}^2/(2v)\right).
+                                                                  \label{weight}
+\end{equation}
+By the Gaussian translation formula the resulting law of the paths and the initial charge is
+\[
+                       (U(W+h^R/\sqrt v),\ \sqrt v\,W+h^R).
+\]
+It is independent of the choice of $I$ and of the additional extraction. Subtract the deterministic expectations of the initial charge tests for a centered version. This proves the compactly supported assertion.
+
+\head{Initial test functions}
+For continuous compact tests the centering is
+\[
+       N^{-4}\sum_z h_N(z/N)f(z/N)\longrightarrow\int h f
+\]
+in the full experiment, with the evident truncation in the bounded experiment. Uniform continuity on a fixed compact set controls the difference from the step integral. An indicator of a fixed finite union of bounded boxes is allowed for the Gaussian limit of the initial charge under the reference law. Approximation by smooth functions has uniformly small limiting mean-square cost by independence and the Riemann sum for the squared error.
+
+\head{Role of the reference limit}
+The likelihood analysis makes no particle replacement estimate in the perturbed medium. In particular two different scores with the same weak charge profile may have quite different likelihoods on whole initial configurations. The residual term in \eqref{orthogonal} disappears only after taking the field limit.
+\topic{couple}{11. Small changes of the particle initial data}
+We describe the coupling for passing from compact to arbitrary bounded biases. At each site maximally couple the reference count pair and the new pair. Use independent couplings between sites. For several alternatives take conditionally independent couplings given the reference counts there. Use the same instructions for each potential label, including tie priorities or pair clocks, across all experiments. The labels of each type at each starting site can be numbered in order of insertion.
+
+For one alternative write $J,J'$ for the two total initial counts, $D$ for the event the count pairs differ, and $B_z=(J+J')\one_D$. The two residual measures under maximal coupling are the positive and negative parts of $N^{-2}\ell_{N,z}\mu$. Hence for $p=1,2$,
+\begin{equation}
+         \EE B_z^p\le 2^{p-1} M N^{-2}\EE_\mu J^p .              \label{mismatch}
+\end{equation}
+For a truncation use the perturbed counts on the retained sites and the reference counts elsewhere.
+
+\head{The common initial noise}
+The centered charge tests of any alternative and the reference differ by $o_{L^2}(1)$ for fixed compact tests. Indeed the variance of the difference is bounded by $N^{-4}\sum_z f(z/N)^2\EE B_z^2=O(N^{-2})$. This gives the same initial white noise for every joint subsequential limit. Once the individual limiting fields are identified as functions of that same noise, it also identifies joint limits for any fixed finite list without an assumption about independence between the limiting fields.
+
+\head{Single-label comparison}
+At a changed site clear the old counts and insert the new ones, one label at a time. The number of steps is at most $B_z$. For instantaneous reaction the counts used here are already canceled. In each step the two living lists differ by one carrier as in [M], Section 2.1. Only its own jumps change its position. The bound holds conditionally on the entire initial counts, including those of other experiments. All insertions can be specified without seeing the motion or reaction instructions. The carrier has symmetric nearest-neighbor jumps with total rate at most $8D_+$, although its species may vary.
+
+\topic{exterior}{12. Infinite changes outside a large box}
+Fix $T>0$ and a macroscopic compact window $B(0,L)$. A carrier started at $z$ reaches the window by time $N^2T$ with conditional probability at most
+\begin{equation}
+             C_{T,L}\exp(-c|z|/N).                             \label{jump}
+\end{equation}
+For each signed coordinate use the exponential supermartingale with exponent $1/N$. Its compensator up to that time is bounded by $2D_+N^2T(\cosh(1/N)-1)\le C_{T}$. A displacement of length $q$ requires one signed coordinate displacement at least $q/2$. This gives \eqref{jump} by the maximal inequality and a union bound.
+
+Write $X_{N,R}$ for the experiment truncated at radius $R$, coupled to $X_N^{\ell}$ for the full alternative. For compact spatial tests $f_i$ supported in the window, with sup norm at most one, \eqref{mismatch} and \eqref{jump} give
+\begin{align}
+  \EE\sup_{0\le t\le T}\sum_i
+         |(X_N^{i,\ell}-X_{N,R}^i)(t)(f_i)|
+   &\le C N^{-4}\sum_{|z|\ge NR}e^{-c|z|/N}
+     \le C'e^{-c'R}.                                          \label{outside}
+\end{align}
+Indeed each changed label can cost at most $N^{-2}$ if the carrier ever visits the window. The sum bounds even the local total variation distance uniformly in time.
+
+For infinite configurations first telescope over finitely many changed sites. The infinite systems and the removal of the cutoff are justified as in [M], Section 2.1. For fixed $N,T$, summability of expected carrier hits under an exhaustion follows already from \eqref{jump} with the uniformly bounded first moments. It gives local stabilization and agreement between any two fixed exhaustions. The same holds when removing a finite boundary on both systems in the comparison. Pass by Fatou's lemma. These arguments use the actual common instructions. A separate coupling constructed independently for each time would not give \eqref{outside}.
+
+\head{Conclusion for paths}
+Apply \eqref{outside} on successive windows and finite lists of test functions, then use a summable metric on the countable lists. The compact experiments converge by Section 10, and their limits converge by Section 6. The converging-together argument now gives convergence in law of the full paths, jointly with the centered initial tests. The coupling argument of Section 11 gives the joint statement.
+\topic{means}{13. Means, limits and a special case}
+For a compact smooth spatial test of either species at fixed $t>0$ the means of the perturbed counts are bounded uniformly in $N$. Compare to the reference by \eqref{outside} with all sites changed and use the reference density bound (1) of [M].
+
+There is also a uniform bound on the variances. Use independent site inputs, storing each possible reaction clock at the starting site of the $A$ label as in [M], Section 2.1. For the contribution of a site $z$ to the variance bound by deletion, the squared change has expectation at most
+\[
+    C N^{-4}\EE_{\mu_{N,z}}J^2 e^{-c|z|/N}.
+\]
+Indeed apply Cauchy--Schwarz over $J$ single-label changes and \eqref{jump} conditionally on the initial counts. This bound sums uniformly, without using translation invariance of the perturbed array. The count tests are square integrable for fixed $N$ by domination by the independent free paths from the initial sites, using the second moments and displacement tails. The variance bound follows by independent-coordinate martingale differences. Uniform integrability now proves convergence of first moments.
+
+\head{Convergence and inverse transfer}
+Every subsequence has a further subsequence on which the reference paths converge and the profiles have a weak-star limit. By Sections 9--12 the limiting perturbed law is obtained by \eqref{definition}. If the perturbed laws converge, Section 7 gives the same reference law and the same profile in all such extractions. This proves the converse and the bijection of Theorem 1. \sq
+
+\head{Fair signs}
+Take $\mu\{\xi=1\}=\mu\{\xi=-1\}=1/2$, with one particle per site. The probabilities $(1-\delta_N)/2$ for $A$ and $(1+\delta_N)/2$ for $B$ correspond exactly to
+\[
+           \ell_{N,z}=-N^2\delta_N\,\xi,\qquad h_N=-N^2\delta_N .
+\]
+If $N^2\delta_N\to\theta$ is finite, the limit uses $\T_{-\theta}$. In particular the assertion on the first page is for this common fair-sign reference law. The equivalence allows any fixed finite $\theta$, of either sign. It does not cover a diverging scaled bias.
+
+\topic{simultaneous}{14. All biases on a bounded interval for signs}
+There is a joint version of the fair-sign statement. At each site take one uniform random number on $[0,1]$ and choose $A$ when it is less than $(1-\theta/N^2)/2$, otherwise $B$. Use common instructions for all $\theta\in[-H,H]$ and large $N$. The density paths of $A$ decrease with $\theta$ and those of $B$ increase, as measures at every time, in the version described below. Indeed remove one $A$ and insert one $B$ per changed site, using the order in [M], Section 2.1.
+
+On a bounded observation window take the two extreme biases. In comparing systems at different biases one may always use the monotone finite-volume versions first. At a fixed parameter the infinite-volume version is the almost sure limit. Intersect the full-measure sets for rational biases and the two endpoints. Extend from rationals by one-sided monotone limits. This convention agrees almost surely with the original process at each prescribed real parameter. Indeed the expected uniform-in-time local difference between two ordered parameters is at most $C_{T,L}|\theta-\theta'|$ in the scaled measures by \eqref{jump}, since the probability of a change at each site equals $|\theta-\theta'|/(2N^2)$. This argument also supplies a path version by uniform approximation from a sufficiently fast sequence for each fixed parameter.
+
+\head{Uniform comparison}
+On a reference convergent subsequence all fixed finite parameter lists converge jointly to $\T_{-\theta}U$ by the common initial noise argument. The limits have a version continuous in $\theta$ for the local path topology, by \eqref{local} on countably many parameters and completion. A deterministic grid of mesh $\eta$ brackets the finite-$N$ fields between its neighboring values for each nonnegative test. The maximum grid increment on a fixed time strip and a fixed finite list of such tests converges in law to the corresponding maximum in the continuous limiting family. It is bounded there by $C\eta$ by \eqref{local}. Decompose signed tests into differences of nonnegative tests. Thus interpolation on finer deterministic grids approximates the original observations uniformly in parameter and time in the iterated limit, first $N\to\infty$ and then $\eta\to0$.
+
+This gives simultaneous convergence in the sense of finite grids with vanishing uniform interpolation error. No continuity in the parameter is required of the unmodified microscopic step functions.
+\topic{relative}{15. Relative bounds for the unperturbed difference}
+We turn to Theorem 2. Normalize by the endpoint $T$ to work on $(0,1]$, replacing the fields by $T U_i(Tt,\sqrt T\,x)$ and the profile by $T h(\sqrt T\,x)$. In this normalization $d_1$ of the difference equals its former $d_T$. Also use the units of [S]. Put $d=\min D_i$, $K=\max D_i/d$, $x_{\rm old}=\sqrt d\,x$ and multiply densities by $k$. Put the faster species first. This gives reaction coefficient one and diffusivities $K,1$, changing the profile by a fixed spatial rescaling and a factor $\pm k$. The noise strength is $\sigma=k\sqrt v/d$ and the profile now has bound $kH$. We write $h$ for the new profile and
+\[
+              l=\|h\|_\infty,\qquad D_0=d_1(Z).
+\]
+All constants in these units may depend on $H$ and the fixed model. It suffices to take $D_0>0$. At equal diffusivities the reference uniqueness in [M] already gives the result, so assume $K>1$ in the relative argument.
+
+\head{Input from [S]}
+For $0<r\le1$, $z\in\R^4$, $Q=[r/2,r]\times B(z,R\sqrt r)$ and all finite $p\ge2$,
+\begin{equation}
+          \big\|\sup_Q |Z|\big\|_p\le C_{p,R}D_0 r^{-1-\rho}.
+                                                                  \label{relative}
+\end{equation}
+One may include any fixed derivatives with extra $r^{-1}$ per time derivative and $r^{-1/2}$ per space derivative. This is [S], Sections 14--18, with reference scale $1/2$, as used in [F], Section 5. The weighted norm there is bounded by $C D_0$ by stationarity. All rescalings in the present application are within the uniform bounds of Section 4.
+
+In the shifted fields, define $c^h=(a_1^h+a_2^h)/2$, $e^h=(b_1^h+b_2^h)/2$, $n^h=c^h+e^h$ and $m^h=(a_1^h b_1^h+a_2^h b_2^h)/2$. Use $c,e$ without superscript in the unshifted fields. These averages satisfy
+\begin{equation}
+      L_K c^h=L_1 e^h=-m^h,\qquad 0\le m^h\le2c^h e^h .         \label{avg}
+\end{equation}
+The bound follows on expanding the cross-products. We need no spatial stationarity for the shifted fields.
+
+\topic{linear}{16. A linear bound for one translated map}
+For each component of $V_i=U_i^h-U_i$,
+\begin{equation}
+       \big\|\sup_Q |V_i|\big\|_p\le C_{p,R,H}\,l .              \label{one}
+\end{equation}
+Here and subsequently one may use a fixed enlarged cylinder inside positive times. The derivative form has the same extra powers as \eqref{relative}.
+
+\head{Proof}
+Pass to scale $r$ and center $z$ and multiply the fields by $r$. The new profile is bounded by $rl$. Estimate \eqref{local} gives a deterministic $L^1$ bound $C_R rl$ on every fixed enlarged space-time cylinder. The difference solves a linear parabolic system there with constant diagonal principal part and coefficients given by the corresponding averages of the two environments. The coefficients and each fixed derivative have all local supremum moments by Section 6.
+
+We recall why a local $L^1$ bound suffices with polynomial dependence on these coefficients. For nested cylinders with fixed bounded sizes and spatial gap $\eta$, time gap $\eta^2$ at the lower end, interior estimates give
+\[
+       \|V\|_{C^k(\text{inner})}\le C\eta^{-m}P\,\|V\|_{L^2(\text{outer})},
+\]
+where $P\ge1$ is a polynomial in finitely many coefficient suprema on a common enlargement. As in [S], Section 18, the cutoff energy inequality gains a spatial derivative in $L^2$ and the current derivative in spatial $L^2$ uniformly in time. Differentiate the system in space, repeat on nested cylinders, use spatial Sobolev embedding and express time derivatives by the system. Cutoff derivatives cost powers of the gap.
+
+For the supremum, interpolate the last $L^2$ norm between $L^1$ and a supremum and use Young's inequality. On successive cylinders increasing to a fixed enlargement, with gaps proportional to $2^{-j}$, this bounds the inner supremum by $\alpha$ times the next supremum plus $C_\alpha 2^{2mj}P^2$ times the common $L^1$ bound. Choose $\alpha 2^{2m}<1$ and iterate. The last supremum is bounded on the common enlargement. For derivatives use the $L^2$ estimate again. Taking moments and returning to the original scale gives \eqref{one}. \sq
+\topic{source}{17. The equation for the four fields}
+Use the original density signs to write $Z=(A,B)$ and $W_*=(A_*,B_*)=Z^h-Z$. This notation for the four-field difference is separate from the white noise $W$. Direct subtraction gives
+\begin{equation}
+       L_K A_*=L_1 B_*=-e^h A_*-c^h B_*-S,\qquad
+                      S=(e^h-e)A+(c^h-c)B .                    \label{four}
+\end{equation}
+Each factor of $S$ is controlled separately. The common reaction coefficient is essential to this decomposition with the homogeneous part using the true shifted average rates.
+
+\head{Costs}
+For any $\gamma>0$, all finite $p\ge2$ and spatial and temporal Lebesgue norms on $(0,1)\times\R^4$,
+\begin{equation}
+     \left\|\|e^{-\gamma |x|} S/n^h\|_{L^2}\right\|_p
+                           \le C_{p,\gamma,H} l D_0 .            \label{force}
+\end{equation}
+Indeed the probability norm of $S(t,x)/n^h(t,x)$ is at most $C l D_0 t^{-\rho}$ uniformly in space by \eqref{negative}, \eqref{relative}, \eqref{one} and H\"older. Square integrability at time zero uses $2\rho<1$. Apply Minkowski in $L^{p/2}$. On fixed compact positive cylinders all fixed derivatives of $S$ have supremum norms bounded in $L^p(\PP)$ by $C l D_0$ by the derivative versions of the estimates.
+
+\head{Entrance information}
+For every smooth compact $\varphi$, \eqref{tracechange} gives
+\begin{equation}
+  |(A_*-B_*)(s)(\varphi)|\le C_\varphi s l,\qquad
+       \sup_x\|W_*(s,x)\|_p\le C_{p,H}l,\qquad 0<s\le1 .        \label{initial}
+\end{equation}
+The second estimate uses \eqref{one} for the two individual maps. It is an absolute bound. It need not contain the relative factor $D_0$, since we shall use it only in a boundary term that tends to zero. The first estimate uses that both maps receive exactly the same bias.
+
+\topic{adjoint}{18. The weighted switching adjoint}
+Write $\mathcal D=\diag(K,1)$. Take a smooth vector test $f$ supported in $(1/2,1)\times B(0,2)$. For the signed vector $(A_*,-B_*)$ solve the adjoint on $[s,1]$,
+\begin{equation}
+   -H_t=\mathcal D\Delta H+(-e^h,c^h)^{\mathsf T}g+f,\qquad
+                     g=H_1-H_2,\qquad H(1)=0 .
+                                                                 \label{adj}
+\end{equation}
+The integrated switching representation is valid on each positive strip. The position bound gives $|H(t,x)|\le C_f e^{-c|x|^2}$ down to zero. For some $\gamma>0$ depending only on $K$,
+\begin{equation}
+   \|e^{\gamma|x|} n^h g\|_{L^2}
+        +\|H_t\|_{L^2}+\|\Delta H\|_{L^2}\le C_K\|f\|_{L^2},      \label{weighted}
+\end{equation}
+where all space-time norms can run from zero to one.
+
+\head{Proof on a positive strip}
+Abbreviate $c^h,e^h,n^h,m^h$ by $c,e,n,m$ within this proof. As in [R], Sections 7--7.1, set $\delta=K-1$. Use \eqref{avg} and integrate spatially to get
+\begin{align*}
+ -\tfrac12\frac{\dd}{\dd t}\int n g^2
+     ={}&-\int(Kc+e)|\nabla g|^2-\int(n^2-m)g^2\\
+        &+\delta\int g(e\Delta H_1+c\Delta H_2)+\int n g(f_1-f_2).
+\end{align*}
+Pair the two heat equations with $-D_i\Delta H_i$, now $D_i=K,1$, and integrate on the strip. Dropping the initial gradient terms gives
+\[
+  \|K\Delta H_1\|_2\le\|eg\|_2+\|f_1\|_2,\qquad
+  \langle cg,\Delta H_2\rangle\le\|f_2\|_2^2/4
+\]
+in space-time norms. The second bound keeps the sign of the term $-\|\Delta H_2\|_2^2$. Use
+\[
+           n^2-m-\delta e^2/K\ge c^2+e^2/K\ge n^2/(K+1).
+\]
+After integration and absorption this gives $\|ng\|_2\le C_K\|f\|_2$ uniformly in $s$.
+\topic{boundary}{19. A common adjoint value at zero}
+The heat equations and the same pairing bound both $\Delta H$ and $H_t$ in $L^2$ by $C_K\|f\|_2$. The norms of $H,\nabla H$ have the same bound by integration in time from the terminal zero and spatial interpolation. To include a weight, apply the unweighted estimate to $\tilde H=e^{\zeta\cdot x}H$. Its forcing is
+\[
+        e^{\zeta\cdot x}f+
+        \mathcal D(-2\zeta\cdot\nabla+|\zeta|^2)\tilde H .
+\]
+The added terms are absorbed for $|\zeta|$ small depending only on $K$. Use both signs of each coordinate direction. This proves \eqref{weighted} on every positive strip and then on the full interval. These integrations can first be made with cutoffs. On a positive strip the reaction forcing applied to $H$ has Gaussian tails by polynomial growth of the rates. The heat formula bounds the gradient with any fixed exponential weight using its integrable time singularity, and the heat pairing applied after multiplication by the weight then bounds second derivatives. This justifies cutoff removal. \sq
+
+\head{State independence at the entrance}
+By \eqref{weighted} the vector $H(s)$ converges as $s\downarrow0$ in spatial $L^2$, with deterministic error at most $C_K\sqrt s\|f\|_{L^2}$. The two limiting components are equal. To see this, fix a spatial ball $B$ and use \eqref{negative} and Cauchy--Schwarz,
+\[
+  \EE\int_{r/2}^r\int_B |g|
+   \le \|n^h g\|_{L^2(\PP\times\dd t\times\dd x)}
+          \left(\EE\int_{r/2}^r\int_B(n^h)^{-2}\right)^{1/2}
+   \le C_{B,H,f}\, r^{3/2}.
+\]
+The average divided by $r$ tends to zero. Strong convergence to the limit identifies the two values on each ball. Denote the common value by $H_0$. It satisfies the same Gaussian spatial tail bound. This proof works for the shifted averaged environment even when the profile is nonconstant.
+
+The entrance argument uses the exact $L^2$ time control of both adjoint components. A merely bounded displacement estimate alone would not identify their values at time zero for an arbitrary switching environment.
+\topic{duality}{20. Removing the initial term}
+For $s<1/2$, testing \eqref{four} in signed coordinates against \eqref{adj} yields
+\begin{equation}
+ \int(f_1 A_*-f_2 B_*)=
+       \int\big(H_1(s)A_*(s)-H_2(s)B_*(s)\big)
+                  -\int_s^1\!\int g S.                         \label{duality}
+\end{equation}
+The first integral on the left is over space and time. The boundary term is spatial. The estimates of Section 19 and polynomial growth justify integration by parts.
+
+We claim that the boundary term vanishes in probability $L^1$. Outside a large ball the expected absolute cost is uniformly small by \eqref{initial} and the Gaussian spatial bound on $H$. Inside use a smooth cutoff and replace both components of $H(s)$ by $H_0$, at a cost tending to zero by \eqref{weighted}, \eqref{initial} and Cauchy--Schwarz. Approximate the cutoff times $H_0$ in $L^2(\PP\times\dd x)$ by a finite sum of bounded random variables times deterministic smooth compact tests on a fixed enlargement. By the second bound in \eqref{initial} the error is uniformly small. Each approximating term tends to zero by the first bound in \eqref{initial}. This proves the claim without assuming independence of the adjoint and the difference.
+
+\head{Relative bound}
+The source integral is absolutely convergent almost surely by \eqref{force} and \eqref{weighted}. Take $s\downarrow0$ in \eqref{duality} to get almost surely
+\[
+      \left|\int(f_1 A_*-f_2 B_*)\right|
+       \le C_K\|f\|_{L^2}\|e^{-\gamma|x|}S/n^h\|_{L^2}.
+\]
+Use a countable dense set of smooth tests and duality, then take probability moments. Thus
+\begin{equation}
+    \left\|\|W_*\|_{L^2([1/2,1]\times B(0,2))}\right\|_p
+                              \le C_{p,H} l D_0 .               \label{wstar}
+\end{equation}
+The same estimate holds about every center with the same constants. No assumption on the support or variation scale of the deterministic bias was used.
+
+\topic{finishrelative}{21. A bound relative to the history at every scale}
+By the inhomogeneous interior estimate for \eqref{four}, \eqref{wstar} and Section 17,
+\[
+                \sup_z\|W_*(1,z)\|_2\le C_H l D_0 .
+\]
+For detail, use the spatially differentiated cutoff energy inequalities as in Section 16, now also bounding a source term at each fixed order by the squared norms of the source derivatives and the unknown through that order. The required moments of the coefficient polynomials are uniform. Apply H\"older to \eqref{wstar} and the uniform source derivative estimates. No estimate of the adjoint at a spatial point is needed.
+
+Apply this result again with endpoint $t\le1$ in the current units. The new bias bound is $t l$, and the unperturbed history distance in those coordinates is $d_t(Z)\le t^{-\rho}D_0$. Hence
+\[
+            t\sup_z\|W_*(t,z)\|_2
+                           \le C_H t l\,d_t(Z)\le C_H t^{1-\rho} lD_0 .
+\]
+Returning to physical units proves the first bound of \eqref{stability}, hence the upper bound of the second.
+
+\head{Lower bound for arbitrary fixed $H$}
+Choose a fixed $\alpha\in(0,1)$ so small that $C_H\alpha H\le1/2$ in the first bound of \eqref{stability}. We have
+\[
+   d_T(Z^h)\ge\alpha^\rho d_{\alpha T}(Z^h)
+                      \ge\tfrac12\alpha^\rho d_{\alpha T}(Z).
+\]
+The unshifted comparison $d_T(Z)\le C_\alpha d_{\alpha T}(Z)$ follows from [F], Section 10. In brief, the earlier portion is controlled directly by the weight. On $[\alpha T,T]$ the expectation of $|A|+|B|$ is nonincreasing by the Kato inequality and spatial stationarity. Its fourth probability moment norm after multiplying by $T$ is at most $C_\alpha d_T(Z)$ there by \eqref{relative}. Interpolate with weights $1/3,2/3$ between $L^1,L^4$ and absorb, obtaining the comparison. This proves the lower bound, after enlarging $C_H$. \sq
+
+If $d_T(Z)=0$ at any positive $T$, positive-strip uniqueness and continuity give agreement everywhere. Otherwise division in \eqref{stability} is legitimate at every endpoint.
+\topic{patterns}{22. Two families of scalar observations}
+Use the fixed species $i$ and $f$ in Theorem 3. Write
+\[
+       J(U)=U_i(1)(f),\qquad \chi(s)=\cos s+\sin s .
+\]
+Let $\mathcal E$ be the countable family of finite unions of bounded half-open boxes with rational endpoints, including the empty set. For a fixed $c>0$ consider either family of real expectations
+\begin{equation}
+ \begin{aligned}
+    M_E(U)&=\EE J(\T_{c\one_E}U),\\
+    B_E(U)&=\EE[J(U)\,\chi(c\sqrt v\,W(\one_E))],
+                   \qquad E\in\mathcal E .
+ \end{aligned}                                                     \label{obs}
+\end{equation}
+A single observation on one of these lists is the expectation of $J(U)$ against a fixed square integrable function of $W$. For $M_E$ use the Gaussian density in \eqref{weight} with $h^R=c\one_E$. In particular the same functional is meaningful and linear on any square integrable terminal random variable.
+
+\head{Two separation facts}
+We shall prove that each list of Gaussian weights has dense real linear span in $L^2(\PP)$ on the white noise. Further, after allowing all smaller scales a finite part of either list suffices to control the history distance. The latter assertion uses the relative strong compactness of [F], which requires both true switching derivatives. The density of the Gaussian weights alone is insufficient for a finite reduction.
+
+\head{Why the same tilt can be used}
+For the scores in Theorem 3, $\EE_\mu G=0$ and $\EE_\mu\xi G=1$. Thus $G$ is bounded and the limiting profile for pattern $E$ is $c\one_E$. Each experiment perturbs the initial law at finitely many sites for each fixed $N$. In the fair-sign model $G=\xi$, so the perturbation simply increases the probability of an initial $A$ by $c/(2N^2)$ on the selected sites. Either species can be chosen for the final observation. For general $\mu$ the score changes probabilities on its existing support. It does not add particles with otherwise impossible counts.
+
+\topic{density}{23. Density of the two lists of Gaussian weights}
+For every compactly supported $q$ with $0\le q\le1$ there are $E_n\in\mathcal E$ in a fixed bounded region such that $\one_{E_n}\rightharpoonup q$ weakly in spatial $L^2$. Partition a containing rational box into fine rational subboxes. In each use a rational cut in the first coordinate filling the prescribed average fraction up to a uniformly vanishing error. Test first on approximation by functions constant on the subboxes and then use density.
+
+\head{Shifted means}
+Suppose $Y\in L^2(\PP)$ on $W$ is orthogonal to the weights defining $M_E$ for every $E$. Then
+\[
+        \EE[Y e^{d W(q)-d^2\|q\|_{L^2}^2/2}]=0,\qquad d=c/\sqrt v .
+\]
+Indeed the exponential weights of the indicators are bounded in probability $L^2$ by boundedness of the supports. Their pairing with an exponential of any finite Gaussian linear test converges by the Gaussian characteristic function. The span of the characteristic functions of all such tests is dense by finite-dimensional Fourier uniqueness and conditioning. Thus the displayed identity holds. For arbitrary finitely many such nonnegative $q_i$, use $q=\sum t_i q_i$ with small positive $t_i$. The identity is entire in the parameters by Gaussian exponential integrability, with the square continued bilinearly. It continues to imaginary arguments, so orthogonality holds for all characteristic functions. Consequently $Y=0$.
+
+\head{Balanced measurements}
+For the weights defining $B_E$ use $d=c\sqrt v$. The weak probability $L^2$ limit of $\chi(d W(\one_{E_n}))$ is
+\[
+        e^{-d^2(\int q-\int q^2)/2}\ \chi(d W(q)).
+\]
+Test against Gaussian characteristic functions as above, using $\|\one_{E_n}\|_{L^2}^2\to\int q$. The extra positive factor is important. Orthogonality therefore holds with the $\chi(d W(q))$ themselves. Use sums $q=\sum t_i q_i$ as before and continue to arbitrary real $t_i$. Taking sums and differences at opposite arguments separates the cosine and sine parts. This again implies $Y=0$. \sq
+\topic{probe}{24. A finite list controlling an entire history}
+Use $\rt_r U(t,x;W)=r U(rt,\sqrt r\,x;S_{1/r}W)$ with $S_rW(x)=rW(\sqrt r\,x)$ as in [F]. For either choice $O_E=M_E$ or $O_E=B_E$, there are a finite subset $\mathcal E_0\subset\mathcal E$ and $C<\infty$ for which
+\begin{equation}
+ \begin{aligned}
+    C^{-1}d_1(U-V)&\le
+        \sup_{0<r\le1}r^\rho \max_{E\in\mathcal E_0}
+                 |O_E(\rt_r U)-O_E(\rt_r V)|\\
+                    &\le C d_1(U-V) .
+ \end{aligned}                                                     \label{control}
+\end{equation}
+This holds for balanced candidate maps and all their smaller rescalings. Enlarging the list gives a common choice for the two alternatives, with adjusted constants. The upper bound follows from stationarity, Cauchy--Schwarz with the finitely many Gaussian weights and the definition of $d_1$.
+
+\head{Proof of the lower bound}
+Suppose no finite list suffices. Take the first $n$ patterns of an enumeration and pairs with positive distance and vanishing ratio of the middle expression to the distance. As in [F], Section 17, rescale each pair by an $s\le1$ on which the supremum defining $d_1$ over $[s/2,s]$ is at least half the previous distance. The new distance lies between $s^{-\rho}/2$ and $s^{-\rho}$ times the old one. Thus the new ratio is at most twice the old ratio.
+
+Divide the new differences by their new distances. By the relative compactness of [F], Sections 5--10, pass to a limit $Z=(A,B)$ in probability $L^2$ locally smoothly on positive strips up to time one, on the original white noise. Extract the corresponding individual environments at the same time. The limit has nonzero size on $[1/2,1]$. It is stationary jointly with $W$, has all fixed local moments, and solves
+\[
+           L_{D_A} A=L_{D_B} B=-k(e A+c_0 B),
+\]
+where $c_0,e$ are the limiting arithmetic mean fields, strictly positive by the charge trace. Unit changes in [F] only multiply distances by fixed constants. The limiting pair and the linear equation are retained also if the dividing distances tend to zero.
+
+\topic{recover}{25. Recovering both species from the one test}
+For fixed $0<r\le1$ each observed difference after division tends to zero. By strong convergence, the variable
+\[
+     J(\rt_r Z)=r\int f(x)\, Z_i(r,\sqrt r\,x;S_{1/r}W)\dd x
+\]
+is orthogonal to all the weights of the chosen list type, since each fixed pattern is eventually included. Section 23 gives $J(\rt_r Z)=0$ almost surely. Stationarity gives this equality at every translated test, first on countable dense sets and then by continuity.
+
+\head{The spatial multiplier}
+For clarity, for a field measurable in the white noise and commuting with translations, the spectrum of its centered part is absolutely continuous. Indeed expand its value at the origin in Wiener chaoses. In order $m\ge1$, translation multiplies the Fourier kernel by a phase with frequency $\xi_1+\cdots+\xi_m$. Thus the spectral measure in that order is the pushforward of the squared kernel times Lebesgue measure, with the chaos normalization factor. It is absolutely continuous by Fubini. The countable sum is still absolutely continuous. The only possible atom is the squared mean at zero.
+
+The nonzero compact test $f$ has real analytic Fourier transform with zero set of Lebesgue measure zero, and $\widehat f(0)>0$. Hence $Z_i(r)$ vanishes. Use countably many times and continuity. The linear equation in Section 24 and positivity of the other coefficient then force the second component to vanish too. This contradicts the retained size, proving \eqref{control}. \sq
+
+\head{An experiment requiring no change of initial law}
+For the balanced system define the real scalar
+\begin{equation}
+      \EE\!\left[X_N^i(1)(f)\,
+        \chi\left(c N^{-2}\sum_{z/N\in E_j}\xi_z\right)\right] .
+                                                               \label{balanced}
+\end{equation}
+Convergence for the finitely many patterns selected with $B_E$ is equivalent to balanced path convergence. The same patterns may be used in \eqref{exp} after taking a finite union of the two lists. In \eqref{balanced} the trigonometric factor is bounded, so neither exponential moments of the initial counts nor their moments beyond order two are needed.
+\topic{balancedproof}{26. Returning to the unscaled experiments}
+We now use a property specific to a fixed balanced particle initialization. Whenever $U$ is a subsequential limit for that problem and $r>0$ is fixed, $\rt_r U$ is another subsequential limit of the very same problem. Indeed if the scales realizing $U$ are $N$, take $N'$ with $N'/N\to\sqrt r$. With unchanged particle law one has, for $q=N'/N$,
+\[
+        X_{N'}^i(t)(f)=q^{-2}X_N^i(q^2t)(f(\cdot/q)).
+\]
+The same relation applies to the initial charge. In dimension four this is exactly the transformation of densities and white noise used in $\rt_r$. Pass to the joint limit using path continuity and tightness of masses on compact sets. The measurability of the maps identifies the transformed map. This argument uses only closure of the family under rescaling. An individual limit need not be self-similar.
+
+\head{Proof of Theorem 3}
+Along any convergent reference subsequence the finitely many means \eqref{exp} converge to $M_{E_j}(U)$ by Theorem 1. For \eqref{balanced} the limits are $B_{E_j}(U)$ by the joint initial charge convergence, Section 10 for indicators, and uniform integrability of the count tests. Hence reference convergence implies all these scalar convergences.
+
+Conversely suppose the finitely many numbers of one of the two types converge. Any two limits $U,V$ then have equal corresponding observations. For every $0<r\le1$ the two histories $\rt_r U,\rt_r V$ are also limits, so those observations agree there too. The right-hand observation in \eqref{control} is therefore zero. The two histories agree at all positive times up to one, and positive-strip uniqueness gives agreement at later times. By tightness the full reference path law converges. This proves both versions. \sq
+
+\head{What is fixed}
+Only the initial patterns vary across the experiments in \eqref{exp}. The statement applies to an arbitrarily prescribed nonzero nonnegative compact smooth spatial test of one species. It does not require values on a continuum of times at each finite $N$. It uses convergence along the full sequence of $N$ for those finitely many tests at time one. This last point is what gives observations at every smaller scale of the limiting histories.
+
+\topic{limits}{27. Interpretation and limits}
+\head{A consequence for oscillating changes}
+Two score arrays satisfying \eqref{law} with the same weak limiting profile have asymptotically identical field paths in probability under the coupling of Section 11, even if the reference sequence has no known unique limit. Indeed from every subsequence choose a further subsequence on which the reference paths converge. The joint field limit on that subsequence is concentrated on equal paths by Theorem 1. This gives convergence of the path distance to zero in probability. The same conclusion holds whenever the difference of the two profiles converges weak-star to zero, by extracting a common limiting profile on further subsequences.
+
+For example one can choose $G$ as in Theorem 3 and alternate the signs of a fixed bounded tilt on successive lattice planes. The weak profile is then zero by pairing adjacent planes on smooth compact tests. The resulting experiment agrees asymptotically with the reference in the stated coupling. The two arrays need not be close in total variation on the entire initial lattice.
+
+\head{Why a large constant bias does not remove the entrance question}
+Theorem 2 applies to every fixed constant profile. For a nonzero difference, its weighted history distance on $(0,T]$ has the same leading asymptotic size after this change as $T\downarrow0$. In particular a fixed finite bias cannot by itself eliminate ambiguity in the entrance. This says nothing about a joint limit in which the bias diverges as the endpoint shrinks without a bound on their product.
+
+\head{Remaining question}
+To get path convergence at an unresolved pair of parameters, it now suffices to establish convergence of the one-species means for the finitely many local experiments or of the quantities in \eqref{balanced}. This is an existence statement for a finite list. Neither its cardinality nor the patterns are computed here. Agreement of an unperturbed mean alone is not the hypothesis of the criterion.
+
+No result in this paper asserts that every continuum solution of the equations with a distributional trace is a particle limit, that convergence at one noise strength gives convergence at all strengths, or that the observables in the criterion are universal across different balanced reference laws.
+\topic{sources}{28. Sources and finite checks}
+All particle conclusions are subject to the inputs specified in Section 4. The following mathematical preprints and working supplements require independent review.
+
+[M]\quad \href{https://doi.org/10.5281/zenodo.25628189}{Density asymptotics for two-species annihilation with unequal diffusivities, v3}. Section 2.1, Theorems 7 and 9, (10), (40), (U2)--(U5). The source includes the original
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/main.tex}{carrier construction},
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/critical.tex}{critical tightness} and
+\href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/influence.tex}{measurability proof}.
+
+[B]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Critical-Bands.tex}{Critical entrance energies from relative locality}, first page on the fixed-ratio scope.
+
+[D]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/a04f9774e4620673a41185b5db0be1b38ea98525/research/2026-12-28/dyadic/Dyadic-Damping.tex}{Damping across scales at critical annihilation}, Sections 4--8. The lower tail argument of our Section 8 is used only for Theorem 2.
+
+[R]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Relative-Locality.tex}{Relative locality for every finite diffusivity ratio}, Sections 7--7.1 for the two signs in the adjoint comparison.
+
+[S]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/9b73d7ceec7fb5cefac335fc04c43355223bfb0f/research/2026-12-28/sharp-energy/Sharp-Energy.tex}{A sharp negative Sobolev identity for critical annihilation}, Sections 14--18 for moments relative to the difference.
+
+[F]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/d1200e3d36b9442e430649dcc923dfe8d88b762c/research/2026-12-28/snapshots/Finite-Snapshots.tex}{Finite observations for critical annihilation}, Sections 5--10. The relative strong compactness in Section 24 is the substantive input for reducing to finitely many experiments. Theorem 1 does not depend on this input.
+
+\head{Verification}
+With Python 3.10 or later run \texttt{python -I -B verify\_bias.py}. The standard-library checks include the score projection, likelihood and coupling formulas on finite laws, the four-field source, adjoint signs, scaling powers and the residual Gaussian factor for oscillating patterns. They do not verify the analytical compactness, infinite-volume passage, Gaussian separation or the existence of the finite list of probes.
+\end{document}

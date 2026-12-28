@@ -56,6 +56,10 @@ In four dimensions at each fixed ratio K > 1, two local trial pairs with a commo
 
 Under the stated particle inputs at each fixed finite contrast, convergence of the paths is equivalent to convergence of finitely many bounded Laplace expectations. All tests can use one positive time and any one prescribed open ball. A second comparison uses a fixed finite list at dyadic times and is Lipschitz in both directions for histories of equal bias. Existence of the list does not establish convergence of its entries. Working paper for mathematical review.
 
+**[Initial bias and one-species observations](2026-12-28/bias/Bias-Transfer.pdf)** · [中文与复算](2026-12-28/bias/README.md)
+
+For a fixed balanced initialization in four dimensions, the specified bounded relative perturbations transfer limiting histories reversibly. Full path convergence reduces to the convergence of the same one-species mean at the same time under finitely many spatial patterns. There is also a version using only weighted balanced data. The tests are existential. Their convergence for unrestricted contrast and intensity remains open. Working paper for mathematical review.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
