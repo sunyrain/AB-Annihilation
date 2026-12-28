@@ -7,6 +7,10 @@ Department of Chemical Engineering, Tsinghua University · 25 December 2026 · A
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
+**28 December 2026 · [Fourier–Hermite projection and a crossing estimate](research/2026-12-28/AB-projection-addendum.pdf)** · [中文增补](research/2026-12-28/三维有限对比增补.md) · [Proof scope and interval checks](research/2026-12-28/README.md)
+
+In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.
+
 **Version 3 · [Heat-potential spectrum and finite-contrast comparison](research/2026-12-25/AB-heat-potential-addendum.pdf)** · [Proof scope and executable checks](research/2026-12-25/README.md) · [Zenodo v3](https://doi.org/10.5281/zenodo.25628189) · [Earlier v2](https://doi.org/10.5281/zenodo.25314881)
 
 Theorem 14 of the main paper now cites the separate addendum for the wider range. In dimension three the normalized amplitude exceeds the Lee–Cardy prediction by more than $r^2/200$ for $0<|r|\le1/100$ and by more than $r^2/1000$ for $1/100<|r|\le1/75$. The addendum also identifies the spectrum of the heat-potential operator and derives exact norm formulas in dimensions one to three.

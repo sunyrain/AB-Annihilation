@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Three-dimensional finite contrast · 28 December 2026
+
+[A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
+
+The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
+
 ## Version 3 addendum · 25 December 2026
 
 [The heat-potential spectrum and a wider contrast gap](2026-12-25/AB-heat-potential-addendum.pdf) · [Source](2026-12-25/AB-heat-potential-addendum.tex) · [Numerical checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628189)

@@ -1,0 +1,15 @@
+Direct ellipse error [6.10714640921e-18 +/- 4.21e-30]
+Elliptic quadrature error [4.3636654198716e-93 +/- 2.82e-107] < [1.0000000000000e-88 +/- 3e-106]
+Direct I 1 [0.750000000000 +/- 1.03e-15]
+Direct I 2 [0.788266310552 +/- 1.97e-13]
+Direct I 3 [0.809511440767 +/- 4.44e-13]
+Direct I 4 [0.824899907813 +/- 6.02e-14]
+Mixed n m k, physical, projected, absolute discrepancy, bound 2 1 1 [-0.0296414932410 +/- 1.02e-14] [-0.0296414932410 +/- 1.39e-14] [+/- 6.94e-15] [0.00114057032791 +/- 1.64e-15]
+Mixed n m k, physical, projected, absolute discrepancy, bound 2 3 1 [0.0175976883390 +/- 3.30e-14] [0.0175976883390 +/- 3.17e-14] [+/- 1.33e-15] [0.000672281281797 +/- 8.97e-17]
+Mixed n m k, physical, projected, absolute discrepancy, bound 2 3 2 [-0.00487605909435 +/- 3.84e-15] [-0.00487648073649 +/- 3.71e-15] [4.2164214e-7 +/- 2.80e-15] [0.000672281281797 +/- 8.97e-17]
+Mixed n m k, physical, projected, absolute discrepancy, bound 4 3 1 [-0.00405904678219 +/- 6.51e-16] [-0.00405904678190 +/- 3.58e-15] [2.87e-13 +/- 8.97e-16] [0.000248687471210 +/- 2.25e-16]
+Mixed n m k, physical, projected, absolute discrepancy, bound 4 3 2 [0.00136594042422 +/- 4.71e-15] [0.00136595821458 +/- 3.03e-15] [1.779036e-8 +/- 1.68e-15] [0.000248687471210 +/- 2.25e-16]
+Mixed n m k, physical, projected, absolute discrepancy, bound 4 3 3 [0.00051397827579 +/- 3.75e-15] [0.000514193690387 +/- 4.09e-16] [2.1541459e-7 +/- 4.69e-15] [0.000248687471210 +/- 2.25e-16]
+PASS on 625 sign entries from integer polynomials.
+Failed uncorrected degree-one density ratio at x=1/20 [1.00124765788 +/- 3.11e-12]
+PASS independent low-order physical-time checks in 7.1 s

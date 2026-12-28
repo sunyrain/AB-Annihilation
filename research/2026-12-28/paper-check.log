@@ -1,0 +1,17 @@
+PASS on PDF page boxes, author, review status, dependencies, command and disclosure.
+English manuscript, TeX and PDF share 85 distinct long decimal values.
+PASS on 70 directed comparisons against the printed Arb intervals and all 12 projection rows.
+PASS n 100 with prior rectangle 946327/50000000 without 839277/50000000
+PASS n 75 with prior rectangle 1969813/112500000 without 3457901/225000000
+PASS n 57 with prior rectangle 25139359/1624500000 without 43322609/3249000000
+PASS n 50 with prior rectangle 708267/50000000 without 601217/50000000
+PASS n 40 with prior rectangle 448887/40000000 without 363247/40000000
+PASS n 32 with prior rectangle 898911/128000000 without 624863/128000000
+PASS n 30 with prior rectangle 247231/45000000 without 75443/22500000
+PASS n 28 with prior rectangle 28753/7840000 without 299189/196000000
+PASS n 27 with prior rectangle 1907033/729000000 without 86561/182250000
+PASS n 26 with prior rectangle 19659/13520000 without -232183/338000000
+PASS n 25 with prior rectangle 103/625000 without -9881/5000000
+PASS n 24 with prior rectangle -45811/36000000 without -122887/36000000
+PASS on all 108 endpoint-table entries in both manuscripts, TeX and extracted PDF against the saved log.
+This reporting check does not prove the mathematics or recompute the integral rows.
