@@ -11,6 +11,8 @@ Department of Chemical Engineering, Tsinghua University · 25 December 2026 · A
 
 In three dimensions a working addendum by Jiangjie Qiu extends the strict comparison with Lee–Cardy to diffusion-rate ratios up to $13/12$ for unequal diffusivities. With the finite mixed integral of v2, the normalized excess is greater than $0.00016\,r^2$ for $0<|r|\le1/25$. A separate estimate bypasses that numerical input and gives more than $0.00047\,r^2$ for $0<|r|\le1/27$. Both use the particle limit and Gaussian comparison from the earlier papers. Independent mathematical review is pending.
 
+The [companion slope paper](research/2026-12-28/response/AB-slope-windows.pdf) gives strict increase of the normalized amplitude for $0\le r\le1/500$ and of its excess over Lee–Cardy for $0\le r\le1/4500$ using the v2 finite mixed integral. The larger interval $0<|r|\le1/25$ concerns the sign of the excess. [中文证明和核算](research/2026-12-28/response/README.md)
+
 **Version 3 · [Heat-potential spectrum and finite-contrast comparison](research/2026-12-25/AB-heat-potential-addendum.pdf)** · [Proof scope and executable checks](research/2026-12-25/README.md) · [Zenodo v3](https://doi.org/10.5281/zenodo.25628189) · [Earlier v2](https://doi.org/10.5281/zenodo.25314881)
 
 Theorem 14 of the main paper now cites the separate addendum for the wider range. In dimension three the normalized amplitude exceeds the Lee–Cardy prediction by more than $r^2/200$ for $0<|r|\le1/100$ and by more than $r^2/1000$ for $1/100<|r|\le1/75$. The addendum also identifies the spectrum of the heat-potential operator and derives exact norm formulas in dimensions one to three.

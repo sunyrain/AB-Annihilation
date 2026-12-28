@@ -1,0 +1,576 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{154659}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Finite intervals of increasing three-dimensional annihilation amplitude and Lee-Cardy excess},
+ pdfauthor={Jiangjie Qiu},
+ pdfsubject={Working note, 28 December 2026. Pending independent review. CC BY 4.0.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Finite intervals of increasing amplitude and Lee--Cardy excess}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .7pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\linespread{1.035}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\LC}{R_{\mathrm{LC}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dif}{\,\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tagh}[1]{\par\medskip\noindent\textit{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Finite intervals of increasing three-dimensional\\[3pt]
+annihilation amplitude and Lee--Cardy excess\par}
+\vspace{6pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 28 December 2026\quad$\cdot$\quad
+ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small\itshape Separate working note\quad$\cdot$\quad
+ Awaiting independent mathematical review\par}
+\end{center}
+
+\begingroup\small\noindent\textbf{Abstract.}\enspace
+A lower bound at the origin alone does not control increments of a density
+amplitude at nearby unequal diffusivities. We use the sign of the actual
+nonlinear field as a supporting multiplier and estimate its derivative with
+the multiplier frozen. A weighted estimate for missed sign changes and
+concentration of a heat potential in a Gaussian band yield explicit intervals
+of strict increase. The proof applies to secants without assuming that the
+nonlinear field has no atom at zero.\par\endgroup
+
+\section{Statement and dependencies}
+Use the balanced three-dimensional model of \cite[Theorem 1]{Q}. The initial
+count pairs are iid over sites of $\mathbb Z^3$, with arbitrary dependence
+within each pair, zero mean charge and positive charge variance. Assume finite
+second moment of the total count after any time-zero cancellation. Jump rates
+per nearest neighbor are $D_A,D_B>0$. Opposite particles react at a fixed
+positive rate per pair at the same site or annihilate instantly. With
+$\bar D=(D_A+D_B)/2$ write
+\[
+ r=\frac{D_A-D_B}{D_A+D_B},\quad
+ R(r)=\frac{c_3(D_A,D_B)}{c_3(\bar D,\bar D)},\quad
+ \LC(r)=\sqrt{\frac{4(2-\sqrt{1+r}-\sqrt{1-r})}{r^2}}.
+\]
+Both ratios are one at zero and are even. Put $G=R-\LC$.
+Assume the particle limit and normalization in \cite{Q}, the multiplier
+comparison and operator bounds in \cite{H}, and the Gaussian input bounds
+listed in \S2 from the separate projection paper \cite{P}.
+
+\tagh{Theorem.}
+For $0\le s<t$, we have the following bounds.
+\[
+\begin{aligned}
+ R(t)-R(s)&>.015(t^2-s^2) && (t\le1/500),\\
+ G(t)-G(s)&>.0014(t^2-s^2) && (t\le1/5000).
+\end{aligned}
+\tag{1}
+\]
+Neither row uses the earlier mixed rectangle of \cite[Appendix C]{Q}. With that
+additional numerical input one also has
+\[
+ G(t)-G(s)>.0019(t^2-s^2)\qquad(t\le1/4500).
+ \tag{2}
+\]
+The estimates are uniform in the lower endpoint $s$. The previous
+qualitative local slope argument in the subcritical response draft \cite{R}
+is not required here. We do not infer a derivative sign on the larger
+interval of positive values from \cite{P}.
+
+\section{Gaussian inputs}
+Let $X$ be the value at $(1,0)$ of $(8\pi)^{3/4}e^{t\Delta}\dot W$ for
+spatial white noise $\dot W$. Then $X$ is standard normal. Put
+$S=\sgn X$ and $\mu=\sqrt{2/\pi}$. The lift of $f$ is
+$f_s(y)=s^{-3/4} f(\dot W_{s,y})$ with
+$\dot W_{s,y}(h)=\dot W(s^{-3/4}h((\cdot-y)/\sqrt s))$. Set
+\[
+ T f=\left.\Delta\int_0^1 e^{(1-s)\Delta}f_s\dif s\right|_0,\quad
+ J=I+2T,\qquad q=\norm T=3/\sqrt 8,\qquad\norm J=\sqrt2.
+\]
+These operators preserve homogeneous Wiener degrees $\Pi_n$.
+We use $L^2$ norms. Arguments in parentheses denote substitution for $X$
+at fixed independent orthogonal noise. Write
+\[
+ Y=T|X|,\quad V=Y+|X|,\quad Y_*=V(0),\quad
+ P=(I+T^*)S,\qquad B=\ip P{SY}/\mu .
+\]
+For the two alternatives in (1) and (2), respectively, use
+\[
+ B\ge B_-=-.066157\qquad\text{or}\qquad B\ge B_-=-.064016 .
+\]
+All of the following rounded inputs come from \cite[\S\S4--5, 9]{P},
+independently of the earlier mixed rectangle:
+\[
+ \begin{array}{ll}
+ \norm Y\le y=.57610,&\norm P\le p=.42386,\quad \E SP\ge s_*=.20424,\\
+ \norm{Y_*}\le\alpha=\sqrt{2A_+},\quad A_+=.245027,
+       &\E Y_*\ge .83811\mu,\\
+ \norm{P(0)}\le p_0=.80009,&\norm{\partial_X V(0)}\le v_1=.80968,\\
+ \norm{\partial_X P}\le d_P=1.16677,&\norm{\partial_X^2 V}\le d_{XX}=1.11688,\\
+ \norm{D_GV}\le d_V=.52320,&
+ \norm{T^*S}\le p_*=\sqrt{1+p^2-2s_*}.
+ \end{array}
+\]
+Here $D_G$ is the full Gaussian gradient. There exists a variable $Z$ in the
+orthogonal noise, even under its negation, $0\le Z\le M=3/2$, with
+\[
+ \norm{Y_*-Z}\le e=.064906,\qquad
+ |\E(Y_*-Z)|\le e_m=.000416,\qquad
+ \E ZY_*-\E Z^2/2\ge\gamma=.242264 .
+ \tag{3}
+\]
+Only these inequalities on $Z$ are needed. The finite lower bounds on
+$\norm{\Pi_{\le i} SY}$ appear in \S4.
+
+\section{A supporting branch at the true sign}
+For $0<r\le1/450$ write $u=X+rT|u|$, $\mu R=\E|u|$, and take
+$\sigma=\sgn u$ with either fixed choice of sign at zero. Set
+\[
+ \delta=\sigma-S,\qquad \cC=\{\delta\ne0\},\qquad
+ U=(u-X)/r,\quad D=(|u|-|X|)/r,\quad E=U-Y .
+\]
+In particular $U=T|u|$, $E=rTD$. For fixed $\sigma$ define
+$f_\sigma(b)=\mu^{-1}\ip{\sigma}{(I-bT\sigma)^{-1}X}$, with a sign on
+the right of an operator denoting multiplication. The comparison in
+\cite[\S5]{H} gives $R(b)\ge f_\sigma(b)$, with equality at $b=r$.
+Let $W=(I-rT\sigma)^{-1}U$. Differentiating only the analytic branch gives
+\[
+ \mu f_\sigma'(r)=\ip{\sigma}W
+ =\ip{\delta}Y+r\ip{T^*\sigma}{D+\sigma W}.
+ \tag{4}
+\]
+This follows from $W=Y+rTD+rT\sigma W$ and $\E SY=0$.
+With $w=y/(1-qr)$, $w'=w/(1-qr)$ and $\eta=r q w$ we have
+\[
+ \norm D\le\norm U\le w,\qquad \norm E\le\eta,\qquad \norm W\le w'.
+\]
+The prime on $w'$ labels a bound. It does not signify differentiation.
+
+\tagh{Contact errors.}
+Pointwise,
+\[
+ |D-SY|\le |E|+2\ind_{\cC}|Y|,\qquad
+ |\sigma W-SY|\le |W-Y|+2\ind_{\cC}|Y|.
+ \tag{5}
+\]
+For the first inequality, off $\cC$ we have $D=\sigma U$.
+On $\cC$ put $x=|X|/r$, $a=\sigma Y$, $b=\sigma E$, so $a+b\ge x$ and
+$D-SY=b+2(a-x)$. If $a<x$ its absolute value is at most $|b|$.
+If $a\ge x$ use $|a-x|\le|a|$. Also
+$\norm E+\norm{W-Y}\le\lambda_*=rq(2w+w')$.
+Since $\ip{T^*S}{SY}=\mu B$ by $\E Y=0$, the second term of (4)
+has main part $2r\mu B$. We will bound the error by localizing the
+sign change and $T(SY)$ on small intervals in $X$.
+
+\section{Estimates on a Gaussian band}
+For $\cB_a=\{|X|\le a\}$, set
+\[
+ H(a)=\sqrt{\mu a}\left(a\sqrt{(1+v_1^2)/3}
+          +d_{XX}a^{3/2}/\sqrt{12\mu}\right).
+\]
+Then
+\[
+ \norm{\ind_{\cB_a}(Y-Y_*)}\le H(a).
+ \tag{6}
+\]
+Indeed at fixed $g$, write
+$Y(g)=Y_*+gV_1-|g|+D_2(g)$, where $V_1=\partial_XV(0)$ is odd in
+the orthogonal noise. With $b_g=\exp(-g^2/2)$ the one-dimensional
+Sobolev estimates of \cite[(10)]{P} give
+\[
+ \norm{\sqrt{b_g}D_2(g)}\le d_{XX}|g|^{3/2}/\sqrt{3\mu},\quad
+ \norm{\sqrt{b_g}(P(g)-P(0))}\le d_P\sqrt{|g|/\mu}.
+ \tag{7}
+\]
+For example, using the integral Taylor remainder and Cauchy, the first
+bound follows from $\int_0^{|g|}x^2\dif x=|g|^3/3$ and a bound
+$d_{XX}^2/\mu$ on the weighted second-derivative integral over either
+half-line by reflection. Integrating (7) and the linear part by Minkowski
+gives (6), using $\E V_1=0$.
+
+\subsection{A small-band bound for the heat potential}
+We require $\norm{\ind_{\cB_a} T(SY)}\le T_a$. To specify $T_a$, begin
+with the following input bounds $L_i\le\norm{\Pi_{\le i} SY}$ from
+\cite[\S9]{P}:
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$i$ & 1 & 3 & 5 & 7 & 11 & 15\\
+$L_i$ & .37776 & .44923 & .47587 & .49065 & .50732 & .51686\\
+\midrule
+$i$ & 23 & 31 & 47 & 63 & 95 & 127\\
+$L_i$ & .52786 & .53428 & .54176 & .54616 & .55133 & .55439\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these cutoffs use $t_i=y^2-L_i^2$ as an upper bound on
+$\norm{\Pi_{>i}SY}^2$. Add the cutoffs $i=2^j-1$, $9\le j\le26$, and
+for them take, with $l=(i-1)/2$,
+\[
+ t_i=\left(\frac{d_V}{\sqrt{i+2}}+
+         \frac{\mu\alpha}{[\pi(l+1/2)]^{1/4}}\right)^2 .
+ \tag{8}
+\]
+To prove (8), write $SY=SV-X$. In odd degree $n=2k+1>i$ use the
+half-line Hermite integration by parts from \cite[\S7]{P}, now applied
+to $V$ itself. If $\nu=(d,\nu')$ denotes normalized Hermite indices
+with first coordinate $X$ and total degree $n$, the identity is
+\[
+ n(SV)_\nu=\sum_{\nu_j>0}\sqrt{\nu_j}(S\partial_j V)_{\nu-e_j}
+             +\mu\sqrt d\,h_{d-1}(0)(Y_*)_{\nu'} .
+\]
+Here $h_j=\mathrm{He}_j/\sqrt{j!}$ and the boundary term vanishes for
+$d=0$. Divide by $n$. By Cauchy and Parseval the regular vectors have
+sum of squares weighted by $n$ at most $d_V^2$. For the jump,
+$h_{2k}(0)^2=b_k=4^{-k}\binom{2k}k$ and $(2k+1)b_k$ increases. Thus
+the squared jump at $n$ is at most $\mu^2\alpha^2 b_k/n$.
+Sum using $b_k\le1/\sqrt{\pi k}$ and the midpoint integral from
+$l+1/2$. This proves (8).
+
+For a unit vector $F$ supported on $\cB_a$, the upper bound for
+$\norm{\Pi_{\le i} F}^2$ is
+\[
+ c_i(a)=\min(1,\mu a e^{a^2/2}(2l+1)b_l),\qquad l=(i-1)/2 .
+\]
+For the large cutoffs replace $b_l$ by $1/\sqrt{\pi l}$. In fact, by
+duality it suffices to restrict a unit polynomial of total degree at most
+$i$ to the band. Use Cauchy in its Hermite expansion in $X$, then
+$e^{-x^2}(h_{2k}(x)^2+h_{2k+1}(x)^2)\le b_k$ and
+$\sum_{k=0}^l b_k=(2l+1)b_l$. The first inequality follows by differentiating
+the left side, whose derivative is $-2xe^{-x^2}h_{2k+1}(x)^2$.
+
+Choose any nonincreasing positive weights $w_i$ on successive blocks of
+orders ending at these cutoffs, including a last weight $w_\infty$.
+Write $w_{i+}$ for the following weight, and $w_1$ for the first. Set
+\[
+ \begin{split}
+ H_a'&=\min\left(y,\sqrt{\left[\frac{y^2}{w_1}
+        +\sum_i t_i\left(\frac1{w_{i+}}-\frac1{w_i}\right)\right]
+       \left[w_\infty+\sum_i c_i(a)(w_i-w_{i+})\right]}\right),\\
+ T_a&=\min\left(qy,\frac{H_a'}{\sqrt2}+
+                  \frac{\alpha\sqrt{\mu a}+H(a)}2\right).
+ \end{split}
+ \tag{9}
+\]
+Weighted Cauchy on $\ip F{J(SY)}$, with weights $w_i$ on $F$ and
+their reciprocals on $SY$, and summation by parts yield
+$\norm{\ind_{\cB_a}J(SY)}\le\sqrt2 H_a'$. Use
+$T=(J-I)/2$ and (6) to obtain the assertion for $T_a$.
+The accompanying program prints the positive integer weights it uses.
+Only their monotonicity and the evaluated bound matter.
+
+
+\section{Probability and moments of a sign change}
+
+\subsection{Probabilities and reflection}
+For $h=4$ write $\cC_o=\cC\cap\{|X|>hr\}$. Reflect all noise,
+and denote the reflection of an event by a superscript $-$. Define
+$d(a,b)=1-a-b-r$ and
+\[
+ \begin{aligned}
+ P_c&=\frac{\mu r\alpha}{d(a,b)}
+      +\left(\frac{2r d_V}{a}\right)^2+
+      \frac{3\mu}{2}\left(\frac{2(r\eta/b)^2}{\mu}\right)^{1/3},
+ && (a,b)=(.12,.1),\\
+ P_o&=\frac{\mu r e^2}{4d(a,b)(h d(a,b)-M)}
+       +\left(\frac{2r d_V}{a}\right)^2+
+       \left(\frac{\eta}{bh}\right)^2,
+ && (a,b)=(.195,.1),\\
+ P_b&=\frac{3\mu}{2}\left(\frac{2(r\eta)^2}{\mu}\right)^{1/3},
+ &P_{bo}&=(\eta/h)^2 .
+ \end{aligned}
+ \tag{10}
+\]
+Then $\Prob(\cC)\le P_c$, $\Prob(\cC_o)\le P_o$,
+$\Prob(\cC\cap\cC^-)\le P_b$ and
+$\Prob(\cC_o\cap\cC_o^-)\le P_{bo}$.
+
+Indeed $\cC$ implies $|X|\le r|U|$. By the integral of the derivative
+along $tX$, $0<t<1$, we have
+\[
+ \norm{(V(X)-Y_*)/X}\le
+ \int_0^1\norm{\partial_XV(tX)}\dif t\le 2 d_V .
+\]
+The second inequality uses the Gaussian change of variables and the
+density ratio bound $1/t$ on the squared norm. Outside the two exceptional
+sets $r|V(X)-Y_*|\ge a|X|$ and $r|E|\ge b|X|$ a crossing requires
+$d(a,b)|X|\le r|Y_*|$. The first exceptional probability is bounded by
+Chebyshev. For the second minimize $\mu u+(r\eta/b)^2/u^2$ over $u>0$,
+or on the outer set use $(\eta/(bh))^2$. The remaining probability uses
+independence of $Y_*$ and $X$. On the outer set it is at most
+\[
+ \frac{\mu r}{d(a,b)}\E (|Y_*|-h d(a,b))_+
+ \le\frac{\mu r e^2}{4d(a,b)(h d(a,b)-M)} ,
+\]
+since $(v-H)_+\le(v-M)_+^2/[4(H-M)]$ for $H>M$, and
+$(|Y_*|-M)_+\le|Y_*-Z|$. For simultaneous crossings after reflection,
+$Y$ is unchanged while $X$ changes sign, so
+$2|X|\le r(|E|+|E^-|)$. Apply the same minimized estimate and its
+outer version to $(|E|+|E^-|)/2$.
+
+\subsection{An explicit high moment}
+For use outside a wider band put $m=52$, $z=43$ and $s_0=2/3$. A uniform
+bound on the $48$th norm of $Y$ is $K(47!!)^{1/48}$, where
+\[
+ \begin{aligned}
+ K={}&\frac{2(3/2)^{3/2}e^{-3/2}}{\Gamma(3/2)}
+      \,2\big(\operatorname{arctanh}(s_0^{1/4})+\arctan(s_0^{1/4})\big)\\
+   &+\frac{7e^{-3/2}-1/2}{\Gamma(3/2)}
+      \,2\sqrt{1-s_0}\big(1+(s_0^{-5/4}-1)/3\big)<5.808.
+ \end{aligned}
+ \tag{11}
+\]
+In the integral defining $Y$ use the heat kernel at duration $1-s$.
+The radial variable $\theta=|x|^2/(4(1-s))$ has gamma law of shape $3/2$
+and rate one. The Laplacian multiplier is $(\theta-3/2)/(1-s)$.
+For $s\le s_0$ use the Gaussian norm of the input,
+$s^{-3/4}(47!!)^{1/48}$. For $s>s_0$ subtract the field at spatial
+zero before taking the norm. The Lipschitz bound of the absolute value
+and the heat covariance give an extra factor at most
+$\sqrt{(1-s)\theta/s}$ since $2(1-e^{-|x|^2/(8s)})\le |x|^2/(4s)$.
+The two coefficients in (11) are $\E|\theta-3/2|$ and
+$\E|\theta-3/2|\sqrt\theta$, respectively. Integrate
+$s^{-3/4}/(1-s)$ exactly, and bound $s^{-5/4}$ by its chord on
+$[s_0,1]$ before integrating against $(1-s)^{-1/2}$. Minkowski gives (11).
+The double factorial $47!!$ is the product of all positive odd integers
+through 47.
+
+Consequently $\norm{\ind_{\{|Y|>z\}}Y}\le L_z
+=z(K/z)^{24}\sqrt{47!!}<.000064$. On $\cC$ outside $\cB_{mr}$, if
+$|Y|\le z$ then $|E|>m-z$. Hence
+\[
+ \norm{\ind_{\cC\setminus\cB_{mr}}Y}\le O_*=L_z+\eta z/(m-z).
+ \tag{12}
+\]
+
+\subsection{Crossing moments in the wider band}
+Write $x=|X|/r$. Use the 208 subintervals $[u,v]$ of length $1/4$ in
+$[0,m]$. On each set $a=rv$ and put
+\[
+ \begin{aligned}
+ g&=\sqrt{1+p_0^2}+d_P\sqrt{a/\mu},\qquad L_a=d_{XX}a^{3/2}/\sqrt{3\mu},\\
+ f&=\begin{cases}
+ \alpha+L_a,&u<2,\\[2pt]
+ \displaystyle\frac u{u-M}
+   \left(\sqrt{e^2+2e_m a+(1+v_1^2)a^2}+L_a\right),&u\ge2 .
+ \end{cases}
+ \end{aligned}
+\]
+The resulting bounds are
+\[
+ \begin{split}
+ Y_c&=\left(\mu r\sum f^2/4\right)^{1/2}+3\eta+O_*,\\
+ P_c'&=\mu r\sum f g/4+3\eta\sqrt{\mu mr}\,\max g+p_*O_*,\\
+ \norm{\ind_{\cC}Y}&\le Y_c,\qquad
+ \E[\ind_{\cC}|P-S|\,|Y|]\le P_c' .
+ \end{split}
+ \tag{13}
+\]
+In fact at fixed $X$ in this interval, $\norm{\sqrt{b_X}(P-S)}\le g$
+by (7) and $\E P(0)=0$. For $u<2$ the weighted conditional norm of
+$Y$ is at most $f$ by (7), since the squared norm of the linear
+approximation at $X$ is bounded by
+$\alpha^2-2|X|\E Y_*+(1+v_1^2)|X|^2\le\alpha^2$.
+For $u\ge2$ a crossing implies $x\le |Y|+|E|$, so
+\[
+ \ind_{\cC}|Y|\le\frac u{u-M}|Y-Z|+3|E|.
+\]
+Use $|Y|\le |Y-Z|+M$ on the event and $M/(u-M)\le3$.
+The first term has weighted conditional norm at most $f$ by (3), (7)
+and the orthogonality of $V_1$ to $Y_*-Z$ and constants.
+Integrate with the normal density, use Cauchy for the product, and
+apply (12). This proves (13).
+
+\section{The leading term in the slope}
+
+Set $\tau=17/8$, $a=\tau r$, $k=\tau^2/(6(\tau-M))$, and
+\[
+ \begin{split}
+ \xi&=H(a)/\sqrt2+r\big(T_a/\sqrt2+q(\eta+2Y_c)\big),\\
+ L&=T_{hr}+q(\eta+2Y_c),\\
+ E_0&=(k-1)e^2+a^2 A_+
+        +\frac{2\sqrt{\mu r\alpha/2}\,H(a)}{\sqrt2\,\mu r},\\
+ E_1&=3\left(\frac{2\xi^2}{\mu r}\frac{\alpha^3}{9}\right)^{1/3},\\
+ E_2&=3\left(\frac{rL^2}{4\mu}\right)^{2/3}
+             +\frac{\eta^2}{2h\mu r}.
+ \end{split}
+ \tag{14}
+\]
+We claim
+\[
+ \ip{\delta}Y/(\mu r)\ge 2\gamma-E_0-E_1-E_2 .
+ \tag{15}
+\]
+
+\tagh{The desired crossings.}
+Write $v=|Y_*|$ and
+$\mathcal A=\{XY_*<0,\ |X|/r<\min(\tau,v)\}$. On $\mathcal A$,
+\[
+ \delta Y\ge 2v-2v\ind_{\cC^c}-2|Y-Y_*| .
+\]
+The ideal first term, after expectation and normalization by $\mu r$, is
+at least $\E[v\min(v,\tau)]-a^2 A_+$ by the Gaussian density lower bound
+$e^{-a^2/2}\ge1-a^2/2$ and $\E v^2\le2A_+$. For $v\ge0$,
+$v(v-\tau)_+\le k(v-M)_+^2$ by maximizing the quotient on $v>\tau$.
+Therefore, using (3),
+\[
+ \E[v\min(v,\tau)]\ge \E v^2-k\E|Y_*-Z|^2
+ \ge 2\gamma-(k-1)e^2 .
+\]
+Reflection of all the noise keeps $Y_*$ fixed and changes the sign of
+$X$. Thus $\mathcal A$ and its reflection are disjoint in $\cB_a$.
+Every even or odd random variable in $L^2$ has norm there at most
+$1/\sqrt2$ times its norm on $\cB_a$. As $\Prob(\mathcal A)\le\mu r\alpha/2$,
+the last term in the pointwise lower bound costs at most the last term
+of $E_0$ by (6).
+
+\tagh{Missed crossings.}
+We have $\norm{\ind_{\mathcal A}(U-Y_*)}\le\xi$. Indeed (5) bounds
+$\norm{D-SY}$ by $\eta+2Y_c$. Use $U-Y_*=Y-Y_*+rT(SY)+rT(D-SY)$,
+(6), (9), and the reflection gain just shown for the first two terms.
+If $\mathcal A$ occurs but $\cC$ does not, then
+$|U-Y_*|\ge v-|X|/r$. For any $b>0$,
+\[
+ \E[\ind_{\mathcal A\setminus\cC}v]
+ \le b\xi^2+\frac{\mu r}2\E\int_0^v (v-b(v-x)^2)_+\dif x
+ \le b\xi^2+\frac{\mu r\alpha^{3/2}}{3\sqrt b}.
+\]
+The positive part integral is bounded by extending the difference
+variable to the whole positive half-line, and $\E v^{3/2}\le\alpha^{3/2}$.
+Multiply by $2/(\mu r)$ and minimize in $b$ to obtain $E_1$.
+
+\tagh{Unfavorable crossings outside the target.}
+If $\delta Y<0$, then $|E|\ge |Y|+|X|/r$. On $\cB_{hr}$ we have
+$\norm{\ind_{\cB_{hr}} E}\le rL$ by (5) and (9). For $b>0$,
+\[
+ \sup_{v\ge0}(v-b(v+x)^2)_+=(1/(4b)-x)_+\qquad (x\ge0).
+\]
+Thus after normalization the negative part on this band costs at most
+$2b rL^2/\mu+1/(16b^2)$ by integrating in $x=|X|/r$. Minimization gives
+the first term of $E_2$. On its complement $4h|Y|\le |E|^2$ in the
+unfavorable case, yielding the last term. Paying for all unfavorable
+crossings also covers those outside the target, proving (15).
+
+\section{Remaining products and endpoint computation}
+The second term in (4) uses $T^*\sigma=T^*S+T^*\delta$. Define
+\[
+ \begin{split}
+ E_3&=(4P_c'+p_*\lambda_*)/\mu,\\
+ E_4&=\frac4\mu\left(\sqrt{(P_c+P_b)/2}\,T_{hr}
+                    +\sqrt{(P_o+P_{bo})/2}\,q y\right),\\
+ E_5&=2q\sqrt{P_c}(4Y_c+\lambda_*)/\mu.
+ \end{split}
+ \tag{16}
+\]
+By (5) the error in the pairing against $T^* S=P-S$, after division by
+$\mu$, is at most $E_3$ using (13). The term
+$2\ip{\delta}{T(SY)}/\mu$ has modulus at most $E_4$.
+Indeed $T(SY)$ is odd, so only the odd part
+$-S(\ind_\cC+\ind_{\cC^-})$ of $\delta$ matters. Its squared norm is
+at most $2(P_c+P_b)$ and its squared norm outside $\cB_{hr}$ at most
+$2(P_o+P_{bo})$ by (10). Use (9) on the band. Finally
+$\norm\delta\le2\sqrt{P_c}$ gives $E_5$ for the pairing against the
+residual of (5). Combining these estimates with (4) and (15) gives
+\[
+ \boxed{\displaystyle
+ \frac{f_\sigma'(r)}{r}\ge 2(\gamma+B_-)-\sum_{i=0}^5 E_i .}
+ \tag{17}
+\]
+The baseline is $.352214$ independently of the old rectangle, or
+$.356496$ with it. By the binomial series for $\LC^2$, its coefficient
+of $r^2$ is $5/16$, and all higher coefficients are positive and bounded
+by $21/128$. Since $\LC\ge1$,
+\[
+ \frac{\LC'(r)}r\le\frac5{16}+
+       \frac{21}{128}\big((1-r^2)^{-2}-1\big).
+ \tag{18}
+\]
+
+All bounds on the right of (14), (16) and (18) are nondecreasing in
+$r\le1/450$ when the weights of (9) are fixed at the right endpoint.
+In particular $H(\tau r)/r^{3/2}$, $\xi/r$ and $\eta/r$ are nondecreasing,
+so the displayed divisions by $r$ do not create an exception. All
+denominators in (10) are positive there. The rows below round each cost
+up in millionths at $r=1/n$ and are valid down to zero. The last two
+columns bound $f_\sigma'(r)/r$ from below with and without the old
+rectangle, respectively.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $E_0$ & $E_1$ & $E_2$ & $E_3$ & $E_4$ & $E_5$ & sum & with & without\\
+\midrule
+10000 &1055&10869&115&4579&3566&1123&21307&335189&330907\\
+5000  &1250&16995&271&9069&6852&2375&36812&319684&315402\\
+4500  &1293&18192&309&10089&7576&2666&40125&316371&312089\\
+4000  &1347&19633&357&11376&8478&3035&44226&312270&307988\\
+2000  &1839&30816&845&23585&16538&6610&80233&276263&271981\\
+1000  &2830&48764&2025&52109&32494&15036&153258&203238&198956\\
+500   &4838&79045&5062&130982&64220&37681&321828&34668&30386\\
+450   &5288&85436&5866&153143&71264&43967&364964&$-8468$&$-12750$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation (18) is below $.312501$ up to $1/1000$ and below $.312502$
+up to $1/450$. At $1/5000$ the direct column exceeds the first bound by
+$.002901$ after rounding. At $1/4500$ the old-rectangle column exceeds
+it by $.003870$. At $1/500$ the direct column exceeds $.030$.
+
+\tagh{Passing to secants.}
+The equation for $u$ and $q|r|<1$ imply local Lipschitz continuity
+in $L^2$, by subtracting the equations and absorbing the Lipschitz term.
+Thus $R$ is absolutely continuous on the interval, and at every point
+of differentiability in its interior, $R'=f_\sigma'$ because $R-f_\sigma$
+has a minimum there. Integrating the almost-everywhere bounds just proved
+yields (1)--(2). In particular the lower one-sided difference quotients
+obey the corresponding bounds wherever their side lies in the interval.
+No assertion about existence of the ordinary derivative at each positive
+contrast is needed. If $\Prob(u_r=0)=0$, the usual derivative exists there
+by dominated convergence on the fixed direction $W$ and the contraction
+bound. Subtract the two equations, insert $u_r+hW$ in the absolute value,
+and absorb the error $q|r+h|\|u_{r+h}-u_r-hW\|$.
+
+\tagh{Scope and reproducibility.}
+The lower bounds fail to certify increase of $G$ at $1/4000$ and of $R$
+at $1/450$. Neither failure implies a reversal. Run
+\texttt{python -B slope\_certificate.py} with python-flint 0.9.0 for the
+192-bit Arb checks. Reconstruct the inputs with the program of \cite{P}.
+OpenAI Codex assisted with derivation, code, checks and typesetting.
+Independent review is pending.
+
+\begingroup\small
+\begin{thebibliography}{R}
+\setlength\itemsep{1pt}
+\bibitem[Q]{Q} J. Qiu. \emph{Density asymptotics for two-species annihilation
+with unequal diffusivities}. Version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.25314881}{doi:10.5281/zenodo.25314881}.
+\bibitem[H]{H} J. Qiu. \emph{The heat-potential spectrum and a wider contrast
+gap in two-species annihilation}. Version 3 addendum, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25628189}{doi:10.5281/zenodo.25628189}.
+\bibitem[P]{P} J. Qiu. \emph{A common Fourier--Hermite projection and a crossing
+estimate for three-dimensional two-species annihilation}. Companion working
+addendum, 28 December 2026.
+\bibitem[R]{R} J. Qiu.
+\href{https://github.com/sunyrain/AB-Annihilation/blob/afd8caa560e4490561cbdc5d93c7cb3f6918a8c1/research/Subcritical-Response.tex}{Subcritical response working draft}, \S9. See the qualitative slope estimate (21).
+\end{thebibliography}
+\endgroup
+\end{document}

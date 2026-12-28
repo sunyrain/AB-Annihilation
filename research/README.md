@@ -8,6 +8,10 @@
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
 
+[Strict growth of the amplitude and the excess](2026-12-28/response/AB-slope-windows.pdf) · [Source](2026-12-28/response/AB-slope-windows.tex) · [中文导读与区间核算](2026-12-28/response/README.md)
+
+For $0\le s<t$ the lower bound on the amplitude increment is $.015(t^2-s^2)$ through $1/500$. For the excess $G=R-R_{\mathrm{LC}}$ the increment exceeds $.0014(t^2-s^2)$ through $1/5000$, or $.0019(t^2-s^2)$ through $1/4500$ with the v2 finite mixed integral. These are secant bounds. The proof needs differentiability only almost everywhere.
+
 ## Version 3 addendum · 25 December 2026
 
 [The heat-potential spectrum and a wider contrast gap](2026-12-25/AB-heat-potential-addendum.pdf) · [Source](2026-12-25/AB-heat-potential-addendum.tex) · [Numerical checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628189)

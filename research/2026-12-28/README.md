@@ -6,6 +6,8 @@
 - [English preprint PDF](AB-projection-addendum.pdf) · [LaTeX source](AB-projection-addendum.tex) · [English Markdown](Finite-Contrast.md)
 - [全链区间计算日志](certificate.log) · [物理时间独立抽核](physical.log)
 
+**局部单调性另稿**　[英文 PDF](response/AB-slope-windows.pdf) · [中文证明与复算](response/README.md)。$R$ 在 $[0,1/500]$ 上严格递增，$R-R_{\rm LC}$ 在 $[0,1/5000]$ 上严格递增，采用 v2 的混合积分数值时可延至 $1/4500$。下表列的是超额的符号与大小，未把单调性延至 $1/25$。
+
 ## 结论
 
 设 $r=(D_A-D_B)/(D_A+D_B)$，$R$ 为三维振幅与平均扩散率等速振幅之比。$\Delta=(R-R_{\rm LC})/r^2$。以下每一行都覆盖整个去零区间，包含上端点。适用前提见增补稿第一节。

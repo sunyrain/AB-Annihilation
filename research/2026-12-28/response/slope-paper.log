@@ -1,0 +1,9 @@
+PASS: 12 order cutoffs and 12 projected norms agree in code, TeX, PDF and Chinese note.
+PASS: 15 scalar constants present in code, TeX, PDF and Chinese note.
+PASS: all 27 input inequalities point outward relative to the projection certificate.
+PASS: 16 bands, 496 integer weights, 48 Arb upper roundings and 8 rational prediction bounds.
+PASS: 80 TeX and PDF table entries, 24 Chinese table bounds and all integer differences.
+PASS: R endpoint 1/500 secant coefficient .015 margin in slope millionths 386
+PASS: G endpoint 1/5000 secant coefficient .0014 margin in slope millionths 101
+PASS: G endpoint 1/4500 secant coefficient .0019 margin in slope millionths 70
+PASS: the two inconclusive nearby tests have negative lower bounds.
