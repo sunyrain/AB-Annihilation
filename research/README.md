@@ -48,6 +48,10 @@ Under the stated four-dimensional particle inputs at any fixed finite diffusivit
 
 In four dimensions, under the particle inputs of the paper, a single matching killing rate gives exactly power one. Adding any fixed positive multiple of another listed species gives a strict power gain for each finite moment at every finite diffusivity ratio. The two incoming terms vanish, leaving one scalar integral equation for the charge difference. Its positive operator has exponentially growing iterates even on centered tests with zero entrance. The last result concerns the method of iteration. Uniqueness at arbitrary ratios remains open. Working paper for mathematical review.
 
+**[Local feedback](2026-12-28/local-feedback/Local-Feedback.pdf)** · [checks](2026-12-28/local-feedback/README.md) · **[Centering at every step](2026-12-28/centered/Centered-Iteration.pdf)** · [checks](2026-12-28/centered/README.md)
+
+In four dimensions at each fixed ratio K > 1, two local trial pairs with a common charge trace and slightly different reaction rates can give exponentially large centered outputs even at finite square action. With centering at every step the block lower bound is proportional to the square root of the sum of squared amplitudes. Rates tending to one can still give a non-Cauchy series. These examples test iteration in one genuine environment. They leave uniqueness for a common reaction rate open beyond the proved range. Working papers for mathematical review.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.

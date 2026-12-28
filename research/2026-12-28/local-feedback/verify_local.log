@@ -1,0 +1,5 @@
+PASS exact: charge equation, sources, rate defect and margins 3941/15210
+PASS exact: quotient diffusion and mixed reaction cancellation
+PASS exact: spectral test powers and square-root error gain
+PASS finite: 12 orders of Laplacian cancellation on 7 sites
+PASS finite: centered pulse, weighted total 7/32 and 10 steps of refresh counts

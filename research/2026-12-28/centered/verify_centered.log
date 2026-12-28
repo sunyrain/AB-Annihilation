@@ -1,0 +1,4 @@
+PASS exact: Gaussian covariance and four-dimensional scales
+PASS exact: 16 derivative expansions and 10 discrete covariance sums
+PASS finite: Gram row tails and weighted block bounds
+PASS finite: ordinary and stepwise centered iteration through 12 steps

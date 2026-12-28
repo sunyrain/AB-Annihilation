@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Centering each iterate of the charge equation},
+pdfauthor={Jiangjie Qiu},pdfsubject={Working paper for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}Centered charge iteration}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working paper}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.40}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_centered.py}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\newcommand{\HH}{\dot H^{-1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vag}{\mathrm{vag}}
+\newcommand{\sg}{\varsigma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathbb E_{\!B}}
+\newcommand{\PB}{\mathbb P_{\!B}}
+\newcommand{\Kill}{\mathsf U}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\dt}{\partial_t}
+\newcommand{\pd}{\partial}
+\newcommand{\ct}[1]{#1^{\circ}}
+\newcommand{\fpk}{\mathcal R}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Lp}{L^p(\PP)}
+\newcommand{\Hz}{\mathcal Z}
+\newcommand{\Ome}{\Omega}
+\newcommand{\st}{\mathsf P}
+\newcommand{\Dens}{\mathcal N}
+\newcommand{\Pulse}{\mathcal G}
+\newcommand{\Cen}{\mathcal C}
+\newcommand{\Block}{\mathcal B}
+\newcommand{\tem}{\mathcal T}
+\newcommand{\HHH}{\mathfrak H}
+\newcommand{\spaceavg}{\mathcal O}
+\newcommand{\Eind}{\mathbb E_{\mathrm{ind}}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{Centering each iterate of the charge equation}{title}
+{\color{navy}\LARGE\bfseries Centering each iterate of the charge equation\par}
+{\color{sea}\large A series that fails the Cauchy criterion on a positive time strip\par}
+\vspace{3pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+In the four-dimensional annihilation problem fix one particle-limit candidate and let $\fpk$ be the positive integral operator of the charge equation in this environment. For stationary inputs put
+\[
+            \Cen F=\fpk F-\EE[\fpk F] .
+\]
+The expectation is at each time. In a comparison of particle limits, a charge difference would already have zero mean. It is therefore natural to remove the mean at every step.
+
+\head{Main result}
+For every fixed unequal positive diffusivity pair and positive finite noise strength we construct one centered input $P$ for which
+\[
+                       \sum_{m\ge1}\Cen^m P
+\]
+fails the Cauchy criterion in $L^2$ of probability and time on $[1/2,1]$ at a fixed spatial point. The input is localized at the diffusion scale, has zero initial charge trace and can have any fixed finite order of spectral vanishing. Its two components solve the charge equation exactly. They can be realized by two strictly positive pairs whose respective reaction coefficients converge uniformly to one at zero. A second choice has finite critical weighted square integral but still excludes geometric convergence.
+
+\head{Mechanism and scope}
+The earlier argument [L] produces a spatial mean and observes its effect on a later fluctuation. Here we detect a centered fluctuation directly. Local oscillatory integrals of the original white noise yield a field asymptotically independent of the environment in fixed tests. This permits a single deterministic choice across all time scales, with no extra noise in the final input.
+
+The two positive pairs need not have identical reaction rates and are not asserted to be particle limits. The all-ratio uniqueness question is left open.
+\topic{setting}{1. The centered operator}
+Fix a four-dimensional particle-limit candidate of [M], with the fixed-contrast inputs detailed in [D] and [L]. In units with reaction coefficient and slower diffusivity one,
+\[
+        L_K a=L_1 b=-ab,\qquad L_D=\partial_t-D\Delta,\qquad
+        (a-b)(0)=\sigma W+\theta,
+\]
+where $K>1$, $\sigma>0$ are finite, $\theta$ is constant and $W$ is standard spatial white noise. The smooth strictly positive fields are measurable in $W$ and spatially stationary jointly with it. Write $n=a+b$ and $\delta=K-1$. For heat propagation $\Kill_D^n$ with diffusivity $D$ and killing rate $n$, set
+\begin{equation}
+  (\fpk F)(t)=\int_0^t
+       \left[\Kill_K^n(t,r)(aF)(r)+\Kill_1^n(t,r)(bF)(r)\right]\dd r .
+                                                                  \label{renewal}
+\end{equation}
+For a stationary field write $\|F(t)\|_p=\|F(t,0)\|_{L^p(\PP)}$ and $F^\circ=F-\EE F$ with centering at each time. Thus $\Cen F=(\fpk F)^\circ$.
+
+For two candidates with the same initial charge, using their average environment, the difference of charges would satisfy $P=\fpk P$ by [D], hence $P=\Cen P$. We study the iteration in the genuine environment given by repeating one candidate twice. The construction in [L] estimates $(\fpk^m P)^\circ$. Here all intermediate means are removed as well.
+
+Use $s_j=2^{-j}$, $I_j=[s_j,2s_j]$, $j\ge4$, and the observation interval $I=[1/2,1]$. For a stationary output define
+\[
+                 \|F\|_{\HHH}^2=\int_I\EE |F(t,0)|^2\dd t .
+\]
+The inputs below vanish identically after $1/8$. Every fixed iterate has finite $\HHH$ size by Section 4.
+\topic{theorem}{2. A lower bound for sums of consecutive iterates}
+Fix $k\ge2$ an integer, $0<\tau\le1/2$ and a deterministic sequence $j^{-1}\le d_j\le1$ for $j\ge4$.
+
+\head{Theorem}
+There exist two strictly positive pairs $(a^\pm,b^\pm)$ with positive rates $q^\pm$, spatially stationary and measurable in $W$, smooth at positive times and equal to the reference pair with rates one for $t\ge1/8$, such that
+\begin{equation}
+ \begin{gathered}
+      (a^++a^-)/2=a,\quad(b^++b^-)/2=b,\quad
+              L_Ka^\pm=L_1 b^\pm=-q^\pm a^\pm b^\pm,\\
+      |a^\pm/a-1|+|b^\pm/b-1|+|q^\pm-1|
+                           \le \tau d_j \quad(t\in I_j).
+ \end{gathered}                                                  \label{pairs}
+\end{equation}
+Both charges have the original initial trace. Write $A=a^+-a^-$, $B=b^+-b^-$ and $P=A-B$. Then $\EE A=\EE B=0$, $P_t=\Delta(KA-B)$, and the locality and spectral bounds of Section 3 hold.
+
+There are constants $0<c_1<C_1$ and $c_2>0$ such that for every sufficiently large integer $N$, with
+\[
+       \mathcal M_N=\{m\in\mathbb N:c_1 N\le m\le C_1 N\},\qquad
+                \Block_N=\sum_{m\in\mathcal M_N}\Cen^m ,
+\]
+we have
+\begin{equation}
+          \boxed{\displaystyle
+            \|\Block_N P\|_{\HHH}
+               \ge c_2\tau\left(\sum_{j=N}^{2N}d_j^2\right)^{1/2}.}
+                                                                \label{block}
+\end{equation}
+The constants are independent of $\tau$ and the sequence. The input is fixed once for all $N$.
+
+For $d_j=1/\sqrt j$ the rates converge uniformly to one at zero but the right side stays bounded below by a positive constant. Hence the series fails the Cauchy criterion. For $d_j=1$ these sums grow at least like $\sqrt N$.
+\topic{locality}{3. Properties of the same input}
+For $F=A,B,P$, every integer $h\ge0$ and every spatial multi-index $\alpha$,
+\begin{equation}
+              s_j^{1+h+|\alpha|/2}
+                 |\partial_t^h\partial_x^\alpha F(t,x)|
+                             \le C_{h,\alpha}\tau d_j
+                             \qquad(t\in I_j).                  \label{size}
+\end{equation}
+When the noise outside $B(x,L\sqrt t)$ is resampled independently, $L\ge8$, the probability $L^p$ norm of the change in the corresponding scaled derivative is bounded by $C_{p,h,\alpha}\tau d_j e^{-c_*L}$, for every fixed finite $p\ge1$. Also
+\begin{equation}
+             \int_{I_j} t\|P(t)\|_2^2\dd t\ge c_3\tau^2 d_j^2. \label{relative}
+\end{equation}
+For each smooth compact spatial test $f$,
+\begin{equation}
+       \|P(t)(f)\|_{L^2(\PP)}\le
+                C_l\tau d_j t^l\|(-\Delta)^l f\|_{L^2_x},
+             \qquad 0\le l\le k,\quad t\in I_j.               \label{spectral}
+\end{equation}
+Here $l$ is an integer. For $A,B$ use $0\le l\le k-1$. Thus the spectral density of $P$ is bounded by $C\tau^2d_j^2 t^{2k}|\xi|^{4k}$, with Fourier measure $\dd\xi/(2\pi)^4$.
+
+\head{A finite integral}
+For $d_j=1/j$, \eqref{size} gives
+\[
+               \int_0^1 t\,\EE(A^2+B^2)(t,0)\dd t <\infty .
+\]
+The right side of \eqref{block} is then bounded below by $c\tau/\sqrt N$. Consequently the iterates cannot satisfy $\|\Cen^m P\|_{\HHH}\le C r^m$ for any $r<1$. This second example does not by itself show failure of convergence of the series. The square integral just displayed uses weight $t$.
+
+We give the proof next. An auxiliary independent Gaussian process is used only in taking a limit of tests at a single fixed scale. All fields in the theorem are defined using the original $W$.
+\topic{inputs}{4. Estimates used from the companion papers}
+Take the assumptions in [L], Sections 1 and 4--6. They include (40) and (U2)--(U5) in [M], before any entrance uniqueness result. All uses below are at a fixed finite diffusivity ratio.
+
+\head{Local moments}
+In coordinates $u=t/s,\ y=x/\sqrt{s}$ use
+\[
+        a_s(u,y)=s a(su,\sqrt s\,y),\quad b_s(u,y)=s b(su,\sqrt s\,y),
+          \qquad N_s=a_s+b_s .
+\]
+On fixed compact positive cylinders all fixed derivative suprema have uniformly bounded moments of every finite order for $0<s\le1/16$. The pointwise inverse moments are uniform as well. The probability $L^p$ norm of the $L^2$ change of the rescaled fields on any such cylinder is at most $C_p e^{-c_* L}$ after resampling outside distance $L\sqrt s$ from its center in original units.
+
+\head{Fixed iterates}
+For $\|F\|_{p,*}=\sup_{0<t\le1}t\|F(t)\|_p$, Section 15 of [D] gives, using H\"older with the coefficients $a,b$,
+\begin{equation}
+           \|\Cen F\|_{p,*}\le2\|\fpk |F|\|_{p,*}
+                                      \le C_p\|F\|_{q_p,*}        \label{fixed}
+\end{equation}
+for some finite $q_p$ for every finite $p\ge1$. This uses the strict incoming exponent of [D] and applies to any jointly stationary input with the indicated moments. It also holds with auxiliary independent randomness by the same path estimate.
+
+\head{Refresh counts}
+In a fixed environment use a switching motion with diffusivities $K$ and $1$, refreshed at rate $n$ into state one with probability $a/n$, otherwise state two. Keep every refresh, even one retaining its state. From $r\in I_j$ to $t\in I$, starting at any point in either state, the number $H(r,t)$ satisfies for fixed $0<c_*<C_*$,
+\begin{equation}
+   \sup_{r\in I_j,t\in I,i,x}
+        \Pr_{r,x,i}\{H(r,t)+1\notin[c_*j,C_*j]\}\longrightarrow0 . \label{counts}
+\end{equation}
+This is the averaged estimate of [L], Section 18, from the forward occupation bound of [D], Section 28. The law here includes the environment.
+\topic{cutoff}{5. A local observable with a nonzero pairing}
+We recall the construction of [L], Sections 7, 9 and 10. For $s=s_j$ there is a smooth field $G_s(u,y)$ on $1\le u\le2$, locally determined by $a_s,b_s$, with these properties uniformly in $j$.
+\begin{itemize}
+ \item Every fixed derivative and the field itself are bounded by deterministic constants. At a point where any of these values is nonzero, $a_s,b_s$ are both bounded above and bounded away from zero by deterministic constants.
+ \item Each fixed derivative is Lipschitz in the $L^1$ norm of the original rescaled fields on a fixed enlarged cylinder about the point.
+ \item For a fixed $b_*>0$,
+ \begin{equation}
+             \EE\big[N_s(u,0)(-\Delta_y)^kG_s(u,0)\big]\ge b_* .
+                                                                   \label{pairing}
+ \end{equation}
+\end{itemize}
+
+For clarity, the key pairing starts with $\EE|\nabla N_s|^2$ bounded below. Translate the initial white noise by a fixed large smooth positive bump. The signed changes of $a_s,-b_s$ are nonnegative and their sum on a large ball around the bump is bounded below by a fixed fraction of its mass times $\sigma$, by the switching displacement estimate. On a sufficiently distant translate of the ball the absolute change of $N_s$ has a much smaller upper bound. The inequality $N_s\ge a_s-b_s$, the uniform moments and the Gaussian translation formula give a fixed positive probability of a difference between the two spatial averages. This implies the gradient bound by integration along a segment. Spectral interpolation gives the bound for higher Laplacian powers paired with $N_s$.
+
+To keep the pairing one mollifies $N_s$ in space and time at a small fixed radius, inserting a cutoff before convolution. The cutoff bounds a nearby space-time integral from above and requires an earlier mass of each species bounded away from zero. The heat mean value inequality and comparison on a slightly larger ball give the margins. The cutoff can be chosen Lipschitz in the local integral norm and loses arbitrarily little in the pairing at fixed convolution radius. The full construction and constants needed for uniformity are in [L].
+\topic{carrier}{6. A localized oscillatory integral}
+Use fixed nonnegative radial smooth functions $\rho,\vartheta$ supported in the unit ball of $\R^4$, with $\|\rho\|_{L^2_x}=1$ and $\int\vartheta=1$. Let $W_s$ denote the standard rescaled noise $sW(\sqrt s\,\cdot)$. For a real frequency $L$ and coordinate $i=1,\dots,4$ set
+\[
+       Z_{s,L,i}(y)=\int e^{\mathrm i L z_i}\rho(y-z)W_s(\dd z),
+\]
+where $\mathrm i$ denotes the imaginary unit. Define
+\begin{equation}
+  B_{s,L}(y)=\frac14\sum_{i=1}^4
+                 \left(\exp(-|Z_{s,L,i}(y)|^2)
+                    -\EE\exp(-|Z_{s,L,i}(y)|^2)\right),\qquad
+              D_{s,L}=\vartheta*B_{s,L}.                        \label{osc}
+\end{equation}
+Here the convolution is in space, in the rescaled units.
+
+Translating the rescaled noise and changing variables in $Z_{s,L,i}$ introduces only a unit complex factor besides the translation. The modulus removes this factor. Thus $D_{s,L}$ is a centered stationary function of the noise, jointly stationary with the rescaled particle fields. Coordinate reflections and permutations preserve this construction. The frequency can be arbitrarily large.
+
+Every fixed derivative of $D_{s,L}$ is bounded deterministically by the spatial $L^1$ norm of the corresponding derivative of $\vartheta$. The field at $y$ and all its derivatives use only the noise within distance two of $y$. In particular the covariance is supported within distance four. These facts are uniform in $s,L$. The oscillatory integral itself is only used under the bounded function in \eqref{osc}.
+
+In what follows $s$ is held fixed while $L$ tends to infinity. No convergence statement for a growing number of iterations as $L$ varies is needed.
+\topic{independence}{7. Limit against the original noise}
+Put
+\[
+                  \kappa(y)=\int \rho(y-z)\rho(-z)\dd z .
+\]
+In finite-dimensional distributions, for fixed $s$ the four complex fields $Z_{s,L,i}$ converge to independent circular complex Gaussian fields $Z_i$ with
+\[
+      \EE Z_i(y)\overline{Z_i(z)}=\kappa(y-z),\qquad
+                         \EE Z_i(y)Z_i(z)=0 ,
+\]
+independent of the original noise. Concretely, their real and imaginary parts are independent Gaussian fields with covariance $\kappa/2$.
+
+Indeed the sesquilinear covariance for one coordinate is exactly $\kappa$. The other covariances tend to zero by the Riemann--Lebesgue lemma, since the phases involve nonzero multiples of $L$ or nonzero sums and differences in distinct directions. The covariance against each fixed real $L^2$ test of $W$ tends to zero for the same reason, using Cauchy--Schwarz to obtain an integrable product. Joint Gaussianity then gives the assertion with any finite list of noise coordinates.
+
+Use $D$ for the field given by \eqref{osc} from these limiting processes with the corresponding centering. In particular $\EE D=0$. If $U$ is any integrable variable measurable in the original noise then for each fixed finite list of derivatives and locations,
+\begin{equation}
+    \EE\left[U\prod_l\partial^{\alpha_l}D_{s,L}(y_l)\right]
+        \longrightarrow
+        \EE U\ \EE\left[\prod_l\partial^{\alpha_l}D(y_l)\right]. \label{weak}
+\end{equation}
+First approximate $U$ in $L^1$ by a bounded continuous cylinder test. Before convolution, apply the finite-dimensional convergence under bounded continuous functions. Integrate the kernels of the convolutions, moving derivatives onto $\vartheta$. The deterministic bounds justify dominated convergence and the initial approximation.
+
+This is convergence against fixed tests. The fields at finite $L$ are still functions of $W$.
+\topic{mass}{8. A positive integral of the covariance}
+For the limiting field put $C(y)=\EE[D(y)D(0)]$. We have
+\begin{equation}
+         \operatorname{supp} C\subset\overline B(0,4),\qquad
+                         J=\int C(y)\dd y>0.                    \label{mass}
+\end{equation}
+To see this consider a single limiting complex coordinate. For two locations the covariance matrix is
+\[
+                     \Sigma=\begin{pmatrix}1&\kappa(y)\\
+                                                    \kappa(y)&1\end{pmatrix}.
+\]
+By diagonalizing and using $\EE e^{-u|Z_i(0)|^2}=1/(1+u)$ for $u\ge0$,
+\[
+     \EE\exp(-|Z_i(y)|^2-|Z_i(0)|^2)
+                 =\det(1+\Sigma)^{-1}=(4-\kappa(y)^2)^{-1}.
+\]
+This includes the singular covariance case. The centered covariance for the average of four independent coordinates before smoothing is therefore
+\[
+                 C_0(y)=\tfrac14\left[(4-\kappa(y)^2)^{-1}-\tfrac14\right].
+\]
+It is nonnegative, compactly supported and positive near zero. Hence $C=\vartheta*\check\vartheta*C_0$, where $\check\vartheta(y)=\vartheta(-y)$, satisfies \eqref{mass}. Also $C$ is smooth and
+\[
+           \int \partial^\beta C=0\qquad (|\beta|>0).
+\]
+
+\head{Spatial observation}
+Let $f$ be a fixed real smooth compact spatial test with $\|f\|_{L^2_x}=1$. It will be chosen in Section 13. Define
+\begin{equation}
+       T_{s,L}=s^{-1}\int f(x)D_{s,L}(x/\sqrt s)\dd x,\qquad
+       T_s=s^{-1}\int f(x)D(x/\sqrt s)\dd x .                  \label{test}
+\end{equation}
+These are centered with second moments bounded by a constant independent of $s,L,f$. Indeed the covariance is bounded and the support in physical coordinates has volume $O(s^2)$. Use Cauchy--Schwarz for translates of $f$. For fixed $s,f$ both variables are also deterministically bounded.
+\topic{pulse}{9. A single modulated pulse}
+Fix $s=s_j$ and a nonnegative $\chi\in C_c^\infty((1,2))$ not identically zero. Form
+\[
+ G_{s,L}(u,y)=G_s(u,y)D_{s,L}(y),\qquad
+           G_{s,\infty}(u,y)=G_s(u,y)D(y).
+\]
+The label $\infty$ will always refer to an independent copy as in Section 7. On the single interval $I_j$ define the potential
+\[
+      J_{j,L}(t,x)=-\delta^{-1}\chi(t/s)
+                         (-\Delta_y)^{k-1} G_{s,L}(t/s,x/\sqrt s)
+\]
+with differentiation in the scaled variable. Use zero elsewhere and put
+\begin{equation}
+  A_{j,L}=L_1 J_{j,L},\quad B_{j,L}=L_K J_{j,L},\quad
+  P_{j,L}=A_{j,L}-B_{j,L}=\delta\Delta J_{j,L}.
+                                                                    \label{pulse}
+\end{equation}
+In particular
+\[
+       P_{j,L}(t,x)=s^{-1}\chi(t/s)
+                       (-\Delta_y)^k G_{s,L}(t/s,x/\sqrt s).
+\]
+The common source $H_{j,L}=L_K A_{j,L}=L_1 B_{j,L}$ is bounded by $C s^{-2}$. All three fields in \eqref{pulse} are centered by stationarity and $k\ge2$. They and their derivatives obey \eqref{size} without the factor $\tau d_j$, by the product rule and the bounds in Sections 5 and 6.
+
+The deterministic margins for $a_s,b_s$ apply wherever the pulse, its two components or its source is nonzero. In each case some derivative of $G_s$, possibly of order zero, is nonzero. Thus the use of $D_{s,L}$ does not enlarge the region where margins are needed.
+\topic{lower}{10. Size and locality of a pulse}
+We claim that for each $j$, for all sufficiently large $L$ depending on $j$,
+\begin{equation}
+                  \int_{I_j}t\|P_{j,L}(t)\|_2^2\dd t\ge c_4>0,
+                                                              \label{single}
+\end{equation}
+where $c_4$ is independent of $j$. First take the independent version. The covariance differentiated in its first variable gives
+\[
+ \int \EE\left[
+     N_s(u,0)\,(-\Delta_y)^k(G_sD)(u,0)\,D(z)\right]\dd z
+              =J\,\EE[N_s(u,0)(-\Delta_y)^k G_s(u,0)] .
+\]
+Indeed after conditioning on the environment all terms with derivatives on $D$ integrate to zero by Section 8. The integral is positive and bounded below uniformly by \eqref{pairing}. Its integrand vanishes outside $|z|\le4$. By Cauchy--Schwarz with the moment bound of $N_s$ and boundedness of $D$, the norm $\|(-\Delta_y)^k(G_sD)(u,0)\|_2$ is bounded below uniformly for $1\le u\le2$. Multiply by $\chi$ and integrate. This gives \eqref{single} for the independent version with a fixed positive margin. Formula \eqref{weak} with dominated convergence gives \eqref{single} at finite $L$.
+
+For finite $L$, exterior resampling beyond distance $8\sqrt t$ leaves $D_{s,L}(x/\sqrt s)$ and its derivatives unchanged at $x$. The other factor has the estimates of Section 5. Thus the claimed exterior error for each scaled derivative follows from the rescaled field estimates of Section 4 and Cauchy--Schwarz on the local cylinder.
+
+Finally every fixed scaled derivative of $G_{s,L}$ has bounded covariance decaying as $C e^{-c_*|y|}$ in scaled distance, by resampling the exteriors of disjoint balls with fresh independent copies. In physical coordinates its centered version therefore satisfies
+\[
+                     \|F(f)\|_{L^2(\PP)}\le C s\|f\|_{L^2_x}
+\]
+by the spatial covariance integral. Move $l$ scaled Laplacians onto the test in \eqref{pulse}, contributing $s^l$. Centering causes no error since a differentiated test has integral zero. This proves \eqref{spectral} for a pulse without $\tau d_j$ and likewise for both components up to $k-1$ Laplacians.
+\topic{observe}{11. Observing the independent version}
+For an output $F$ put
+\[
+    \spaceavg(F)=\int_I\int f(x)F(t,x)\dd x\dd t,\qquad
+        \|\spaceavg(F)\|_{L^2(\PP)}
+                        \le |I|^{1/2}\|f\|_{L^1_x}\|F\|_{\HHH}
+\]
+by stationarity and Minkowski. On the independent extension we use the same definitions and include the extra field in the expectation. Write $P_j^*=P_{j,\infty}$. Conditional on the original noise, this pulse has mean zero in the additional noise at every point. The same holds for each ordinary iterate by linearity and \eqref{fixed}, since the operator coefficients use only the original noise. Thus
+\[
+                         \Cen^m P_j^*=\fpk^m P_j^* .
+\]
+
+Put $w_1=a,w_2=b$. For the refresh path of Section 4 started at $(r,x,i)$ define
+\[
+    h_i(r,t,x)=\mathbb E^W_{r,x,i}
+           [f(X_t)\mathbf1_{\{H(r,t)+1\in\mathcal M_N\}}],
+\]
+where the expectation holds the particle environment fixed. The path law does not use the extra independent field. Sorting paths by the earliest refresh, as in [L], Section 15, gives
+\begin{equation}
+ \spaceavg(\Block_N P_j^*)
+       =\int_I\int_{I_j}\int P_j^*(r,x)
+                  \sum_i w_i(r,x) h_i(r,t,x)\dd x\dd r\dd t.    \label{path}
+\end{equation}
+Indeed the first refresh at $(r,x)$ into state $i$ costs $w_i P_j^*\dd r$. The remaining ordered refresh times in the integral for $\fpk^m$ impose exactly $m-1$ subsequent refreshes. The heat kernels between them are the ones killed by the total rate.
+
+Each fixed pulse is supported away from time zero. For absolute integrability use its deterministic size bound and the rate moments. For fixed $f$ the conditional expectation of $|f(X_t)|$ has a Gaussian upper envelope in the distance of $x$ from its support by the bounded diffusivity martingale estimate. This also permits multiplication by the bounded test $T_s$ for fixed $s$.
+\topic{pair}{12. The covariance formula}
+Define the constants $b_{\alpha\beta}$ by the finite product rule
+\[
+     (-\Delta_y)^k(GD)
+          =\sum_{\alpha,\beta}b_{\alpha\beta}
+                                  (\partial^\alpha G)(\partial^\beta D).
+\]
+For $\beta=0$ the sum in $\alpha$ is $(-\Delta_y)^k G$ times $D$. Write $w_{1,s}=a_s$, $w_{2,s}=b_s$.
+In \eqref{path} multiply by $T_s$ from \eqref{test} and first average over $D$. With $r=su$ we obtain
+\begin{equation}
+\begin{aligned}
+  \EE[T_s\spaceavg(\Block_N P_j^*)]
+    ={}&\int_I\!\int_1^2\chi(u)
+       \sum_{i,\alpha,\beta} b_{\alpha\beta}
+       \int_{\R^4}\!\int_{\R^4}
+                  (\partial^\beta C)(z)\, f(x-\sqrt s\,z)\\
+       &\ \ \cdot\EE\!\left[
+       w_{i,s}(u,x/\sqrt s)\,(\partial^\alpha G_s)(u,x/\sqrt s)
+                              h_i(su,t,x)\right]\dd x\dd z\dd u\dd t .
+\end{aligned}                                                     \label{pair}
+\end{equation}
+Here the physical spatial point of the observation $T_s$ was changed to $x-\sqrt s\,z$. Its Jacobian is $s^2$. Together with $\dd r=s\dd u$ it cancels the three factors $s^{-1}$ from $T_s$, the pulse and the rate. The derivatives in the formula act on the first variable in the covariance before the change of integration variables.
+
+\head{The main term}
+Replace both $h_i(su,t,x)$ and $f(x-\sqrt s\,z)$ by $f(x)$. By stationarity, $\int f^2=1$ and the integrals of covariance derivatives in Section 8, the new expression is
+\begin{equation}
+       |I|J\int_1^2\chi(u)\EE[N_s(u,0)(-\Delta_y)^kG_s(u,0)]\dd u
+                               \ge b_0>0 .                      \label{main}
+\end{equation}
+The lower bound does not depend on the scale, the chosen spatial test of norm one or $N$. We control both replacements next.
+\topic{replace}{13. Uniform errors in the covariance formula}
+Choose $c_1=c_*$ and $C_1=2C_*$ in Section 2 using \eqref{counts}. Whenever $N\le j\le2N$, the probability of the omitted event
+\[
+                   E=\{H(su,t)+1\notin\mathcal M_N\}
+\]
+is bounded by $\eps_j\to0$ uniformly in $t,u,i,x$ after averaging over the original noise. Indeed $\mathcal M_N$ contains every integer in $[c_*j,C_*j]$.
+
+First replace $h_i$ by the unconditioned-in-count payoff $\mathbb E^W_{su,x,i}f(X_t)$. The cost in the inner expectation in \eqref{pair} is bounded by
+\[
+       C\,\eps_j^{1/4}
+                     \big(\mathbb E_{su,x,i}|f(X_t)|^2\big)^{1/2}
+\]
+by H\"older with powers $4,4,2$ for the field factor, the omitted event and the terminal value, respectively. The last path expectation includes the environment. In this averaged law the distribution of $X_t-x$ is independent of $x$ by stationarity. Thus the spatial $L^2_x$ norm of the square root is one. Cauchy--Schwarz against the translated test bounds this total error by $C\eps_j^{1/4}$ after integration of $|\partial^\beta C|$ and summation.
+
+The next replacement by $f(x)$ has cost $C\|\nabla f\|_{L^2_x}$. Indeed use Cauchy--Schwarz and
+\[
+     \int\mathbb E_{su,x,i}|f(X_t)-f(x)|^2\dd x
+                   \le C_K\|\nabla f\|_{L^2_x}^2
+\]
+by the bounded second moment of the displacement and integration along segments. The final replacement of $f(x-\sqrt s\,z)$ by $f(x)$ costs at most $C\sqrt s\|\nabla f\|_{L^2_x}$ by the same spatial estimate and the bounded support of $C$.
+
+Now fix $f$ of unit $L^2_x$ norm with gradient norm sufficiently small. Use $R^{-2}f_0(x/R)$ for a fixed compact smooth test of norm one and sufficiently large fixed $R$. By \eqref{main},
+\begin{equation}
+         \EE[T_s\spaceavg(\Block_N P_j^*)]\ge b_0/2
+                     \quad (N\le j\le2N,\ j\text{ large}).       \label{own}
+\end{equation}
+\topic{finite}{14. Returning to the original noise}
+Fix $j,m$ and use $s=s_j$. As $L\to\infty$,
+\begin{align}
+   \EE[T_{s,L}\spaceavg(\Cen^m P_{j,L})]
+           &\longrightarrow \EE[T_s\spaceavg(\Cen^m P_j^*)],    \label{ownlimit}\\
+   \EE[U\spaceavg(\Cen^m P_{j,L})]&\longrightarrow0             \label{old}
+\end{align}
+for each bounded $W$-measurable variable $U$. Also $\EE[T_{s,L}U]\to0$ for every fixed integrable $W$-measurable $U$.
+
+For ordinary $\fpk^m$ in the first two limits use the formula in Section 11 with the single count $m-1$ and finite $L$. After expansion of the pulse, all dependencies on $L$ in each integrand are products of one or two derivatives of the fields $D_{s,L}$ at prescribed locations. The factors are bounded uniformly. Formula \eqref{weak} applies against the remaining integrable functions of the original noise. The spatial domination in Section 11 and bounded support of $f$ in the test $T_{s,L}$ justify integration. The limit in \eqref{old} is zero by centering of the independent factor. The statement for $T_{s,L}$ alone follows directly from \eqref{weak}.
+
+To justify removing the mean at each intermediate step, first note that
+\[
+                    \EE[\fpk^b P_{j,L}](v,0)\longrightarrow0
+                      \qquad(b\ge1,\ s\le v\le1)
+\]
+for each fixed $b,v$. Use the $b$ killed heat integrals backwards from the fixed point. Replace all killing factors by one for domination. The moments of the rate factors are bounded on $[s,1]$ and the pulse has fixed bounded size. The free successive heat kernels have mass one, so the product is integrable after expectation by H\"older. At each fixed tuple of path positions and times, condition on the auxiliary Brownian paths and use \eqref{weak} against the remaining functions of $W$. The independent pulse has mean zero. This proves the limit.
+
+Finally propagate the centering errors as on the next page.
+\topic{choose}{15. Choosing one frequency for each interval}
+On the fixed positive strip $[s,1]$ all fixed iterates of a single pulse have bounded probability norms of every finite order, uniformly in $L$. If an error on that strip tends to zero at each fixed time in all those norms, so does its image under $\fpk$. Indeed by dropping killing and integrating the free kernels the image has probability norm of order $p$ bounded by $C_{p,s}$ times the time integral of the input norm of order $2p$. Apply dominated convergence. Centering increases a norm by at most two. Induction starting from the ordinary mean estimates on the preceding page gives
+\[
+                    \|(\Cen^m-\fpk^m)P_{j,L}(v)\|_p\to0 .
+\]
+This completes \eqref{ownlimit} and \eqref{old} using the bound on $T_{s,L}$ for fixed $s$.
+
+\head{Induction over intervals}
+Write $T_j=T_{s_j,L_j}$ and $P_j=P_{j,L_j}$. Choose deterministic finite $L_j$ in increasing order of $j$. Always require \eqref{single}. Require also
+\begin{align}
+  \EE[T_j\spaceavg(\Block_N P_j)]&\ge b_0/4
+                     &&(N\le j\le 2N,\ j\text{ large}),       \label{diagonal}\\
+  |\EE[T_j T_i]|&\le 2^{-i-j} &&(i\ne j),                     \label{gram}\\
+  |\EE[T_j\spaceavg(\Block_N P_i)]|&\le 2^{-i-j}
+                     &&(i\ne j,\ N\le j\le2N).                 \label{other}
+\end{align}
+At step $j$ impose just the conditions involving this new index and earlier ones, with the new index in either role. There are finitely many $N$ and iterate counts involved. Formula \eqref{ownlimit} with \eqref{own} gives \eqref{diagonal}. The terms with an old test and a new pulse use \eqref{old}, since each old test is bounded. The terms with a new test against old variables use the last limit in Section 14. Thus all the conditions are achieved without any growth restriction on $L_j$.
+\topic{lowerblock}{16. Lower bound for the full input}
+Choose a fixed small $\lambda>0$ independently of $j,N,\tau$. Set
+\[
+       (A,B,P,H)=\lambda\tau\sum_{j\ge4}d_j
+                  (A_{j,L_j},B_{j,L_j},P_j,H_{j,L_j}) .
+\]
+This sum is locally finite for positive times and the time supports are disjoint. For any fixed $N$ the sum can be passed through $\Block_N$ and the observation. Indeed $\sum_j |P_j(t,x)|\le C/t$. Apply the positive operator
+\[
+                       F\mapsto \fpk F+\EE[\fpk F]
+\]
+to the sum of absolute values. Every fixed iterate is finite in the norms of \eqref{fixed}, by the same proof. It dominates the corresponding sum of absolute centered iterates by positivity and induction. Thus the exchange is justified also after testing against each fixed $T_j$.
+
+For $N\le j\le2N$ and large $N$, \eqref{diagonal} and \eqref{other} imply
+\[
+    \EE[T_j\spaceavg(\Block_N P)]
+       \ge \lambda\tau\left(b_0d_j/4-\sum_{i\ne j}2^{-i-j}\right)
+       \ge \lambda\tau b_0 d_j/8 ,
+\]
+using $d_j\ge1/j$. On the other hand the Gram matrix of the variables $T_j$ has uniformly bounded row sums in absolute value by Section 8 and \eqref{gram}. Consequently
+\[
+     \sum_{j=N}^{2N}|\EE[T_j U]|^2\le C\EE|U|^2
+\]
+for every square integrable $U$. This follows by expanding the norm of each linear combination and applying duality. Use $U=\spaceavg(\Block_N P)$ and the observation bound in Section 11. This proves \eqref{block}.
+
+The argument applies for every sufficiently large integer $N$. The frequencies chosen in Section 15 work simultaneously for the whole sequence of observations. The increasingly rapid oscillations affect the dependence on the initial noise. They leave the local derivative estimates on the physical fields unchanged.
+\topic{pairs}{17. Positive pairs and the common initial trace}
+Define
+\[
+       a^\pm=a\pm A/2,\quad b^\pm=b\pm B/2,\qquad
+              q^\pm=\frac{ab\mp H/2}{(a\pm A/2)(b\pm B/2)} .
+\]
+By the margins in Sections 5 and 9 and the derivative bounds on a pulse, throughout $I_j$
+\[
+           \frac{|A|}a+\frac{|B|}b+\frac{|H|}{ab}
+                                   \le C\lambda\tau d_j .
+\]
+Take $\lambda$ small enough that the right side is at most $\tau d_j/10$. Then both pairs and both rates are strictly positive and \eqref{pairs} follows by substitution. The scaled derivative and exterior estimates are immediate from Sections 9 and 10. The lower bound in \eqref{relative} uses \eqref{single} on each interval. Formula \eqref{spectral} with $l=1$ gives the same charge trace as for the original candidate. Finally $L_K A=L_1 B$ gives the exact charge equation. This concludes the proof of the theorem. \sq
+
+\head{Sensitivity to deterministic shifts}
+For completeness the bound of [L], Section 14 on additional shifts continues to hold with $\tau d_j$ in place of $\tau t^\gamma$. For any fixed smooth compact translation $h$ in the original noise,
+\[
+ |F(t,x;W+h)-F(t,x;W)|
+       \le C\tau d_j\!\int t^{-2} e^{-|x-z|^2/(C t)}|h(z)|\dd z
+\]
+almost surely, for $F=A,B,P$ and $t\in I_j$. For the factor $G_s$ use its local $L^1$ Lipschitz estimate from Section 5 and the signed displacement bound in [D], Section 5. For the modulating factor note that $z\mapsto e^{-|z|^2}$ on the complex plane has bounded gradient. The change of each integral in Section 6 is at most $C s^{-1}\int_{|x-z|\le 2\sqrt s}|h(z)|\dd z$ at any point used for the convolution at $x/\sqrt s$. Moving derivatives onto $\vartheta$ preserves the bound up to constants. The extra $s^{-1}$ in the pulse then gives the assertion.
+\topic{scope}{18. Limits of the comparison}
+Let $d_j=j^{-1/2}$. If the series of centered iterates converged in $\HHH$, the norm of its sum over any interval of successive indices with lower endpoint tending to infinity would tend to zero. But by \eqref{block} this norm stays bounded below along $\mathcal M_N$. We have not shown that individual summands fail to tend to zero.
+
+For $d_j=1/j$ the polynomial lower bound on the sums rules out geometric decay even under the finite weighted integral in Section 3. For this choice we leave convergence of the series undecided. Neither conclusion asserts exponential growth after centering at every step.
+
+\head{What has been used}
+The integrated spatial covariance $J$ of the modulating field is positive. Local multiplication by a rate allows a nonzero projection onto its spatial test even though the input was formed with many Laplacians. In four dimensions the scaling $s^{-1}$ in the observation has bounded variance and gives the exact cancellation of volume powers in Section 12. Different intervals can be tested by nearly orthogonal functions of the same noise. No independence between two actual particle-limit candidates has been assumed.
+
+\head{What remains}
+For two fields solving exactly the original equations with the same unit rate, the signed differences satisfy $L_K A=L_1 B=-bA-aB$ in the average environment. Here the additional common source is $H+bA+aB$. Its size relative to the differences is not controlled by the small relative perturbation of the reaction rates. Neither the precise Gaussian derivative equation nor the order-preserving property of a particle-limit map has been established for the constructed pairs.
+
+Consequently the example concerns an iteration method on the stated class. It does not rule out uniqueness arguments that use the source exactly, project out further modes at intermediate times or exploit additional restrictions on dependence on the noise. It does not produce a new entrance of the original particle model.
+\topic{sources}{19. Sources and checks}
+\head{Preprint inputs}
+The following works are by J. Qiu. The results in this paper are conditional on the fixed-ratio candidate inputs and the estimates listed in Sections 4 and 5.
+
+[M]\quad \href{https://doi.org/10.5281/zenodo.25628189}{Density asymptotics for two-species annihilation with unequal diffusivities, v3}, Theorems 7 and 9, (40), (U2)--(U5). See the source for \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/critical.tex}{the critical dimension}, \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/influence.tex}{influence} and \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/source/uniqueness.tex}{uniqueness}.
+
+[B]\quad \href{https://github.com/sunyrain/AB-Annihilation/blob/8a9a863c5eef931ae6c73a5c25a028e3b077f60d/research/Critical-Bands.tex}{Critical entrance energies from relative locality}, first page for the fixed-contrast scope of the inputs.
+
+[D]\quad \emph{Damping across scales at critical annihilation}, 28 December 2026. We use the signed displacement estimate in Section 5, the uniform inverse moment bound in Section 8, the incoming estimate in Section 15 and the forward occupation estimate in Section 28.
+
+[L]\quad \emph{Localized inputs for the critical charge equation}, 28 December 2026. See Sections 4--5 for the rescaling and covariance conventions, Sections 7, 9 and 10 for the local observable, and Sections 14, 15 and 18 for the shift estimate, path expansion and refresh counts. The main theorem of that paper concerns centering only at observation and is not used as an input.
+
+\head{Finite checks}
+Run \texttt{python -I -B verify\_centered.py} with Python 3.10 or later. It uses the standard library to check the covariance and scaling identities, the Laplacian cancellation, finite Gram bounds and a discrete example of a centered iteration. These calculations do not verify the stochastic convergence, the uniform estimates or the selection of infinitely many frequencies.
+
+\end{document}
