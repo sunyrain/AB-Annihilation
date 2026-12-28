@@ -1,0 +1,14 @@
+Arb precision: 316 bits
+PASS grouped sums overlap direct sums (N=16, four rows)
+K=9, N=256, jet through order 1, correction rates: 0.5, 2
+  Newton center (rounded): -0.0030460289864324, 0.45729004989658
+  ||inverse times defect||_infinity <= [+/- 8.17e-92]
+  quadratic bound C <= [878.880261 +/- 1.31e-7]
+  Lipschitz bound on radius 1e-15 <= [1.75776052e-12 +/- 2.27e-21]
+  PASS strict contraction and self-map
+K=144, N=720, jet through order 3, correction rates: 0.125, 0.5, 2, 8
+  Newton center (rounded): -2.4030655103657e-05, -0.0092839577316994, 0.10643133181423, -1.8126740939548
+  ||inverse times defect||_infinity <= [+/- 1.07e-90]
+  quadratic bound C <= [79869059.2 +/- 0.0315]
+  Lipschitz bound on radius 1e-15 <= [1.59738118e-7 +/- 3.38e-16]
+  PASS strict contraction and self-map

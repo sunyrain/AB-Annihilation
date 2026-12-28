@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Which heat averages detect a critical annihilation residual?},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent working supplement for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annihilation in dimension four}
+\fancyhead[R]{\small\color{muted}Local tests and heat averages}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.46}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lp}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\code}{\texttt{verify\_heat\_test.py}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{Which heat averages detect a critical annihilation residual?}{title}
+{\color{navy}\LARGE\bfseries Which heat averages detect a critical\\[3pt]annihilation residual?\par}
+{\color{sea}\large A necessary and sufficient condition for a class of point tests\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+Let $K>1$ and let $A,B$ be spatially stationary fields in four dimensions. Assume
+\[
+     (\partial_t-K\Delta)A=(\partial_t-\Delta)B,\qquad
+     (A-B)(0)=0,\qquad \|A(t)\|_2+\|B(t)\|_2\le M/t .
+\]
+We specify regularity, norms and trace in Section 1. We test the residual
+\[
+       R=t(\partial_t-K\Delta)A+A+B
+\]
+of the linearization of two-species annihilation at the balanced profile $a=b=1/t$.
+
+\head{The question}
+At one spacetime point, observe $e^{ht\Delta}A$ and $e^{ht\Delta}B$ with all spatial derivatives through order $n_h$, for a nonempty finite list of $h\ge0$. Suppose the conditional mean of $R$ given the observations is zero at every time. When does this force $A=B=0$?
+
+\head{Answer}
+There must be two observed heat parameters satisfying
+\[
+        \boxed{\qquad h_2-h_1=K-1,\qquad n_{h_1},n_{h_2}\ge2 .\qquad}
+\]
+These conditions also suffice. In fact only a single linear combination of the two sets of observations is needed to control every nonzero frequency. A differential inequality excludes energy entering at time zero without imposing a uniform bound on its spatial derivatives.
+
+If the condition fails, there are nonzero Gaussian examples on a single white noise. They satisfy the trace bound inherited from the particle limits and have an exact scaling law. Even arbitrary measurable functions of the indicated finite observations cannot detect the residual in mean.
+
+\head{Scope}
+This is a statement about tests on the charge equation. The examples are signed and need not come from nonlinear solutions. Section 9 explains the additional estimate required for particle uniqueness at unrestricted diffusivity ratios.
+\topic{class}{1. Fields and observations}
+Fix $0<T<\infty$. Work in a real Hilbert space of square-integrable random variables on a probability space with a strongly continuous measure-preserving action of spatial translations. A field at $x$ is the translate of its value at zero. Write $\lp FG=\EE[F(t,0)G(t,0)]$, $\|F\|^2=\lp FF$, and let $\Omega=-\Delta$ be the nonnegative self-adjoint operator of the spatial action. We use the spectral theorem, or equivalently Fourier multipliers for translations, so
+\[
+                  L_d=\partial_t+d\Omega,\qquad \Th_v=e^{-v\Omega}.
+\]
+On $0<t\le T$ suppose $A,B$ are continuously differentiable in time with values in the domains of all powers of $\Omega$ with the graph norms. It suffices to impose this on each compact positive strip. Require, with $P=A-B$,
+\begin{align}
+          L_K A&=L_1 B,\qquad \sup_{t\le T}t(\|A\|+\|B\|)\le M<\infty ,
+                           \label{charge}\\
+          \|P(t)(\varphi)\|&\le C t\|\Delta\varphi\|_{L^2(\R^4)}
+                           \quad(\varphi\text{ Schwartz}) . \label{trace}
+\end{align}
+Here $P(t)(\varphi)$ denotes spatial integration against the test. In particular any bounded spectral projection of $P(t)$ tends to zero in norm as $t\downarrow0$, by using a smooth compact frequency cutoff equal to one on the projection. Only this qualitative consequence is needed for sufficiency. Put
+\begin{equation}
+        \delta=K-1>0,\qquad R=t L_K A+A+B=t L_1 B+A+B . \label{R}
+\end{equation}
+
+\head{Theorem}
+Let $\mathcal H$ be a finite nonempty subset of $[0,\infty)$, with $n_h$ a nonnegative integer for each $h\in\mathcal H$. Write $\mathcal J(t)$ for the vector of values at zero of
+\[
+ \partial^\alpha \Th_{ht} A(t),\quad \partial^\alpha \Th_{ht} B(t),
+        \qquad h\in\mathcal H,\quad |\alpha|\le n_h .
+\]
+Consider the following implication over the entire class of probability spaces and pairs satisfying the assumptions above,
+\[
+         \EE[R(t,0)\mid \mathcal J(t)]=0 \text{ for a.e. }t
+                \quad\Longrightarrow\quad A=B=0 .
+\]
+It holds universally if and only if some $h,h+\delta\in\mathcal H$ both have orders at least two. The same characterization holds with the conditional expectation replaced by orthogonality to every component of $\mathcal J(t)$.
+
+The conclusion is equality as fields in the Hilbert space. For continuous representatives, one may use a countable dense set and take almost sure equality everywhere.
+\topic{field}{2. A heat average that diagonalizes the residual}
+Use $x$ and bounded functions of $x$, taking continuous values at zero,
+\[
+ x=\delta t\Omega,\quad E=e^{-x},\quad H=1-E,\quad
+ J=\int_0^1 e^{-\theta x}\dd\theta,\quad
+ \beta=\frac1x-\frac1{e^x-1},\quad w=\frac{x}{e^x-1}.
+\]
+Thus $J=H/x$, $w(0)=1$ and $0\le\beta\le1/2$. For the upper bound use $w\ge 1-x/2$, which follows from $z\coth z\ge1$ at $z=x/2$. Define
+\begin{equation}
+          Y=A-\beta P,\qquad D=t H Y=t[(1-J)A+(J-E)B].
+  \label{Y}
+\end{equation}
+The key identities are
+\begin{equation}
+   L_K D=H R,\qquad tY_t+(1+Kt\Omega+w)Y=R . \label{law}
+\end{equation}
+
+\head{Proof}
+Restrict first to a spectral band bounded away from both zero and infinity. The charge equation gives $L_1 P=-\delta\Omega A$. Thus $v=-(\delta\Omega)^{-1}P$ satisfies $L_1v=A$, $L_Kv=B$. Set
+\[
+                  U=v+tA,\qquad W=v+tB.
+\]
+Then $L_K U=L_1 W=R$. The identity $L_K(EW)=E L_1 W$ uses the exact time difference of the two heat flows. Consequently $U-EW$ solves the first equation of \eqref{law}. Since
+\[
+         U-EW=t(A-EB)-t J P=D ,
+\]
+division by $H$ and $tH_t/H=w$ prove the second.
+
+At zero frequency $P$ is constant in time by \eqref{charge} and zero by \eqref{trace}. Here $Y=A=B$, so $R=tY_t+2Y$. This proves both identities on exhausting the spectral bands. No global inverse of the Laplacian on the random fields is needed. All differentiations are valid on positive strips by the regularity of Section 1 and the boundedness of $\beta$ and $x\beta'(x)$. \sq
+
+\head{Recovering the charge}
+In terms of $Y$ the charge equation reads
+\begin{equation}
+       P_t+(1+\delta\beta)\Omega P=-\delta\Omega Y .
+       \label{back}
+\end{equation}
+If $Y=0$ away from zero frequency, $P=0$ there as well. Indeed on a bounded band the homogeneous evolution is contractive, so one can send its starting time to zero by \eqref{trace}. The same argument applies if $Y=0$ everywhere.
+\topic{positive}{3. Sufficiency of a pair of heat parameters}
+Assume $h$ and $h+\delta$ have the indicated orders. The identity
+\begin{equation}
+      Z_h=x H e^{-ht\Omega}Y
+          =e^{-ht\Omega}\big[(x-1)A+B+E\{A-(1+x)B\}\big]
+        \label{one}
+\end{equation}
+shows that $Z_h$ is a linear combination of the observations. In fact, the inequality $\lp R{Z_h}\le0$ for almost every $t$ already forces every nonzero frequency to vanish.
+
+\head{A differential inequality}
+Put $m=x H e^{-ht\Omega}$ and $F=t^2\lp Y{mY}/2$. The logarithmic derivative of $m$ on positive frequencies is $tm_t/m=1+w-ht\Omega$. By \eqref{law},
+\begin{align*}
+ tF' &= t^2\lp R{Z_h}
+         -t^2\lp{mY}{\left[(K+h/2)t\Omega+(w-1)/2\right]Y}\\
+ &\le -c\,t^2\lp Y{xmY},\qquad
+ c=\frac{K+h/2}{\delta}-\frac14>0 .
+\end{align*}
+Here we used $w\ge1-x/2$. Since $0\le m\le x^2$ and $t\|Y\|\le M$, H\"older's inequality against the spectral measure of $tY$ gives
+\[
+       2F \le (t^2\lp Y{xmY})^{2/3} M^{2/3}.
+\]
+Take $M>0$. If $F(t_*)>0$, then $F>0$ at every earlier positive time and
+\[
+     F(t_*)^{-1/2}-F(t)^{-1/2}
+       \ge \frac{\sqrt{2}\,c}{M}\log(t_*/t) .
+\]
+Sending $t\downarrow0$ gives a contradiction. This avoids any assumption on the limit or boundedness of $F$ at zero. Thus $Y$ has only zero frequency. By \eqref{back}, the same holds for $A,B$, and $A=B$.
+
+\head{The last frequency}
+On spatially invariant fields all the heat averages at order zero equal $A=B$. Hence orthogonality implies $\lp R A=0$. Since $R=t A_t+2A$, the function $t^4\|A\|^2$ is constant, and its limit at zero is zero by \eqref{charge}. This proves sufficiency. \sq
+
+This argument also gives a strict sign test. If a nonconstant spatial mode is present at $t_*$, then $\lp R{Z_h}>0$ at some time in $(0,t_*]$ for every $h\ge0$.
+\topic{gaussian}{4. A Gaussian family for necessity}
+We now construct counterexamples for every list missing the required pair. Let $\Wh$ be standard real spatial white noise in $\R^4$ and write
+\[
+                 s=\sqrt K,\qquad q=1/s,\qquad u=s t\Omega .
+\]
+Choose a real smooth profile $V(u)$, vanishing at zero, constructed below as a finite linear combination of heat multipliers, their first derivatives in the heat parameter, and an integral of heat multipliers over $[q,s]$. All heat parameters are strictly positive. Define
+\begin{align*}
+   A&=(V'+qV)(s t\Omega)\Wh,\qquad
+   B=(V'+sV)(s t\Omega)\Wh,\\
+   P&=(q-s)V(s t\Omega)\Wh,\qquad
+   R=r(s t\Omega)\Wh,\\
+   r&=\mathcal R V=(\partial_u+q)(\partial_u+s)(u V)\\
+    &=u V''+[2+(s+q)u]V'+(s+q+u)V .
+\end{align*}
+Here $A,B,P,R$ are convolutions with Schwartz kernels. Direct substitution, using $\partial_t u=u/t$, verifies \eqref{charge} and \eqref{R}. The norm bound follows from radial integration. The estimate $|V(u)|\le C u$ and the white noise isometry give \eqref{trace}. The fields are smooth in the stated sense and jointly stationary. In law they obey the exact scaling $F(t,x)\mapsto l F(lt,\sqrt l\,x)$ for every $l>0$ by white noise scaling.
+
+\head{The observation equations}
+Put $m_h=\lfloor n_h/2\rfloor$. It suffices to solve the finite system
+\begin{equation}
+ \int_0^\infty u^{j+1}r(u)e^{-hu/s} V^{(d)}(u)\dd u=0,\qquad
+   h\in\mathcal H,\quad 0\le j\le m_h,\quad d=0,1.
+ \label{mom}
+\end{equation}
+Indeed the radial measure for $\dd\xi/(2\pi)^4$ with $u=s t|\xi|^2$ is $u\dd u/(16\pi^2 s^2t^2)$. Odd derivatives have zero covariance by symmetry. At order $2j$ the angular integral yields a constant times $u^j/(s t)^j$. The multipliers of $A,B$ are independent linear combinations of $V,V'$ since $s\ne q$. Thus \eqref{mom} implies zero covariance with all the observations, at all positive times. Joint Gaussianity then gives independence of $R(t,0)$ and the entire vector.
+
+We require $V\ne0$. This also forces $r\ne0$, because $uV$ and its derivative have zero data at zero, and $\mathcal R V=0$ would be a homogeneous second order equation for $uV$.
+\topic{cut}{5. Removing the initial charge}
+The decaying reference profile
+\[
+       V_*(u)=\frac{e^{-qu}-e^{-su}}u=\int_q^s e^{-zu}\dd z
+\]
+satisfies $\mathcal R V_*=0$. It has the wrong value at the origin, $V_*(0)=s-q$. Define a sequence of profiles with zero initial value by
+\begin{equation}
+     V_N^0=V_*-(s-q)G_N,\qquad
+              G_N(u)=\frac1N\sum_{i=1}^N e^{-2^i u} .
+     \label{cutoff}
+\end{equation}
+For every fixed nonnegative integer $j$, the following convergence holds in $L^2(u^{j+1}\dd u)$,
+\begin{equation}
+           V_N^0\longrightarrow V_* ,\qquad
+           (V_N^0)'\longrightarrow V_*',\qquad
+           \mathcal R V_N^0\longrightarrow 0 .
+       \label{conv}
+\end{equation}
+
+\head{Estimates}
+For $k=1,2$ and $l\ge0$ an integer,
+\[
+ \int_0^\infty u^{2k-1+l}|G_N^{(k)}|^2\dd u
+     =\frac{(2k-1+l)!}{N^2}\sum_{i,b=1}^N
+        \frac{(2^i2^b)^k}{(2^i+2^b)^{2k+l}}
+     \le \frac{C_{k,l}}N .
+\]
+Indeed each summand is at most $2^{-k|i-b|}$. The corresponding estimate for $G_N$ with any weight $u^{j+1}$ is $O(N^{-2})$ since $\sum_{i,b\ge1}(2^i+2^b)^{-2-j}$ converges. Apply the estimates to the five types of terms $V,V',uV,uV',uV''$ in the profile and residual, taking $2k-1=3$ for the last square with its radial weight. This proves \eqref{conv}.
+
+\head{Corrections}
+Write $w_\lambda(u)=u e^{-\lambda u}$ for $\lambda>0$. Denote by $F(V)$ the vector of all rows in \eqref{mom}. For a finite set of positive $\lambda_i$ the maps
+\[
+       z\ \longmapsto\ F\left(V_N^0+\sum_i z_i w_{\lambda_i}\right)
+\]
+are quadratic polynomials converging coefficientwise to the corresponding polynomial with $V_*$. This follows from \eqref{conv} by Cauchy--Schwarz. It remains to make the derivative of the limiting map at $z=0$ invertible. Every correction preserves the trace.
+\topic{rank}{6. The derivative and shared heat parameters}
+The derivative of $F$ at $V_*$ in direction $w_\lambda$ has rows given by \eqref{mom} with $r=\mathcal R w_\lambda$ and $V^{(d)}=V_*^{(d)}$, since $\mathcal R V_*=0$. Suppose a linear combination of these rows is zero for every $\lambda>0$. Write
+\[
+     G(u)=u\sum_{h\in\mathcal H} e^{-hu/s}
+           \big[p_h(u)V_*(u)+b_h(u)V_*'(u)\big],
+           \qquad \deg p_h,\deg b_h\le m_h .
+\]
+Then $\int_0^\infty G\mathcal R w_\lambda\dd u=0$ for all $\lambda$. Integrating twice by parts yields
+\[
+     \int_0^\infty u^2 e^{-\lambda u}(\partial_u-q)(\partial_u-s)G(u)\dd u=0.
+\]
+The boundary terms vanish since $u w_\lambda$ has a double zero. Uniqueness of the Laplace transform implies that $G$ is a combination of $e^{qu},e^{su}$, so decay gives $G=0$. For clarity, the transform uniqueness here follows already by taking all positive integer $\lambda$ and using polynomial density on $[0,1]$ after the change $v=e^{-u}$.
+
+\head{Which terms can cancel?}
+The contribution at $h$ is
+\[
+  L_h e^{-(q+h/s)u}+D_h e^{-(s+h/s)u},\qquad
+  \begin{cases}
+    L_h=p_h-q b_h-b_h/u,\\
+    D_h=-p_h+s b_h+b_h/u .
+  \end{cases}
+\]
+After multiplication by $u$, distinct exponential rates are independent over the polynomials. To see this, isolate the smallest exponent and let $u\to\infty$, then proceed by induction. The only collisions occur between $D_h$ and $L_{h+\delta}$, because $s(s-q)=\delta$.
+
+In increasing order of $h$, the identities are $L_h=-D_{h-\delta}$ with a missing index interpreted as zero. First these identities force $b_h(0)=0$ successively, by looking at the poles. Thus $L_h,D_h$ are polynomials whose sum is $(s-q)b_h$. Next they both have zero constant term by the same induction. In particular, if $m_h=0$, then $b_h=0$ and $p_h=L_h=0$.
+
+If no adjacent pair $h,h+\delta$ has both $m$'s positive, every surviving exponential is unpaired, so $L_h=D_h=0$ for all $h$ (including the final right endpoints). Hence $p_h=b_h=0$. This proves full row rank as $\lambda$ ranges over the positive reals.
+\topic{correction}{7. Exact cancellation of all the selected moments}
+Choose as many positive $\lambda_i$ as there are moment equations so the derivative columns in Section 6 form a basis. Such a list exists by the rank just proved. The polynomial for $V_*$ vanishes at $z=0$ and has invertible derivative there. The finite-dimensional implicit function theorem, taking all polynomial coefficients as parameters, gives for every sufficiently large $N$ a zero $z_N$ of the polynomial in Section 5, with $z_N\to0$. Thus
+\[
+                 V_N=V_N^0+\sum_i (z_N)_i w_{\lambda_i}
+\]
+solves \eqref{mom}, has $V_N(0)=0$ and converges to the nonzero profile $V_*$ in $L^2(u\dd u)$. Section 4 now proves necessity and completes the theorem. \sq
+
+\head{Consequences for local tests}
+For every finite order $n$, even the full spatial data at that order at one point, including the values and all lower spatial derivatives of both fields, are insufficient. In the examples
+\[
+            \EE\big[R(t,0)f(\mathcal J(t))\big]=0
+\]
+for every square-integrable function of the observations, at every positive time. The function may be nonlinear and depend on time. Yet the pair and its residual both have positive variance in at least one component. The examples depend on the list. We have not constructed one pair invisible to the increasing union over all orders.
+
+\head{An extension to other times}
+One may instead take a finite list of distinct $(\theta,h)$ and observe spatial derivatives of the same two fields at times $\theta t$ after heat flow for $ht$, with $\theta>0$ and $h\ge0$. The examples are defined for all positive times. If the numbers
+\[
+       \theta q+h/s,\qquad \theta s+h/s
+\]
+are all distinct across the entire list, the same construction works at any prescribed finite orders. In \eqref{mom} the last factor becomes $V^{(d)}(\theta u)$. Convergence in Section 5 persists by rescaling. The function $G$ in Section 6 now involves $V_*(\theta u)$ and $V_*'(\theta u)$. For each pair of unshared rates the two coefficients must vanish separately. After multiplying by $\theta$ they are $p-q b-b/(\theta u)$ and $-p+s b+b/(\theta u)$, forcing both polynomials to vanish.
+
+This extension is a sufficient condition for invisibility. We make no classification for general lists of times with coincident rates.
+\topic{energy}{8. An estimate without spatial derivatives in the test}
+Another consequence of \eqref{law} uses all the heat averages in $J$, or a bounded spectral multiplier. Suppose additionally $\sup_{t\le T} t\|R(t)\|<\infty$. Fix
+\[
+           0<\eps<1,\qquad p=1+\eps,\qquad
+           0\le\lambda\le1,\qquad H^0=I .
+\]
+For $H^\lambda$ with $\lambda>0$ use zero on the invariant subspace. Then
+\begin{align}
+  \int_0^T t^p\lp R{H^\lambda Y}\dd t
+      ={}& \frac{T^{p+1}}2\|H(T)^{\lambda/2}Y(T)\|^2 \notag\\
+       &+\int_0^T t^p\lp{H^\lambda Y}
+           {\big[Kt\Omega+(1-\lambda/2)w-\eps/2\big]Y}\dd t .
+        \label{weighted}
+\end{align}
+The multiplier in brackets satisfies
+\begin{equation}
+      Kt\Omega+(1-\lambda/2)w-\eps/2
+          \ \ge\ 1-(\lambda+\eps)/2
+                  +\left[K-\frac{\delta}{2}(1-\lambda/2)\right]t\Omega .
+   \label{mult}
+\end{equation}
+In particular the constants before the two terms on the right are strictly positive at every finite diffusivity ratio.
+
+\head{Proof}
+Multiply the second identity in \eqref{law} by $t^p H^\lambda Y$ in the Hilbert space. Use $t(H^\lambda)_t=\lambda w H^\lambda$ also at zero frequency with the indicated conventions. Integrate on $[l,T]$ with $l>0$. The lower boundary term is at most $M^2 l^\eps/2$ in absolute value, and the input integral is absolutely convergent. Use $w\ge1-x/2$ to obtain \eqref{mult}, then monotone convergence on the right. \sq
+
+\head{Two cases}
+At $\lambda=1$ the test is $D/t$, using only the identity and heat averages in \eqref{Y}. At $\lambda=0$ it controls all frequencies of $Y$. By \eqref{back} and \eqref{trace} the integral on the left for $\lambda=0$ is strictly positive for every nonzero pair. No control of a spatial correlation radius is used in either assertion.
+
+The exact condition of Section 1 concerns finite lists of heat parameters. The average $J$ integrates over a continuum, and the multiplier $\beta$ in the other case is also outside the finite family.
+\topic{nonlinear}{9. What remains for the nonlinear equation}
+In units of reaction coefficient one and slow diffusivity one, let two smooth nonnegative candidate pairs solve
+\[
+          L_K a_i=L_1 b_i=-a_i b_i,\qquad i=1,2 .
+\]
+Set $A=a_1-a_2$, $B=b_1-b_2$, $c=(a_1+a_2)/2$ and $e=(b_1+b_2)/2$. Then
+\begin{equation}
+           R=(1-te)A+(1-tc)B .
+     \label{nonlinear}
+\end{equation}
+The common-noise particle limits in [M] have the charge input \eqref{trace} by subtracting (40) there. The present tests need joint spatial stationarity and the positive-strip regularity of Section 1. The local supremum moment estimates on rescaled strips give the $M/t$ bounds and, using \eqref{nonlinear}, the analogous bound on $R$. Positive-strip derivative moments can also be obtained from the local heat equation. On a smaller cylinder use a cutoff and differentiate the heat kernel once against the product source. Its spatial $L^1$ norm costs an integrable inverse square root of the time lag. Derivatives of the cutoff are separated from the smaller cylinder in space or time, with divergence form for the terms containing first derivatives. Iterate on nested cylinders and use the equations for time derivatives.
+
+\head{One sufficient estimate}
+For $0<\eps<1$, if
+\[
+ \int_0^T t^{1+\eps}\lp{(1-te)A+(1-tc)B}Y\dd t
+    \ \le\ \kappa\int_0^T t^{1+\eps}\|Y\|^2\dd t,\qquad
+                        \kappa<1-\eps/2 ,
+\]
+then the candidates agree through time $T$ by Section 8. The formula for $R$ alone does not establish this estimate. It contains products with the two positive background fields. The theorem of Section 1 places no such constraint on $R$.
+
+\head{A limit of the estimate}
+There is no bound of the form $\|A(t)\|+\|B(t)\|\le C_K\|R(t)\|$ for all pairs in the abstract class, even after integration in time with the weight of Section 8 in the squared norms. Indeed \eqref{conv} gives $t\|R(t)\|\to0$ along the profiles $V_N^0$, while $t\|P(t)\|$ tends to a positive constant. The trace constants in \eqref{trace} need not be bounded along this sequence. This explains why a positive estimate for $Y$ does not by itself absorb a uniformly small coefficient multiplying $A$ or $B$.
+\topic{arithmetic}{10. Finite examples and direct integration}
+The proof above does not require a numerical search. For explicit representatives, take one observation parameter $h=0$ at order $n$, and set
+\[
+              V=V_N^0+\sum_i z_i u e^{-\lambda_i u}.
+\]
+The script \code\ certifies solutions of \eqref{mom} at the two choices below. The column on the right gives rounded center coordinates for identification only.
+\begin{center}
+\begin{tabular}{@{}rrrll@{}}\toprule
+ $K$ & $n$ & $N$ & $\lambda_i$ & approximate $z_i$ \\ \midrule
+ 9 & 1 & 256 & $1/2,2$ & $-.00304603,\ .45729005$\\
+ 144 & 3 & 720 & $1/8,1/2,2,8$ & $-.00002403,\ -.00928396,$\\
+ &&&&$\phantom{-}.10643133,\ -1.81267409$ \\ \bottomrule
+\end{tabular}
+\end{center}
+The corrections give a nonzero $V$ regardless of their coefficients. In $uV$, the two original exponentials have nonzero constant coefficients, and all added terms have an extra factor of $u$.
+
+\head{Bilinear evaluation}
+For $C=s+q$, $k=0,1$ and $g=u^k e^{-l u}$, the residual is
+\[
+   \mathcal R g=e^{-lu}\big[k(k+1)u^{k-1}+(k+1)(C-2l)u^k
+                          +(l-q)(l-s)u^{k+1}\big].
+\]
+The bilinear row takes first factor $\mathcal R g$ and second factor $\partial_u^d f$, with weight $u^{j+1}$. For $f$ of the same exponential form integrate monomials using $L_a(v)=a!/v^{a+1}$. The rows with first input $V_*$ vanish. For $f=V_*$ use
+\[
+   J_a(l)=\int_0^\infty u^a e^{-lu} V_*(u)\dd u
+    =\begin{cases}
+       \log((l+s)/(l+q)), & a=0,\\
+       (a-1)!\big[(l+q)^{-a}-(l+s)^{-a}\big], &a\ge1 .
+     \end{cases}
+\]
+For $f=V_*$ and $d=1$ the integrals are $lJ_a(l)-aJ_{a-1}(l)$ with $a\ge1$, by integration by parts.
+
+In the quadratic sum involving two cutoff modes, group by the difference of their indices as detailed on the next page. This makes the evaluation linear in the number of cutoff parameters for fixed orders and fixed correction rates.
+\topic{checks}{11. Enclosures and references}
+Take the first cutoff exponent $l=2^i$ and the second $rl=2^b$ with $r=2^{b-i}$. The bilinear row from Section 10 for these two pure exponentials is
+\[
+ (-r)^d\left[
+    (C l^{d-j-2}-2 l^{d-j-1}) L_{j+1}(1+r)
+   +(l^{d-j-1}-C l^{d-j-2}+l^{d-j-3}) L_{j+2}(1+r)
+    \right].
+\]
+For fixed $b-i$ each term has a geometric sum over the common index range. The checker also compares the grouped and direct double sums for $N=16$.
+
+\head{A certified zero}
+Write $F(z)=b+A z+Q(z)$, with rows $Q_i(z)=z^{\mathsf T}M_i z$. Use ten Newton steps with midpoint rounding to choose a center $z_0$. Let $U=F'(z_0)^{-1}$ and set
+\[
+ B_0=\|U F(z_0)\|_\infty,\qquad
+ C_0=\|U\|_{\infty\to\infty}\max_i\sum_{k,l}|(M_i)_{kl}| .
+\]
+At $a=10^{-15}$ the script checks invertibility and the strict inequalities
+\[
+       B_0<10^{-30},\qquad B_0+C_0 a^2<a,\qquad 2C_0a<1.
+\]
+Thus $v\mapsto -U(F(z_0)+Q(v))$ is a contraction on the closed maximum-norm ball of radius $a$ about zero and maps it to itself. Its fixed point gives $F(z_0+v)=0$. The certified upper bounds on $2C_0a$ are $1.76\cdot10^{-12}$ and $1.60\cdot10^{-7}$ in table order.
+
+\head{Reproduction}
+Run \texttt{python -B verify\_heat\_test.py} with \texttt{python-flint} installed and assertions enabled. The script uses 316-bit Arb enclosures. Decimal coordinates printed for identification need not lie inside the certified ball. The enclosures concern the finite examples alone.
+
+\head{Background on the particle problem}
+[M] J. Qiu, \href{https://doi.org/10.5281/zenodo.25628189}{\emph{Density asymptotics for two-species annihilation with unequal diffusivities}, v3}. See Theorems 7 and 9 and the common-noise charge trace, equation (40). A fixed \href{https://github.com/sunyrain/AB-Annihilation/blob/3c66e9e336f0132888947b5a9773b8e47cd3d12b/source/main.tex}{source revision} is available. The test classification and its proof are independent of the particle convergence arguments.
+
+\end{document}

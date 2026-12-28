@@ -1,0 +1,6 @@
+PASS radial pieces, join and strict gain 1/(2 K)
+PASS mixed-gradient cancellation and inverse-power range
+PASS scalar subsolution and ratio contraction identities
+PASS Hessian determinant, heat-test multiplier and sharp endpoint
+PASS explicit profile, curvature and reaction margin
+PASS 27 exact symbolic identities

@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Quadratic forcing and entrance from infinite density},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent working supplement for mathematical review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Quadratic forcing in dimension four}
+\fancyhead[R]{\small\color{muted}Entrance from infinite density}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.34}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\Op}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\avg}[1]{\operatorname{avg}_{#1}}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\M}{\textup{[M]}}
+\newcommand{\F}{\textup{[F]}}
+\newcommand{\J}{\textup{[J]}}
+\newcommand{\Rel}{\textup{[R]}}
+\newcommand{\sg}{\sigma}
+\newcommand{\lam}{\lambda}
+\newcommand{\code}{\texttt{verify\_transport.py}}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{Quadratic forcing and entrance from infinite density}{title}
+{\color{navy}\LARGE\bfseries Quadratic forcing and entrance\\[3pt]from infinite density\par}
+{\color{sea}\large A lower bound for critical annihilation at every finite diffusivity ratio\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working paper. Independent mathematical review is pending. OpenAI Codex assisted with derivations, checks, code and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+Consider the forward diffusion operator $\Op u=u_t-\Delta(\gamma u)$ on $\R^4$, with measurable $1\le\gamma\le K<\infty$. Take
+\[
+        \Op V=0,\quad V(0)=1,\qquad
+        \Op W=V^2,\quad W(0)=0 .
+\]
+We prove the pointwise comparison, almost everywhere,
+\[
+                          \boxed{\quad c_K t V\le W\le C_K t V .\quad}
+\]
+Although $V$ need not have a uniform pointwise bound, its quadratic forcing costs at most a constant times elapsed time relative to the same density. We prove this by combining local mass estimates, a backward averaging inequality and a two-piece radial supersolution.
+
+\head{First application}
+For $\Op u=-\lambda u^2$ with $0<\lambda_0\le\lambda\le\lambda_1$, the entrance from locally infinite density is unique in the class specified below. The solution is comparable to $V/t$. The coefficients here are prescribed and smooth on compact subsets at positive times.
+
+\head{Second application}
+For any four-dimensional particle limit of \M, in units of slow diffusivity and unit reaction coefficient, the total density $n=a+b$ satisfies
+\[
+    \sup_{s>0,\,z\in\R^4}
+       \avg{[s,2s]\times B(z,\sqrt s)} (s n)^{-p}\le C_{K,p}
+       \qquad \big(0<p<2/(K-1)\big)
+\]
+almost surely, with every finite $p>0$ allowed at $K=1$. No noise strength occurs in the bound. A separate calculation identifies a sharp threshold for a class of homogeneous diffusion estimates.
+
+The scalar lower comparison applies to the particle system. Two candidates can have different coefficients $\gamma$, and their quadratic loss need not be bounded below by a positive multiple of $n^2$. Uniqueness of the coupled particle limits at general contrast and strength remains open.
+
+\topic{statement}{1. A comparison for a quadratic source}
+Write $\rho(x)=\exp(-\sqrt{1+|x|^2}/2)$. For initial data at zero use distributional solutions on $t>0$, in the class
+\begin{equation}
+      \rho u\in L^2((0,T)\times\R^4)\quad\text{for every finite }T .
+     \label{linearclass}
+\end{equation}
+Initial data are included by the distributional identity against smooth compact tests up to zero. Unless a different convention is stated, all spacetime bounds apply almost everywhere. The constants denoted by $c,C$ may depend on $K$ and fixed geometric factors, and can change between occurrences.
+
+\head{Theorem 1}
+For a measurable coefficient $1\le\gamma(t,x)\le K$, there are unique $V,W$ in \eqref{linearclass} with
+\begin{equation}
+      \Op V=0,\quad V(0)=1,\qquad
+      \Op W=V^2,\quad W(0)=0 .
+     \label{equations}
+\end{equation}
+They are positive and satisfy
+\begin{equation}
+                       c t V(t,x)\le W(t,x)\le C t V(t,x).
+     \label{comparison}
+\end{equation}
+If the source $V^2$ is switched on only at time $s>0$, write $W_s$ for the response. Then $0\le W_s\le W$, and
+\begin{equation}
+               W_s(t,x)\ge c t V(t,x)\qquad (t\ge2s).
+      \label{partial}
+\end{equation}
+Moreover for each $p>0$ with $(K-1)p<2$,
+\begin{equation}
+         \avg{[r,2r]\times B(z,\sqrt r)} V^{-p}\le C_{K,p}
+                     \qquad (r>0,\ z\in\R^4).
+     \label{inverse}
+\end{equation}
+
+\head{The dual form}
+Initially consider smooth coefficients equal to one outside a large spatial ball and smooth bounded solutions of the backward equation
+\[
+               -H_\tau=\gamma\Delta H,\qquad H(t)=f
+\]
+for $f\ge0$ smooth and compactly supported. Then $\int H(\tau)V(\tau)=\int fV(t)$ is constant in $\tau$. Duality reduces \eqref{comparison} to a pair of estimates for $\int_0^t\int H V^2$. Sections 2--6 prove these estimates independently of the derivatives of $\gamma$. Sections 7--8 treat inverse powers and measurable coefficients.
+
+\topic{results}{1.1. Entrance with quadratic loss}
+For the nonlinear results suppose $\gamma,\lambda$ smooth at positive times with $1\le\gamma\le K$ and $0\le\lambda\le\lambda_1<\infty$. We take $\lambda_1>0$. Consider smooth nonnegative $u$ such that
+\[
+        \rho u\in L^2([\eps,T]\times\R^4)\qquad (0<\eps<T<\infty).
+\]
+Our entrance condition is that along some sequence $s_i\downarrow0$,
+\begin{equation}
+     u(s_i,\cdot)\longrightarrow+\infty
+                        \quad\text{locally in Lebesgue measure.}
+     \label{entrance}
+\end{equation}
+For instance the condition follows almost surely by subsequence selection if a stationary random field diverges in probability at one spatial point. Use dominated convergence for bounded level indicators on balls, and then take a diagonal sequence. Neither stationarity nor any scaling law is part of the deterministic result.
+
+\head{Theorem 2}
+If $\Op u\ge-\lambda_1 u^2$ and \eqref{entrance} holds then
+\begin{equation}
+                        u(t,x)\ge c_K V(t,x)/(\lambda_1 t).
+      \label{floor}
+\end{equation}
+If $\Op u\le-\lambda_0 u^2$ with $\lambda_0>0$, then even without \eqref{entrance} one has $u(t,x)\le C_K V(t,x)/(\lambda_0 t)$. If $0<\lambda_0\le\lambda\le\lambda_1$ there is exactly one solution of
+\[
+                         \Op u=-\lambda u^2
+\]
+in this class with \eqref{entrance}. The inequalities are pointwise at positive times for the smooth representatives.
+
+\head{Theorem 3}
+Let $a,b$ be any nonnegative smooth pair of polynomial growth on positive strips, satisfying
+\[
+            a_t=K\Delta a-ab,\qquad b_t=\Delta b-ab
+\]
+with $n=a+b$ satisfying \eqref{entrance}. Then \eqref{floor} holds with $\gamma=(Ka+b)/n$ and $\lambda_1=1/2$. In particular the bound on the first page follows. Section 12 checks the entrance condition for the particle limits of \M.
+
+The pointwise lower comparison is the step allowing one to transfer inverse powers from a mass-preserving equation to a field undergoing nonlinear loss. An independent fixed-time estimate is given in the last sections.
+
+\topic{motion}{2. Forward estimates independent of derivatives}
+For now use smooth uniformly bounded coefficients as in Section 1. On each bounded time interval we may take all their derivatives bounded. Extend $\gamma=1$, $V=1$ to negative times. Computations at a junction in time can be made on its two sides. The forward kernel is the transition law of the diffusion with generator $\gamma\Delta$. One can use the stochastic equation with diffusion matrix $\sqrt{2\gamma}\,I$. Its coordinates are martingales of quadratic variation rate at most $2K$. The classical solution and kernel for these smooth coefficients can equivalently be obtained from the heat equation with smooth uniformly elliptic coefficients. In particular $V$ is obtained by propagating Lebesgue measure from zero.
+
+In any one direction the probability of displacement past distance $R$ within duration $h$ is at most $e^{-R^2/(4Kh)}$, by the exponential martingale and stopping. Thus in four dimensions the probability of displacement of length at least $R$ is at most $8e^{-R^2/(16Kh)}$. This also shows that $V$ has uniformly bounded mass in every unit ball over bounded time intervals. Integrate the displacement estimate over the initial positions outside an enlarged ball.
+
+\head{A square estimate}
+Let $S$ be the density from a point $y$ at time $s$. For any ball and $s<l<h$,
+\begin{equation}
+ \|S\|_{L^2([l,h]\times B(x,R))}
+       \le\frac{1}{2\pi\sqrt{l-s}}
+                 \exp\left(-\frac{(|y-x|-R)_+^2}{8K(h-s)}\right).
+      \label{point}
+\end{equation}
+This is the argument of \Rel, (3). We recall it because the independence from the smoothness scale is essential.
+
+For $\zeta\in\R^4$, $b=|\zeta|^2>0$, set $G=e^{\zeta\cdot(x-y)}S$ with $x$ the spatial variable. Its mass is at most $e^{Kb(t-s)}$. Mollify $G,\gamma G$ jointly in space with a nonnegative kernel of mass one, retaining the symbols with $\gamma$ now their ratio, still in $[1,K]$. The resulting equation and an energy are
+\[
+      G_t=(\Delta-2\zeta\cdot\nabla+b)(\gamma G),\qquad
+      E=\int G J_b G,\qquad J_b=(b-\Delta)^{-1}.
+\]
+All differentiations for the regularized functions hold in integrated time by the mass bound and spatial smoothing.
+
+\topic{square}{2.1. Kernel energy and a transition lower bound}
+The tilted equation gives
+\[
+ \tfrac12 E'=-\int\gamma G^2+\int\gamma G
+                           (2b J_b G+2\zeta\cdot\nabla J_b G).
+\]
+By the Fourier multiplier the squared norm of the parenthesis is at most $4bE$. Cauchy--Schwarz gives $E'\le-\|G\|_2^2+4KbE$. Splitting the Fourier integral at radius $R$ gives
+\[
+       E\le R^2\|G\|_1^2/(16\pi^2)+R^{-2}\|G\|_2^2
+                          \quad\Longrightarrow\quad
+       E\le\|G\|_1\|G\|_2/(2\pi).
+\]
+Consequently $P=e^{-4Kb(t-s)}E$ satisfies
+\[
+            P'\le-e^{-4Kb(t-s)}\|G\|_2^2\le-4\pi^2 P^2 .
+\]
+Integrate first through $l$ and then from $l$ to $h$. Removing the mollifier by weak compactness gives
+\[
+          \int_l^h\int e^{2\zeta\cdot(x-y)}S^2
+                      \le e^{4Kb(h-s)}/(4\pi^2(l-s)).
+\]
+Choose the tilt towards the ball and optimize, using Fatou at zero tilt. This proves \eqref{point}.
+
+\head{Reaching a ball}
+For any fixed $L<\infty$ there is $c_{K,L}>0$ such that from any point of $B(x,Lr)$ the probability of being in $B(x,r)$ after duration $r^2$ is at least $c_{K,L}$. By scaling take $x=0,r=1$. For $0\le q\le1$ use
+\[
+   F(q,y)=\left(\frac{\eps}{q+\eps}\right)^{2K}
+                   \exp\left(-\frac{|y|^2}{4(q+\eps)}\right)-e^{-1/(4\eps)} .
+\]
+For all $1\le d\le K$ one has $F_q-d\Delta F\le0$, since after removing the positive factor the sign is that of
+\[
+                  -2K+2d+(1-d)|y|^2/(4(q+\eps)).
+\]
+Use this function with remaining time $q$ along the diffusion. At zero remaining time it is bounded by the ball indicator. At $q=1$ it has a positive minimum for $|y|\le L$ if $\eps$ is sufficiently small. The same reasoning gives a strictly positive lower bound for durations in any fixed compact subinterval of $(0,\infty)$ in scaled units.
+
+\topic{mass}{3. Local mass and Gaussian tails}
+Write
+\[
+       M(t,x,r)=\int_{B(x,r)}V(t,y)\dd y,\qquad
+       G(t,x,r)=\int e^{-|y-x|^2/(A r^2)} V(t,y)\dd y,
+\]
+where $A$ is a fixed large number, say $A=256K$. We show
+\begin{equation}
+                            G(t,x,r)\le C M(t,x,r)
+             \qquad(t\in\R,\ x\in\R^4,\ r>0).
+       \label{mass}
+\end{equation}
+The bound for $t\le0$ follows from $V=1$.
+
+\head{One earlier time}
+From $z$ at time $t-r^2$, the expected weight defining $G(t,x,r)$ is at most $C e^{-|z-x|^2/(B r^2)}$ with a constant $B=B(K)$. Indeed split according to whether the displacement exceeds $|z-x|/2$. Choose a fixed $b>1$ with $A b^2\ge2B$. For any $L\ge b$,
+\[
+    G(t,x,r)\le C M(t-r^2,x,Lr)
+        + C e^{-L^2/(2B)}G(t-r^2,x,br).
+\]
+The constants $C,B,b$ here do not depend on $L$. Section 2.1 gives
+\[
+   M(t-r^2,x,Lr)\le C_L M(t,x,r),\qquad
+   M(t-r^2,x,br)\le C_b M(t,x,r).
+\]
+In particular all these masses are positive. Fix $L$ large enough that $C C_b e^{-L^2/(2B)}<1/2$. The ratio $G/M$ is thus bounded by $C C_L$ plus at most half of the same ratio at $(t-r^2,x,br)$. Iteration reaches a nonpositive time after finitely many steps, proving \eqref{mass}.
+
+\head{Consequences}
+For every fixed $A'>0$ one may replace $A$ by $A'$ in \eqref{mass}. When $A'>A$, enlarge the radius first, then use
+\[
+          M(t,x,Rr)\le e^{R^2/A}G(t,x,r)\le C_R M(t,x,r).
+\]
+Both inequalities also apply with shifted spatial centers within a fixed multiple of the radius, by ball inclusion. We next record comparability in time, which is needed for the backward test.
+
+\topic{boxes}{3.1. A reverse square estimate on parabolic boxes}
+At times separated by at most $B r^2$ the masses in a fixed ball of radius $r$ are comparable, with constants depending on $K,B$. Indeed a Gaussian upper bound on the probability of reaching the ball gives the upper estimate at the later time by \eqref{mass}. For the lower estimate start inside the ball of radius $r/2$. Section 2.1 applies for durations bounded below in scaled units. For shorter durations the displacement estimate gives a uniform probability of staying in the larger ball. Use spatial comparability to finish.
+
+Thus $M(t,x,r)$ changes by at most a fixed factor when the parameters vary by bounded multiples of $r^2$ in time and of $r$ in space, with the radius kept between fixed positive multiples of $r$. Below the implicit constants absorb these geometric parameters.
+
+\head{Spacetime averages}
+Let $Q$ be a product of a spatial cube of side $r$ and a time interval of length $b r^2$, with $b$ in a fixed compact subinterval of $(0,\infty)$. Write $x$ for the spatial center, $t$ for the upper time, and $V(Q)=\int_Q V$. Then
+\begin{equation}
+   V(Q)\asymp r^2 M(t,x,r),\qquad
+   \left(\int_Q V^2\right)^{1/2}\le C r^{-1} M(t,x,r).
+     \label{reverse}
+\end{equation}
+The first comparison follows by integrating the mass bounds. For the second, start the diffusion at $t-(b+1)r^2$. By \eqref{point} a unit point mass at $z$ contributes at most
+\[
+                   C r^{-1} e^{-|z-x|^2/(C r^2)}
+\]
+in the indicated norm, since the cube lies in a ball of radius $r$. Use Minkowski and \eqref{mass}, with the time comparison. The argument also applies to $V$ extended through zero as in Section 2.
+
+In particular
+\[
+                  \big(\avg Q V^2\big)^{1/2}\le C\avg Q V .
+\]
+For each of the 64 children obtained by halving the four space directions and dividing time into four equal parts, the mass is at least a fixed fraction of the parent mass. This follows from the first comparison in \eqref{reverse}. All estimates in this section use only the scalar diffusivity bounds.
+
+\topic{fraction}{3.2. A positive fraction for the weighted volume}
+For every $\theta>0$, there is $\eta_\theta>0$ such that for measurable $E\subset Q$,
+\begin{equation}
+     |E|\ge\theta |Q| \quad\Longrightarrow\quad
+                             V(E)\ge\eta_\theta V(Q).
+       \label{fraction}
+\end{equation}
+First, if $|E|>(1-\eps)|Q|$, Cauchy--Schwarz and \eqref{reverse} applied to its complement give $V(E)\ge V(Q)/2$ for $\eps>0$ sufficiently small. Fix this $\eps$ for all descendants of $Q$.
+
+If this case does not apply, take the maximal strict descendants $Q_i$ with
+\[
+                         |E\cap Q_i|>(1-\eps)|Q_i|.
+\]
+Their union covers $E$ up to a null set by differentiation for the nested partitions. For clarity, averages on these partitions converge almost everywhere by the martingale convergence theorem, since the diameters tend to zero.
+
+Take the parents of these $Q_i$ and keep the maximal distinct parents $P_l$. They are disjoint up to null sets and their union $E'$ covers $E$ up to a null set. On each $P_l$ the proportion of $E$ is at most $1-\eps$ by maximality of the children, but at least one selected child has $V$-mass at least $c V(P_l)$. The near-full estimate on that child gives
+\[
+               |E'|\ge|E|/(1-\eps),\qquad
+               V(E)\ge(c/2)V(E').
+\]
+This procedure stops after a number of steps bounded in terms of $\theta,\eps$, as the volume cannot exceed $|Q|$. Applying the near-full estimate at the last step proves \eqref{fraction}.
+
+\head{Why a lower bound is needed}
+The estimate from a point in Section 2 gives lower bounds for the ordinary volume on which a nonnegative backward solution stays large. The field against which we need to integrate that solution is $V$. Formula \eqref{fraction} allows this change of measure without any pointwise bounds on $V$.
+
+\topic{radial}{4. A gain over the critical spatial mass}
+We need the following upper bound for $t>0$, $0<r\le\sqrt t$,
+\begin{equation}
+       M(t,x,r)\le C\,t^{1-\alpha/2} r^{2+\alpha},
+                        \qquad \alpha=\frac1{2K}.
+     \label{gain}
+\end{equation}
+For $r/\sqrt t$ confined to a compact subinterval of $(0,\infty)$, one also has $M(t,x,r)\asymp r^4$ by the mass comparison with time zero. The strict gain $\alpha>0$ in \eqref{gain} will make the sum over short time lags finite.
+
+\head{Two radial pieces}
+Use remaining time $q$, write $l=q+r^2$, and put
+\[
+ \nu=1+\frac{1}{4K},\qquad z=\frac{|y-x|^2}{4l},
+ \qquad U(q,y)=e^{1/4}(r^2/l)^\nu \Phi(z),
+\]
+where
+\[
+ \Phi(z)=
+ \begin{cases}
+ e^{-z},&0\le z\le1,\\
+ e^{-1+1/(2K)} z^{-1}e^{-z/(2K)},&z\ge1.
+ \end{cases}
+\]
+Then $U(0,\cdot)\ge\1_{B(x,r)}$. For any $d\in[1,K]$ the desired inequality $U_q-d\Delta U\ge0$ away from the join is equivalent to
+\[
+                 \nu\Phi+z\Phi'+d(z\Phi''+2\Phi')\le0 .
+\]
+After division by $\Phi$ the left side on the first piece is $\nu-z+d(z-2)\le\nu-2$. On the second piece it is
+\[
+             \nu-1-\frac{z}{2K}+\frac{dz}{4K^2}
+                                  \le\frac{1-z}{4K}.
+\]
+The spatial derivative across the join jumps down because the log derivative in $z$ changes from $-1$ to $-1-1/(2K)$. Hence the singular part of $-\Delta U$ is nonnegative. The time derivative has no singular part by continuity.
+
+Pair $U(t-s,\cdot)$ against $V(s,\cdot)$ from zero to $t$. The integral is nonincreasing, by the preceding inequalities and integration by parts on the two regions. Gaussian decay and the local mass bounds remove spatial cutoffs. Thus
+\[
+       M(t,x,r)\le\int U(t,y)\dd y\le C r^{2\nu}(t+r^2)^{2-\nu},
+\]
+which is \eqref{gain}.
+
+\topic{dual}{5. Backward averaging against the forward field}
+Let the terminal time be $t>0$ and $H$ as in Section 1. For $0<2r^2\le t$ write $Q$ for a cube of side $r$ centered at $x$, and set
+\[
+  D=[t-2r^2,t-r^2]\times Q,\qquad
+  P=[t-2r^2,t-r^2/2]\times 3Q .
+\]
+Here $3Q$ is concentric. We prove
+\begin{equation}
+                \sup_D H\le\frac{C}{r^2 M(t,x,r)}\int_P HV .
+       \label{sup}
+\end{equation}
+Write $d(s,y)$ for the minimum of distance to the spatial boundary of $P$ and the square root of remaining time to its top. This distance is bounded below by a fixed multiple of $r$ on $D$. Let $(s_0,y_0)$ maximize $d^b H$ on $P$, with $b>0$ fixed below. The case of zero maximum is immediate. Write $h=d(s_0,y_0)/4$, $H_0=H(s_0,y_0)$.
+
+On $[s_0,s_0+h^2]\times B(y_0,h)$, the function $H$ is at most $2^b H_0$. This bound holds also on the lateral boundary. Choose $0<\eta<1/2$ so small that the probability of leaving this ball by elapsed time $2\eta h^2$ from its center is at most $2^{-b}/4$. For each $l\in[\eta h^2,2\eta h^2]$, stop the diffusion at exit or at time $s_0+l$. The mean of the stopped value of $H$ is $H_0$. The exit contribution is at most $H_0/4$, and values below $H_0/2$ contribute at most $H_0/2$. Thus
+\[
+  \PP_{s_0,y_0}\big\{(s_0+l,X_{s_0+l})\in E\big\}\ge 2^{-b}/4,
+\]
+where $E$ is the subset of this smaller cylinder on which $H\ge H_0/2$. We used the unrestricted motion in this last inequality.
+
+Integrate in $l$ and use \eqref{point} and Cauchy--Schwarz. The kernel norm on the indicated time interval is at most $C_{\eta}/h$, so $|E|\ge c_b h^6$. The next step changes the resulting lower bound to a weighted one.
+
+\topic{dual2}{5.1. Passing from a small cylinder to the whole box}
+Enclose the smaller cylinder in the product of $[s_0,s_0+h^2]$ and the cube of side $2h$ centered at $y_0$. This product lies in $P$. By \eqref{fraction} and \eqref{reverse},
+\[
+        \int_P H V\ge c_b H_0 h^2 M(s_0,y_0,h).
+\]
+By spatial doubling and comparability at the larger radius there is an exponent $b_0<\infty$ depending only on $K$ such that
+\[
+       M(s_0,y_0,h)\ge c(h/r)^{b_0} M(t,x,r).
+\]
+Indeed repeatedly double $h$ up to a radius comparable to $r$ and only then change time and center. At the larger radius the time change is at most a fixed multiple of the squared radius. Choose $b=b_0+2$ in Section 5. Maximality gives $H_0 h^b\ge c_b r^b\sup_D H$. This proves \eqref{sup}. \sq
+
+\head{An early interval}
+Put $J=\int f V(t)$. On $[t/2,3t/4]$ use $r^2=t/4$ in \eqref{sup}. At this radius $M(t,x,r)\asymp r^4$. Tile space by cubes of side $r$, multiply each supremum bound by the volume $r^6$ and sum. The enlarged cubes have bounded overlap. Since $\int H(s)V(s)=J$, it follows that
+\begin{equation}
+       \int_{t/2}^{3t/4}\!\int H\le C t J .
+       \label{early}
+\end{equation}
+Cauchy--Schwarz on this interval now gives
+\[
+       (tJ/4)^2\le\left(\int_{t/2}^{3t/4}\!\int H V^2\right) C t J.
+\]
+For $J>0$ this proves the lower bound of \eqref{comparison} in dual form, even if the source is retained only on this interval. For $J=0$ the lower bound holds by positivity. This also proves the lower estimate for the delayed response in \eqref{partial}.
+
+\topic{sum}{6. Summing the quadratic source}
+For the upper estimate take
+\[
+        r_j^2=t\,2^{-j-1},\qquad j=0,1,\ldots .
+\]
+At each such radius use the boxes $D,P$ of Section 5. By \eqref{reverse} and \eqref{sup},
+\[
+   \int_D H V^2
+      \le C\frac{M(t,x,r_j)}{r_j^4}\int_P H V
+      \le C t^{1-\alpha/2} r_j^{-2+\alpha}\int_P H V .
+\]
+The last step uses \eqref{gain}. Summing over the spatial cubes at this radius and using the time length of the larger box gives
+\[
+ \int_{t-2r_j^2}^{t-r_j^2}\int H V^2
+            \le C t^{1-\alpha/2}r_j^\alpha J .
+\]
+The bands partition $[0,t)$ up to endpoints. The sum over $j$ is at most $C t J$ because $\alpha>0$.
+
+Combining both estimates shows, for smooth nonnegative compactly supported $f$,
+\begin{equation}
+      ct\int fV(t)
+       \le\int_{t/2}^{3t/4}\int H V^2
+       \le\int_0^t\int H V^2\le Ct\int fV(t).
+      \label{dual}
+\end{equation}
+The integrals against $H$ are precisely the pairings at $t$ of $f$ with the forward responses to the corresponding sources. One can first use compactly supported sources and pass by monotone convergence. For the present smooth bounded coefficients, $V$ itself is bounded on each finite interval by the maximum principle with the fixed coefficient derivatives. This preliminary bound suffices for the ordinary heat and duality calculations. All constants in \eqref{dual} are independent of those derivatives.
+
+Thus \eqref{comparison} and \eqref{partial} hold for this smooth class. Only the upper estimate is needed for the lower bound on annihilating densities. The lower estimate will give a strict contraction for the scalar equation.
+
+\head{Importance of the exponent}
+The power $r^2$ alone in the mass estimate would give the same upper bound on every time band, producing a divergent series. The explicit choice of two radial pieces gives an additional $r^{1/(2K)}$ for any fixed finite $K$.
+
+\topic{inverse}{7. Inverse powers from an extra heat variable}
+For completeness we give the scalar version of the heat extension calculation in \F, Section 4. It proves \eqref{inverse} for the smooth class. The case $K=1$ has $V=1$, so take $K>1$. Put
+\[
+   D=(K+1)/2,\quad r=(K-1)/(K+1),\qquad Z=(\gamma/D-1)V/r.
+\]
+Then $|Z|\le V$ and $V_t=D\Delta(V+rZ)$. Write $\Th_\beta$ for the heat operator with generator $\Delta$ and set, for $\eta,\lambda>0$,
+\[
+   u=\Th_{\beta+\eta}V+\lambda,\qquad
+   v=\Th_{\beta+\eta}Z,\qquad \theta=v/u .
+\]
+Thus $u_t=D\Delta(u+rv)$, $u_\beta=\Delta u$, $v_\beta=\Delta v$. Fix $a=-p<0$ with $(K-1)p<2$, and define
+\[
+ \begin{gathered}
+    Y=u^a,\qquad \Psi=C_0 u^a+\tfrac12 a r u^{a-1}v,\qquad
+    C_0=(1-r)/2,\\
+    m=C_0-pr/2=1-C_0-(p+2)r/2>0 .
+ \end{gathered}
+\]
+In particular $mY\le\Psi\le (C_0+pr/2)Y$. Direct differentiation gives
+\[
+ \begin{aligned}
+  D^{-1}Y_t={}&\Delta Y+ar\nabla\cdot(u^{a-1}\nabla v)\\
+               &-a(a-1)u^{a-2}\big(|\nabla u|^2+r\nabla u\cdot\nabla v\big),\\
+ (\partial_\beta-\Delta)\Psi={}&-a(a-1)u^{a-2}
+  \left[\left(C_0+\tfrac12(a-2)r\theta\right)|\nabla u|^2
+                        +r\nabla u\cdot\nabla v\right].
+ \end{aligned}
+\]
+Subtract the second line of identities from the first. The mixed gradients cancel exactly. The residual coefficient multiplying $-a(a-1)Y|\nabla\log u|^2$ is at least $m$. In particular we do not need bounds on the derivatives of $Z$ before smoothing.
+
+\topic{trace}{7.1. The lower boundary of the heat variable}
+Integrate the difference from Section 7 with weight $\rho$. In the divergence term integrate twice to move all derivatives off $v$. This gives
+\[
+ \begin{aligned}
+ D^{-1}\int\rho Y_t\le{}&
+       \partial_\beta\int\rho\Psi+\int Y(1-C_0+\tfrac12 ar\theta)\Delta\rho\\
+      &+a(a-1)\int Y
+        \left[r\theta\nabla\log u\cdot\nabla\rho
+                                  -m\rho|\nabla\log u|^2\right].
+ \end{aligned}
+\]
+Since $|\nabla\rho|+|\Delta\rho|\le C\rho$, the right side is at most
+$\partial_\beta\int\rho\Psi+C_{K,p}\int\rho Y$. Define
+\[
+              I(t)=\int_0^\infty e^{-\beta}\int\rho Y\dd\beta .
+\]
+Integration in $\beta$ and the lower bound on $\Psi$ give
+\[
+                 I'(t)+Dm\int\rho Y|_{\beta=0}\le C_{K,p} I(t).
+\]
+The initial value is $(1+\lambda)^a\int\rho\le\int\rho$. Integrating to time two with an exponential factor bounds the integral of $\rho Y|_{\beta=0}$ over $[0,2]$ solely in terms of $K,p$.
+
+All exchanges here can be made for fixed $\eta,\lambda>0$. On bounded time intervals the local mass bounds of Section 2 give uniform bounds on the smoothed fields and their required spatial derivatives for $\beta\ge0$. Indeed for $b\ge\eta$ a Gaussian derivative is bounded by a constant depending on its order and $\eta$ times the heat kernel at $2b$. Sum over unit cubes and use $u_t=D\Delta(u+rv)$. The lower bound on $u$ then allows the chain rule, spatial cutoffs and integration against the two exponential weights.
+
+Decrease $\lambda$ to zero and then $\eta$ to zero by monotone convergence and Fatou, respectively. This proves \eqref{inverse} at unit scale and center zero. Rescale $V(t,x)$ to $V(s t,z+\sqrt s\,x)$ with the corresponding coefficient. The equation and initial value are preserved. All constants were independent of the smoothness bounds, so this proves \eqref{inverse} on every indicated cylinder.
+
+\topic{weak}{8. Measurable diffusivities}
+We give the passage to general $\gamma$. A weighted energy estimate ensures uniqueness in \eqref{linearclass}. Suppose
+\[
+                  u_t=\Delta(\gamma u+g),\qquad
+                  \rho u,\rho g\in L^2((0,T)\times\R^4).
+\]
+Set $v=\rho u$, $F=\gamma v+\rho g$, $\ell=\nabla\log\rho$. Then
+\[
+          v_t=\Delta F-2\nabla\cdot(\ell F)
+                                   +(\Delta\log\rho+|\ell|^2)F .
+\]
+For $J=(1-\Delta)^{-1}$ and $E=\int vJv$, the bounds on $\ell,\Delta\log\rho$ give
+\begin{equation}
+       E'+\|v\|_2^2\le C_K(E+\|\rho g\|_2^2).
+      \label{energy}
+\end{equation}
+Indeed the principal term in $E'/2$ is $-\int Fv$. The remaining terms are bounded by $C\|F\|_2\sqrt E$ using $\|Jv\|_2^2+\|\nabla Jv\|_2^2=E$. Use $\gamma\ge1$ and Young's inequality.
+
+For justification, $v_t\in L^2_t H^{-2}_x$. The energy identity follows first with spatial frequencies truncated to a ball. The truncated functions converge in $C([0,T];H^{-1})$. To see this, use an interior time of $L^2$ convergence and bound the variation of the squared $H^{-1}$ norm of a difference of truncations by twice its $L^2_{t,x}$ norm times the $L^2_t H^{-2}_x$ norm of its derivative. This identifies the trace at zero with the prescribed distributional trace and proves \eqref{energy} in integrated form.
+
+\head{Stability}
+For two solutions of the same inhomogeneous equation and initial condition take $g=0$ in the difference. This proves uniqueness for $V$ and then $W,W_s$. For solutions $V_j,V$ with different coefficients and the same initial value, use $\gamma_j$ in the principal term of the difference and $g=(\gamma_j-\gamma)V$. If $\gamma_j\to\gamma$ almost everywhere with the same ellipticity bounds, \eqref{energy} gives strong convergence $\rho V_j\to\rho V$ in spacetime $L^2$.
+
+\topic{pass}{8.1. Existence and passage of comparisons}
+Choose smooth $\gamma_j\in[1,K]$ equal to one outside large spatial balls, converging almost everywhere to $\gamma$. One may first truncate and then convolve with nonnegative mollifiers. For coefficients smooth on compact subsets of positive times we choose the approximation to agree there eventually by smooth cutoffs.
+
+The solutions with initial value one have uniform bounds in \eqref{linearclass} by \eqref{energy}, since the initial weighted function is $\rho$. Pass to a weak limit on finite intervals and then diagonally. The product with $\gamma_j$ passes by strong convergence of $\gamma_j$ times a compact test. Thus the limit is $V$ including its trace. By uniqueness and stability the convergence is strong in the weighted space. In particular $V_j^2\to V^2$ locally in spacetime $L^1$ up to time zero.
+
+The estimates of Section 6 give uniform weighted $L^2$ bounds for the responses to the quadratic sources, also for sources delayed to any fixed $s$. Pass weakly as above. Positivity and the comparison inequalities are closed under this convergence by testing against nonnegative functions. Fatou along an almost everywhere convergent subsequence gives \eqref{inverse}. In particular $V>0$ almost everywhere. This proves Theorem 1. \sq
+
+\head{Positive-time regularity}
+When the coefficients are smooth at positive times, $V,W$ are smooth there by local parabolic regularity, first for the linear homogeneous equation and then for the source $V^2$. The estimates \eqref{comparison} are pointwise. The positive lower mass on balls comparable to the time scale passes by local spacetime convergence and continuity. Thus $V$ is strictly positive at every positive time and point, by the strong maximum principle on compact cylinders. For $W_s$ use smoothness at times $t>s$ and its zero trace at $s$. In this case it also tends locally uniformly to zero as $t\downarrow s$. For example localize the equation around a compact set through the switching time. The source $\1_{\{t>s\}} V^2$ is locally bounded there, so interior parabolic regularity gives continuity.
+
+If the equation is started with value one at $s>0$, its solution $V^{(s)}$ after $s$ is also obtained by putting $\gamma=1$ before $s$ and starting at zero. Consequently $V^{(s)}\to V$ in the weighted spacetime norm as $s\downarrow0$. The quadratic comparison for this restarted evolution uses elapsed time $t-s$.
+
+\topic{lower}{9. Lower comparison from an infinite entrance}
+We now use coefficients smooth at positive times. Fix a starting time $s>0$ and let $V^{(s)},W^{(s)}$ be the restarted pair with initial data $1,0$ at $s$. For $L>0$ set
+\[
+          Z=L V^{(s)}-\lambda_1 L^2 W^{(s)} .
+\]
+Then $Z(s)=L$ and
+\[
+             \Op Z=-\lambda_1 L^2 (V^{(s)})^2
+                                    \le-\lambda_1(Z_+)^2.
+\]
+Here $Z_+=\max(Z,0)$. For $u$ as in the lower bound of Theorem 2, it follows that
+\[
+                      \partial_t(Z-u)_+\le\Delta(\gamma(Z-u)_+)
+\]
+on the positive strip. Indeed the reaction has the required sign on $\{Z>u\}$ and $\Delta(\gamma v)_+\ge\1_{\{v>0\}}\Delta(\gamma v)$ distributionally by convex approximation, since $\gamma>0$.
+
+\head{Removing the initial mismatch}
+For $s<t\le T$ we have
+\begin{equation}
+        \int\rho^2(Z-u)_+(t)\le e^{C_K(t-s)}\int\rho^2(L-u(s))_+.
+       \label{initial}
+\end{equation}
+Use $\rho^2$ times a smooth cutoff equal to one in a ball of radius $R$ and zero outside radius $2R$. Its Laplacian is bounded above by a constant times the test plus $C\rho^2$ on the annulus. Gronwall with this test and then $R\to\infty$ give \eqref{initial}, as the integrated error vanishes by weighted spacetime integrability. This argument gives comparison on any positive strip with zero positive part at its starting time as well.
+
+By Theorem 1,
+\[
+           Z(t)\ge L V^{(s)}(t)\big(1-C_K\lambda_1 L(t-s)\big).
+\]
+For any fixed $T>0$ choose $L=1/(2C_K\lambda_1 T)$. Use \eqref{initial} from the sequence in \eqref{entrance}. Its right side tends to zero by local convergence in measure and integrability of $\rho^2$. The convergence of $V^{(s)}$ from Section 8.1 gives $u\ge L V/2$ through $T$, first almost everywhere, then by continuity. At $t=T$ this proves \eqref{floor}.
+
+\topic{adj}{10. Backward tests on a positive strip}
+Fix $t>0$ and nonnegative $f$ smooth and compactly supported. The estimate \eqref{early} passes to $H$ solving $-H_s=\gamma\Delta H$ on $[t/2,t]$ with terminal value $f$, for a coefficient smooth only locally on positive strips. To see this take the approximations of Section 8.1 and use their stopped diffusion representations. The probability of leaving large balls from a fixed compact set tends to zero uniformly, by the displacement bounds. Thus $H_j\to H$ locally uniformly and the limit has the same Gaussian tail bounds. The local limit is smooth by interior estimates since the coefficients agree on each compact set eventually. Also $V_j(t)\to V(t)$ locally uniformly by interior estimates and weighted $L^2$ convergence. This gives \eqref{early} by passage to the limit.
+
+\head{Gradient control at large distances}
+To test the equation for $u$, we record that on this strip
+\[
+                     \int_{t/2}^t\int \rho^{-2}|\nabla H|^2<\infty .
+\]
+Indeed the Gaussian tails give a uniform $L^2$ bound on $G=e^{\zeta\cdot x}H_j$ for any fixed $\zeta$. In remaining time $q=t-s$ it satisfies
+\[
+      G_q=\gamma_j(\Delta G-2\zeta\cdot\nabla G+|\zeta|^2G).
+\]
+Pair with $-\Delta G$ and use Cauchy--Schwarz to obtain
+\[
+      \frac{\dd}{\dd q}\int|\nabla G|^2+\int(\Delta G)^2
+                  \le C_{K,\zeta}\int(|\nabla G|^2+G^2).
+\]
+The integrations for each fixed approximation follow from the smooth compact terminal data and constant coefficient outside a large ball, using the heat equation there. Gronwall gives the bound on each tilt uniformly in $j$. A finite collection of positive and negative coordinate directions dominates $\rho^{-2}$ after squaring the exponential weights. Pass to the limit.
+
+The local uniform convergence of the terminal pairings and the spatial growth control above do not require uniform derivative estimates on the coefficients outside compact sets. These are the only additional facts needed for the upper comparison.
+
+\topic{upper}{10.1. An upper bound without initial data}
+Suppose $\Op u\le-\lambda_0 u^2$ with $\lambda_0>0$. Put
+\[
+              A(s)=\int H(s)u(s),\qquad B(s)=\int H(s),
+                           \qquad t/2\le s\le t .
+\]
+If $f$ is not identically zero, then $B(s)>0$. In the open interval the distributional inequality is
+\begin{equation}
+          A'(s)\le-\lambda_0\int H(s)u(s)^2
+                                      \le-\lambda_0 A(s)^2/B(s).
+        \label{riccati}
+\end{equation}
+To use $H$ as a test, first insert a spatial cutoff as in Section 9. The errors contain $uH$ or $u\nabla H$ multiplied by bounded factors supported on the annulus. Their integrals go to zero by the weighted assumptions, Gaussian tails and Section 10. The term $H u^2$ is integrable by the same assumptions. The integrated inequality up to $t$ holds with the terminal value $\int f u(t)$ by the cutoff argument. In particular the decreasing representative of $A$ dominates this terminal value.
+
+When $A(t)>0$, \eqref{riccati} gives
+\[
+ \frac{1}{A(t)}\ge\lambda_0\int_{t/2}^{3t/4}\frac{\dd s}{B(s)}
+          \ge\frac{\lambda_0 t^2}{16\int_{t/2}^{3t/4} B(s)\dd s}
+          \ge\frac{c_K\lambda_0 t}{\int f V(t)} .
+\]
+Indeed the absolutely continuous part of the derivative of $1/A$ is at least $\lambda_0/B$, and all other variation is nonnegative by monotonicity. One can integrate from interior starting times and then let them decrease to $t/2$. The last inequality is \eqref{early}.
+
+It follows also when $A(t)=0$ that
+\[
+                \int f u(t)\le\frac{C_K}{\lambda_0 t}\int f V(t).
+\]
+This proves the second bound in Theorem 2. The proof required no bound near zero. It did require a uniform positive lower bound for the quadratic coefficient.
+
+\topic{contract}{11. Contraction of the scalar ratio}
+Let $u_1,u_2$ be two solutions for the same prescribed coefficients with $0<\lambda_0\le\lambda\le\lambda_1$. For $s>0$ define
+\[
+                d(s)=\sup_x\left(\frac{u_1(s,x)}{u_2(s,x)}-1\right)_+.
+\]
+The upper and lower estimates give a uniform finite bound. For $s\le t\le2s$ write $d=d(s)$ and $Z=(1+d)u_2-u_1$. Then $Z(s)\ge0$ and
+\[
+       (\Op+\lambda(u_1+u_2))Z=d\lambda u_1u_2
+                                  \ge c d V^2/s^2 .
+\]
+In this section constants may also depend on $\lambda_0,\lambda_1$.
+
+Take $W_s$ from Theorem 1. It uses $V$ propagated from zero, with only the source delayed until $s$. Thus
+\[
+  (\Op+\lambda(u_1+u_2)) W_s
+                    =V^2+\lambda(u_1+u_2)W_s\le C V^2
+                     \qquad (s<t\le2s)
+\]
+by \eqref{comparison} and the upper estimate on $u_i$. Its initial value is zero at $s$. Positive-strip comparison as in Section 9 gives
+\[
+                     Z\ge c d\,W_s/s^2 .
+\]
+At $2s$ the lower bound in \eqref{partial} and the upper bound for $u_2$ give
+\[
+                   Z(2s)\ge c d\,V(2s)/s\ge c' d\,u_2(2s).
+\]
+Decreasing $c'$ if necessary, we have obtained
+\[
+                      d(2s)\le (1-c')d(s),\qquad 0<c'<1.
+\]
+Iteration from times tending to zero proves $u_1\le u_2$. Interchanging the solutions proves equality. The strict step comes from the response to $V^2$ on just one band of times. No convergence of the ratio at time zero has been used.
+
+\topic{exist}{11.1. Construction of the scalar entrance}
+Approximate the coefficients as in Section 8.1, keeping $\lambda_j\in[\lambda_0,\lambda_1]$ smooth with bounded derivatives on finite strips and equal to $\lambda$ eventually on each positive compact set. For each integer $M\ge1$ solve the regularized equation with constant initial value $M$. These classical nonnegative solutions $u_{j,M}$ exist on every finite interval by the usual local semilinear heat construction and the linear upper comparison $M V_j$. For fixed $j$ the latter is bounded on each finite interval. More explicitly one can iterate the linear evolution with the quadratic term on a short interval in the bounded-function norm and extend using comparison. For the linear evolution the zeroth order coefficient is bounded at fixed $j$, giving the required local operator bound.
+
+They increase with $M$ and satisfy
+\[
+     M V_j-\lambda_1 M^2 W_j\le u_{j,M}\le M V_j,\qquad
+                      u_{j,M}(t)\le C_K V_j(t)/(\lambda_0 t).
+\]
+The lower bound follows by the subsolution of Section 9. The last inequality is independent of $M$. On compact positive strips the functions $V_j$ are locally uniformly bounded by interior regularity. The same holds for $u_{j,M}$, uniformly in $M$. Local parabolic estimates with bounded source followed by bootstrapping therefore give compactness on these sets. Extract diagonally in $j$ and then take the increasing limit over $M$. It is a smooth solution $u$, and
+\[
+            M V(t)(1-C_K\lambda_1 M t)\le u(t)
+                               \le C_K V(t)/(\lambda_0 t)
+                    \qquad(M=1,2,\ldots).
+\]
+For small $t$ choose an integer $M$ between $1/(4 C_K\lambda_1 t)$ and $1/(2 C_K\lambda_1 t)$. Then $u(t)\ge c_K V(t)/(\lambda_1 t)$.
+
+The upper bound gives weighted integrability on every positive strip. For a fixed $p>0$ with $(K-1)p<2$ and a bounded ball $B$, covering by balls of radius $\sqrt r$ gives from \eqref{inverse}
+\[
+         \frac1r\int_r^{2r}\int_B u^{-p}\le C_B r^p
+                              \qquad(r\text{ small}).
+\]
+Choose a sequence of times tending to zero by applying this bound on successively larger balls. Markov's inequality gives \eqref{entrance}. This concludes Theorem 2. \sq
+
+\topic{particle}{12. Application to the four-dimensional total}
+Let $a,b,n$ be as in Theorem 3. Then $n>0$ everywhere at positive times. Indeed if $n(t,x)=0$, each nonnegative species would vanish at all strictly earlier positive times. Use comparison on balls with heat flow killed at a constant bounding the other species on the compact positive cylinder. This would contradict \eqref{entrance}.
+
+Define the actual coefficients by
+\[
+         \gamma=\frac{K a+b}{a+b},\qquad
+         \lambda=\frac{2ab}{(a+b)^2}\le\frac12 .
+\]
+Their smoothness on positive compact sets is sufficient. The identity
+\[
+                     n_t=\Delta(\gamma n)-\lambda n^2
+\]
+has prescribed coefficients once this pair is fixed. Theorem 2 gives $n(t,x)\ge c_K V(t,x)/t$. Use \eqref{inverse} and $t/s\le2$ on $[s,2s]$ to conclude Theorem 3. \sq
+
+\head{Particle inputs and entrance}
+For a particle limit in \M, Theorem 7, multiply the fields by the effective reaction rate and use $x_{\rm old}=\sqrt{d_s}\,x$ with $d_s$ the slow diffusivity. Then $K=d_f/d_s$ and the preceding equations hold. The required trace of $a-b$ is a white noise of fixed nonzero strength plus a constant. For a Schwartz test $f$ the difference from this trace in $L^2$ of probability is at most $Ct\|\Delta f\|_2$, by (40) in \M. We also use stationarity in space, positive-strip polynomial growth and the local supremum moment bounds on rescaled strips.
+
+For clarity, rescale from a sequence $s\downarrow0$ by $(a,b)\mapsto s(a,b)(s t,\sqrt s\,x)$. Extract a further locally uniform limit in law on positive times by the strip bounds and interior regularity, jointly with the trace at a fixed nonzero smooth compact test. White noise strength is unchanged in four dimensions and the bias tends to zero. The same trace inequality holds in the limit by lower semicontinuity. A zero limiting total at $(1,0)$ would force both fields to vanish throughout earlier positive times. On this event the limiting trace at the test must vanish, by the trace inequality along times decreasing to zero. The centered Gaussian law gives probability zero. Thus $n(s,0)\to\infty$ in probability, which implies \eqref{entrance} almost surely as in Section 1.1.
+
+\topic{heat}{12.1. Heat responses on a terminal cone}
+As an immediate consequence, for every $p>0$ with $3p(K-1)<2$ and every fixed $d>0$ one has
+\begin{equation}
+ \sup_{t>0,\,x\in\R^4}
+    \frac1t\int_{t/2}^t
+       \Th_{d(t-s)}[(s n(s,\cdot))^{-p}](x)\dd s
+                  \le C_{K,p,d}.
+     \label{cone}
+\end{equation}
+By scaling and translation use $t=1,\ x=0$. Choose $q>3$ with $pq(K-1)<2$. Theorem 3 and a finite cover give uniform $L^q$ bounds for $(s n)^{-p}$ on $[1/2,1]$ times any unit cube. For $q'=q/(q-1)<3/2$, the heat kernel has a finite conjugate norm since
+\[
+    \int_0^{1/2}\!\int_{\R^4} p_{d h}(y)^{q'}\dd y\dd h
+                          = C_{q,d}\int_0^{1/2} h^{-2(q'-1)}\dd h .
+\]
+One may extract a Gaussian in the distance of the cube to the origin while doubling the heat parameter. Sum over translated unit cubes after applying H\"older. This proves \eqref{cone}.
+
+For example, the same heat average of the indicator of $s n\le z$ costs at most $C_{K,p,d}z^p$. The bound controls a full interval up to the terminal time and requires no probability average.
+
+\head{Where the scalar result stops}
+Two particle candidates need not have the same $\gamma$. Even for one candidate, $\lambda$ can approach zero when one species dominates. In particular the contraction of Section 11 cannot be applied to a pair of such totals from their common initial charge alone. The present result controls the amount of low total density at all ratios. A separate argument would be needed to control the signed difference between candidates.
+
+An alternative method yields fixed-time information at larger inverse powers for a restricted range of ratios. It also illustrates a limitation of local diffusion inequalities that the comparison with $V$ avoids.
+
+\topic{profile}{13. A sharp condition for a homogeneous profile}
+Let $H(a,b)$ be positive, twice continuously differentiable on the open positive quadrant and homogeneous of degree one. Fix $m>0$ and write $Y=H^{-m}$. Consider these two conditions,
+\begin{equation}
+ \begin{gathered}
+               \sup_{a,b>0}\frac{ab(H_a+H_b)}{H^2}<\infty,\\
+   \frac{\mathsf D\nabla^2 Y+\nabla^2 Y\,\mathsf D}{2}\succeq0,
+                 \qquad \mathsf D=\operatorname{diag}(K,1).
+ \end{gathered}
+     \label{criterion}
+\end{equation}
+The first bounds the reaction contribution to $\partial_t(1/H)$. The second makes the diffusion term dissipative upon integration by parts with constant weight. The Hessian is in the two density variables.
+
+\head{Theorem 4}
+For $K>1$ a profile satisfying \eqref{criterion} exists precisely for
+\begin{equation}
+                   0<m<m_*(K):=\frac{4\sqrt K}{(\sqrt K-1)^2}.
+      \label{threshold}
+\end{equation}
+The upper endpoint fails even for the semidefinite condition as written. At $K=1$ every finite $m>0$ is possible. Below the endpoint we can take the reaction bound $1/2$ and strict diffusion positivity. For $m\ge1$ the construction gives a pathwise fixed-time heat bound for $n^{-m}$ in Theorem 3, in particular for $1\le K<17+12\sqrt2$ when $m=1$.
+
+This threshold concerns the stated profile method only. It does not assert a singularity of the field or an optimal exponent in Theorem 3.
+
+\head{Coordinates}
+Write
+\[
+       \xi=\tfrac12\log(a/b),\qquad H=2\sqrt{ab}\,g(\xi),\qquad
+       \alpha=g'/g,\qquad d=1-\frac{\alpha'}{1-\alpha^2}
+\]
+where $|\alpha|<1$. Denote $A=m+1$ and $D=(K+1)/2$. The choice $g(\xi)=\sinh(\xi)/\xi$ would give twice the logarithmic mean used in \F. Here a free parameter is needed.
+
+\topic{criterion}{13.1. Necessity and the endpoint}
+Since $2aH_a/H=1+\alpha$ and $2bH_b/H=1-\alpha$, the reaction quotient is
+\[
+      \frac{\cosh\xi-\alpha\sinh\xi}{2g(\xi)}
+                    =\frac12\frac{\dd}{\dd\xi}\left(\frac{\sinh\xi}{g(\xi)}\right).
+\]
+An upper bound $C$ forces $g(\xi)\ge\sinh(\xi)/(2 C\xi)$ on both sides of zero by integration. Thus $g$ tends to infinity at both ends. At a minimum $\xi_0$ one has $\alpha=0$ and $d\le1$.
+
+In logarithmic increments $(\dd a/a,\dd b/b)$ the second form in \eqref{criterion} is $mY/4$ times the matrix
+\[
+ B=\begin{pmatrix}
+ K\big[A(1+\alpha)^2+d(1-\alpha^2)\big]
+   &D(A-d)(1-\alpha^2)\\
+ D(A-d)(1-\alpha^2)
+   &A(1-\alpha)^2+d(1-\alpha^2)
+ \end{pmatrix}.
+\]
+For example the first diagonal entry before multiplication by $K$ is $m(1+\alpha)^2+2(1+\alpha)-\alpha'$. Direct multiplication gives
+\begin{equation}
+  \det B=(1-\alpha^2)
+      \left[4K A d-\frac{(K-1)^2}{4}(A-d)^2(1-\alpha^2)\right].
+      \label{det}
+\end{equation}
+For $K>1$ nonnegativity forces $d>0$ near $\xi_0$. At $\xi_0$ we must have
+\[
+        \chi(d):=\frac{(K-1)^2(A-d)^2}{16 K A d}\le1 .
+\]
+As $\chi$ decreases strictly for $0<d<A$, this implies $\chi(1)\le1$, equivalently $A\le((\sqrt K+1)/(\sqrt K-1))^2$.
+
+If equality holds, then whenever $|\alpha|\le1/2$, \eqref{det} gives $\chi(d)\le1/(1-\alpha^2)$. For $d\le1$ the derivative of $\chi$ is bounded away from zero in modulus on $(0,1]$, so $1-d\le C\alpha^2$. For $d>1$ this holds as well. Hence $\alpha'\le C\alpha^2$ in this region. Starting at a zero, $\alpha$ cannot become positive to the right, by Gronwall on each possible positive component near its left endpoint. This contradicts growth of $g$ at $+\infty$.
+
+\topic{construct}{13.2. A profile for every admissible exponent}
+For $L>0$ choose
+\[
+             v=\sqrt{L^2+\xi^2},\qquad g(\xi)=\frac{e^v}{1+v}.
+\]
+Then $\alpha=\xi/(1+v)$ and
+\[
+           1-d=\frac{1+L^2/v}{1+L^2+2v}\le\frac1{1+L}.
+\]
+The inequality uses $v\ge L$. In particular $|\alpha|<1$ and $d_0=L/(1+L)\le d<1$. The reaction estimate is equivalent to
+\[
+                     (1+v)\cosh\xi-\xi\sinh\xi\le e^v .
+\]
+At $v=|\xi|$ it follows from $x e^{-x}\le\sinh x$ for $x\ge0$. Increasing $v$ preserves the inequality because $e^v\ge\cosh\xi$. Thus the first line of \eqref{criterion} holds with $1/2$.
+
+When \eqref{threshold} holds, $\chi(1)<1$. Choose $L$ large enough that $\Lambda=\chi(d_0)<1$. Then \eqref{det} gives
+\[
+              \det B\ge4K A d(1-\alpha^2)(1-\Lambda)>0 .
+\]
+The diagonal entries are positive. At $K=1$ take any $L>0$ and $\Lambda=0$. This proves the profile characterization in Theorem 4.
+
+\head{Behaviour near the axes}
+Since $|\alpha|<1$, the function $H$ is increasing in both species. For $\xi>0$ one has $\alpha\le\xi/(1+\xi)\le\tanh\xi$, the latter by $e^{2\xi}\ge1+2\xi$. Hence $g(\xi)/\cosh\xi$ decreases for positive $\xi$ and
+\[
+          H(a,b)\le C_L(a+b),\qquad C_L=e^L/(1+L).
+\]
+The continuous extension has value zero on the axes, since $g(\xi)/\cosh\xi\to0$ at both ends. Replace $a,b$ by $a+\lambda/2,b+\lambda/2$ with $\lambda>0$. Using $e^v/(1+v)\ge e^{|\xi|}/(1+|\xi|)$ gives for the shifted profile
+\[
+      H_\lambda\ge\frac{n+\lambda}{1+\tfrac12\log(1+2n/\lambda)}
+                    \ge\lambda.
+\]
+The shift thus gives a finite inverse even in the absence of a positive lower bound for either individual species.
+
+\topic{heatprofile}{14. Fixed-time heat bounds}
+Assume Theorem 3 and the profile from Section 13.2 with $m\ge1$. Set
+\[
+        c=\frac{m(K-1)^2}{16K(1-\Lambda)}
+                         \left(\frac1{d_0}+\frac4A\right).
+\]
+For every $\beta,t>0$ the following inequalities hold pointwise in space,
+\begin{equation}
+    \Th_\beta(n^{-m})(t)
+         \le C_L^m\Th_\beta(H^{-m})(t)
+         \le(C_L t/2)^m\left(1+\frac{(1+c)t}{\beta}\right)^{2c/(1+c)} .
+     \label{heatprofile}
+\end{equation}
+
+\head{Diffusion and the spatial test}
+Take $Y=H_\lambda^{-m}$ at fixed shift. Since $ab\le(a+\lambda/2)(b+\lambda/2)$ and the derivatives of $H$ are positive, the reaction contributes at most $(m/2)Y^{1-1/m}$. Test with a positive Gaussian weight $\psi$. Transfer the common slow Laplacian to $\psi$. For each spatial derivative put
+\[
+      u=\big(\partial_i\log(a+\lambda/2),
+                       \partial_i\log(b+\lambda/2)\big)^{\mathsf T}.
+\]
+After integration by parts the remaining terms for this derivative are
+\[
+        \frac{mY}{4}\left[-\psi\,u^{\mathsf T}Bu
+                  +2(K-1)(1+\alpha)u_1\partial_i\psi\right].
+\]
+The matrix and $\alpha$ use the shifted densities. Completing the square bounds this expression by $cY|\partial_i\psi|^2/\psi$. Indeed
+\[
+       (1+\alpha)^2(B^{-1})_{11}
+         \le\frac{(1-\alpha^2)/d+(1+\alpha)^2/A}{4K(1-\Lambda)} .
+\]
+The fixed shift gives polynomial bounds for the profile and its required derivatives on the quadrant, using $e^v\le e^L e^{|\xi|}$ and the lower bounds for the two arguments. Spatial cutoffs may thus be removed on positive strips. Spatial derivatives of the fields also have polynomial growth there by local heat estimates on slightly enlarged strips.
+
+\topic{limit}{14.1. Time integration and the smaller exponents}
+Use $\psi(s,y)=p_{h(s)}(x-y)$ with $h(s)=\beta+(1+c)(t-s)$ and let $F(s)=\int\psi(s)Y(s)$. The heat identity in four dimensions,
+\[
+                 \psi_s+\Delta\psi+c|\nabla\psi|^2/\psi
+                                     =(2c/h)\psi ,
+\]
+and Jensen for $0\le1-1/m<1$ give
+\[
+                F'(s)\le (2c/h(s)) F(s)+(m/2)F(s)^{1-1/m}.
+\]
+For fixed shift the lower bound in Section 13.2 and \eqref{entrance} imply $F(s_i)\to0$ by boundedness of $Y$, local convergence in measure and Gaussian tails. Integrating for $F^{1/m}$ yields
+\[
+   F(t)^{1/m}\le \tfrac12\int_0^t
+        \left(1+\frac{(1+c)(t-s)}{\beta}\right)^{2c/(m(1+c))}\dd s .
+\]
+Bound the integrand by its maximum and decrease $\lambda$ to zero by monotone convergence. This proves \eqref{heatprofile} and completes Theorem 4. \sq
+
+\head{A separate bound when $0<m<1$}
+The Jensen step just used does not hold for the negative power $1-1/m$. For stationary particle fields one still obtains an expectation bound. For each fixed $T$ set $M=\sup_{0<s\le T}s\EE n(s,0)<\infty$. In this paragraph $0<t\le T$. Use the same shifted inequality with fixed normalized Gaussian spatial weights of variance tending to infinity. Stationarity removes the Laplacian and the gradient cost vanishes since $Y\le\lambda^{-m}$. Thus
+\[
+ \begin{aligned}
+        \EE H^{-m}(t,0)
+        &\le\frac m2 C_L^{1-m}\int_0^t \left(M/s\right)^{1-m}\dd s\\
+        &=\frac12 C_L^{1-m} M^{1-m} t^m .
+ \end{aligned}
+\]
+Indeed at fixed shift start from the sequence giving vanishing expectation at the entrance, and use Jensen on $(n+\lambda)^{1-m}$. Then pass to zero shift. This estimate depends on $M$. The spacetime bound of Theorem 3 instead has constants independent of the particle law and the noise strength.
+
+\topic{review}{15. Checks and dependencies}
+This argument is analytic. The computational supplement \code\ checks algebraic identities, the powers of the radial test and the endpoint polynomial. The estimates over arbitrary functions and the passage to the entrance require mathematical review.
+
+\head{Points for review}
+The response $W_s$ uses the same $V$ as $W$ up to and after $s$. This is different from $W^{(s)}$, for which the entire system is restarted at $s$. Section 9 uses the restarted pair, and Section 11 the delayed response. In Section 3, the radius multiplier $b$ is fixed before the larger radius multiplier $L$ is chosen. This allows a small coefficient in the iteration without requiring a sharp transition estimate far from the ball.
+
+The local time bands of Section 6 need a strict mass gain over power two. The estimate in Section 4 gives this even for very large finite $K$. Section 13 addresses a different issue, namely the sign of a two-variable Hessian. Its sharp endpoint does not restrict the quadratic response comparison.
+
+\head{Related material}
+The positive-density calculation in Section 7 is the specialization of the heat extension in \F. The point-data estimate follows \Rel. Section 12 uses the particle-limit inputs of \M\ only to obtain the entrance condition. The homogeneous profile computation develops the inverse-moment approach of \J\ and \F. The contrast restrictions of earlier particle uniqueness results are not hypotheses of Theorems 1--4.
+
+{\small
+\newcommand{\src}[2]{\href{https://github.com/sunyrain/AB-Annihilation/blob/3c66e9e336f0132888947b5a9773b8e47cd3d12b/#1.tex}{\emph{#2}}}
+\par\M\quad J. Qiu, \src{source/main}{Density asymptotics for two-species annihilation with unequal diffusivities}, \href{https://doi.org/10.5281/zenodo.25628189}{v3}. See \src{source/critical}{the critical dimension}, in particular Theorem 7 and (40).
+\par\Rel\quad J. Qiu, \src{research/Relative-Locality}{Relative locality for every finite diffusivity ratio}, Section 2.
+\par\J\quad J. Qiu, \src{research/Local-Deficit}{Local inverse moments and critical entrance uniqueness}, Section 2.
+\par\F\quad J. Qiu, \emph{Heat flow and critical annihilation at diffusivity ratios through $11/4$}, companion working paper, 28 December 2026, Sections 4 and 11.
+\par}
+
+\head{Scope}
+The results for prescribed coefficients do not identify the coefficient of a coupled particle system from its charge trace. They are supplied here to isolate a comparison and a source estimate valid across the entire finite diffusivity range.
+\end{document}

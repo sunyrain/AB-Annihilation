@@ -24,6 +24,14 @@ At every finite positive strength and fixed bias, the new draft identifies all p
 
 An auxiliary heat variable and twice the logarithmic mean extend the proposed all-strength theorem to $1\le K\le11/4$. This proof starts from the particle-limit and Gaussian derivative inputs of the main manuscript. It applies to the balanced data and fixed critical biases, and gives $t\rho(t)\to c_4>1/k_*$ at balance. The signed comparison has a margin greater than $0.00019$ in the charge term. Independent mathematical review remains pending.
 
+**[Quadratic sources and entrance at every finite diffusivity ratio](2026-12-28/transport/Quadratic-Transport.pdf)** · [中文导读与复算](2026-12-28/transport/README.md)
+
+For $V_t=\Delta(\gamma V)$ started at one with measurable $1\le\gamma\le K$ in four dimensions, the zero-initial response to $V^2$ is comparable to $tV$. This gives scalar entrance uniqueness for prescribed coefficients with uniformly positive quadratic loss. For the two-species total it gives a lower bound and pathwise inverse moments on parabolic cylinders for $(K-1)p<2$. The scalar theorem alone does not give uniqueness for the coupled system.
+
+**[Which heat averages detect the balanced residual?](2026-12-28/matched-heat/Matched-Heat.pdf)** · [中文导读与复算](2026-12-28/matched-heat/README.md)
+
+In the stationary linearized class with the charge identity and zero charge trace, a finite list of smoothed fields and spatial derivatives detects the residual precisely when two heat parameters differ by $K-1$ and both include derivatives through order two. Gaussian counterexamples cover every other finite list. The required sign for nonlinear differences remains open.
+
 [A common Fourier–Hermite projection and a crossing estimate](2026-12-28/AB-projection-addendum.pdf) · [LaTeX](2026-12-28/AB-projection-addendum.tex) · [中文增补](2026-12-28/三维有限对比增补.md) · [Interval certificates](2026-12-28/README.md)
 
 The calculation gives $0.179925<\kappa<0.183116$ and proves a strict excess over the Lee–Cardy prediction for $0<|r|\le1/25$ under the stated dependencies. The finite-contrast argument uses the comparison directly. The largest validity interval remains unknown.
