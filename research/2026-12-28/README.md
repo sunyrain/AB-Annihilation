@@ -6,6 +6,8 @@
 - [English preprint PDF](AB-projection-addendum.pdf) · [LaTeX source](AB-projection-addendum.tex) · [English Markdown](Finite-Contrast.md)
 - [全链区间计算日志](certificate.log) · [物理时间独立抽核](physical.log)
 
+**一至三维局部强凸性与单点分布**　[21 页英文工作稿](curvature/Local-Curvature.pdf) · [中文导读与复算](curvature/README.md)。振幅与单次热平均基准的超额在等扩散附近都强凸，尚无定量半径。任意正扩散率下，连续极限电荷的单点分布与 Lebesgue 测度等价。等扩散处密度的一阶响应在每个有限 $L^p$ 中收敛，零点跳幅为 $\sqrt{2/\pi}$。
+
 **几何平均归一化**　[英文 PDF](geometric/Geometric-Contrast.pdf) · [中文导读](geometric/Proof.zh-CN.md) · [复算](geometric/README.md)。新稿用两级投影和 29 个闭区间把正差推至 $2/25$，并给出常数参考扩散率与常数移项这一族的最优性和适用上限。小区间内仍可用原来的较强余量。
 
 **局部单调性另稿**　[英文 PDF](response/AB-slope-windows.pdf) · [中文证明与复算](response/README.md)。$R$ 在 $[0,1/500]$ 上严格递增，$R-R_{\rm LC}$ 在 $[0,1/5000]$ 上严格递增，采用 v2 的混合积分数值时可延至 $1/4500$。下表列的是超额的符号与大小，未把单调性延至 $1/25$。

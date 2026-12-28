@@ -1,0 +1,1682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{154659}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local curvature and the one-point law for two-species annihilation},
+ pdfauthor={Jiangjie Qiu},pdfsubject={Working preprint. Independent review pending. CC BY 4.0.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Local curvature and the one-point law below dimension four}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength{\parindent}{1.25em}\setlength{\parskip}{1.5pt plus .7pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\la}{\lambda}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Local curvature and the one-point law\\[3pt]
+for two-species annihilation\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 28 December 2026\quad$\cdot$\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small\itshape New working preprint\quad$\cdot$\quad Independent mathematical review pending\par}
+\end{center}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
+In dimensions one through three the density amplitude and its excess
+over one Gaussian heat step are locally strongly convex in diffusivity
+contrast. The neighborhood is qualitative. A positive adjoint separates
+a regular term from a nonnegative contribution of sign changes. Near
+transverse zeros a comparison with stationary fluxes controls the latter
+on intervals arbitrarily short relative to their distance from equality.
+The second derivative measure has a constant tangent in total variation.
+A common finite calculation separates the quadratic coefficients in the
+three dimensions. For all positive diffusivities, the limiting charge at
+a point has a density equivalent to Lebesgue measure, with some integrability
+above $L^1$. At equality the density is differentiable in every finite
+$L^p$, including $L^1$. Its first variation has a universal jump at zero.
+The particle interpretation assumes the limit and potential construction
+of the preceding density preprint.\par\endgroup
+
+\section{Statements and inputs}\label{sec:result}
+
+Use the balanced $A+B\to\varnothing$ model on $\mathbb Z^d$ of
+\cite[Theorems 1 and 4]{Q} with $d=1,2,3$. Initial pairs are iid across
+sites, with arbitrary dependence within a pair, mean zero charge, positive
+charge variance $v$ and finite second moment of the total count after any
+prescribed cancellation at time zero. Each particle jumps to each neighbor
+at rate $D_A$ or $D_B$, both positive. Each opposite pair at a site
+disappears at a fixed positive rate or reacts immediately. The limiting
+density of either species, multiplied by $t^{d/4}$, is $\sqrt v\,c_d$.
+Write
+\[
+ \bar D=(D_A+D_B)/2,\qquad r=\frac{D_A-D_B}{D_A+D_B},\qquad
+ R_d(r)=\frac{c_d(D_A,D_B)}{c_d(\bar D,\bar D)} .
+\]
+Define the normalized one-step benchmark by
+\begin{equation}\label{eq:one}
+ L_d(r)=\left(\frac14\int_{-1}^1\!\!\int_{-1}^1
+      \left(1+r\frac{x+y}{2}\right)^{-d/2}dx\,dy\right)^{1/2}.
+\end{equation}
+This is the standard deviation of a uniform heat average over diffusivities
+$1-r$ to $1+r$, divided by the standard deviation at $1$. It follows by
+convolving two heat kernels. In dimension three it equals the corrected
+Lee--Cardy ratio in \cite[(48)]{Q} from \cite{LC},
+\[
+ L_3(r)=\sqrt{4(2-\sqrt{1+r}-\sqrt{1-r})/r^2},\qquad L_3(0)=1 .
+\]
+In dimensions one and two we compare to the explicit heat average only.
+
+\begin{theorem}[Curvature]\label{th:curve}
+For each $d=1,2,3$ there is a coefficient $\kappa_d$ such that
+\begin{align}
+ R_d(r)&=1+\kappa_d r^2+o(r^2),\label{eq:value}\\
+ \liminf_{\substack{r\to0,\ h\to0\\h>0}}
+ \frac{R_d(r+h)+R_d(r-h)-2R_d(r)}{2h^2}
+ &=\kappa_d .\label{eq:joint}
+\end{align}
+Both variables tend to zero independently. Near zero the distributional
+second derivative is a measure and
+\begin{equation}\label{eq:tv}
+ \lim_{\delta\downarrow0}
+ \frac{|D^2R_d-2\kappa_d\,dr|([-\delta,\delta])}{2\delta}=0 .
+\end{equation}
+The following open intervals and strong convexity moduli hold.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$&$\kappa_d$&$L_d''(0)/2$&$m$ for $R_d$&$m$ for $R_d-L_d$\\
+\midrule
+1&$(.032,.069)$&$1/32$&$.064$&$.0015$\\
+2&$(.100,.126)$&$1/12$&$.200$&$.033$\\
+3&$(.163,.201)$&$5/32$&$.326$&$.0135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For either function $f$ and its indicated modulus, on some interval
+$[-\eps,\eps]$ the function $f(r)-mr^2/2$ is convex. In particular
+for every $s<t$ and $x<y<z$ in this interval,
+\begin{equation}\label{eq:slopes}
+ f'(t)-f'(s)\ge m(t-s),\qquad
+ \frac{f(z)-f(y)}{z-y}-\frac{f(y)-f(x)}{y-x}\ge \frac m2(z-x).
+\end{equation}
+\end{theorem}
+
+The calculation here uses no previous numerical enclosure. If one imports
+the stronger three-dimensional bound $\kappa_3>.179925$ of \cite{P},
+the last two entries for $d=3$ can be raised to $.35985$ and $.04735$.
+No explicit radius for \eqref{eq:slopes} is obtained, including for these
+smaller tabulated moduli.
+
+\begin{theorem}[One-point law]\label{th:law}
+For all $|r|<1$ the normalized limiting charge $u_r$ defined below
+has law $\rho_r(y)\,dy$ equivalent to Lebesgue measure on the whole line.
+On every compact subinterval, $\sup_r\|\rho_r\|_{1+\eta}<\infty$ for some
+$\eta>0$. For every finite $p>1$ the bound holds in $L^p$ on a sufficiently
+small neighborhood of zero. With $\varphi$ the standard Gaussian density,
+\begin{equation}\label{eq:law}
+ \frac{\rho_r-\varphi}{r}\ \longrightarrow\
+ -\frac{d}{dy}\big(\varphi(y)\E[Y\mid X=y]\big)
+ \quad\text{in } L^p(\R) \quad(r\to0)
+\end{equation}
+for each $1\le p<\infty$, where $Y$ is the linear response in
+\eqref{eq:gaussian}. The limit has a continuous representative on each
+open half-line with one-sided limits $-\varphi(0)$ from the left and
+$\varphi(0)$ from the right.
+\end{theorem}
+
+\subsection{Relation to the preceding work}
+
+We assume the continuum identification of \cite[\S\S3--4]{Q}, including
+its positive-time bounds, scaling and continuous potentials. Below we give
+the precise inputs. The heat norm and positivity arguments follow
+\cite[\S\S2--5]{H}. We adapt the finite shifts of \cite[\S5]{S}
+and the small-density argument of \cite[\S\S3--3.1]{RL}.
+The new uses of these estimates concern a full conditional change of
+variables, inverse moments of arbitrary fixed order near equality and
+differentiability of the density in norm. The phase draft \cite{F}
+develops a higher expansion of a distribution function on compact
+level intervals. Here we estimate the charge density itself.
+The response drafts
+\cite{S,U} and the finite windows of increase in \cite{W} concern
+first derivatives or increments. A slope expansion at zero alone does
+not imply \eqref{eq:slopes}. For example, adding $r^8\sin(|r|^{-3})$ to a
+quartic polynomial changes its derivative by $O(r^4)$ but introduces
+oscillations of order one in its second derivative.
+
+The separate comparison of \cite{G} gives positivity of $R_3-L_3$
+through $0<|r|\le 2/25$. That explicit interval concerns values only.
+The curvature proof below uses no higher expansion or finite window
+from those notes. Its main estimate is a lower bound on the curvature
+measure by the contribution of the regular part of a moving zero set.
+For the coefficients we extend the projection of \cite{P} to all three
+dimensions. The margins in dimension one use the sign of a scalar
+off-diagonal sum. No assertion is made at the immobile endpoint or in
+the critical dimension.
+
+\section{Continuum notation and a deterministic comparison}\label{sec:base}
+
+Put $\alpha=d/4$, $\beta=1-\alpha$, $\lambda=(8\pi)^\alpha$ and
+$P_t=e^{t\Delta}$ with kernel $p_t$. For real spatial white noise $W$ let
+\[
+ W_{t,x}(g)=W\big(t^{-d/4}g((\,\cdot-x)/\sqrt t)\big),\qquad
+ \widehat f(t,x)=f(W_{t,x}),\qquad f_t(x)=t^{-\alpha}\widehat f(t,x).
+\]
+A multiplier uses $\widehat f$. A charge uses $f_t$. Spatial stationarity
+and the unitary action on the noise identify such fields with Gaussian
+$L^2$ variables at $(1,0)$. All field identities are understood in local
+mean square or in distributions. The hypotheses from \cite{Q} give
+the measurable charge $U_r(t,x)=t^{-\alpha}\widehat u_r(t,x)$ with
+\begin{equation}\label{eq:charge}
+ (U_r)_t=\Delta F_r,\qquad F_r=\Phi_r(U_r),\qquad
+ \Phi_r(z)=z+r|z|,\qquad U_r(0)=\lambda W .
+\end{equation}
+Here a subscript $t$ on a spacetime unknown denotes time differentiation.
+The growth input is that for $w(x)=1+|x|^4$,
+$\|U_r(t)/w\|_\infty$ is time integrable down to zero and bounded on
+compact positive strips, almost surely. We use local mean square there
+and continuity of the time-integrated flux as in \cite[(17)--(20)]{Q}.
+In particular this integral tends to zero in weighted supremum norm
+at time zero. For the one-point law one can use spatial mollification
+and stationarity as in \cite[\S11]{Q}. Time rescaling fixes $\bar D=1$.
+Zero mean charge and the equal-rate normalization give
+\[
+ \mu R_d(r)=\E|u_r|,\qquad \mu=\sqrt{2/\pi}.
+\]
+Reversing the white noise gives $R_d(-r)=R_d(r)$.
+
+On a finite strip $\cQ_T=(0,T)\times\R^d$ set
+\[
+ \cD f(t)=\Delta\int_0^tP_{t-s}f(s)\,ds.
+\]
+Its norm on spacetime $L^2$ is at most one. Extend the input by zero
+and use Plancherel with multiplier $-|\xi|^2/(i\tau+|\xi|^2)$.
+The analogous retarded and advanced operators with infinite past or
+future have the same bound.
+
+\begin{lemma}[Perturbing the initial trace]\label{lem:shift}
+Fix $|r|<1$, and two charges as in \eqref{eq:charge} with initial
+difference a Schwartz function $f$. Their difference $D$ belongs to
+$L^2(\cQ_T)$ and is the solution
+\begin{equation}\label{eq:det}
+ D=P_t f+\cD((a-1)D),\qquad
+ \|D\|_{L^2(\cQ_T)}\le\frac{\sqrt T\|f\|_2}{1-|r|}.
+\end{equation}
+Here $a$ is the secant of $\Phi_r$ between the two fields, with any
+value between $1-|r|$ and $1+|r|$ on agreement. For any measurable $a$
+in this range and $f\ge0$ the solution of \eqref{eq:det} is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Write $m=1-|r|$, $M=1+|r|$. Contraction on the whole strip gives a
+unique $L^2$ solution of \eqref{eq:det} for given $a$. Smooth $a$ to $a_j$
+in the same range, with bounded derivatives and almost everywhere
+convergence. Calling the corresponding solutions $D_j$, contraction
+and dominated convergence give strong $L^2$ convergence to the
+constructed solution. Indeed the error costs at most $m^{-1}$ times
+the norm of $(a_j-a)$ times that solution.
+
+For fixed $j$ the solution is smooth up to the initial plane. Spatial
+difference quotients in \eqref{eq:det} give $L^2$ bounds for each
+successive spatial derivative by the same contraction, with lower
+derivatives of $D_j$ multiplying derivatives of $a_j$. Time derivatives
+follow from $\partial_tD_j=\Delta(a_jD_j)$, with the initial trace
+read off by testing \eqref{eq:det}. Sobolev embedding thus gives the
+bounded derivatives required for the usual maximum principle and
+integration by parts. Testing the divergence form
+$\partial_tD_j=\operatorname{div}(a_j\nabla D_j+D_j\nabla a_j)$
+by the negative part with a minus sign gives
+$\frac d{dt}\|(D_j)_-\|_2^2\le C_j\|(D_j)_-\|_2^2$.
+This proves positivity. The potential $V_j=\int_0^t a_jD_j$ satisfies
+\[
+ D_j=f+\Delta V_j,\qquad \partial_t V_j=a_j(\Delta V_j+f),
+ \qquad \|V_j(t)\|_\infty\le Mt\|f\|_\infty .
+\]
+
+It remains to identify the given difference without assuming any
+global square integral for it. Its potential $V=\int_0^t aD$ is
+the difference of the integrated fluxes, so $D=f+\Delta V$.
+On positive strips
+\[
+ (\partial_t-a_j\Delta)(V-V_j)=(a-a_j)D .
+\]
+On each compact cylinder away from zero this right side tends to zero
+in $L^{d+1}$. Subtract $\varepsilon e^{Ct}(1+|x|^6)$ from either sign
+of $V-V_j$, taking $C$ large enough for a supersolution. First choose a
+large spatial ball, then a small positive initial time. The weighted
+bound on $V$ and the displayed estimate on $V_j$ make the differences
+strictly negative on the parabolic boundary, uniformly in $j$.
+
+We recall the maximum estimate of \cite[\S4]{Q}. On a fixed ball of
+radius $R$, a positive maximum $b$ of a smooth function $z$ negative on
+the parabolic boundary gives
+\[
+ c_d b^{d+1}/R^d\le C_{d,m}\int ((\partial_t-a_j\Delta)z)_+^{d+1}.
+\]
+Indeed use the first upper contacts of $z-p\cdot x$ at levels between
+$b/4$ and $b/2$ for $|p|<b/(8R)$. The map
+$(x,t)\mapsto(\nabla z,z-x\cdot\nabla z)$ covers these slopes and levels
+where $z_t\ge0$ and $D_x^2z\le0$. Its absolute Jacobian is
+$z_t\det(-D_x^2z)$ there, bounded by the indicated integrand times a
+constant. The area formula proves the estimate. Smoothing on a slightly
+larger positive strip gives the same bound for continuous $z$ with
+$z_t,\Delta z$ locally in $L^{d+1}$ by keeping $a_j$ fixed.
+Taking $j\to\infty$, then $\varepsilon\downarrow0$, identifies the
+local uniform limit of $V_j$ as $V$. Applying $\Delta$ finishes the
+identification in \eqref{eq:det}.
+\end{proof}
+
+\section{A positive derivative on Gaussian lines}\label{sec:law}
+
+\subsection{Uniform inverse moments}
+
+We need a deterministic estimate for the solution of \eqref{eq:det}
+from $f=c p_4$, with $c>0$ fixed. The next proof adapts the two-Gaussian
+test and stopping argument of \cite{RL}. The local square estimate uses
+the full-strip multiplier directly. This also gives high inverse moments
+for small contrast. Let $Q=[-1/2,1/2]^d$ and $J=[1,2]\times Q$.
+Write $\operatorname{avg}_B$ for normalized Lebesgue integration over $B$.
+
+\begin{lemma}\label{lem:inverse}
+Given $b<1$, for $|a-1|\le b$ the solution $D$ of \eqref{eq:det}
+from $c p_4$ satisfies $\int_J D^{-\eta}\le C$ for some $\eta>0$.
+For each prescribed finite $\eta>0$ this holds for sufficiently small
+$b$. Constants are uniform over measurable coefficients in the
+indicated range.
+\end{lemma}
+
+\begin{proof}
+Work on $(0,3)$ and write $m=1-b$, $M=1+b$, $K=M/m$.
+For the heat averages $F(h,t,x)=P_hD(t,x)$, $h>0$, we first show,
+uniformly for $|x|\le 4$,
+\begin{equation}\label{eq:heatdoubling}
+ |h\partial_h\log F|+\sqrt h|\nabla_x\log F|+
+ |h\partial_t\log F|\le C,\qquad
+ |h(\partial_t-\partial_h)\log F|\le Cb .
+\end{equation}
+The constants can be chosen using any fixed upper bound $b_0<1$ for $b$.
+
+Set $\nu=1/(2K)$ and $A=1+dK/2$. Use $f_0(z)=e^{-z}-c_0e^{-\nu z}$
+with $0<c_0<\min(A^{-1}e^{-2A/\nu},\nu^{d/2}e^{-1})$. For
+$1\le\gamma\le K$ we have
+\[
+ \gamma(z f_0''+\tfrac d2 f_0')+zf_0'+Af_0
+ \ge e^{-z}-c_0e^{-\nu z}(A-\nu z/2)\ge0 .
+\]
+In the forward equation for $D$ use the test $f_0(z)$ at time $s\le t$
+with $l=h+m(t-s)$ and $z=|x-y|^2/(4l)$. Its integral $I$ against $D(s)$
+satisfies $I'\ge-mAI/l$. Initially the ratio of the integrals of the
+two exponentials is
+$\nu^{d/2}p_{4+l}(x)/p_{4+l/\nu}(x)\ge \nu^{d/2}e^{-1}$.
+Thus $I(t)>0$. These tests are valid by \eqref{eq:det}, since
+$\partial_tD\in L^2_t H^{-2}_x$ and the initial trace holds there.
+The nonnegative $D$ has a nonnegative distributional trace at each time.
+
+Under weights proportional to $p_h(x-y)D(t,y)$ the expectation of
+$e^{(1-\nu)|x-y|^2/(4h)}$ is bounded by $1/c_0$. Differentiation of
+the kernel proves \eqref{eq:heatdoubling}. In particular
+$(\partial_t-\partial_h)F$ pairs $\Delta p_h$ with $(a-1)D$.
+Time derivatives hold almost everywhere. The same bounds along smooth
+changes of heat scale follow by testing with the varying kernel.
+
+\subsection*{A local square estimate}
+For a box $B$ of spatial side $\ell$ and time length $\ell^2$, write
+$sB$ for its centered parabolic dilate by $s$. Whenever $2B$ lies in the
+positive strip,
+\begin{equation}\label{eq:reverse}
+ \big(\operatorname{avg}_B D^2\big)^{1/2}\le C\operatorname{avg}_{2B}D .
+\end{equation}
+Scale to $\ell=1$. For $1\le s<v\le2$ put
+$z=\cD(\ind_{vB}(a-1)D)$ and $H=D-z$. Then $H$ is caloric in $vB$ and
+$\|z\|_2\le b\|D\|_{L^2(vB)}$. On $sB$ an interior heat estimate gives
+\[
+ \sup_{sB}|H|\le C(v-s)^{-d-2}\|D\|_{L^1(2B)}.
+\]
+For clarity, at an interior point the value of a caloric distribution is
+its pairing with a smooth test supported in a parabolic ball of radius
+$\delta=c_d(v-s)$. Multiply by a cutoff equal to one on the half ball
+and apply the retarded heat kernel, moving spatial derivatives of the
+unknown onto the kernel and cutoff. Derivatives of the cutoff are away
+from the kernel pole. The resulting test has supremum at most
+$C\delta^{-d-2}$ and Laplacian bounded by $C\delta^{-d-4}$. Its image
+under $\cD^*$ has supremum at most $C\delta^{-d-2}$ by the length of
+its time support and heat contraction. Pair the two tests with $D$ and
+$\ind_{vB}(a-1)D$ respectively. This proves the estimate. The same
+cutoff argument gives interior derivative estimates in terms of the
+local square mean by taking derivatives of the kernel.
+
+Consequently $\|D\|_{L^2(sB)}\le b\|D\|_{L^2(vB)}
++C(v-s)^{-d-2}\|D\|_{L^1(2B)}$. Iterate at radii $2-\theta^j$,
+$j\ge0$, with $0<\theta<1$ such that $b\theta^{-d-2}<1$. This yields
+\eqref{eq:reverse}.
+
+\subsection*{Averages and stopping}
+Tile $J$ by boxes of a fixed small dyadic side. Subdivide a box into
+$2^{d+2}$ equal children by halving each spatial side and quartering
+the time interval. For each descendant or root $B$ with initial time
+$t_0$ and spatial center $x_0$, put $F_B=F(\ell^2,t_0,x_0)$. We claim
+\begin{equation}\label{eq:boxes}
+ c_1 F_B\le D_B:=\operatorname{avg}_B D\le
+       (\operatorname{avg}_B D^2)^{1/2}\le C_1 F_B.
+\end{equation}
+Indeed the Gaussian at scale $\ell^2$ bounds the spatial average on
+the double cube from above up to a constant. Integrate in time and use
+\eqref{eq:heatdoubling} and \eqref{eq:reverse}. For the lower bound
+at time $t$ in the box average at scale $\epsilon\ell^2$. The
+contribution from outside the spatial cube is at most
+\[
+ 2^{d/2}e^{-1/(32\epsilon)}F(2\epsilon\ell^2,t,x_0)
+       \le C e^{-1/(32\epsilon)}F(\epsilon\ell^2,t,x_0).
+\]
+Choose $\epsilon$ fixed and small. The latter heat average is comparable
+to $F_B$ by \eqref{eq:heatdoubling}. Bound the kernel inside by its
+maximum and integrate in time to prove \eqref{eq:boxes}.
+The same logarithmic bounds compare $F_B$ to each child value and give
+a positive lower bound on root values by comparison to the initial
+heat average. Thus every child average is at least a fixed positive
+fraction of the parent average.
+
+Inside each root stop at maximal strict descendants with average less
+than half the starting average. Their complement carries at least half
+the mass, hence at least a fixed positive fraction of the volume by
+\eqref{eq:boxes}. The stopped averages are at least a fixed fraction
+$\iota>0$ of the starting average by the child bound. Repeating in the
+stopped boxes gives volume at most $\omega^j|J|$ at generation $j$
+for some $\omega<1$. Off this generation $D\ge c\iota^j$ almost
+everywhere by differentiation on the grid, reducing $c$ if needed.
+Summing over generations proves the lemma when $\omega\iota^{-\eta}<1$.
+
+\subsection*{Large inverse moments near equality}
+The relative square oscillation on the boxes can be made arbitrarily
+small. Fix $\Lambda\ge 4$ and take root sides at most $1/(8\Lambda)$.
+For every box, the square mean on $\Lambda B$ is bounded by
+$C F(\Lambda^2\ell^2,t_0,x_0)$ using the upper-bound argument above.
+By \eqref{eq:heatdoubling} this last value is at most
+$C\Lambda^{Cb} F_B$. In fact pass from $(\ell^2,t_0)$ along
+$(\ell^2+s,t_0-s)$ up to heat scale $\Lambda^2\ell^2$ and return at
+that scale to time $t_0$. The first part costs at most $Cb\log\Lambda$
+in logarithm and the second costs a constant.
+
+Subtract $\cD(\ind_{\Lambda B}(a-1)D)$ on this enlarged box. Its
+square mean norm on $B$ is at most $Cb\Lambda^{(d+2)/2+Cb}F_B$.
+The remaining caloric part has oscillation at most
+$C\Lambda^{-1+Cb}F_B$ on $B$ by interior gradient and time derivative
+estimates. In view of \eqref{eq:boxes},
+\[
+ (\operatorname{avg}_B|D-D_B|^2)^{1/2}
+ \le C\Lambda^{Cb}\big(\Lambda^{-1}+b\Lambda^{(d+2)/2}\big)D_B .
+\]
+First make $\Lambda$ large and then $b$ small to bring this ratio
+below any fixed $\delta>0$. Each child average is then at least
+$(1-2^{(d+2)/2}\delta)D_B$, and the stopped volume fraction is at
+most $4\delta^2$ by Jensen's inequality on the disjoint stopped boxes.
+We may take $\iota=1/4$ for small $\delta$. This proves the claim
+for every prescribed $\eta$.
+\end{proof}
+
+\subsection{Disintegrating the noise}
+
+Fix $g=p_4/\|p_4\|_2$ and write $W=W^\perp+\theta g$ with an independent
+standard normal coordinate $\theta$. For almost every $W^\perp$ the
+continuum inputs hold for almost every $\theta$ in Lebesgue measure.
+Fix such a perpendicular noise and a good $\theta_0$. A common
+$\theta_0$ for almost every perpendicular noise can be chosen by Fubini,
+and the scalar representatives below may be chosen by local averages. By
+Lemma~\ref{lem:shift}, $\theta\mapsto U_r^\theta-U_r^{\theta_0}$ is
+Lipschitz into $L^2(\cQ_3)$ on the good set and extends to the line.
+Here a superscript denotes the chosen noise coordinate. The differences
+of absolute values have the same property. Differentiating their mild
+identities gives for almost every $\theta$
+\begin{equation}\label{eq:sensitivity}
+ D_r^\theta=\partial_\theta U_r^\theta
+ =\lambda P_t g+r\cD(\sg(U_r^\theta)D_r^\theta).
+\end{equation}
+Indeed the difference equation \eqref{eq:det} has
+$(a-1)D=r(|U_r^\theta|-|U_r^{\theta_0}|)$. The Hilbert space derivative
+agrees with the scalar derivative by Sobolev slicing and Fubini. On a
+zero set a scalar absolutely continuous function has derivative zero
+almost everywhere there. Thus the chain rule is valid with $\sg 0=0$.
+
+Lemma~\ref{lem:inverse} gives $D_r^\theta>0$ almost everywhere on $J$.
+For almost every point of $J$ the scalar representative on the line is
+locally absolutely continuous with positive derivative almost everywhere.
+It maps onto $\R$. To see both tails let $h=\theta-\theta_0$ and divide
+the mild difference by $h$. As $h\to\pm\infty$, the quotient converges
+in $L^2(\cQ_3)$ to $E_\pm=\lambda P_{(1\pm r)t}g$. Indeed insert this
+positive limiting solution into the fixed point for the quotient. The
+only error inside $\cD$, apart from the factor $r$, is
+\[
+ \frac{|U_r^{\theta_0}+hE_\pm|-|U_r^{\theta_0}|}{h}
+      \mp E_\pm \longrightarrow 0 ,
+\]
+dominated by $2E_\pm$. Use the contraction $|r|<1$. Choose good sequences
+to either end with pointwise almost everywhere convergence and with the
+scalar representatives agreeing. Both limits $E_\pm$ are strictly positive,
+proving surjectivity by monotonicity.
+
+At these spacetime points the conditional law of $t^\alpha U_r^\theta$
+has density $\nu$ positive almost everywhere on $\R$, by the change of
+variables for monotone absolutely continuous maps. The image of the
+exceptional null set has measure zero on every compact subinterval.
+In particular
+\[
+ \int\nu^{1+\eta}=\int_\R \varphi(\theta)^{1+\eta}
+                      (t^\alpha D_r^\theta)^{-\eta}\,d\theta.
+\]
+Average over $J$ and perpendicular noise. Lemma~\ref{lem:inverse} and
+Jensen's inequality give all the asserted density bounds for the mixture.
+By scaling the mixture is the law of $u_r$. This proves the first part of
+Theorem~\ref{th:law}. We prove \eqref{eq:law} in Section~\ref{sec:tv}.
+
+\section{Heat operators and variation of the law}\label{sec:tv}
+
+Let $X(t,x)=\lambda P_tW(x)$, $X=X(1,0)$ and $S=\sg X$. In Gaussian
+$L^2$ set
+\begin{equation}\label{eq:gaussian}
+ Tf=\left.\Delta\int_0^1P_{1-t}f_t\,dt\right|_0,\qquad Y=T|X|,
+ \qquad u_r=X+rT|u_r| .
+\end{equation}
+The lift of $Y$ will be denoted $Y(t,x)$. As in \cite[(51)]{Q}, the last
+identity follows from \eqref{eq:charge} by testing against the backward
+heat potential of a compact test. The integral at time zero converges in
+mean square before taking $\Delta$, since $\alpha<1$. The weighted growth
+input permits spatial cutoffs to be removed. The next bound identifies
+the distributional Laplacian with the lifted $L^2$ operator. Equality
+of lifted fields gives equality in Gaussian $L^2$ by scaling.
+
+\subsection{Bound and positive adjoint}
+
+Use $q=1$ in dimensions one and two and $q=3/\sqrt8$ in dimension three.
+We recall why $\|T\|\le q$. For smooth cylindrical $f$ let $v$ be its
+heat potential before applying $\Delta$, and $C=I+T$. At unit time and
+space zero, writing $D_0=\E|\nabla v|^2$, scaling and integration by
+parts in stationary expectation give
+\[
+ \ip{Cf}{Tf}=(\alpha-\tfrac12)D_0,\quad
+ \ip{Cf}v=(1-\alpha)\|v\|_2^2,\quad
+ \ip v{Tf}=-D_0 .
+\]
+Here $Cf=\partial_t v$ and $\E|\nabla v(t,0)|^2=t^{1-2\alpha}D_0$.
+The first identity suffices when $\alpha\le1/2$. Otherwise
+$Cf-2(1-\alpha)v$ has the norm of $Cf$ and inner product $3D_0/4$
+with $Tf$. Thus $\ip{Cf}{Tf}\le\|Cf\|\|Tf\|/3$ and completing the
+square in $\|Cf-Tf\|^2$ gives the bound. Density extends it to all
+inputs. A cutoff at $1-\delta$ in $T$ gives
+$P_\delta(Tf)_{1-\delta}$ by the semigroup law. This converges
+strongly as $\delta\downarrow0$ by continuity of translations and
+dilations on Gaussian $L^2$. Both operators $T,T^*$ annihilate
+constants and preserve homogeneous Gaussian degree, first by cutoffs
+and then by passage to the limit.
+
+From now on work in $q|r|<1$ unless otherwise specified. Write
+$z_r=|u_r|$, $\sigma_r=\sg u_r$, using the same symbol for multiplication.
+Set
+\begin{equation}\label{eq:res}
+ p_r=(I-rT^*\sigma_r)^{-1}1,\qquad
+ v_r=(I-rT\sigma_r)^{-1}Tz_r .
+\end{equation}
+Then $p_r\ge0$. For completeness, for any $d_0\ge0$ in Gaussian $L^2$
+put $w=(I-r\sigma_r T)^{-1}d_0$. Its heat potential satisfies
+$Z_t=(1+r\widehat\sigma_r)\Delta Z+(d_0)_t$ and
+$\E Z(1,0)=\E w/(1-\alpha)$. Here $(d_0)_t$ means the charge lift.
+
+We give the approximation argument from \cite[\S5]{H} in this range.
+For general stationary inputs on $(0,1)$ with squared norm
+$\|f\|_\gamma^2=\int_0^1t^\gamma\E|f(t,0)|^2dt$ one has
+\[
+ \|\cD f\|_\gamma\le q_\gamma\|f\|_\gamma,\qquad
+ q_\gamma=(2-\gamma)/(2\sqrt{1-\gamma}),\quad 0<\gamma<1.
+\]
+Extend $f$ by zero and use the same weight on $(0,\infty)$. With $v$
+the potential, $A=v_t$, $B_0=\Delta v$, $U=v/t$ and
+$D_\gamma=\int t^{\gamma-1}\E|\nabla v|^2dt$, integration by parts gives
+\[
+ \ip A{B_0}_\gamma=\gamma D_\gamma/2,\quad
+ \ip A U_\gamma=(1-\gamma)\|U\|_\gamma^2/2,\quad
+ \ip U{B_0}_\gamma=-D_\gamma .
+\]
+Thus $A-(1-\gamma)U$ has the norm of $A$ and pairing
+$(1-\gamma/2)D_\gamma$ with $B_0$. Complete the square in
+$\|A-B_0\|_\gamma^2$ as above. One can work first with smooth time
+inputs compactly supported away from zero and spatial translation
+spectrum in bounded annuli, and then use spectral truncation.
+The zero frequency gives zero Laplacian. Since $\gamma<1$ convergence
+in weighted norm on $(0,1)$ gives convergence of potentials uniformly
+in time in mean square by Cauchy--Schwarz.
+
+Choose $\gamma>\max(0,2\alpha-1)$ close enough to this lower endpoint
+that $q_\gamma |r|<1$. Both charge lifts have finite weighted norm.
+Truncate and mollify the lifted source and multiplier with nonnegative
+kernels, preserving stationarity, nonnegative source and the bound one
+on the multiplier. The sources converge in weighted norm, the
+multipliers almost everywhere along a subsequence, by cutting off
+the endpoints before convolution. For each smooth bounded pair with
+bounded derivatives the classical zero-initial solution $Z_j$ is
+nonnegative by the maximum principle. For instance it is the integral
+of the source in expectation along the diffusion with generator
+$(1+r\sigma_j)\Delta$ run with time arguments reversed from the output
+time. Smooth bounded coefficients and derivatives give the classical
+formula by differentiation of the diffusion flow and the backward
+equation. The weighted difference of $(\partial_t-\Delta)Z_j$ from the
+lift of $w$ costs at most
+\[
+ \frac{\|d_j-(d_0)_t\|_\gamma+
+       |r|\|(\sigma_j-\widehat\sigma_r)\Delta Z\|_\gamma}{1-q_\gamma|r|}
+ \longrightarrow0 .
+\]
+It follows that $\ip{p_r}{d_0}=\E w\ge0$, as claimed.
+
+\subsection{First derivatives}
+
+The fixed point in \eqref{eq:gaussian} is a contraction, locally
+Lipschitz in $r$ in Gaussian $L^2$. Since $u_r$ has no atom at zero,
+the secant multipliers of $|\cdot|$ between $u_s$ and $u_r$ converge
+strongly on $L^2$ to multiplication by $\sigma_r$ as $s\to r$. Indeed
+they converge in probability and are bounded by one, with the sign
+chosen on agreement. Subtract the fixed points and use the uniformly
+bounded resolvent with the secant multiplier. This gives
+\[
+ u'_r=v_r,\qquad z'_r=\sigma_r v_r,
+ \qquad v_0=Y,\qquad R_d\in C^1 .
+\]
+Continuity of these $L^2$ derivatives and of $p_r$ follows in the same
+way by the resolvent identity. In particular
+$\|v_r-Y\|_2=O(|r|)$ and $\|p_r-1\|_2=O(|r|)$ at zero.
+
+\subsection{The first variation in total variation}
+
+We prove \eqref{eq:law}, taking the total variation norm of a density
+to mean its $L^1$ norm. Regard the perpendicular noise and a uniformly
+chosen point of $J$ as an environment $e$, with probability measure
+$\pi(de)$. At equality the normalized output on the line is
+$t^\alpha U_0^\theta=c(e)+b(e)\theta$, where
+$b(e)=t^\alpha\lambda P_tg(x)$ is bounded above and away from zero.
+Write $t^\alpha U_r^\theta=c(e)+b(e)h_r(\theta)$ and suppress $e$.
+The preceding line construction gives increasing, locally absolutely
+continuous bijections $h_r$. In $L^2(\pi(de)\varphi(\theta)d\theta)$,
+\begin{equation}\label{eq:hline}
+ (h_r-\mathrm{id})/r\longrightarrow H,\qquad
+ (h_r'-1)/r\longrightarrow K_0
+\end{equation}
+for some square-integrable limits. The first follows from the Gaussian
+derivative at $r=0$ with $H=t^\alpha Y(t,x)/b(e)$. For the second, in
+\eqref{eq:sensitivity} the strip norm of $D_r^\theta-\lambda P_tg$
+is $O(|r|)$ uniformly on the good lines. Moreover
+$\sg U_r^\theta\to\sg X(t,x)$ in probability at almost every spacetime
+point, or locally in product measure by scaling. Multiplying the sign
+difference by $\lambda P_tg$ gives convergence in mean square on
+$\cQ_3$ and the noise space by boundedness and integrability of the
+deterministic square. Apply $\cD$ and restrict to $J$ to get the second
+limit.
+
+Here is the needed one-dimensional transport identity. Write $h_\#$
+for pushforward in the line at fixed environment and
+$h_v=(1-v)\mathrm{id}+vh$. For an increasing absolutely continuous
+bijection on compact intervals onto its image, globally onto $\R$,
+and a smooth integrable density $w$,
+\begin{equation}\label{eq:push}
+ h_\#(w\,d\theta)-w\,d\theta
+ =h_\#((1-h')w\,d\theta)
+   -\int_0^1(h_v)_\#((h-\mathrm{id})w'\,d\theta)\,dv
+\end{equation}
+whenever the right-hand inputs are absolutely integrable. Indeed
+$h_\#(h'w\,d\theta)$ has density $w(h^{-1})$. Integrate the difference
+$w(h^{-1}(y))-w(y)$ against a test, interchanging the segment integral
+of $w'$ with the $y$ integral. The resulting oriented segment in $y$
+runs from $\theta$ to $h(\theta)$ with a minus sign.
+
+By \eqref{eq:hline} and \eqref{eq:push}, pushforward by
+$(e,\theta)\mapsto(e,(h_r)_v(\theta))$ converges to the identity
+in total variation on every fixed integrable joint density relative to
+$\pi(de)d\theta$, uniformly in $v$. First use bounded environment factors
+times compactly supported smooth functions of $\theta$, for which
+\eqref{eq:push} and the local $L^1$ bounds give the result. Then use
+density and contraction in total variation. Apply \eqref{eq:push} with
+$h=h_r$ and $w=\varphi$, and divide by $r$. The two input densities
+converge in joint $L^1$ by \eqref{eq:hline} and $\varphi'=-\theta\varphi$.
+Thus the signed derivative exists in total variation, also after the
+fixed map $(e,\theta)\mapsto c(e)+b(e)\theta$. Its value on a smooth
+compactly supported test $\psi$ is $\E[\psi'(X)Y]$ by the $L^2$
+first derivative. This identifies the $L^1$ limit in \eqref{eq:law}.
+All line arguments can be made along any given null sequence of contrasts,
+so only countably many full-measure choices are needed.
+
+\subsection{Strengthening the derivative to finite powers}
+
+We record the heat estimates used for this step. For $1<q_1<\infty$
+the operator $\cD$ is bounded on ordinary spacetime $L^{q_1}$ uniformly
+in the strip length. Here is a direct justification. On the whole space
+its kernel off the pole is $\ind_{\{t>0\}}\Delta p_t(x)$, smooth and
+homogeneous of degree $-d-2$ in parabolic scaling. Its spatial and time
+derivatives have degrees $-d-3$ and $-d-4$. Thus the integral of the
+absolute kernel difference under translation by a parabolic distance
+$\ell$, outside a ball of radius $4\ell$, is uniformly bounded by
+summing dyadic annuli. For an integrable square-integrable input
+decompose at height $a$ on the dyadic parabolic boxes used above,
+taking the maximal boxes with a larger average of the absolute input.
+Their total volume is at most $\|f\|_1/a$. Replace the input on them by
+its averages. The new function has squared norm at most
+$2^{d+2}a\|f\|_1$, and the differences have zero integral on each box
+and summed first norms at most $2\|f\|_1$. The kernel difference bound
+controls their image in $L^1$ off fixed enlargements of the boxes.
+Together with Plancherel this Chebyshev argument gives the weak
+$(1,1)$ estimate for $\cD$ and its adjoint. Interpolating with $L^2$
+and using duality proves the assertion. Equivalently for $1<q_1<2$
+split at each height $a$ into $|f|>a$ and $|f|\le a$ before applying
+the weak first and strong second estimates and integrating the level
+bounds against $a^{q_1-1}\,da$.
+
+For $q_1\ge2$ finite, $T$ is also bounded in Gaussian $L^{q_1}$.
+Estimate its lift on $J$. On input times below $1/2$ use the integrable
+majorant $Ct^{-\alpha}\|f\|_{q_1}$ from the separated heat kernel.
+On later times restrict first to $2Q$ in space and apply the preceding
+spacetime estimate followed by expectation. Outside $2Q$ there is a
+fixed spatial separation, so the absolute kernel has bounded integral
+uniformly over the output box. Scaling identifies the resulting norm
+with the Gaussian one up to a deterministic factor. For $|r|$ sufficiently
+small the contractions in \eqref{eq:gaussian} and \eqref{eq:sensitivity}
+therefore hold also at exponent $q_1$. Their iterates converge to the
+same $L^2$ solutions. It follows that both quotients in
+\eqref{eq:hline} are bounded in $L^{q_1}(\pi\varphi\,d\theta)$ for
+sufficiently small $|r|$. For the derivative quotient first apply the
+strip bound to \eqref{eq:sensitivity} for each good line, then integrate
+in the Gaussian coordinate and perpendicular noise.
+
+For $k=(h_r)_v$, including $v=1$, the pushforward at fixed environment
+of $g_1\varphi\,d\theta$ by $c(e)+b(e)k$ has $L^p$ norm to power $p$
+bounded by
+\[
+ C_p\int |g_1|^p\big(1+(h_r')^{1-p}\big)\varphi\,d\theta ,
+\]
+since $k'\ge\min(1,h_r')$. Average in $e$ by Jensen. The inverse moments
+of $h_r'$ needed in this estimate follow from Lemma~\ref{lem:inverse}.
+For the inputs to \eqref{eq:push} divided by $r$ use respectively
+$g_1=(1-h_r')/r$ and $g_1=-\theta(h_r-\mathrm{id})/r$.
+H\"older and the preceding bounds at exponent $4p$ now give a uniform
+$L^p$ bound for $(\rho_r-\varphi)/r$ for every fixed finite $p>1$
+near zero. Interpolation between $L^1$ convergence and boundedness at
+a higher exponent proves \eqref{eq:law}.
+
+The jump of the limit will follow directly from the high-order scalar
+bound of Section~\ref{sec:cert}. No pointwise convergence of densities
+at the interface is asserted.
+
+
+\section{An exact second difference and two flux estimates}\label{sec:flux}
+
+For $s=r\pm h$ let $d_\pm=z_s-\sigma_r u_s\ge0$. Pair
+\[
+ z_s-z_r=d_\pm+r\sigma_r T(z_s-z_r)+(s-r)\sigma_r Tz_s
+\]
+with $p_r$ and sum. For $h>0$ in the contraction interval this gives
+\begin{align}
+ \frac{\mu}{2h^2}\big(R_d(r+h)+R_d(r-h)-2R_d(r)\big)
+ &= \E\!\left[p_r\frac{d_++d_-}{2h^2}\right]+\cB_h(r),\label{eq:split}\\
+ \cB_h(r)&=\ip{p_r\sigma_r}{T\frac{z_{r+h}-z_{r-h}}{2h}}
+ \longrightarrow\cB(r):=\ip{p_r\sigma_r}{T(\sigma_r v_r)} .
+ \label{eq:mixed}
+\end{align}
+The convergence is locally uniform, with continuous limit. In particular
+$\mu D^2R_d/2\ge\cB(r)\,dr$ as distributions throughout the contraction
+interval. Indeed move the difference onto a nonnegative smooth test
+and use positivity. This already gives a locally finite signed measure
+with nonnegative singular part. To recover a larger lower bound we
+study the first term of \eqref{eq:split} at transverse spatial zeros.
+
+\subsection{Lifted equations and the time direction of the adjoint}
+
+Write $V_r=t^{-\alpha}\widehat v_r$, $\Sigma_r=\sg U_r$,
+$a_r=1+r\Sigma_r$. The two fluxes needed in addition to $F_r$ are
+\[
+ G_r=a_rV_r+|U_r|,\qquad H_r=a_r A_r,\qquad
+ A_r=t^{-\beta}\widehat p_r .
+\]
+One has on positive strips
+\begin{equation}\label{eq:flux}
+ \partial_t V_r=\Delta G_r,\qquad
+ -\partial_t A_r=\Delta H_r+\beta t^{-\beta-1}.
+\end{equation}
+The first equation follows directly from \eqref{eq:res}. For the second,
+the adjoint cutoff to $T$ at $1-\delta$ has lift
+\[
+ t^{-\beta}\widehat{T_\delta^* f}(t,x)=
+ \int_{t/(1-\delta)}^\infty s^{-\beta}
+             \Delta P_{s-t}\widehat f(s,\cdot)(x)\,ds .
+\]
+Indeed the inverse of the noise action at $(s,y)$ uses
+$(1/s,-y/\sqrt s)$. Changing variables to the latter time and point
+in the pairing gives exponent $-\beta=\alpha-1$. Scaling gives the
+display at arbitrary $t$. The tail after $\Delta$ is integrable in
+mean square by the bound $C s^{-\beta}(s-t)^{-1}\|f\|_2$.
+At the lower limit move $\Delta$ onto a compact smooth test.
+The weak limit of the adjoints is $T^*$ by strong forward convergence.
+Testing the limiting integral against the backward heat operator
+gives $(-\partial_t-\Delta)t^{-\beta}\widehat{T^* f}
+=\Delta(t^{-\beta}\widehat f)$. Take $f=\sigma_rp_r$ in \eqref{eq:res}.
+This proves \eqref{eq:flux}. In particular the weight of the backward
+solution is different from that of the charge except in dimension two.
+
+\subsection{An affine comparison for the nonlinear flux}
+
+Use centered cylinders
+$Q_R(t,x)=(t-R^2,t+R^2)\times B_R(x)$ and the metric
+$|x-y|+|t-s|^{1/2}$. Set $n_*=d+2$ and
+$[f]_R=(\operatorname{avg}_{Q_R}|f|^2)^{1/2}$. We work on bounded
+open boxes with estimates on smaller boxes compactly contained in them.
+The constants in interior estimates may depend on the boxes.
+A parabolic $C^{1+\gamma}$ estimate means a uniform spatial gradient
+with Taylor remainder of order $1+\gamma$ in this metric and a
+$\gamma$-H\"older gradient.
+
+\begin{lemma}\label{lem:affine}
+For a dimensional $r_0>0$, if $|s|<r_0$ and $U\in L^2$ solves
+$\partial_t U=\Delta F$ with $F=\Phi_s(U)$ in a box, then $F$ is
+locally parabolic $C^{1+\gamma}$, $\gamma=1/2$, with norm controlled
+by the $L^2$ norm of $U$. In particular $U$ is locally Lipschitz
+in the parabolic metric, uniformly in this range.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ minimize $[F-\ell]_R=E(R)$ among time-independent spatial
+affine functions. Put $w=U-\Phi_s^{-1}(\ell)$ and
+$e=F-\ell-w$. Then
+\[
+ (\partial_t-\Delta)w=\Delta e,\quad |w|\le 2|F-\ell|,\quad
+ |e|\le2|s||F-\ell|
+\]
+for $|s|\le1/2$. The inverse of the affine flux is time independent,
+even across its two phases. Subtract $z=\cD(\ind_{Q_R}e)$, taking zero
+past. Then $w-z$ is caloric in $Q_R$, with $[z]_R\le[e]_R$.
+Its spatial Taylor affine polynomial at the center approximates it
+on $Q_{\theta R}$ with error at most $C\theta^2[w-z]_R$ for
+$0<\theta<1/4$. This follows by bounding spatial second derivatives and
+the first time derivative using the cutoff estimate in
+Lemma~\ref{lem:inverse}. Since $F=\ell+w-z+z+e$, we have
+\[
+ E(\theta R)\le C(\theta^2+\theta^{-n_*/2}|s|) E(R).
+\]
+Fix $\theta$ small and then $r_0$ small so the factor is at most
+$\theta^{1+\gamma}$. Iteration gives $E(R)\le C R^{1+\gamma}$ locally,
+including intermediate radii by inclusion. Here the constant is bounded
+by a multiple of the initial square norm.
+
+For clarity, the $L^2$ mean norm of an affine function controls its
+value at the center and $R$ times its slope. Subtracting consecutive
+approximants therefore gives summable differences of sizes
+$O(R^{1+\gamma})$ and $O(R^\gamma)$ for intercept and slope. The
+limits agree almost everywhere with the function and its spatial
+derivative in the following sense. For centers at distance $h$ compare
+the two affine fits of radius $4h$ on a common cylinder of radius $h$.
+Their slopes differ by $O(h^\gamma)$ and their values at either center
+by $O(h^{1+\gamma})$. Passing from fits to the limits gives the Taylor
+estimate and differentiability of the continuous representative.
+Finally $\Phi_s^{-1}$ is uniformly Lipschitz.
+\end{proof}
+
+\subsection{Freezing a stationary plane at a regular point}
+
+\begin{lemma}\label{lem:plane}
+Reduce the dimensional $r_0$ if necessary. Let $F$ be as in
+Lemma~\ref{lem:affine}, with its indicated norm bounded by $M_1$
+and $|\partial_jF|\ge m_1>0$ on a box for some spatial coordinate $j$.
+Set $a=1+s\sg F$. Suppose
+\[
+ \pm\partial_t w=\Delta G+g,\qquad G=aw+f ,
+\]
+where $w\in L^2$, $f$ is parabolic Lipschitz and $g$ is bounded.
+Then $G$ is locally $C^\eta$ in the parabolic metric, $\eta=1/8$,
+with norm at most
+$C(\|w\|_2+\|f\|_{\mathrm{Lip}}+\|g\|_\infty)$, including the supremum
+in the Lipschitz norm. The constant may depend on $M_1,m_1$.
+For $s=0$ the conclusion needs no condition on $F$.
+\end{lemma}
+
+\begin{proof}
+Reverse time if needed. In $Q_R$, $R\le1$, use the affine Taylor
+polynomial $\ell$ of $F$ at the center. Put
+$a_0=1+s\sg \ell$, $k=\operatorname{avg}_{Q_R}G$ and
+$w_0=(k-f_0)/a_0$, with $f_0$ the center value of $f$. The fraction
+of $Q_R$ where $a\ne a_0$ is at most $C_*R^\gamma$. Indeed this set
+is contained in $|\ell|\le C M_1 R^{1+\gamma}$, a spatial slab of
+relative width at most $C_* R^\gamma$ by the derivative bound.
+Write $E(R)=[G-k]_R$ and $e=(G-k)-(w-w_0)$. Since
+\[
+ e=(1-1/a)(G-k)+(f-f_0)/a+(k-f_0)(1/a_0-1/a),
+\]
+we obtain
+\[
+ [e]_R\le 2|s|E(R)+C_*R^{\gamma/2}(|k|+\|f\|_{\mathrm{Lip}}).
+\]
+Only the second term needs the geometry of the surface.
+
+The stationary $w_0$ gives
+$(\partial_t-\Delta)(w-w_0)=\Delta e+g$. The zero-past solution
+from sources restricted to $Q_R$ has square mean norm there at most
+$[e]_R+2R^2[g]_R$, using the multiplier and heat contraction.
+Subtract it and approximate the caloric remainder by a constant
+with error at most $C\theta$ times its square mean norm. As before
+this gives, with $L=\|f\|_{\mathrm{Lip}}+\|g\|_\infty$,
+\[
+ E(\theta R)\le C(\theta+\theta^{-n_*/2}|s|) E(R)
+   + C_*\theta^{-n_*/2}R^{\gamma/2}(|k|+L).
+\]
+Choose $\theta$ and then $r_0$ to bring the first factor below
+$\theta^\eta/2$, independently of the geometry.
+
+At radii $R_i=\theta^iR_0$ let $k_i$ be the means. Then
+$|k_{i+1}-k_i|\le\theta^{-n_*/2}E(R_i)$. With
+$B=E(R_0)+|k_0|+L$, induction gives $E(R_i)\le B\theta^{i\eta}$.
+Indeed this bound through $i$ implies
+$|k_i|+L\le B(1+\theta^{-n_*/2}/(1-\theta^\eta))$.
+Take $R_0$ uniformly small on the interior box so that the coefficient
+of this last bound in the error term at $i=0$, including the parenthesis,
+is at most $\theta^\eta/2$. The error then decays at least as fast as
+$\theta^{i\eta}$. Comparing limits of means at two centers as in the
+affine argument proves the estimate. When $s=0$ the slab term vanishes.
+\end{proof}
+
+\section{Curvature from transverse zeros}\label{sec:zeros}
+
+Fix a smooth nonnegative compactly supported function $\psi$ in a bounded
+open spacetime box $Q'$ with positive times, and set
+$c_\psi=\int\psi(t,x)t^{-\alpha}\,dt\,dx>0$. For $|r|<r_0$ define
+\begin{align}
+ \cZ_r(t)&=\{x:F_r(t,x)=0,\ |\nabla_x F_r(t,x)|>0\},\notag\\
+ \cS(r)&=\frac{1}{c_\psi(1-r^2)}
+   \E\int\!\!\int_{\cZ_r(t)}
+   \frac{\psi(t,x)t^\beta H_r(t,x)G_r(t,x)^2}
+         {|\nabla_xF_r(t,x)|}\,d\mathcal H^{d-1}(x)\,dt .\label{eq:surface}
+\end{align}
+Here $\mathcal H^0$ is counting measure. Use the continuous fluxes on
+regular boxes given by Lemmas~\ref{lem:affine} and \ref{lem:plane}.
+Indeed $|U_r|$ is parabolic Lipschitz and the source of the backward
+equation in \eqref{eq:flux} is locally bounded. Positivity of $p_r$
+implies $H_r\ge0$ there. We allow an infinite expectation provisionally.
+Representatives can be constructed by limits of means. Integrals on
+the regular part are measurable by a countable cover of rational
+coordinate boxes with one derivative bounded away from zero, using
+graphs there and taking disjoint pieces. Equivalently exhaust by
+continuous cutoffs on $|\nabla F_r|$ away from zero and use thin strips
+in the flux coordinate.
+
+\begin{theorem}[Surface lower bound]\label{th:surface}
+For $|r|<r_0$ the nonnegative function $\cS$ is lower semicontinuous,
+locally integrable, and
+\begin{equation}\label{eq:measure}
+ \frac{\mu}{2}D^2 R_d\ \ge\ (\cB+\cS)\,dr .
+\end{equation}
+For every such $r$ the lower limit of the left side of
+\eqref{eq:split} as $h\downarrow0$ is at least $\cB(r)+\cS(r)$.
+\end{theorem}
+
+\begin{proof}
+We first justify the field limits required for shrinking intervals.
+Use slightly enlarged bounded boxes throughout. On a compact contrast
+interval, $U_s$ is almost surely continuous in $s$ into local spacetime
+$L^2$. Indeed the lifted Hilbert derivative $V_s$ is square integrable
+in the product of contrast, noise and a bounded positive box. Integrating
+this derivative gives an almost surely absolutely continuous version in
+local $L^2$ which agrees at each fixed $s$ almost surely. Countably many
+boxes suffice. The equation for $U_s$ extends from rational contrasts by
+this continuity. By Lemma~\ref{lem:affine} and compactness,
+$F_s$ and its spatial gradient converge locally uniformly to $F_r$ and its
+spatial gradient as $s\to r$, almost surely. In particular around any
+point of $\cZ_r$ we may work in a smaller box with uniform bounds in both
+lemmas, for all $s$ sufficiently close to $r$. These bounds can depend on
+the sample. In the lifted $L^2$ sense the derivative of $F_s$ is $G_s$.
+
+For a sequence $s_i\to r$ pass to a subsequence along which $V_{s_i}$
+and $A_{s_i}$ converge to $V_r,A_r$ in local spacetime $L^2$ almost
+surely. We may arrange $G_{s_i}\to G_r$ and $H_{s_i}\to H_r$ there too,
+since the products with the signs are continuous in Gaussian $L^2$.
+Lemma~\ref{lem:plane} upgrades convergence of these fluxes to locally
+uniform convergence on regular boxes. The surface integral in
+\eqref{eq:surface} then converges locally on such boxes after inserting
+a compactly supported continuous cutoff. Indeed use the inverse of the
+coordinate $x_j\mapsto F_s(t,x)$ at fixed time and remaining coordinates.
+The surface measure divided by gradient magnitude becomes the other
+$d-1$ coordinate differentials divided by $|\partial_j F_s|$.
+The graphs and the Jacobian factors converge, and the test is zero
+near the boundary. Finite partitions of unity on compact subsets of
+regular boxes and exhaustion give lower semicontinuity of the pathwise
+integral along this subsequence by positivity. Starting with a sequence
+realizing the lower limit and applying Fatou proves lower semicontinuity
+of $\cS$.
+
+\subsection*{Secants on a moving interface}
+Fix $r$ and an arbitrary sequence $h_i\downarrow0$. Let $I_i^\pm$ be
+the intervals between $r$ and $r\pm h_i$. By continuity in Gaussian
+$L^2$ and passing to a subsequence we have, almost surely for each sign,
+\[
+ \operatorname{avg}_{s\in I_i^\pm}
+ \left(\|V_s-V_r\|_{L^2(Q')}+\|G_s-G_r\|_{L^2(Q')}\right)
+ \longrightarrow0 .
+\]
+Indeed the expectations of the left sides tend to zero. On each
+smaller regular box the averages of the $C^\eta$ norms of $G_s$
+are bounded, by Lemma~\ref{lem:plane} and the uniform Lipschitz bound
+of $|U_s|$. The flux equations here are needed for fixed $r$ and
+almost every $s$, justified by Fubini. Thus on compact subsets of such
+boxes
+\begin{equation}\label{eq:sec}
+ \frac{F_{r\pm h_i}-F_r}{\pm h_i}\longrightarrow G_r
+ \quad\text{uniformly}.
+\end{equation}
+In fact the quotients are the averages of $G_s$ over $I_i^\pm$ in
+$L^2$, with a uniform local H\"older bound on the averages. Their
+continuous representatives therefore converge uniformly by compactness.
+This step requires control of the flux, since the derivative $V_r$
+of the charge itself can jump across the interface.
+
+\subsection*{The crossing integral}
+By scaling, the first term on the right of \eqref{eq:split} is
+\[
+ \frac1{c_\psi}\E\int\psi\,\widehat p_r
+ \frac{\sum_\pm (|U_{r\pm h}|-\Sigma_r U_{r\pm h})}{2h^2}\,dt\,dx .
+\]
+On a regular box with a continuous cutoff as above put $F_r=h_i y$
+by the same change of one spatial coordinate. A sign change is confined
+to bounded $y$ by \eqref{eq:sec}, with a bound allowed to depend on
+the sample. At the limiting surface $F_{r\pm h_i}/h_i\to y\pm G_r$.
+For $y\ne0$ we have $\Sigma_r=\sg y$ in these coordinates and
+$\widehat p_r=t^\beta H_r/(1+r\sg y)$ almost everywhere. Moreover
+\[
+ |U_s|-\Sigma_rU_s
+   =\frac{|F_s|-\Sigma_r F_s}{1+s\sg F_s}.
+\]
+The numerator vanishes unless the signs are opposite or the base value
+is zero. Thus the two denominators, wherever the limiting contribution
+is nonzero, have product $1-r^2$. The change of variable supplies
+$h_i/|\partial_jF_r|$. The remaining integral uses
+\[
+ \frac12\int_\R (|y+v|+|y-v|-2|y|)\,dy=v^2 .
+\]
+All rescaled factors are bounded on the chart and the contributing
+$y$ interval is bounded. Dominated convergence at the sample level
+therefore gives exactly the chart contribution of \eqref{eq:surface}.
+As before take finite partitions and exhaust the regular part.
+Everything outside the chosen charts contributes nonnegatively.
+Apply Fatou, starting from a sequence realizing the lower limit of
+expectations, to obtain the pointwise assertion. Integrating against
+a nonnegative test in $r$, applying Fatou once more to the crossing
+term and using \eqref{eq:mixed} gives \eqref{eq:measure}. Local
+integrability follows by using tests equal to one on compact intervals.
+\end{proof}
+
+\section{Identification at equal diffusivities}\label{sec:ident}
+
+Let $Y_*=Y|_{X=0}$ denote the trace in the standard Gaussian coordinate
+at fixed orthogonal noise and put
+\begin{equation}\label{eq:AB}
+ A=\tfrac12\E_\perp Y_*^2,\qquad P=(I+T^*)S,\qquad
+ B=\ip P{SY}/\mu,\qquad \kappa_d=A+B .
+\end{equation}
+Indeed $\cB(0)=\mu B$ since $\E Y=0$. The trace is well defined.
+If $\Pi_n$ is projection onto Gaussian degree $n$, then
+$\sum n\|\Pi_n|X|\|^2=1$ by the Gaussian derivative of $|X|$.
+The operator bound and degree preservation give
+$\sum n\|\Pi_n Y\|^2\le q^2$. In a normalized Hermite product basis
+starting with $X$, lowering the first index shows the same bound on
+the squared norm of $\partial_XY$. Thus $Y$ is continuous in $X$ into
+orthogonal-noise $L^2$ on compact intervals. Also the pathwise supremum
+of $|Y|$ there has finite second moment by the scalar Sobolev inequality.
+
+\begin{lemma}\label{lem:surface0}
+The regular surface term is exact at the origin, $\cS(0)=\mu A$.
+\end{lemma}
+
+\begin{proof}
+Here $F_0=X(t,x)$, $t^\beta H_0=1$ and
+$G_0=Y(t,x)+|X(t,x)|$. The last flux is continuous everywhere on the
+positive box by Lemma~\ref{lem:plane} at $s=0$, so $Y(t,x)$ has a
+continuous version. The Gaussian heat field $X(t,x)$ is smooth there,
+for example by differentiating the kernels in local Sobolev norms.
+
+To justify the expected surface integral without assumptions on rare
+critical points, replace the mark $Y^2$ by $\min(Y^2,M)$. Multiply by
+continuous cutoffs vanishing for spatial gradient magnitude below
+$\epsilon$ and for the uniform $C_x^2$ norm of the heat field on the
+closed box above $2K$. Choose them between zero and one, increasing
+to the indicator of a nonzero gradient as $\epsilon\downarrow0$,
+$K\uparrow\infty$. The norm includes the supremum in time.
+For fixed cutoffs replace the surface integration by spacetime integration
+against $\ind_{\{|X(t,x)|<a\}}/(2a)$. The graph change of variable gives
+the desired truncated integral as $a\downarrow0$. These approximants
+are bounded by a deterministic constant for fixed cutoffs. At each time
+partition the support into finitely many small cubes of side much less
+than $\epsilon/(1+K)$. In each cube meeting the gradient cutoff, one
+partial derivative is bounded away from zero throughout by the Hessian
+bound. Slicing in that direction bounds the normalized strip volume
+uniformly. Thus we may take expectations in the limit.
+
+At a fixed point condition on $X(t,x)=z$. The entire heat field on
+the box is a smooth deterministic multiple of $z$ plus a residual
+independent of $z$, by Gaussian regression. The cutoffs therefore vary
+continuously in $z$. The truncated mark varies continuously in $L^1$
+of the residual noise by the trace estimate above, scaling and the
+Lipschitz property of $y\mapsto\min(y^2,M)$. Consequently the conditional
+expectation of the product is continuous at zero. The normalized strip
+limit is its value there times the density $t^\alpha\varphi(0)$.
+This conditioning argument applies at Lebesgue almost every point
+where the continuous versions agree with the lifts. The truncated
+integrands in the expectation are bounded by $M t^\alpha\varphi(0)$.
+Finally the spatial gradient at that point is a nondegenerate Gaussian
+independent of its value, by evenness and strict positivity of the
+heat spectrum. Remove the cutoffs and truncation by monotone convergence.
+The squared mark at zero scales as $t^{-2\alpha}\E_\perp Y_*^2$.
+Division by $c_\psi$ gives
+$\cS(0)=\varphi(0)\E_\perp Y_*^2=\mu A$.
+\end{proof}
+
+\subsection{The sharp local modulus}
+
+For completeness, expand \eqref{eq:gaussian} at zero in $L^2$ to obtain
+$u_r=X+rY+r^2T(SY)+o_{L^2}(r^2)$. In the mean absolute value the
+quadratic displacement costs $r^2\ip S{T(SY)}+o(r^2)$ by convergence
+of the secant signs. The linear displacement contributes
+\[
+ \E[|X+rY|-S(X+rY)]
+      =r^2\varphi(0)\E_\perp Y_*^2+o(r^2).
+\]
+Indeed on $|X|\le1$ put $X=|r|y$. With
+$M_*=\sup_{|x|\le1}|Y(x)|$ in the singled-out Gaussian coordinate,
+the rescaled integrand before the Gaussian density is bounded by
+$2M_*\ind_{\{|y|\le M_*\}}$. Its integral for fixed limiting displacement
+$v$ is $\int(|y+v|-\sg(y)(y+v))dy=v^2$. On $|X|>1$ after division by
+$r^2$ the contribution is at most $2\E[Y^2\ind_{\{|rY|\ge1\}}]$.
+Also $\E[SY]=0$ by reversal. This proves \eqref{eq:value} with
+\eqref{eq:AB} independently of higher expansions.
+
+The lower semicontinuity in Theorem~\ref{th:surface} and
+Lemma~\ref{lem:surface0} give, for every $\epsilon>0$ on a sufficiently
+small open interval,
+\[
+ D^2 R_d\ge(2\kappa_d-\epsilon)\,dr .
+\]
+Subtract the corresponding quadratic. Its remainder is convex by
+mollification and continuity. This proves the lower bound in
+\eqref{eq:joint}, and the sequence $r=h^2$ in \eqref{eq:value} gives
+equality. The same argument for $R_d-L_d$ uses
+$L_d''(0)/2=d(d+2)/96$ from \eqref{eq:one}. Thus any modulus strictly
+below $2\kappa_d$, or below $2\kappa_d-d(d+2)/48$ for the excess, works
+locally. The endpoint of each such range is sharp as a supremum by
+the centered expansion. The secant and derivative inequalities
+\eqref{eq:slopes} follow by subtracting the quadratic before applying
+ordinary convexity.
+
+For \eqref{eq:tv}, put $\nu_\epsilon=D^2R_d-(2\kappa_d-\epsilon)dr$,
+nonnegative locally. Integrating the tent $(2\delta-|r|)_+$ against
+this measure gives $4\epsilon\delta^2+o(\delta^2)$ by \eqref{eq:value}.
+On $[-\delta,\delta]$ the tent is at least $\delta$. Thus the upper
+limit in \eqref{eq:tv} is at most $3\epsilon$. Let $\epsilon$ decrease
+to zero. In particular $R_d'(r)=2\kappa_d r+o(|r|)$ since $R_d$ is
+even and $C^1$. Neither this conclusion nor the measure estimate
+asserts a continuous classical second derivative off zero.
+
+In fact the lower bound is asymptotically exhaustive. Put
+$\omega=(\mu/2)D^2R_d-(\cB+\cS)\,dr\ge0$. Then
+\[
+ \omega([-\delta,\delta])+
+ \int_{-\delta}^\delta|\cS(r)-\mu A|\,dr=o(\delta).
+\]
+To see this, $\cB$ is continuous at zero and the negative part of
+$\cS-\mu A$ tends uniformly to zero on shrinking intervals by lower
+semicontinuity. Use \eqref{eq:tv} and $\cB(0)+\mu A=\mu\kappa_d$
+to bound the positive part and $\omega$ together.
+
+\section{One calculation in all three dimensions}\label{sec:cert}
+
+It remains to verify the intervals for $\kappa_d$ in
+Theorem~\ref{th:curve}. We give a calculation small enough to run from
+the formulas alone. It does not use the earlier finite mixed expectation
+in \cite[Appendix C]{Q}. Following \cite{P}, the same projections are used
+for the forward field $Y$ and the shifted adjoint $P$ in \eqref{eq:AB}.
+In this section $P$ without a time subscript denotes that random variable.
+
+\subsection{Scalar moments}
+
+Write $h_n=\mathrm{He}_n/\sqrt{n!}$ for the probabilists' normalized
+Hermite polynomial, $b_j=4^{-j}\binom{2j}j$ and
+\[
+ a_{2j+1}=(-1)^j\mu\sqrt{b_j/(2j+1)},\qquad
+ a_{2j+2}=a_{2j+1}/\sqrt{2j+2} .
+\]
+The odd and even lists are the nonconstant coefficients of $S$ and
+$|X|$ respectively, by Gaussian integration by parts. We have
+$h_{2j}(0)=(-1)^j\sqrt{b_j}$ and $h_{2j+1}(0)=0$.
+Write $F_n$ for the row $\Pi_nP$ at odd $n$ or $\Pi_nY$ at even $n\ge2$,
+and $F_0=0$ in this calculation only. Put $p=d/2$, $e_n=\ind_{\{n\ {\rm odd}\}}$.
+For $n\ge1$ let $g_n(v)=(1+nv)^{-p}$ and set
+\[
+ \pi_n(v)=-g'_n(v)(1-v^2)^{p(n-1)/2}(1+v)^{p-1},\qquad
+ I_n=\int_0^1\pi_n,\quad J_n=\int_0^1\pi_n \mathcal R_n.
+\]
+Use $a=(1+nv)/(1+n)$ for odd $n$ and $a=(1+nv)/(n(1+v))$ for even
+$n$. The following table defines $\mathcal R_n$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$d$&odd $n$ (adjoint)&even $n$ (forward)\\
+\midrule
+1&$1-a$&$1-a/(1+\sqrt a)^2$\\[2pt]
+2&$1-a^2$&$1$\\[2pt]
+3&$1+(a+4a^2-8a^3)/3$&$1+a(1+2\sqrt a)/(3(1+\sqrt a)^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then
+\begin{equation}\label{eq:IJ}
+ \E[F_n\mid X]=a_n(e_n-I_n)h_n(X),\qquad
+ \|F_n-\E[F_n\mid X]\|_2^2=a_n^2(J_n-I_n^2).
+\end{equation}
+
+Here is a derivation for general $d$. The covariance of degree $n$
+normalized heat coordinates at $(s,x)$ and $(t,y)$ is
+\[
+ \left(\frac{2\sqrt{st}}{s+t}\right)^{pn}
+ \exp\left(-\frac{n|x-y|^2}{4(s+t)}\right).
+\]
+Convolution through duration $b$ at zero separation replaces the
+exponential by $g_n(b/(s+t))$. Each Laplacian differentiates once
+in $b$. On the forward branch $s<1$ the time weight is $s^{-\alpha}$,
+and on the adjoint branch $s>1$ it is $s^{-\beta}$. Taking $t=1$ and
+$v=|s-1|/(s+1)$ gives scalar projection $-I_n$ for the integral
+part before multiplying by $a_n$.
+
+For the squared norm of that part set
+$u=|s+t-2|/(s+t)$, $v=|s-t|/(s+t)$ and $b=|s+t-2|$.
+Combining the two orders of $s,t$ gives respectively
+\begin{align*}
+ J_n^{\rm f}&=\int_0^\infty(1+u)^{p-1}g_n''(u)
+          \int_0^{\min(u,1)}(1-v^2)^{p(n-1)/2}\,dv\,du,\\
+ J_n^{\rm a}&=\int_0^1(1-u)^{1-p}g_n''(u)
+          \int_0^u(1-v^2)^{p(n+1)/2-1}\,dv\,du .
+\end{align*}
+Reverse the nonnegative integrals and set $z=(1+nv)/(1+nu)$.
+The two factors multiplying $\pi_n(v)$ are
+\[
+ (p+1)\int_0^1 z(a+(1-a)z)^{p-1}\,dz,\qquad
+ (p+1)(1-a)^{p-1}\int_a^1 z^{2p-1}(z-a)^{1-p}\,dz .
+\]
+Direct integration gives the table and \eqref{eq:IJ}. Cutoffs justify
+the operations first. The finite double integrals make the individual
+degree integral parts Cauchy in norm on removing the cutoffs, since
+the differentiated covariance here is nonnegative. For the adjoint,
+the weak limit in Section~\ref{sec:flux} identifies the same limit.
+For $d=2,n=1$ the values $I_1=1/2$, $J_1=1/4$ give a purely scalar row.
+
+\subsection{A common projection orthogonal to the heat coordinate}
+
+Fix
+\[
+ N=384,\qquad K=6,\qquad D=6.
+\]
+The first bound limits total Gaussian order. The other two bounds
+select a projection $\mathcal P$ in the Gaussian noise perpendicular to
+$X$, acting as the identity on the scalar coordinate. We describe this
+projection precisely. Represent a homogeneous row by its symmetric
+Fourier kernel in the isometric normalization in which $h_n(X)$ is the
+tensor power of the unit kernel of $X$. This identification follows by
+symmetrizing tensor products of an orthonormal one-noise basis and
+matching them to products of normalized Hermites. Divide each slot by
+the reference kernel of $X$, proportional to $\exp(-|\xi|^2)$.
+Its squared modulus makes $u_i=2\xi_i$ a standard $d$-dimensional
+normal vector. Use the orthonormal polynomials in these variables
+with the usual phase $(-i)^{\text{degree}}$ for a real noise basis.
+A constant slot is the coordinate $X$. Keep the scalar sector, and for
+$1\le k\le K$ keep the sectors of exactly $k$ nonconstant slots with
+total Fourier polynomial degree at most $2D$. Multiplication by $S$
+preserves this projection and its complement. Write
+$\mathcal P_N=\Pi_{\le N}\mathcal P$.
+
+Here are the finite matrices implementing the rule. Set
+$\varepsilon_n=(-1)^n$, $\tau=\varepsilon_n v$,
+$\lambda_n=(1+\tau)/(1+nv)$ and $\beta_\ell=\tau-\ell v\lambda_n$.
+For $1\le\ell\le k\le n$, $1\le m\le D$ and $0\le j\le m$ put
+\begin{align}
+ K_{n\ell mj}
+ &=\sqrt{\frac{(p)_j(p(\ell-1))_{m-j}}{j!(m-j)!}}
+ \int_0^1\pi_n(v)\tau^{m-j}
+ \left(\beta_\ell^j+\frac{2j\ell\lambda_n}{dn}\beta_\ell^{j-1}\right)dv ,
+ \label{eq:radial}\\
+ H_\ell(n,n')&=\sum_{m,j}K_{n\ell mj}K_{n'\ell mj},\notag\\
+ G_k(n,n')&=a_na_{n'}\sqrt{\binom nk\binom{n'}k}
+       \sum_{\ell=1}^k(-1)^{k-\ell}\binom k\ell H_\ell(n,n').
+ \label{eq:gram}
+\end{align}
+Here $(p)_j$ denotes the rising factorial. Omit the second term at
+$j=0$ and the zero-dimensional directions $m>j$ for $\ell=1$.
+Set $G_k=0$ if $\min(n,n')<k$. For $k=0$ use the outer product of
+the scalar coefficients $a_n(e_n-I_n)$, with the entry zero at $n=0$.
+
+To verify \eqref{eq:radial}, the kernel of the integral part, before
+$a_n$, divided by the reference tensor, is
+\[
+ -\int s^\zeta|\eta|^2\exp\left((1-s)\sum_i|\xi_i|^2-
+               |1-s||\eta|^2\right)ds,\qquad \eta=\sum_i\xi_i ,
+\]
+where $\zeta=\alpha(n-1)$ forward or $\alpha n-\beta$ adjoint.
+This follows by scaling the $n$ heat kernels and using the time
+weights above. After tilting by the exponential the covariance per
+spatial component in the $u_i$ variables is
+$(1+\tau)I-v\lambda_n\mathbf 1\mathbf 1^\top$. The mean of
+$|\eta|^2$ is $dn\lambda_n/4$, and the determinant and time change
+give the preceding scalar integrand $\pi_n$. In the Hermite generating
+test $\exp(\sum t_i\cdot u_i-\sum|t_i|^2/2)$ turn on just $\ell$ slots.
+Let $x=\sum_{i\le\ell}t_i/\sqrt\ell$ and $y$ be the orthogonal
+complement in those slots. The remaining generating function is
+\[
+ \left(1+\frac{\ell\lambda_n|x|^2}{dn}\right)
+ \exp\left(\frac{\beta_\ell|x|^2+\tau|y|^2}{2}\right).
+\]
+In the coefficient norm where $t^a/\sqrt{a!}$ are orthonormal,
+the squared norm of $(|x|^2/2)^j/j!$ is $(p)_j/j!$ by the binomial
+series, and likewise for $y$. This proves \eqref{eq:radial} up to the
+common overall minus sign and the phase $(-1)^m$, both of which cancel
+in \eqref{eq:gram}.
+
+For \eqref{eq:gram} project each of $k$ slots away from its constant
+component. Inclusion and exclusion over the remaining slots gives the
+sum over $\ell$. Integrating out a slot is exactly the operation of
+turning its generating variable off. The zero Fourier degree cancels.
+There are $\binom nk$ equivalent mutually orthogonal choices of active
+slots before symmetrizing, giving the square-root factor. Thus $G_k$ is
+the Gram matrix of the retained perpendicular coefficients of
+$h_{n-k}(X)$ in this sector, valid across both branches. This also
+explains why the program can take inner products of the signed factors
+directly without storing a full Gram matrix.
+
+\subsection{High-order bounds}
+
+Use the following constants, uniform for $n>N$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$&$\epsilon$&$e$&$\delta$&$u$\\
+\midrule
+1&$1.2N^{-1/4}$&0&$1/4$&1\\
+2&$1.5N^{-1/2}$&0&$\epsilon$&1\\
+3&$.6N^{-1/2}$&$2/N$&$\epsilon+e$&$1+1/N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They satisfy
+\begin{equation}\label{eq:high}
+ 1-\epsilon\le I_n\le u,\qquad
+ 1-2I_n+J_n\le\epsilon+e,\qquad J_n-I_n^2\le\delta.
+\end{equation}
+For $d=1,2$ the upper bounds follow from $J_n\le I_n\le1$ and the
+lower bound on $I_n$. For $d=1$ use
+$(1+v)^{-1/2}\ge1-v/2$ and integrate by parts with $k=(n-1)/4$.
+Using $g_n\le(nv)^{-1/2}$ gives
+\[
+ 1-I_n\le n^{-1/2}\left(1+
+ \left[\int_0^1 2k(1-v^2)^{k-1}dv\right]^{1/2}\right)
+ \le n^{-1/2}\left(1+\frac{\pi^{1/4}\sqrt k}{(k-1)^{1/4}}\right).
+\]
+Indeed $2kv(1-v^2)^{k-1}$ integrates to one, so Cauchy bounds its
+moment of $v^{-1/2}$. For $d=2$ use $k=(n-1)/2$,
+$g_n\le1/(nv)$ and the same integration by parts to obtain
+$1-I_n\le\sqrt\pi\,k/(n\sqrt{k-1})$.
+
+For $d=3$ bound the factor of $-g_n'$ below by
+$(1-v^2)^k$, $k=3n/4$. As in \cite[Appendix B]{Q}, integration by
+parts with $g_n\le2/(3\sqrt3\,nv)$ gives
+\[
+ 1-I_n\le\frac{\sqrt\pi}{3\sqrt n}\left(1-\frac4{3n}\right)^{-1/2}.
+\]
+The upper bound follows by Jensen with density $-g_n'$ on the positive
+half-line of mean $2/n$ and majorant $\sqrt{1+v}$. The table gives
+$\mathcal R_n-1\le a/2$ on either branch. Moreover the factor of
+$-g_n'$ is at most $e^{1/(12(n-1))}<4/3$, by maximizing
+$v/2-3(n-1)v^2/4$. Since $\int_0^\infty(-g_n')(1+nv)dv=3$, we have
+$J_n-I_n\le2/n$. This proves \eqref{eq:high}.
+
+Define the exact untransformed tail squares
+\[
+ t_o=1-\sum_{\substack{n\le N\\ n\ {\rm odd}}}a_n^2,\qquad
+ t_e=1-\mu^2-\sum_{\substack{2\le n\le N\\ n\ {\rm even}}}a_n^2 .
+\]
+Then $p_t=(\epsilon+e)t_o$ and $y_t=q^2t_e$ bound the squared norms
+of the tails above $N$ of $P$ and $Y$, respectively, by
+\eqref{eq:IJ}, \eqref{eq:high} and the operator norm. The subscripts
+on these two scalars denote tails only.
+
+\subsection{The zero trace}
+
+For $1\le n\le N$ set
+\[
+ E_n=\sum_{k=0}^K G_k(n,n),\qquad
+ R_n^*=a_n^2\big(J_n+e_n(1-2I_n)\big)-E_n .
+\]
+These are retained and omitted squared norms. Define $T_0$ to be
+the retained trace square in the nonscalar sectors,
+\[
+ T_0=\sum_{\substack{2\le k\le K\\ k\ {\rm even}}}
+ \sum_{\substack{k\le n,m\le N\\ n,m\ {\rm even}}}
+ h_{n-k}(0)G_k(n,m)h_{m-k}(0),\qquad
+ W_0=\sum_{\substack{2\le n\le N\\ n\ {\rm even}}}nR_n^* .
+\]
+The omitted finite trace is orthogonal to the retained sectors even
+after substitution at $X=0$. Its squared norm is at most $W_0$.
+Indeed apply Cauchy at each fixed perpendicular degree $k\ge2$
+with weight $n$, using
+$\sum_{j\ge0} b_j/(2+2j)=1$, and sum over $k$. Odd $k$ give zero.
+For the infinite nonscalar tail the corresponding squared bound is
+\[
+ \tau_0^2=\delta t_o\sqrt{\frac{\pi}{2N}} .
+\]
+Here $\sum_{n>N,\ n\ {\rm even}}n a_n^2=t_o$. At fixed $k$ the sum
+of $h_{n-k}(0)^2/n$ over eligible $n>N$ is at most
+\[
+ \sum_{j\ge0}\frac{b_j}{N+2+2j}
+ =\frac12\int_0^1 x^{N/2}(1-x)^{-1/2}\,dx
+ \le\sqrt{\frac\pi{2N}} .
+\]
+Align the first eligible term with $j=0$ for the upper bound. Traces of
+the degree sums converge by the Gaussian derivative estimate in
+Section~\ref{sec:ident}.
+
+The scalar trace through $N$ is
+$m_0=\mu\sum_{2\le n\le N,\ n\ {\rm even}} I_n b_{n/2-1}/n$
+since $-a_nh_n(0)=\mu b_{n/2-1}/n$ for even $n$.
+As $b_{j-1}/(2j)=b_{j-1}-b_j$, the full mean lies between
+$m_-=m_0+\mu b_{N/2}(1-\epsilon)$ and $m_+=m_0+\mu b_{N/2}u$.
+Thus
+\begin{equation}\label{eq:A}
+ \frac{m_-^2+(\sqrt{T_0}-\tau_0)_+^2}{2}\le A\le
+ \frac{m_+^2+(\sqrt{T_0+W_0}+\tau_0)^2}{2}.
+\end{equation}
+
+\subsection{The mixed term and the scalar sign}
+
+Write $P_N=\mathcal P_N P$, $Y_N=\mathcal P_N Y$, and set
+\[
+ B_N=\ip{P_N}{S Y_N}/\mu,\quad
+ \ell_P=\|P_N\|^2-\|\Pi_{\le N}SP_N\|^2,\qquad
+ \ell_Y=\|Y_N\|^2-\|\Pi_{\le N}SY_N\|^2 .
+\]
+Let $\ell_0$ denote the $k=0$ part of $\ell_Y$. All are computed with
+\eqref{eq:gram} by applying to the scalar index $n-k$ the sign matrix
+\begin{equation}\label{eq:sign}
+ M_{oe}=M_{eo}=\E[h_o(X)Sh_e(X)]
+ =\frac{\mu\sqrt o\,h_{o-1}(0)h_e(0)}{o-e}
+ \quad(o\ {\rm odd},\ e\ {\rm even}).
+\end{equation}
+Entries of equal parity vanish. Integrate the difference of the two
+Hermite differential equations in Gaussian divergence form on the
+positive half-line to get \eqref{eq:sign}. Keep the output at total
+degree zero when projecting $SP_N$.
+
+For example, with odd $n\ge k$ and even $m\ge k$ through $N$,
+the signed factors in \eqref{eq:gram} may be written $X_n$ and $Y_m$
+at fixed $k,\ell$, with common external sign and integer factor
+$(-1)^{k-\ell}\binom k\ell$. Their entries are the corresponding
+$K_{n\ell ij}$ or $K_{m\ell ij}$ times $a_n\sqrt{\binom nk}$ or
+$a_m\sqrt{\binom mk}$. In matrix form the contributions to
+$\mu B_N$ and $\|\Pi_{\le N}SY_N\|^2$ before the external factor
+are the Frobenius product of $X$ with $M Y$ and the squared Frobenius
+norm of $M Y$, using $M_{n-k,m-k}$. The $k=0$ sector uses scalar
+columns instead. The transpose gives the reverse projection.
+
+Put
+\[
+ E_P=p_t+\sum_{\substack{n\le N\\ n\ {\rm odd}}}R_n^*,\qquad
+ E_Y=y_t+\sum_{\substack{2\le n\le N\\n\ {\rm even}}}R_n^*,\qquad
+ L=\sqrt{E_PE_Y}+\sqrt{y_t\ell_P}.
+\]
+The required bounds are
+\begin{equation}\label{eq:B}
+ B_N-\frac{L+\sqrt{p_t(\ell_Y-\ind_{\{d<3\}}\ell_0)}}{\mu}
+ \le B\le B_N+\frac{L+\sqrt{p_t\ell_Y}}{\mu}.
+\end{equation}
+Indeed the product of the two omitted portions costs at most
+$\sqrt{E_PE_Y}$. Pairing $SP_N$ with omitted $Y$ uses only rows
+above $N$ because $\mathcal P$ is invariant under multiplication by $S$.
+This costs at most $\sqrt{y_t\ell_P}$. The reverse pairing costs
+$\sqrt{p_t\ell_Y}$ in absolute value. For its lower bound in dimensions
+one and two the scalar part is nonnegative. Each odd $n>N$ and even
+$2\le m\le N$ contributes
+\[
+ a_n(1-I_n)(-a_m I_m)M_{nm}\ge0
+\]
+since $I_n\le1$, $n-m>0$, $a_n h_{n-1}(0)>0$ and $-a_m h_m(0)>0$.
+Thus one can omit $\ell_0$ from that loss. This last observation is
+useful in dimension one, where the lower bound is close to $1/32$.
+
+\subsection{Quadrature and the verified bounds}
+
+The program \texttt{verify\_curvature.py} uses python-flint 0.9.0
+with 224-bit real and complex balls. It evaluates $J_n$ and the
+moments $M_{ij}=\int_0^1\pi_n\lambda_n^i v^j\,dv$ with $i=0$ or
+$j=0$ through 6. For $i,j\ge1$ use
+\[
+ n M_{ij}=M_{i-1,j-1}+\varepsilon_n M_{i-1,j}-M_{i,j-1}.
+\]
+The integral in \eqref{eq:radial} is the binomial transform at index $j$
+of
+$\varepsilon_n^m(-\varepsilon_n\ell)^i
+ (M_{im}-2iM_{i,m-1}/(dn))$, by expansion of $\beta_\ell$.
+
+For completeness the error estimate for the quadrature map of \cite{P}
+is included. Put $v=1-(1-x^4)^4$ and use
+\[
+ (1-v^2)^{d(n-1)/4}
+   =\big((1-x^4)(1+v)^{1/4}\big)^{d(n-1)}
+\]
+as the analytic continuation from $0\le x\le1$. On the Bernstein ellipse
+for $[0,1]$ of parameter $\rho=6/5$, the program checks
+\[
+ \Re v>-.0006,\qquad |v|<1.02,\qquad
+ |1-v^2|<1.004,\qquad |v'|<160 .
+\]
+It covers the upper boundary by 32768 closed angular intervals,
+using conjugation and the maximum principle for the interior.
+Thus $\Re(1+nv)>.76$, $|\lambda_n|<3$, and
+$|\pi_n(v)v'(x)|<10^7$. Both arguments $a$ in the correction table
+have positive real part and modulus less than 3. For the forward ratio
+use $1+(n+1)\Re v+n|v|^2>0$. All square roots of $a$ therefore have
+the indicated principal branch and the factors $\mathcal R_n$ have
+modulus below 100.
+
+Use $M_*=10^{11}$ as a common integrand bound. The Laurent formula
+bounds the Chebyshev coefficients by $2M_*\rho^{-j}$. The 384-node
+Gauss--Legendre rule integrates through degree 767 and has positive
+weights of sum one on this interval. Bounding both the integral and
+the rule on the remaining series gives error at most
+$4M_*\rho^{-768}/(1-\rho^{-1})<10^{-45}$. Add a ball of this last
+radius before applying the recurrence.
+
+The following intervals are rounded outwards from \eqref{eq:A}
+and \eqref{eq:B}. The script checks the final strict comparisons
+before printing the decimal summaries.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$d$& $A$ & $B$ & $\kappa_d$\\
+\midrule
+1 & $(.08698,.10412)$ & $(-.05457,-.03581)$ & $(.03242,.06830)$\\
+2 & $(.17059,.17992)$ & $(-.06967,-.05434)$ & $(.10093,.12558)$\\
+3 & $(.24164,.24805)$ & $(-.07806,-.04797)$ & $(.16359,.20008)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the unrounded endpoints. At the displayed
+truncation, replacing the lower trace bound in \eqref{eq:A} by
+$m_-^2/2$ alone gives a lower score below $L_d''(0)/2$ in every
+dimension. In dimension one, keeping the trace but estimating the
+scalar tail by absolute value in \eqref{eq:B} gives a lower score
+below $.02925$, also insufficient. These tests concern this particular
+calculation and do not bound the true curvature from above.
+This proves the
+numerical part of Theorem~\ref{th:curve}. All intervals concern the
+coefficient at equality. They make no assertion on the size of the
+neighborhood in the curvature theorem.
+
+\subsection{Jump and median of the one-point response}
+
+Write $\overline Y(y)=\E[Y\mid X=y]$. From \eqref{eq:IJ} we have
+\[
+ \overline Y(y)=\mu-|y|+
+       \sum_{\substack{n\ge2\\n\ {\rm even}}}a_n(1-I_n)h_n(y).
+\]
+The sum is even and $C^1$ on every compact interval. To check this,
+Fourier inversion of Gaussian derivatives gives
+\[
+ |\varphi(y)h_j(y)|\le\varphi(0)\E|X|^j/\sqrt{j!}
+ \le\varphi(0)\sqrt{b_{\lfloor j/2\rfloor}},
+\]
+using Cauchy between neighboring even moments for odd $j$.
+Since $b_j=O((1+j)^{-1/2})$ by the product formula and
+$h_n'=\sqrt n\,h_{n-1}$, the derivative series converges locally
+uniformly. Indeed $|a_n|=O(n^{-5/4})$ and the proof of
+\eqref{eq:high}, applied at individual $n$, gives
+$|1-I_n|=O(n^{-1/4})$ or better. Hence
+$-(\varphi\overline Y)'$ has limit $-\varphi(0)$ from the left and
+$\varphi(0)$ from the right. This completes Theorem~\ref{th:law}.
+
+As a consequence, uniformly on the entire line, with $\Phi$ the
+standard normal distribution function,
+\[
+ \Pr(u_r\le y)=\Phi(y)-r\varphi(y)\overline Y(y)+o(|r|).
+\]
+Indeed the continuous function $\varphi\overline Y$ and its distributional
+derivative are integrable, so its limits at infinity vanish. Integrate
+\eqref{eq:law} at exponent one. Strict increase of the distribution
+function gives a unique median $m_d(r)$, and
+\[
+ m_d(r)=r\,\E_\perp Y_*+o(|r|),\qquad
+ \Pr(u_r>0)=\tfrac12+r\varphi(0)\E_\perp Y_*+o(|r|).
+\]
+The first identity follows by substitution, first obtaining
+$m_d(r)=O(|r|)$ from the nonzero normal density at zero.
+The slice mean bounds above give, in order of increasing dimension,
+the intervals $(.36177,.37059)$, $(.54761,.55011)$ and
+$(.66804,.66913)$ for $m_d'(0)$.
+
+\section{Consequences and limits}
+
+The three responses separate already at the level of increments.
+In a common neighborhood, whenever $0\le s<t$,
+\[
+ \begin{aligned}
+ \big[R_2(t)-R_2(s)\big]-\big[R_1(t)-R_1(s)\big]&>.031(t^2-s^2),\\
+ \big[R_3(t)-R_3(s)\big]-\big[R_2(t)-R_2(s)\big]&>.037(t^2-s^2).
+ \end{aligned}
+\]
+Indeed the strict gaps between the coefficient intervals and
+$R_d'(r)=2\kappa_d r+o(r)$ give the inequalities by integration.
+This distinguishes derivatives in different dimensions. It supplies
+no curvature inequality for their differences.
+
+There is also a direct interpretation in the heat iteration of
+\cite[(22)]{Q}. Write $M_0$ for the expected gain of one maximum of
+the two heat operators and $M_\infty$ for the limit of dyadic
+iteration, with unit initial noise and $D_A>D_B$. The two Gaussian
+inputs of the maximum differ by $\int_{D_B}^{D_A} P_s W(0)\,ds$.
+The mean maximum is half the mean absolute difference. Therefore
+\[
+ \frac{M_0}{D_A-D_B}=c_d(\bar D,\bar D)L_d(r),\qquad
+ \frac{(1-d/4)M_\infty}{D_A-D_B}=c_d(\bar D,\bar D)R_d(r).
+\]
+For sufficiently small positive contrast,
+$M_\infty/M_0>1/(1-d/4)$ in every dimension considered here.
+The comparison in dimension three uses the convention of
+\cite[(48)--(49)]{Q} for the corrected Lee--Cardy expression.
+
+The lower bound \eqref{eq:measure} discards possible contributions
+from nontransverse points and lacks a matching upper bound on short
+intervals. It does not prove a surface formula for the entire
+second derivative. The total variation statement \eqref{eq:tv}
+controls average deviations at equality. It does not exclude isolated
+regions of enhanced curvature. The one-point density theorem is for
+the continuum charge at positive times, with both diffusivities positive.
+It gives no density for the original integer-valued counts.
+
+\clearpage
+\noindent\textbf{Verification and assistance.}\enspace
+Run \texttt{python -B verify\_curvature.py} with python-flint 0.9.0 and
+assertions enabled. The program checks finite arithmetic and the
+enclosures specified here in all three dimensions. The optional
+\texttt{-{}-refine} switch raises $N$ to 512 and the quadrature order to
+448, checking the same target intervals. For this check the lower bound
+on $\Re(1+nv)$ is $.69$, so the common integrand bound still holds.
+The separate \texttt{audit\_identities.py} uses rational examples.
+It tests the two crossing denominators, the integral corrections,
+the sign matrix and the radial Gram formula against direct Cartesian
+polynomial products, and checks the one-step coefficients. These are
+diagnostics. The probabilistic and analytic arguments require
+mathematical review. OpenAI Codex assisted with derivation,
+proof development, code, verification and typesetting.
+
+\begingroup\small
+\begin{thebibliography}{RL}
+\setlength\itemsep{2pt}
+\bibitem[Q]{Q} J. Qiu. \emph{Density asymptotics for two-species
+annihilation with unequal diffusivities}. Version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.25314881}{doi:10.5281/zenodo.25314881}.
+\bibitem[H]{H} J. Qiu. \emph{The heat-potential spectrum and a wider
+contrast gap in two-species annihilation}. Version 3 addendum,
+25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25628189}{doi:10.5281/zenodo.25628189}.
+\bibitem[P]{P} J. Qiu. \emph{A common Fourier--Hermite projection and
+a crossing estimate for three-dimensional two-species annihilation}.
+28 December 2026. File \texttt{AB-projection-addendum.tex}.
+\bibitem[W]{W} J. Qiu. \emph{Finite intervals of increasing
+three-dimensional annihilation amplitude and Lee--Cardy excess}.
+28 December 2026. File \texttt{AB-slope-windows.tex}.
+\bibitem[G]{G} J. Qiu. \emph{Geometric normalization and a finite-contrast
+inequality for two-species annihilation}. 28 December 2026.
+File \texttt{Geometric-Contrast.tex}.
+\bibitem[S]{S} J. Qiu. \emph{Differentiation and stopping below
+dimension four}. Research draft, 20 December 2026.
+File \texttt{Subcritical-Response.tex}.
+\bibitem[RL]{RL} J. Qiu. \emph{Relative locality for every finite
+diffusivity ratio}. Research draft, 20 December 2026.
+File \texttt{Relative-Locality.tex}.
+\bibitem[F]{F} J. Qiu. \emph{Which phase occupies more space?}
+Research draft on phase fractions and local laws, 20 December 2026.
+File \texttt{Phase-Fraction.tex}.
+\bibitem[U]{U} J. Qiu. \emph{A quartic expansion of the density
+amplitude}. Research draft, 20 December 2026.
+File \texttt{Quartic-Response.tex}.
+\bibitem[LC]{LC} B. P. Lee and J. Cardy.
+\href{https://arxiv.org/abs/cond-mat/9412063}{Renormalization group
+study of the $A+B\to0$ diffusion-limited reaction}.
+\emph{J. Stat. Phys.} 80 (1995), 971--1007.
+\href{https://arxiv.org/abs/cond-mat/9612070}{Correction}.
+\emph{J. Stat. Phys.} 87 (1997), 951--954.
+\end{thebibliography}
+\endgroup
+\end{document}

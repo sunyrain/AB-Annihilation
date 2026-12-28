@@ -1,0 +1,5 @@
+PASS: two crossing denominators in 60 rational cases
+PASS: transformed scalar second moments in 78 rational cases
+PASS: direct Gaussian sign products in 256 cases
+PASS: direct Cartesian tensor products in 48 cases
+PASS: all one-step coefficients
