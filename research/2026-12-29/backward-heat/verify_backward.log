@@ -1,0 +1,19 @@
+PASS 10 rational polynomial identities
+PASS inverse cubic, r = 0 cap [0.150000000000 +/- 1e-17] quadratic margin >= [0.0825000000000 +/- 1e-17]
+PASS inverse cubic, r = [0.333333333333 +/- 3.34e-13] cap [0.150000000000 +/- 1e-17] quadratic margin >= [0.00218267973856 +/- 2.10e-15]
+PASS inverse cubic, r = [0.466666666667 +/- 3.34e-13] cap [0.265000000000 +/- 3e-17] quadratic margin >= [0.000946481481481 +/- 4.82e-16]
+PASS inverse cubic, r = [0.515151515152 +/- 4.85e-13] cap [0.353000000000 +/- 3e-17] quadratic margin >= [0.000764159859957 +/- 3.71e-16]
+PASS q = [0.941000000000 +/- 3e-17] cross support [0.944994681168 +/- 7.45e-14] > [0.944000000000 +/- 3e-17]
+PASS q = [1.04100000000 +/- 3e-16] cross support [1.47094922330 +/- 4.63e-12] > [1.47000000000 +/- 3e-16]
+PASS moderate heat budget [0.0984380668824 +/- 4.51e-14] < [0.0995000000000 +/- 1e-17] using 161 slopes x 8192 cells
+PASS high heat budget [0.158468715269 +/- 7.18e-14] < [0.159000000000 +/- 1e-17] using 161 slopes x 8192 cells
+PASS inverse power, normalized trace [13559.2247012 +/- 2.83e-8] small-charge prefactor [4340.56853635 +/- 2.59e-9]
+PASS positive power, smoothing [239.505451676 +/- 2.71e-10] mixed estimate [6584548.62152 +/- 2.62e-6]
+PASS high-strength exceptional cost [3.35374296099e-7 +/- 4.00e-19]
+PASS absolute resampling and tilted adjoint
+PASS resampling recurrence, prefactor log [44.7227707904 +/- 3.52e-11]
+PASS moment recursion, diagonal [0.136787465304 +/- 8.64e-14] initial log [51.6035106638 +/- 2.99e-11]
+PASS moderate exterior log margin [23.0458900929 +/- 2.08e-11] high exterior log margin [70.9327167390 +/- 1.50e-11]
+PASS moderate match [0.0112456268981 +/- 1.87e-14] spectral cost [0.0581437669629 +/- 3.19e-14] A and P margins [0.00626679071600 +/- 1.84e-15] [0.000297998837125 +/- 3.40e-16]
+PASS high match [0.0463858175997 +/- 1.85e-15] spectral cost [0.0393452278120 +/- 3e-18] A and P margins [0.0202533167623 +/- 3.83e-14] [0.000997999213095 +/- 4.44e-16]
+PASS scalar checks: 1 <= K <= 25/8

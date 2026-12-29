@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [Backward heat weights at diffusivity ratios through 25/8](2026-12-29/backward-heat/Backward-Heat.pdf)** · [中文导读与复算](2026-12-29/backward-heat/README.md)
+
+In dimension four, for candidate limits with the common Gaussian input and fixed-ratio estimates specified in Sections 1–2, the comparison covers every finite positive noise strength for $1\le d_f/d_s\le25/8$. The particle application uses the v3 limit and influence arguments. Higher ratios remain open in general. Independent research supplement, mathematical review pending.
+
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
 ## Three-dimensional finite contrast · 28 December 2026

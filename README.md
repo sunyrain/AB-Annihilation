@@ -3,6 +3,10 @@
 **Jiangjie Qiu**<br>
 Department of Chemical Engineering, Tsinghua University · 25 December 2026 · Awaiting independent peer review
 
+**29 December 2026 · [Backward heat weights at diffusivity ratios through 25/8](research/2026-12-29/backward-heat/Backward-Heat.pdf)** · [中文导读与复算](research/2026-12-29/backward-heat/README.md)
+
+In dimension four, for candidate limits with the common Gaussian input and fixed-ratio estimates specified in Sections 1–2, the comparison covers every finite positive noise strength for $1\le d_f/d_s\le25/8$. The particle application uses the v3 limit and influence arguments. Higher ratios remain open in general. Independent research supplement, mathematical review pending.
+
 [Paper · 59 pages](AB-Annihilation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Reading guide](supplement/AB-Annihilation-Guide.pdf) · [Zenodo series](https://doi.org/10.5281/zenodo.25236620)
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
